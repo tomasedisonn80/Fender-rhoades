@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-01T19:38:07.915240+00:00",
+  "environment": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "input_sha256_before": {
+    "demos/prealpha-demo.mid": "bbd42b227c4ab0267b8e762a491bd6a2b3c45c9d8795bdf014781581b9db0199",
+    "tests/cpp/vst3_starter_presets_test.cpp": "f5e0c13bff2bd90ab05219f13502ef748dd85f801ba6b2f41626b7a5d9baf878",
+    "build/prealpha-review077/loaded_demo_probe.cpp": "adfaf9c8ccd355ca4546e4449699ffba999158d814ba538a439d97399a6544fe",
+    "build/prealpha-review077/loaded_demo_probe": "6c5092cadbd1738073cc20bad7ca0b97a51764aa1d1a777f71e1c1dc10c1a5ad",
+    "build/prealpha-vst3/librhodes_vst3_loader_support.a": "e1f8abfc9f62bad220072951dfdf61c9cf1a6b17e795ee5f23b04cbaae9d9da6",
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so": "f1a4c21b92c2091cfa4e2bdd750c987e7aef0bff9b212a3893de177b8538573b",
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so": "9e643b72510f3e6e7c052ea73021a0fd315fc71ad9fb9a945de0c23baa808d37",
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so": "9bd66d2d1ea7202346d9ef1dfa30bbeca57d06e3d1f0bda960793c55424ab268",
+    "presets/starter/Direct/02-Warm-Comp.vstpreset": "39759dc2b8847821b290458dacdbc250ece4e5c6987e9aed1f5c5af3aad1a517",
+    "presets/starter/Filtered/02-Warm-Comp.vstpreset": "e5b0542b0ed0d1123c7713a6e45f68c4c1adb7e69bab1c8d176b378c889cbe7b",
+    "presets/starter/Quadrature/02-Warm-Comp.vstpreset": "c2bf8522aca7b7d86080223fa4814986bea610dc8f01306b5fe523ab000d66fd"
+  },
+  "environment_setup": "source /workspace/scratch/65a43d553c6e/.tools/build-env.sh",
+  "command": [
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-review077/loaded_demo_probe",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/presets/starter",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/demos/prealpha-demo.mid",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-review077/results.json"
+  ],
+  "finished_utc": "2026-12-01T19:38:15.827064+00:00",
+  "exit_code": 0,
+  "input_sha256_after": {
+    "demos/prealpha-demo.mid": "bbd42b227c4ab0267b8e762a491bd6a2b3c45c9d8795bdf014781581b9db0199",
+    "tests/cpp/vst3_starter_presets_test.cpp": "f5e0c13bff2bd90ab05219f13502ef748dd85f801ba6b2f41626b7a5d9baf878",
+    "build/prealpha-review077/loaded_demo_probe.cpp": "adfaf9c8ccd355ca4546e4449699ffba999158d814ba538a439d97399a6544fe",
+    "build/prealpha-review077/loaded_demo_probe": "6c5092cadbd1738073cc20bad7ca0b97a51764aa1d1a777f71e1c1dc10c1a5ad",
+    "build/prealpha-vst3/librhodes_vst3_loader_support.a": "e1f8abfc9f62bad220072951dfdf61c9cf1a6b17e795ee5f23b04cbaae9d9da6",
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so": "f1a4c21b92c2091cfa4e2bdd750c987e7aef0bff9b212a3893de177b8538573b",
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so": "9e643b72510f3e6e7c052ea73021a0fd315fc71ad9fb9a945de0c23baa808d37",
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so": "9bd66d2d1ea7202346d9ef1dfa30bbeca57d06e3d1f0bda960793c55424ab268",
+    "presets/starter/Direct/02-Warm-Comp.vstpreset": "39759dc2b8847821b290458dacdbc250ece4e5c6987e9aed1f5c5af3aad1a517",
+    "presets/starter/Filtered/02-Warm-Comp.vstpreset": "e5b0542b0ed0d1123c7713a6e45f68c4c1adb7e69bab1c8d176b378c889cbe7b",
+    "presets/starter/Quadrature/02-Warm-Comp.vstpreset": "c2bf8522aca7b7d86080223fa4814986bea610dc8f01306b5fe523ab000d66fd"
+  },
+  "inputs_unchanged": true
+}

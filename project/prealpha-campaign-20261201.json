@@ -618,8 +618,176 @@
       "number": 77,
       "agent_name": "/root/a077_loaded_demo_probe",
       "scope": "Bounded HOST-005 assignment: loaded demo probe.",
-      "status": "running",
+      "status": "completed",
       "report": "docs/agents/prealpha-20261201/077-loaded-demo-probe.md",
+      "report_sha256": "3c5994a2288ac87b66a5d6127cfa3a0c973ef21734006da7a70bea3b302f63cf"
+    },
+    {
+      "number": 78,
+      "agent_name": "/root/a078_windows_compiler_failure",
+      "scope": "Bounded HOST-005 assignment: windows compiler failure.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/078-windows-compiler-failure.md",
+      "report_sha256": "a1d51b6eda8178014cc13d80a350f36e8325e414031e8a8f0acb9a4076aa424f"
+    },
+    {
+      "number": 79,
+      "agent_name": "/root/a079_preset_acceptance_review",
+      "scope": "Bounded HOST-005 assignment: preset acceptance review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/079-preset-acceptance-review.md",
+      "report_sha256": "1e34cbad864370bd2315bbc3da134f24ab50109d09dfd9690671c08a52d05797"
+    },
+    {
+      "number": 80,
+      "agent_name": "/root/a080_package_acceptance_review",
+      "scope": "Bounded HOST-005 assignment: package acceptance review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/080-package-acceptance-review.md",
+      "report_sha256": "3107b67c94a840f929026dd9734f092ed6b118c4ffb993fb10c49cf2839974eb"
+    },
+    {
+      "number": 81,
+      "agent_name": "/root/a081_windows_shadow_fix",
+      "scope": "Bounded HOST-005 assignment: windows shadow fix.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/081-windows-shadow-fix.md",
+      "report_sha256": "f9b90a65c6b7a2e0e415ca6f0b4d5fc00075ebe150c0015810b82c56c1cfcd87"
+    },
+    {
+      "number": 82,
+      "agent_name": "/root/a082_macos_language_fix",
+      "scope": "Bounded HOST-005 assignment: macos language fix.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/082-macos-language-fix.md",
+      "report_sha256": "ec77fd57127e57cc46e0290433e7e8c2c23115702a2332e2eaeed9c7a08fc08a"
+    },
+    {
+      "number": 83,
+      "agent_name": "/root/a083_firstplay_acceptance_review",
+      "scope": "Bounded HOST-005 assignment: firstplay acceptance review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/083-firstplay-acceptance-review.md",
+      "report_sha256": "7dac50449d04e44d81e9d3fca2e2c448e0a71c72378c18f1813b42f04321a169"
+    },
+    {
+      "number": 84,
+      "agent_name": "/root/a084_native_fixes_review",
+      "scope": "Bounded HOST-005 assignment: native fixes review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/084-native-fixes-review.md",
+      "report_sha256": "26aff7a3136c332b75154401b5eb441f2634635259dcaf8845d367edd95a4676"
+    },
+    {
+      "number": 85,
+      "agent_name": "/root/a085_current_linux_delivery_review",
+      "scope": "Bounded HOST-005 assignment: current linux delivery review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/085-current-linux-delivery-review.md",
+      "report_sha256": "d03efe7043b6000c5ee255c17e93d93954232590ec38c4f219ea620c7363bab7"
+    },
+    {
+      "number": 86,
+      "agent_name": "/root/a086_windows_core_followthrough",
+      "scope": "Bounded HOST-005 assignment: windows core followthrough.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/086-windows-core-followthrough.md",
+      "report_sha256": "d9b1eb62c5a72a081979613f328df36e30728938ea418a86ea382bff6a065189"
+    },
+    {
+      "number": 87,
+      "agent_name": "/root/a087_recovered_probe_integrity",
+      "scope": "Bounded HOST-005 assignment: recovered probe integrity.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/087-recovered-probe-integrity.md",
+      "report_sha256": "0d23aec54a1f0945c262213d1f19761d16c1153acd4d9c02a688fb676bf4b205"
+    },
+    {
+      "number": 88,
+      "agent_name": "/root/a088_macos_native_followthrough",
+      "scope": "Bounded HOST-005 assignment: macos native followthrough.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/088-macos-native-followthrough.md",
+      "report_sha256": "8e7bc5260e1efff374e881c703161ccbf39d228b3e32b5f74ed17377a44c587b"
+    },
+    {
+      "number": 89,
+      "agent_name": "/root/a089_linux_foundation_evidence",
+      "scope": "Bounded HOST-005 assignment: linux foundation evidence.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/089-linux-foundation-evidence.md",
+      "report_sha256": "3992a52d737d843e581650e666b43f4b42d39d385c123924e64a884466dc0467"
+    },
+    {
+      "number": 90,
+      "agent_name": "/root/a090_current_source_bridge",
+      "scope": "Bounded HOST-005 assignment: current source bridge.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/090-current-source-bridge.md",
+      "report_sha256": "6e144a77bfb87a607e7cccb08b3848ddd169970f65312e60e67228616a48343d"
+    },
+    {
+      "number": 91,
+      "agent_name": "/root/a091_windows_native_delivery",
+      "scope": "Bounded HOST-005 assignment: windows native delivery.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/091-windows-native-delivery.md",
+      "report_sha256": "9ee415287d7da4e3ba8c7b904b3e4915e7d293e7d7c9de66d183d18fee41703d"
+    },
+    {
+      "number": 92,
+      "agent_name": "/root/a092_windows_pump_repair",
+      "scope": "Bounded HOST-005 assignment: windows pump repair.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/092-windows-pump-repair.md",
+      "report_sha256": "cf23dfb0d4e57e3e7ff373cdff35e10bca80178d237467dffaf1b798491c4e27"
+    },
+    {
+      "number": 93,
+      "agent_name": "/root/a093_windows_pump_review",
+      "scope": "Bounded HOST-005 assignment: windows pump review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/093-windows-pump-review.md",
+      "report_sha256": "b5d96b94f419ded0c91316ecd338c175ccaa6f79a951a910cfd6d89201f4b733"
+    },
+    {
+      "number": 94,
+      "agent_name": "/root/a094_macos_overload_repair",
+      "scope": "Bounded HOST-005 assignment: macos overload repair.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/094-macos-overload-repair.md",
+      "report_sha256": "3917180dbc9f64d00722d28db3b699a4b3ae119ced89d3374c27474d84648648"
+    },
+    {
+      "number": 95,
+      "agent_name": "/root/a095_macos_overload_review",
+      "scope": "Bounded HOST-005 assignment: macos overload review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/095-macos-overload-review.md",
+      "report_sha256": "f582ec893245b29865055b1528b0f8ba0a3ab389b3a0dc82b56a92798333d75e"
+    },
+    {
+      "number": 96,
+      "agent_name": "/root/a096_final_linux_delivery",
+      "scope": "Bounded HOST-005 assignment: final linux delivery.",
+      "status": "running",
+      "report": "docs/agents/prealpha-20261201/096-final-linux-delivery.md",
+      "report_sha256": null
+    },
+    {
+      "number": 97,
+      "agent_name": "/root/a097_delivery_documentation",
+      "scope": "Bounded HOST-005 assignment: delivery documentation.",
+      "status": "running",
+      "report": "docs/agents/prealpha-20261201/097-delivery-documentation.md",
+      "report_sha256": null
+    },
+    {
+      "number": 98,
+      "agent_name": "/root/a098_final_windows_delivery",
+      "scope": "Bounded HOST-005 assignment: final windows delivery.",
+      "status": "running",
+      "report": "docs/agents/prealpha-20261201/098-final-windows-delivery.md",
       "report_sha256": null
     }
   ]

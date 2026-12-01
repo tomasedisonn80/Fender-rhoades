@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "platform": "Linux",
+  "mode": "SDK-loaded headless callback integration",
+  "sample_rate_hz": 48000,
+  "sample_format": "float32",
+  "channels": 2,
+  "block_frames": 256,
+  "duration_seconds_per_variant": 16,
+  "frames_per_variant": 768000,
+  "midi": {"format": 0, "tracks": 1, "ppq": 480, "tempo_us_per_quarter": 500000, "end_tick": 15360, "note_ons": 80, "note_offs": 80, "cc64_events": 17, "meta_events": 4, "min_pitch": 41, "max_pitch": 74, "maximum_note_owners": 5, "final_note_owners": 0, "final_pedal_down": false, "maximum_notes_per_callback": 5, "maximum_cc64_points_per_callback": 1},
+  "variants": [
+    {"variant": "Direct", "preset": "02-Warm-Comp.vstpreset", "preset_imported": true, "accepted_callbacks": 3000, "note_events_delivered": 160, "cc64_points_delivered": 17, "mapped_sustain_param_id": 1, "finite_samples": 1536000, "nonzero_samples": 1536000, "peak_abs_left": 0.24851396679878235, "peak_abs_right": 0.24851396679878235, "samples_abs_gt_1": 0, "rms_stereo": 0.051966654944374094, "final_half_second_peak_abs": 0.095961250364780426, "final_sustain_processor": 0, "final_sustain_controller_host_mirrored": 0},
+    {"variant": "Filtered", "preset": "02-Warm-Comp.vstpreset", "preset_imported": true, "accepted_callbacks": 3000, "note_events_delivered": 160, "cc64_points_delivered": 17, "mapped_sustain_param_id": 1, "finite_samples": 1536000, "nonzero_samples": 1536000, "peak_abs_left": 0.24851281940937042, "peak_abs_right": 0.24851281940937042, "samples_abs_gt_1": 0, "rms_stereo": 0.051961140853420594, "final_half_second_peak_abs": 0.095960773527622223, "final_sustain_processor": 0, "final_sustain_controller_host_mirrored": 0},
+    {"variant": "Quadrature", "preset": "02-Warm-Comp.vstpreset", "preset_imported": true, "accepted_callbacks": 3000, "note_events_delivered": 160, "cc64_points_delivered": 17, "mapped_sustain_param_id": 1, "finite_samples": 1536000, "nonzero_samples": 1535998, "peak_abs_left": 0.24851258099079132, "peak_abs_right": 0.24851258099079132, "samples_abs_gt_1": 0, "rms_stereo": 0.051959485817232608, "final_half_second_peak_abs": 0.095960669219493866, "final_sustain_processor": 0, "final_sustain_controller_host_mirrored": 0}
+  ],
+  "accepted_callbacks_total": 9000,
+  "checks": 2315758,
+  "limitations": ["Not a named-DAW import or playback test", "No listening or audio-device/deadline test", "One MIDI file, preset per variant, sample rate, block size, format, and output layout only", "Final input ownership is independently parsed; internal active voice count is not exposed by this SDK probe", "Controller sustain is host-mirrored; processor sustain is independently read from component state"]
+}

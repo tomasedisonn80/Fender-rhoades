@@ -1,0 +1,168 @@
+{
+  "before_snapshot_sha256": "651aec98fddd37464d8f9f077b5b0b107b3c7f73f2e2ab63c9d8f26f15fd7794",
+  "ctest": {
+    "failed": 0,
+    "internal_skips": [
+      "SKIP comma-decimal locale: no installed candidate",
+      "SKIP comma-decimal locale: no installed candidate",
+      "SKIP comma-decimal locale: no installed candidate"
+    ],
+    "moduleinfo_validator_passes": 3,
+    "passed": 371,
+    "photo_lifecycle_cases": 13,
+    "sdk_validator_passes_each": 47,
+    "skipped": 0
+  },
+  "diagnostic_retention": {
+    "all_payloads_reread_equal": true,
+    "archive": "linux-diagnostics-full-8ca56c4.tar.xz",
+    "archive_members": 1054,
+    "bytes": 999096,
+    "empty_payload_files": 588,
+    "payload_bytes": 22032390,
+    "payload_files": 1053,
+    "sha256": "77fd5df54f3080c6eeaa22df20a7c674ab6ad79e5a1f45890fe9123b6fc2489a"
+  },
+  "environment": {
+    "github": {
+      "GITHUB_EVENT_NAME": "push",
+      "GITHUB_JOB": "vst3",
+      "GITHUB_REF": "refs/heads/main",
+      "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "46728350588",
+      "GITHUB_RUN_NUMBER": "2",
+      "GITHUB_SERVER_URL": "https://github.com",
+      "GITHUB_SHA": "8ca56c496dbad166de5d988557baaf81004caf99",
+      "GITHUB_WORKFLOW": "Experimental VST3 CI",
+      "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/vst3.yml@refs/heads/main",
+      "GITHUB_WORKFLOW_SHA": "8ca56c496dbad166de5d988557baaf81004caf99",
+      "ImageOS": "ubuntu26",
+      "ImageVersion": "20261122.9.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_ENVIRONMENT": "github-hosted",
+      "RUNNER_OS": "Linux"
+    },
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "process_bits": 64,
+    "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+    "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+    "release": "7.0.0-1020-azure",
+    "system": "Linux",
+    "tools": {
+      "cmake": {
+        "command": [
+          "cmake",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "ctest": {
+        "command": [
+          "ctest",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "git": {
+        "command": [
+          "git",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "git version 2.56.1\n"
+      }
+    }
+  },
+  "inspection_script_sha256": "a38d9ff70dd8f884fead04b9a8f5fb6026c925c42b8f2f92359e169a18ef0344",
+  "job_id": 142932501057,
+  "legacy": {
+    "baseline_current_pairs": 144,
+    "complete": true,
+    "dense_partition_groups": 36,
+    "dense_partition_groups_passed": 36,
+    "expected_fixtures": 72,
+    "expected_loaded_processes": 216,
+    "fixtures": 72,
+    "loaded_callbacks_total": 7992,
+    "loaded_processes": 216,
+    "modules_recorder_manifest_and_relevant_sources_unchanged": true,
+    "paired_stereo_frames": 608256,
+    "passed": true,
+    "passed_pairs": 144,
+    "valid_captures": 216
+  },
+  "legacy_raw_files_rehashed": 649,
+  "legacy_raw_manifest_sha256": "fde9787f8c55ce7fd66a7fdaa9912133ad21ff14478735c3a53481ddbf7ac2c9",
+  "package": {
+    "all_bundle_files_match_observed_current_ci_modules": true,
+    "all_payload_hashes_sizes_modes_verified": true,
+    "archive_members": 73,
+    "bytes": 7982139,
+    "demos": [
+      "demos/README.md",
+      "demos/prealpha-demo.mid"
+    ],
+    "manifest_sha256": "1dc5d7bb749a815c93bec3bc57ecfd4ea296bc15dd79e586741da512fb2e553d",
+    "modules": [
+      {
+        "bytes": 3528576,
+        "path": "RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so",
+        "sha256": "afb29360ef8de98d6f677dce573526e6e9541e319f92d22b28b107aaf4ace3fe"
+      },
+      {
+        "bytes": 3540864,
+        "path": "RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so",
+        "sha256": "5de4838cd312ef9f72b66b7b41d30e547ce2d54132d3f40914674ee7eba1ba66"
+      },
+      {
+        "bytes": 3536768,
+        "path": "RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so",
+        "sha256": "4f2d960c01cac77d51667e60850b1e2ec5ecb7f055f64b7b0578f51c1271aa22"
+      }
+    ],
+    "name": "experimental-vst3-Linux-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350588-1.tar.gz",
+    "payload_entries": 72,
+    "payload_files": 54,
+    "presets": 18,
+    "sha256": "fda25855ec57df7715b40d26a5e54169cc68ebcb2f15dbc9f34a0ce0fb646a99"
+  },
+  "run_id": 46728350588,
+  "schema_version": 1,
+  "scope": "Artifact, log, source/object and retained-byte inspection only. No fresh build, CTest, plug-in execution, installation, DAW session, listening, device timing, minimum-distro qualification or fidelity claim.",
+  "sdk_before_after_identical_clean": true,
+  "source_before_after_identical_clean": true,
+  "source_git_objects_and_bytes_rechecked": true,
+  "source_inventory_sha256": "ba4bb63b86a2437f81acfa0efc532d9baab35490f35d6d0ab8effc1acbd22dd3",
+  "source_revision": "8ca56c496dbad166de5d988557baaf81004caf99",
+  "source_tracked_files": 1881,
+  "source_tree": "e214ec13950b282c1846575b3b600a832cdec4a9",
+  "status": "passed",
+  "toolchain": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+    "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x86_64",
+    "CMAKE_CXX_COMPILER_ID": "GNU",
+    "CMAKE_CXX_COMPILER_TARGET": "",
+    "CMAKE_CXX_COMPILER_VERSION": "15.2.0",
+    "CMAKE_CXX_FLAGS": "",
+    "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+    "CMAKE_C_COMPILER": "/usr/bin/cc",
+    "CMAKE_C_COMPILER_ID": "GNU",
+    "CMAKE_C_COMPILER_VERSION": "15.2.0",
+    "CMAKE_GENERATOR": "Unix Makefiles",
+    "CMAKE_GENERATOR_PLATFORM": "",
+    "CMAKE_GENERATOR_TOOLSET": "",
+    "CMAKE_OSX_ARCHITECTURES": "",
+    "CMAKE_OSX_DEPLOYMENT_TARGET": "10.13",
+    "CMAKE_SYSTEM_NAME": "Linux",
+    "CMAKE_SYSTEM_PROCESSOR": "x86_64"
+  }
+}

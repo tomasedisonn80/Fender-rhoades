@@ -127,7 +127,7 @@ jobs:
         run: >-
           python source/tools/capture_ci_diagnostics.py verify-toolchains
           --baseline-build legacy-build --current-build build/vst3 --output-dir ci-evidence
-      - name: Build all three actual modules and retained host tests
+      - name: Build native modules with inherited editor overloads and host tests
         run: >-
           python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
           --label build -- cmake --build build/vst3 --config Release

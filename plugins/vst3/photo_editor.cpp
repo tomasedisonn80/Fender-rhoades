@@ -803,6 +803,9 @@ public:
     }
 
 protected:
+    // Keep the inherited host-coordinate overload in this overload set.
+    using VSTGUI::VST3Editor::findParameter;
+
     void onViewRemoved(CFrame* owner_frame, CView* view) override {
         if (view == view_) {
             view_->cancel_interaction();

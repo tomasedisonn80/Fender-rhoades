@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "run_id": 46732361385,
+  "job_id": 142946902143,
+  "source_revision": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+  "artifacts": [
+    {
+      "id": 15535140756,
+      "name": "vst3-diagnostics-Windows-X64-3c7613540a67f7b569b5331179dd533a8e332d9d-46732361385-1",
+      "size_in_bytes": 6114742,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15535140756",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15535140756/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:08:25Z",
+      "expires_at": "2027-03-01T19:58:20Z",
+      "updated_at": "2026-12-01T20:08:25Z",
+      "digest": "sha256:950eb5cdc6bf5aceb3e300948054a1a165b17f2ae660307a91f532e0b118cf78",
+      "workflow_run": {
+        "id": 46732361385,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "3c7613540a67f7b569b5331179dd533a8e332d9d"
+      }
+    }
+  ],
+  "windows_install_artifacts": [],
+  "jobs_at_read": [
+    {
+      "id": 142946902143,
+      "name": "VST3 prototype / windows-latest",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_id": 46732361385,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out project",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check out the fixed same-repository legacy source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Check out the pinned official SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Initialize the pinned SDK and native editor dependency",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Linux native editor development libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Verify reproducible model-specific starter presets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify reproducible original MIDI demo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify original and lossless editor assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify and retain source, SDK and all required submodule revisions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Configure the fixed legacy modules with the same native toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Build only the three fixed legacy module targets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Bind each baseline native module to its source and SHA-256",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Configure all three instruments with the native photo editor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Require identical baseline and candidate compilers and generators",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Build all three actual modules and retained host tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Run host tests, legacy unity comparisons and all three SDK validators",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 18
+        },
+        {
+          "name": "Retain final source, SDK, compiler and actual module metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Archive all three validated experimental bundles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20
+        },
+        {
+          "name": "Upload validated experimental bundles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21
+        },
+        {
+          "name": "Upload raw native diagnostics and legacy comparison captures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Check out the pinned official SDK",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 41
+        },
+        {
+          "name": "Post Check out the fixed same-repository legacy source",
+          "status": "pending",
+          "conclusion": null,
+          "number": 42
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "pending",
+          "conclusion": null,
+          "number": 43
+        },
+        {
+          "name": "Post Check out project",
+          "status": "pending",
+          "conclusion": null,
+          "number": 44
+        }
+      ]
+    }
+  ]
+}

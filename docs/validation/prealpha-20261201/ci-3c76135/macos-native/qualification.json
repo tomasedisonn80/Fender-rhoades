@@ -1,0 +1,33 @@
+{
+  "build_exit_code": 2,
+  "configuration_repair_observed_pass": true,
+  "current_ctest_executed": false,
+  "current_install_artifact_created": false,
+  "current_legacy_comparison_executed": false,
+  "failure": "photo_editor.cpp:787 -Werror,-Woverloaded-virtual: delegate findParameter hides VST3Editor::findParameter(int32,int32,ParamID&)",
+  "job_id": 142946901653,
+  "job_log": {
+    "bytes": 199390,
+    "path": "job-142946901653.log",
+    "sha256": "8582c0f840d7961bdeabdf00dd5b221502354c44a9f5ca382a8f97bc62484dc2"
+  },
+  "limits": [
+    "Intel runner observation only; no ARM execution.",
+    "No current native test, package, attached editor, named DAW, audio device, listening, minimum OS, signing or physical-fidelity pass."
+  ],
+  "qualification": "failed_before_tests",
+  "retention": {
+    "all_payloads_reread_equal": true,
+    "archive": "macos-diagnostics-full-3c76135.tar.xz",
+    "bytes": 304156,
+    "payload_bytes": 5276897,
+    "payload_files": 27,
+    "sha256": "fb59737719c2179593b12fe09c03d636dbd835ef561a7f8ed186ae310cfa9ab3"
+  },
+  "run_id": 46732361263,
+  "schema_version": 1,
+  "source_files_verified": 1888,
+  "source_inventory_sha256": "c0f0e5de88bfa69d8363d9512938878ad2382160ddd1f8da8eb403b98ae6ced9",
+  "source_revision": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+  "source_tree": "e9535a801fa29eb1e0abf816c861f39b50aa0412"
+}

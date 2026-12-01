@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "source_commit": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+  "run_id": 46732361498,
+  "run_url": "https://github.com/tomasedisonn80/Fender-rhoades/actions/runs/46732361498",
+  "scope": "Linux Foundation jobs only; not the overall cross-platform workflow verdict.",
+  "jobs": [
+    {
+      "id": 142946914519,
+      "name": "Address and undefined behavior sanitizers",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46732361498,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind diagnostics to the checked-out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Configure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Retain final source and compiler metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Upload raw sanitizer diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 142946914705,
+      "name": "C++20 / ubuntu-latest",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46732361498,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind diagnostics to the checked-out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Configure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify analytical and integration behavior",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Retain final source and compiler metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Upload raw C++ diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 142946915087,
+      "name": "Project state / ubuntu-latest",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46732361498,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind diagnostics to the checked-out source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Validate canonical project state",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reject stale generated state",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Validate data provenance contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify reproducible starter presets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify reproducible original MIDI demo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Check documentation integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Validate actual-agent ledger",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Reject stale campaign index",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Validate pre-alpha agent report integrity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Validate development assignments and report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Reject stale development campaign index",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Validate continuation assignments and immutable report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Validate host interoperability assignments and report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Validate expression campaign assignments and report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Validate photo continuation assignments and report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Verify retained host MIDI raw evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Validate quadrature assignments and immutable report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Reject stale quadrature campaign index",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Validate current development waves and report hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Verify retained VST3 timing archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Reject stale audio filter coefficients",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Reject stale quadrature filter coefficients",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Verify independent control-text vectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Check agent tooling",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Retain final source and execution metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Upload raw contract and Python diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 59
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 60
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 61
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15534397048,
+      "name": "foundation-sanitizers-Linux-X64-3c7613540a67f7b569b5331179dd533a8e332d9d-46732361498-1",
+      "size_in_bytes": 390197,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15534397048",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15534397048/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:00:27Z",
+      "expires_at": "2027-03-01T19:58:20Z",
+      "updated_at": "2026-12-01T20:00:27Z",
+      "digest": "sha256:bea201f1d8afdfdeef4be17a6180789eb3cb5e39123139f1dae5434b06c67c80",
+      "workflow_run": {
+        "id": 46732361498,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "3c7613540a67f7b569b5331179dd533a8e332d9d"
+      }
+    },
+    {
+      "id": 15532534287,
+      "name": "foundation-cpp-Linux-X64-3c7613540a67f7b569b5331179dd533a8e332d9d-46732361498-1",
+      "size_in_bytes": 385833,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15532534287",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15532534287/zip",
+      "expired": false,
+      "created_at": "2026-12-01T19:59:26Z",
+      "expires_at": "2027-03-01T19:58:20Z",
+      "updated_at": "2026-12-01T19:59:26Z",
+      "digest": "sha256:12694eb506e8480d1e2509d81af589a0038a92ae13c7aaa9c9ae722535e579c6",
+      "workflow_run": {
+        "id": 46732361498,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "3c7613540a67f7b569b5331179dd533a8e332d9d"
+      }
+    },
+    {
+      "id": 15532304202,
+      "name": "foundation-contracts-Linux-X64-3c7613540a67f7b569b5331179dd533a8e332d9d-46732361498-1",
+      "size_in_bytes": 318066,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15532304202",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15532304202/zip",
+      "expired": false,
+      "created_at": "2026-12-01T19:59:21Z",
+      "expires_at": "2027-03-01T19:58:20Z",
+      "updated_at": "2026-12-01T19:59:21Z",
+      "digest": "sha256:a750dc3a4ac9d9ae323e29fff8890c340f74d79ccb6a0c42c93cebd53e45c268",
+      "workflow_run": {
+        "id": 46732361498,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "3c7613540a67f7b569b5331179dd533a8e332d9d"
+      }
+    }
+  ],
+  "observed_at_utc": "2026-12-01T20:02:56.059275+00:00"
+}

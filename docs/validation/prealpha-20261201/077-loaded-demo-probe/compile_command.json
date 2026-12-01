@@ -1,0 +1,38 @@
+{
+  "started_utc": null,
+  "compiler_command": [
+    "/usr/bin/g++",
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++20",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Wconversion",
+    "-Wshadow",
+    "-Werror",
+    "-DRELEASE=1",
+    "-isystem",
+    "/workspace/scratch/65a43d553c6e/vst3sdk",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-review077/loaded_demo_probe.cpp",
+    "-o",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-review077/loaded_demo_probe",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/librhodes_vst3_loader_support.a",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/lib/Release/libsdk_hosting.a",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/lib/Release/libsdk_common.a",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/lib/Release/libbase.a",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/lib/Release/libpluginterfaces.a",
+    "-lstdc++fs",
+    "-lpthread",
+    "-ldl"
+  ],
+  "exit_code": 0,
+  "recovery": {
+    "status": "partial",
+    "source": "Original tool-call command construction and captured exit-code output, recovered after executor loss.",
+    "missing_original_fields": [
+      "started_utc"
+    ],
+    "note": "The original compiler start timestamp was not printed and cannot be recovered. This file does not reproduce all original bytes. Command arguments and exit code are recovered; no compile or probe was rerun during recovery."
+  }
+}

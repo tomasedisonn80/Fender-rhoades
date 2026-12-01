@@ -1,0 +1,4 @@
+/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-review077/loaded_demo_probe.cpp: In function ‘{anonymous}::RenderResult {anonymous}::render(const VST3::Hosting::Module::Ptr&, const Identity&, Steinberg::Vst::HostApplication&, const std::filesystem::__cxx11::path&, const MidiFile&)’:
+/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-review077/loaded_demo_probe.cpp:483:85: error: ‘kCtrlSustainOnOff’ is not a member of ‘{anonymous}::vst’
+  483 |                 require(mapping->getMidiControllerAssignment(0, input.channel, vst::kCtrlSustainOnOff, id) == sdk::kResultOk,
+      |                                                                                     ^~~~~~~~~~~~~~~~~

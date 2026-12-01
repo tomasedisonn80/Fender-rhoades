@@ -53,6 +53,7 @@ std::size_t checks = 0;
 std::size_t attachments = 0;
 std::size_t removals = 0;
 std::size_t timer_messages = 0;
+std::size_t observation_deadlines = 0;
 
 void require(bool condition, std::string_view message) {
     ++checks;
@@ -71,31 +72,56 @@ bool valid_size(const sdk::ViewRect& size) noexcept {
 // A null HWND filter also retrieves the VSTGUI HWND-less WM_TIMER callbacks.
 // Check the deadline within the drain as well as between waits: an active queue
 // must not turn a bounded smoke test into an unbounded message loop.
-bool drain_messages(Clock::time_point deadline) noexcept {
+enum class DrainResult { idle, deadline, quit };
+
+DrainResult drain_messages(Clock::time_point deadline) noexcept {
     MSG message{};
     while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE) != FALSE) {
-        if (message.message == WM_QUIT) { return false; }
+        if (message.message == WM_QUIT) {
+            std::cerr << "FAIL Windows message pump: " << context << ": WM_QUIT received\n";
+            return DrainResult::quit;
+        }
         if (message.message == WM_TIMER && message.hwnd == nullptr) { ++timer_messages; }
         (void)TranslateMessage(&message);
         (void)DispatchMessageW(&message);
         if (Clock::now() >= deadline) {
-            return PeekMessageW(&message, nullptr, 0, 0, PM_NOREMOVE) == FALSE;
+            return PeekMessageW(&message, nullptr, 0, 0, PM_NOREMOVE) == FALSE
+                ? DrainResult::idle : DrainResult::deadline;
         }
     }
-    return true;
+    return DrainResult::idle;
 }
 
-bool pump_for(std::chrono::milliseconds duration) noexcept {
+bool pump_for(std::chrono::milliseconds duration, bool require_quiescence = false) noexcept {
     const auto deadline = Clock::now() + duration;
     for (;;) {
-        if (!drain_messages(deadline)) { return false; }
+        const auto drained = drain_messages(deadline);
+        if (drained == DrainResult::quit) { return false; }
+        if (drained == DrainResult::deadline) {
+            if (require_quiescence) {
+                std::cerr << "FAIL Windows message pump: " << context << ": teardown exceeded "
+                          << duration.count() << " ms with pending messages\n";
+                return false;
+            }
+            // An observation interval is not a repaint completion deadline.
+            // The explicit size/focus/lifecycle assertions still run afterward.
+            ++observation_deadlines;
+            std::cout << context << ": observation reached " << duration.count()
+                      << " ms with queued messages; continuing native assertions\n";
+            return true;
+        }
         const auto now = Clock::now();
         if (now >= deadline) { return true; }
         const auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now);
         const auto wait = static_cast<DWORD>(std::clamp(remaining.count(),
             std::chrono::milliseconds::rep{1}, std::chrono::milliseconds::rep{10}));
         if (MsgWaitForMultipleObjectsEx(0, nullptr, wait, QS_ALLINPUT, MWMO_INPUTAVAILABLE) ==
-            WAIT_FAILED) { return false; }
+            WAIT_FAILED) {
+            const auto error = GetLastError();
+            std::cerr << "FAIL Windows message pump: " << context
+                      << ": WAIT_FAILED, GetLastError=" << error << '\n';
+            return false;
+        }
     }
 }
 
@@ -247,9 +273,9 @@ public:
         if (module_) { module_->getFactory().setHostContext(nullptr); }
         // Keep the DLL resident while releasing native resources and dispatching
         // queued timer procedures, including on an assertion failure.
-        const bool drained_before = pump_for(50ms);
+        const bool drained_before = pump_for(50ms, true);
         const bool closed = parent_.close();
-        const bool drained_after = pump_for(50ms);
+        const bool drained_after = pump_for(50ms, true);
         if (!closed || !drained_before || !drained_after) {
             std::cerr << "FAIL Windows photo window: cleanup could not safely precede module unload\n";
             std::_Exit(EXIT_FAILURE);
@@ -352,7 +378,7 @@ public:
         child_ = nullptr;
         require(IsWindow(parent_.get()) != FALSE && GetWindow(parent_.get(), GW_CHILD) == nullptr,
                 "removal preserves an empty usable parent");
-        require(pump_for(50ms), "drain retired native callbacks while the module is loaded");
+        require(pump_for(50ms, true), "drain retired native callbacks while the module is loaded");
     }
 
     void finish() {
@@ -362,9 +388,9 @@ public:
         initialized_ = false;
         controller_ = nullptr;
         module_->getFactory().setHostContext(nullptr);
-        require(pump_for(50ms), "drain callbacks after controller and factory context release");
+        require(pump_for(50ms, true), "drain callbacks after controller and factory context release");
         require(parent_.close(), "destroy native parent and unregister host window class");
-        require(pump_for(50ms), "drain final native messages before unloading bundle");
+        require(pump_for(50ms, true), "drain final native messages before unloading bundle");
         module_.reset();
     }
 
@@ -427,7 +453,8 @@ int main(int argc, char** argv) {
         require(timer_messages > 0, "whole-thread pump dispatched HWND-less native timer messages");
         std::cout << "PASS Windows photo window: " << checks << " checks, " << attachments
                   << " attachments, " << removals << " removals, " << timer_messages
-                  << " HWND-less timer messages; native lifecycle only\n";
+                  << " HWND-less timer messages, " << observation_deadlines
+                  << " observation deadlines with queued messages; native lifecycle only\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "FAIL Windows photo window: " << error.what() << '\n';

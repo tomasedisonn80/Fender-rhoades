@@ -1,0 +1,293 @@
+{
+  "audit_status": "passed evidence-integrity checks; native gate failed",
+  "before_snapshot_sha256": "98e60bee65cbcbb1813a258cc2ff2625554ee0b97ccc30cdedd4187f20d969f8",
+  "commands": [
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "build/vst3",
+        "--config",
+        "Release",
+        "--target",
+        "rhodes_vst3_checks",
+        "--parallel",
+        "2"
+      ],
+      "log_sha256": "72ebb0e65e355bcb8ce8c3a7bcf7c71c0039d8456c72f9e7f9cbc2ea815755c8",
+      "path": "ci-evidence/build.command.json",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "-S",
+        "source",
+        "-B",
+        "build/vst3",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=ON",
+        "-DRHODES_BUILD_VST3=ON",
+        "-DRHODES_BUILD_VST3_EDITOR=ON",
+        "-DRHODES_VST3_SDK_ROOT=D:\\a\\Fender-rhoades\\Fender-rhoades/vst3sdk",
+        "-DRHODES_VST3_LEGACY_BUNDLE_ROOT=D:\\a\\Fender-rhoades\\Fender-rhoades/legacy-build/VST3/Release",
+        "-DSMTG_ENABLE_VSTGUI_SUPPORT=ON",
+        "-DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF",
+        "-DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF",
+        "-DSMTG_CREATE_PLUGIN_LINK=OFF",
+        "-A",
+        "x64"
+      ],
+      "log_sha256": "58ebc7c0723279dae6a762698e559b13f2576326deb03a56674104be63a0b481",
+      "path": "ci-evidence/configure.command.json",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/vst3",
+        "-C",
+        "Release",
+        "-R",
+        "^vst3\\.",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--show-only=json-v1"
+      ],
+      "log_sha256": "8ab100008a0a347b0c7245611323d353ec52732255ec242eab2eab4055d52b08",
+      "path": "ci-evidence/ctest-inventory.command.json",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/vst3",
+        "-C",
+        "Release",
+        "-R",
+        "^vst3\\.",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--output-log",
+        "D:\\a\\Fender-rhoades\\Fender-rhoades\\ci-evidence\\ctest-output.log",
+        "--output-junit",
+        "D:\\a\\Fender-rhoades\\Fender-rhoades\\ci-evidence\\ctest-junit.xml"
+      ],
+      "log_sha256": "42169842222d65aff9d6e7298d6dfb2767f2b14b3421df7b3455d913f391bcc6",
+      "path": "ci-evidence/ctest.command.json",
+      "returncode": 8
+    },
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "legacy-build",
+        "--config",
+        "Release",
+        "--target",
+        "rhodes_vst3",
+        "rhodes_vst3_filtered",
+        "rhodes_vst3_quadrature",
+        "--parallel",
+        "2"
+      ],
+      "log_sha256": "7de2a02623d94655e870ac5fa222e1dc7a70ceca8795e5d81c59096d4b77ece2",
+      "path": "ci-evidence/legacy-build.command.json",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "-S",
+        "legacy-source",
+        "-B",
+        "legacy-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DRHODES_BUILD_VST3=ON",
+        "-DRHODES_BUILD_VST3_EDITOR=OFF",
+        "-DRHODES_VST3_SDK_ROOT=D:\\a\\Fender-rhoades\\Fender-rhoades/vst3sdk",
+        "-DSMTG_ENABLE_VSTGUI_SUPPORT=OFF",
+        "-DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF",
+        "-DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF",
+        "-DSMTG_CREATE_PLUGIN_LINK=OFF",
+        "-A",
+        "x64"
+      ],
+      "log_sha256": "b5f3c7a9c2b2f93ef4457a7a02ee2a4023cfb9a78c8be9528538cf4ba09f82c8",
+      "path": "ci-evidence/legacy-configure.command.json",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python",
+        "source/tools/generate_prealpha_demo.py",
+        "--check"
+      ],
+      "log_sha256": "9fb5ad489bd8d51d587c373a8fae2c89beb424cc08fb756af04ad7c3db386b84",
+      "path": "ci-evidence/prealpha-demo.command.json",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "vst3sdk",
+        "submodule",
+        "update",
+        "--init",
+        "--depth",
+        "1",
+        "base",
+        "cmake",
+        "pluginterfaces",
+        "public.sdk",
+        "vstgui4"
+      ],
+      "log_sha256": "136992f7271d9eeb01baeb51f6d1e1989aff8ef282d1918a231843a4f6e7738a",
+      "path": "ci-evidence/sdk-initialize.command.json",
+      "returncode": 0
+    }
+  ],
+  "ctest": {
+    "failed": 1,
+    "failed_case": {
+      "classname": "vst3.windows_photo_window",
+      "name": "vst3.windows_photo_window",
+      "status": "fail",
+      "time": "0.384375"
+    },
+    "failed_output": "direct: parent DPI=96 (default process DPI context; no scaling qualification)\nFAIL Windows photo window: direct: pump native resize\n",
+    "host_arithmetic_injection_unavailable_cases": 18,
+    "internal_skips": [],
+    "moduleinfo_passes": 3,
+    "passed": 312,
+    "sdk_passes_each": 47,
+    "skipped": 0,
+    "tests": 313
+  },
+  "environment": {
+    "github": {
+      "GITHUB_EVENT_NAME": "push",
+      "GITHUB_JOB": "vst3",
+      "GITHUB_REF": "refs/heads/main",
+      "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "46732361385",
+      "GITHUB_RUN_NUMBER": "3",
+      "GITHUB_SERVER_URL": "https://github.com",
+      "GITHUB_SHA": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+      "GITHUB_WORKFLOW": "Experimental VST3 CI",
+      "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/vst3.yml@refs/heads/main",
+      "GITHUB_WORKFLOW_SHA": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+      "ImageOS": "win25-vs2026",
+      "ImageVersion": "20261123.321.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_ENVIRONMENT": "github-hosted",
+      "RUNNER_OS": "Windows"
+    },
+    "machine": "AMD64",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "process_bits": 64,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "python_executable": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+    "release": "10",
+    "system": "Windows",
+    "tools": {
+      "cmake": {
+        "command": [
+          "cmake",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "cmake version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "ctest": {
+        "command": [
+          "ctest",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "ctest version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "git": {
+        "command": [
+          "git",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "git version 2.56.1.windows.1\n"
+      }
+    }
+  },
+  "inspection_script_sha256": "11f809a9bd6dc486499d818019cde3fc67284ad1329a8f6f68c54d3eb1405689",
+  "job_conclusion": "failure",
+  "job_id": 142946902143,
+  "legacy_audit_limit": "Summary/source identity inspected; raw traces retained but not re-compared in this failed-gate review.",
+  "legacy_reported_summary": {
+    "baseline_current_pairs": 144,
+    "complete": true,
+    "dense_partition_groups": 36,
+    "dense_partition_groups_passed": 36,
+    "expected_fixtures": 72,
+    "expected_loaded_processes": 216,
+    "fixtures": 72,
+    "loaded_callbacks_total": 7992,
+    "loaded_processes": 216,
+    "modules_recorder_manifest_and_relevant_sources_unchanged": true,
+    "paired_stereo_frames": 608256,
+    "passed": true,
+    "passed_pairs": 144,
+    "valid_captures": 216
+  },
+  "limitations": [
+    "Resize-pump error cause is not discriminated by the boolean diagnostic.",
+    "No12-attachment/three-variant native-window pass; only Direct partial progress observed.",
+    "No current Windows install archive, DAW, listening, photograph-pixel, HiDPI, device-timing or fidelity pass."
+  ],
+  "retention": {
+    "all_payloads_reread_equal": true,
+    "archive": "windows-native-failure-raw.tar.xz",
+    "archive_members": 998,
+    "bytes": 1006612,
+    "payload_bytes": 21245310,
+    "payload_files": 997,
+    "sha256": "1c39ad3700ea07507d74487001c3400c045aab9eb6b8a2633bc6269158ba951d"
+  },
+  "run_id": 46732361385,
+  "schema_version": 1,
+  "sdk_before_after_identical_clean": true,
+  "source_before_after_identical_clean": true,
+  "source_files": 1888,
+  "source_git_objects_and_bytes_rechecked": true,
+  "source_inventory_sha256": "c0f0e5de88bfa69d8363d9512938878ad2382160ddd1f8da8eb403b98ae6ced9",
+  "source_revision": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+  "source_tree": "e9535a801fa29eb1e0abf816c861f39b50aa0412",
+  "toolchain": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+    "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x64",
+    "CMAKE_CXX_COMPILER_ID": "MSVC",
+    "CMAKE_CXX_COMPILER_TARGET": "",
+    "CMAKE_CXX_COMPILER_VERSION": "19.52.37029.0",
+    "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /EHsc",
+    "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+    "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+    "CMAKE_C_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+    "CMAKE_C_COMPILER_ID": "MSVC",
+    "CMAKE_C_COMPILER_VERSION": "19.52.37029.0",
+    "CMAKE_GENERATOR": "Visual Studio 18 2026",
+    "CMAKE_GENERATOR_PLATFORM": "x64",
+    "CMAKE_GENERATOR_TOOLSET": "",
+    "CMAKE_OSX_ARCHITECTURES": "",
+    "CMAKE_OSX_DEPLOYMENT_TARGET": "10.13",
+    "CMAKE_SYSTEM_NAME": "Windows",
+    "CMAKE_SYSTEM_PROCESSOR": "AMD64"
+  },
+  "windows_install_package": "not produced; package/upload steps skipped after failed CTest"
+}
