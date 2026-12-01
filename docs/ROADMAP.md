@@ -36,6 +36,7 @@ the one-note physical-model milestone.
 | `HOST-001` | Experimental synthetic VST3 instrument | `PHY-001` | Bounded event/ownership/state behavior, pinned SDK module build and validator, explicit tested-platform and synthetic scope |
 | `HOST-002` | MIDI interoperability and generic control validation | `HOST-001` | Bounded channel CC123, validated pressure no-op, strict control text, independent ownership/audio and compatibility checks, native SDK/module validation for each claimed platform |
 | `HOST-003` | Global expression and flexible output layouts | `HOST-001` | Bounded independent CC11 automation, compatible versioned recall, mono/stereo and inactive-output behavior, loaded-module and native platform verification |
+| `HOST-005` | Usable synthetic instrument development pre-alpha | `HOST-001`, `HOST-004` | First-play guide, model-specific starter presets verified through loaded modules, complete source-bound packages, current Linux verification, explicit native CI/DAW limits, and 100 actual scoped agent reports |
 | `STG-001` | Connected passive Stage output controls | `VAL-001` | Verified volume/bass graph, measured tapers/endpoints, loaded transfer and held-out control/load validation |
 | `CIR-001` | Optional revision-specific Suitcase circuits | `STG-001` | Verified graph and identified device/supply dynamics for each explicitly named profile |
 | `ACO-001` | Optional acoustic output boundary | `CIR-001` | Defined driver/cabinet/listening geometry, terminal and acoustic validation, separate scope decision |

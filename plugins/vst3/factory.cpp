@@ -4,7 +4,7 @@
 
 // Separate component/controller classes. The original photo editor is optional;
 // SDK lifecycle entry points are supplied by its CMake target.
-BEGIN_FACTORY("Rhodes Research", "https://github.com/baabi-boo/Fender-rhoades", "",
+BEGIN_FACTORY("Rhodes Research", "https://github.com/tomasedisonn80/Fender-rhoades", "",
               Steinberg::PFactoryInfo::kNoFlags)
 
 DEF_CLASS2(INLINE_UID_FROM_FUID(rhodes::vst3::kProcessorUID),

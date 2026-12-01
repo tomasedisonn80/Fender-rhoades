@@ -1,0 +1,101 @@
+name: Pre-alpha playback problem
+description: Report a VST3 scan, editor, MIDI, sound, or saved-project problem
+title: "[Pre-alpha]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report what happened with the development build you actually used.
+        Physical-instrument measurements are not needed for a playback report.
+        Use "unknown" or "not applicable" where needed; describe only checks you ran.
+  - type: textarea
+    id: build
+    attributes:
+      label: Exact build or package
+      description: Paste source.revision and source.dirty from MANIFEST.json, plus the archive name and CI run/artifact link. For a local build, give the commit and any local changes. Include the archive SHA-256 if available.
+      placeholder: |
+        Source revision and dirty status:
+        Archive name and CI run/artifact link (or local build):
+        Local changes, if any:
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and CPU
+      description: Include the full OS version, CPU model and architecture (for example, x86_64 or arm64).
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: DAW / VST3 host and version
+      description: Give the exact host version/build, its architecture, and whether it runs natively or through translation/bridging.
+    validations:
+      required: true
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Affected instrument variant
+      description: Select each variant on which you observed the problem.
+      multiple: true
+      options:
+        - Rhodes Research Prototype (Direct)
+        - Rhodes Research Filtered
+        - Rhodes Research Quadrature
+        - Unknown / cannot scan or load
+    validations:
+      required: true
+  - type: textarea
+    id: audio_setup
+    attributes:
+      label: Audio setup
+      description: Use "not applicable" if scanning fails before audio setup. Include the driver version if known.
+      placeholder: |
+        Sample rate (Hz):
+        Buffer/block size (frames):
+        Audio device and driver/backend:
+        Mono or stereo output:
+    validations:
+      required: true
+  - type: input
+    id: input_source
+    attributes:
+      label: MIDI or editor input source
+      description: MIDI controller, MIDI clip, host virtual keyboard, photo-editor keys, or not applicable. Include MIDI channel/pitch numbers and relevant pedal/automation messages when known.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      placeholder: |
+        Expected:
+        Actual (include any exact error message):
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Start from a new project if possible. Include the preset/control settings, routing, editor or recall actions, and how often it happens.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Scan / crash logs and attachments (optional)
+      description: Paste relevant scan or crash text, or attach logs, a screenshot, or a small disposable MIDI/project example. Remove private information before sharing.
+    validations:
+      required: false
+  - type: textarea
+    id: prior_build
+    attributes:
+      label: Prior-build comparison (optional)
+      description: If you already tried another build, give its exact revision/package and the observed result under the same setup. A comparison is not required to report a problem.
+    validations:
+      required: false

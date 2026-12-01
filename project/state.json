@@ -4,8 +4,8 @@
   "goal": "Physically model a Fender Rhodes Mark I from evolving mechanical, electromagnetic and circuit states without recorded-note playback.",
   "target": "One documented 73-key Mark I Stage specimen at its specified loaded electrical output; identity and measurements pending.",
   "fidelity_status": "unvalidated",
-  "revision": 51,
-  "updated_at": "2026-11-24T20:21:30Z",
+  "revision": 53,
+  "updated_at": "2026-12-01T17:43:49Z",
   "tasks": [
     {
       "id": "FND-001",
@@ -598,6 +598,51 @@
         "CHANGELOG.md",
         "RIGHTS.md"
       ]
+    },
+    {
+      "id": "HOST-005",
+      "title": "Prepare a usable synthetic instrument pre-alpha with starter presets and verified packages",
+      "milestone": "Usable development pre-alpha",
+      "status": "in_progress",
+      "priority": 50,
+      "dependencies": [
+        "HOST-001",
+        "HOST-004"
+      ],
+      "acceptance": [
+        "Provide current first-play, installation, starter-preset and troubleshooting instructions describing the actual 24-parameter synthetic instrument and tested platform scope.",
+        "Generate model-specific standard VST3 starter presets without changing existing plug-in identities, parameter positions, default audio or RHST state compatibility; verify preset loading through the actual modules.",
+        "Provide reproducible complete-bundle packaging with source provenance, per-file integrity, dependency notices, installation guide and starter presets; verify produced archives against their built inputs.",
+        "Build and execute current core and loaded VST3/editor verification on Linux; retain exact source-bound results, evaluate available native CI results separately, and state unexecuted platform/DAW/listening checks.",
+        "Run the requested 100 actual scoped agents with immutable reports and integrate reviewed fixes; preserve all physical-measurement, fidelity and public-release prerequisites."
+      ],
+      "required_evidence": [
+        "documentary",
+        "numerical"
+      ],
+      "evidence": [],
+      "owner": "prealpha-root",
+      "claim": {
+        "owner": "prealpha-root",
+        "token": "2a99595e4182126cc777924c5dcfa023",
+        "claimed_at": "2026-12-01T17:43:49Z",
+        "expires_at": "2026-12-02T17:43:49Z"
+      },
+      "blockers": [],
+      "paths": [
+        "plugins/vst3",
+        "include/rhodes",
+        "tests",
+        "cmake",
+        "CMakeLists.txt",
+        ".github/workflows",
+        "tools",
+        "presets",
+        "docs",
+        "project",
+        "README.md",
+        "CHANGELOG.md"
+      ]
     }
   ],
   "history": [
@@ -1008,6 +1053,22 @@
       "task": "HOST-004",
       "owner": "photo-editor-root",
       "detail": "Evidence: EVD-PHOTO-LINUX-FINAL-20261124, EVD-PHOTO-FINAL-REVIEW-20261124"
+    },
+    {
+      "revision": 52,
+      "at": "2026-12-01T17:43:48Z",
+      "action": "define_task",
+      "task": "HOST-005",
+      "owner": "prealpha-root",
+      "detail": "User requested 100 actual agents and a usable pre-alpha on 2026-12-01. Separate product usability scope preserves existing physical/model acceptance and release prerequisites."
+    },
+    {
+      "revision": 53,
+      "at": "2026-12-01T17:43:49Z",
+      "action": "claim",
+      "task": "HOST-005",
+      "owner": "prealpha-root",
+      "detail": "Lease until 2026-12-02T17:43:49Z"
     }
   ]
 }

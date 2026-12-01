@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "Completed Linux build/test/package workflow with source-input manifests retained. No named-DAW, audio-device deadline or listening result.",
+  "run_id": "20261201T181941693945Z-9ff8a852",
+  "tests": 577,
+  "passed": 577,
+  "failures": 0,
+  "skipped": 0,
+  "package": {
+    "archive": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-packages/rhodes-prealpha-linux-x86_64-20261201T181941693945Z-9ff8a852.tar.gz",
+    "archive_sha256": "105d64bf70f9f912769dac43d4704e1f55cfa4daa532fed43f7c0b011a5147ec",
+    "checksum": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-packages/rhodes-prealpha-linux-x86_64-20261201T181941693945Z-9ff8a852.tar.gz.sha256",
+    "manifest": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-packages/rhodes-prealpha-linux-x86_64-20261201T181941693945Z-9ff8a852.manifest.json",
+    "payload_entries": 69,
+    "source_dirty": true,
+    "source_revision": "fe5d935521368567e3bb26ca786da43c9da12245"
+  },
+  "archive": "linux-prealpha-build-20261201.tar.gz",
+  "archive_sha256": "a6c5db23a54fab0c55faad010927f526854e52966946e77d02fc60a6a45ffb06",
+  "starting_git_commit": "fe5d935521368567e3bb26ca786da43c9da12245",
+  "source_scope": "Modified working tree; archived input hashes, rather than the starting commit alone, identify the tested source. Later documentation/test-only corrections retain their own records."
+}

@@ -1,11 +1,16 @@
 # Rhodes Mark I — Physical Modeling Research
 
-[![Foundation CI](https://github.com/baabi-boo/Fender-rhoades/actions/workflows/ci.yml/badge.svg)](https://github.com/baabi-boo/Fender-rhoades/actions/workflows/ci.yml)
+[![Foundation CI](https://github.com/tomasedisonn80/Fender-rhoades/actions/workflows/ci.yml/badge.svg)](https://github.com/tomasedisonn80/Fender-rhoades/actions/workflows/ci.yml)
 
 A sample-free, component-informed model of a **Fender Rhodes Mark I**, built from
 mechanical motion, electromagnetic pickup conversion, and the connected electrical
 network. The first target is one **73-key Stage specimen, once identified**, at a defined
 loaded output. The repository name is retained for existing links.
+
+**Start playing with the [development pre-alpha quickstart](docs/PREALPHA.md)**
+for complete bundles, installation, a first MIDI note, starter presets and
+troubleshooting. The [current VST3 workflow](https://github.com/tomasedisonn80/Fender-rhoades/actions/workflows/vst3.yml)
+is the build entry point for this repository.
 
 **Current stage: experimental VST3 instrument and physical-model research.**
 The C++20 synthetic core now has bounded sample-offset events, MIDI note ownership,
@@ -86,8 +91,8 @@ stereo amplitude modulation are explicitly synthetic digital effects. They do
 not identify the photographed instrument's electronics. Nondefault panel settings
 use a **40-byte version-3 state**; default panel settings retain legacy v1/v2
 exports. The final Linux replay passes **136 interaction checks**, including
-exact reference pixels at the maximum-size idle view and resizing through all
-three supported sizes. The three variants pass **39 native lifecycle cases**,
+exact reference pixels at the maximum-size idle view and resizing through three
+recorded sizes. The three variants pass **39 native lifecycle cases**,
 including removal inside host callbacks, repeated reopening and sibling windows.
 Fresh current-module captures preserve **608,256 paired legacy stereo frames**
 exactly. **HOST-004 is complete for this recorded Linux scope**, with a
@@ -107,6 +112,7 @@ validation gates.
 
 | I want to… | Read or run |
 |---|---|
+| Install and play the instrument | [Pre-alpha quickstart](docs/PREALPHA.md) · [Starter preset settings](presets/README.md) |
 | Understand the physical model | [Architecture](docs/ARCHITECTURE.md) |
 | Inspect the current numerical equations | [Numerical contract](docs/NUMERICS.md) |
 | See completed work and blockers | [Generated project state](docs/PROJECT_STATE.md) |
@@ -224,7 +230,7 @@ the sanitizer preset excludes Windows. See
 | Stage controls | Architecture and component requirements | Revision-specific connected passive circuit |
 | Instrument identity | Unidentified profile with units and provenance fields | Actual specimen, construction revisions and measurements |
 | Runtime | Bounded events; direct, sampled-filtered and batched Q6 paths; full synthetic quadrature/reference matrix and exact retained replay | Remaining direct/filtered aliasing and convergence gates, future-model error budgets and representative host/device timing |
-| Host product | Three VST3 variants, isolated model states 1/2/3, 24 controls including global CC11 Expression and synthetic panel effects, adaptive v1/v2/v3 configuration, mono/stereo output, a native photo editor implementation, bounded MIDI/automation and reported latency | HOST-003 and HOST-004 source-bound acceptance, attached editor/visual qualification, native DAW/device validation, deployment baselines and release packaging |
+| Host product | Three VST3 variants, isolated model states 1/2/3, 24 controls including global CC11 Expression and synthetic panel effects, adaptive v1/v2/v3 configuration, mono/stereo output, a native photo editor implementation, bounded MIDI/automation and reported latency | HOST-003 source-bound acceptance; current Windows/macOS editor and non-unit-scale qualification beyond HOST-004's recorded Linux acceptance; native DAW/device validation, deployment baselines and public release preparation |
 
 Peterson/Janus Suitcase electronics, amplifiers, loudspeakers and room acoustics
 belong to separately identified future profiles. They do not silently become part

@@ -1,5 +1,9 @@
 # Experimental VST3 instrument
 
+For installation, a first sound and starter presets, use the
+[development pre-alpha quickstart](PREALPHA.md). This page retains the detailed
+build, host contract and source-bound verification record.
+
 **Rhodes Research Prototype 0.1.0**, **Rhodes Research Filtered 0.2.0** and
 **Rhodes Research Quadrature 0.3.0** wrap the sample-free synthetic
 `ResearchEngine` in separate VST3 instruments. All three provide ordinary host
@@ -64,6 +68,13 @@ The [dependency inventory](DEPENDENCIES.md) records the official SDK revision,
 submodules and notices. [NUMERICS.md](NUMERICS.md) describes the underlying core.
 
 ## Build the optional adapter
+
+For a complete local pre-alpha build after supplying the SDK and prerequisites
+below, use `python3 tools/build_prealpha.py --sdk-root /absolute/path/to/vst3sdk`.
+The helper verifies the starter bank, builds Release modules and tests, runs the
+full CTest inventory, and calls the complete-bundle packager. `--dry-run` prints
+its command plan. It retains separate evidence and package directories for each
+run; see the [first-play guide](PREALPHA.md) for the resulting package layout.
 
 Requirements are Git, a C++20 compiler with lock-free 64-bit atomics, and
 **CMake 3.25 or later** for the optional SDK. Use the platform's normal C++ build
@@ -185,9 +196,10 @@ cmake --build build/vst3 --config Release --target rhodes_vst3_checks --parallel
 ctest --test-dir build/vst3 -C Release -R '^vst3\.' --output-on-failure --no-tests=error
 ```
 
-If selecting Ninja instead, supply its matching compiler environment, add
-`-DCMAKE_BUILD_TYPE=Release`, and omit Visual Studio's `-A x64`; do not mix
-generators in one build directory. The observed Windows CI result below is bound
+Use Visual Studio for Windows pre-alpha bundles. The pinned SDK's Windows
+single-configuration Ninja bundle paths have not been established, so the
+pre-alpha helper rejects that configuration. Do not mix generators in one build
+directory. The observed Windows CI result below is bound
 to a specific implementation commit and x64 build; actual DAW use still needs
 its own verification.
 
@@ -379,7 +391,7 @@ succeed. Each platform bundle artifact
 contains a `.tar.gz` archive inside GitHub's artifact ZIP. The archive check
 verifies every entry, file hash, mode and internal symlink; keep the complete
 bundle directories when extracting or installing. Complete bundle artifacts
-have a seven-day retention period and are experimental build outputs, not a
+have a 90-day retention period and are experimental build outputs, not a
 published release.
 
 Diagnostics upload is configured to run even after a failure and has a 90-day
@@ -389,13 +401,13 @@ An uploaded diagnostics artifact does not imply that a usable bundle was built
 or that any test passed.
 
 To find a tested build, open an
-[Experimental VST3 CI run](https://github.com/baabi-boo/Fender-rhoades/actions/workflows/vst3.yml),
+[Experimental VST3 CI run](https://github.com/tomasedisonn80/Fender-rhoades/actions/workflows/vst3.yml),
 then check its source commit and the desired platform job, including successful
 archive/upload steps. New runs use these names:
 
 | Artifact | Name | Retention |
 | --- | --- | --- |
-| Validated complete bundles | `experimental-vst3-<OS>-<architecture>-<full commit SHA>-<run ID>-<attempt>` | 7 days |
+| Validated complete bundles | `experimental-vst3-<OS>-<architecture>-<full commit SHA>-<run ID>-<attempt>` | 90 days |
 | Raw test/build diagnostics | `vst3-diagnostics-<OS>-<architecture>-<full commit SHA>-<run ID>-<attempt>` | 90 days |
 
 Match the SHA, run ID and attempt to the job being evaluated; a later Foundation CI result or
@@ -416,6 +428,11 @@ their generic parameter editor. Headless builds provide only generic controls.
 Confirm that a current build exposes **24 parameters**, including the five panel
 controls. Older cached bundles may expose 18 or 19. The first 19 parameter
 positions retain their previous IDs and order; the new five are appended.
+
+The [pre-alpha quickstart](PREALPHA.md) lists installation locations, routing,
+initial levels and common troubleshooting. [Starter presets](../presets/README.md)
+are external model-specific `.vstpreset` files, loaded through a host's VST3
+preset import command; they do not add a built-in browser or program-change bank.
 
 For a reproducible host trial, use the proposed
 [manual DAW evaluation protocol](DAW_VALIDATION.md). It explains what to record

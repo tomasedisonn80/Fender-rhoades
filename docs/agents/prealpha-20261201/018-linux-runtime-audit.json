@@ -1,0 +1,2234 @@
+{
+  "agent": "018",
+  "bundle_files_after": {
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/Expat-LICENSE.txt": {
+      "bytes": 1208,
+      "mode": "0o644",
+      "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt": {
+      "bytes": 1094,
+      "mode": "0o644",
+      "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/RapidJSON-LICENSE.txt": {
+      "bytes": 5152,
+      "mode": "0o644",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md": {
+      "bytes": 8653,
+      "mode": "0o644",
+      "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/VSTGUI-LICENSE.txt": {
+      "bytes": 1858,
+      "mode": "0o644",
+      "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/miniz-LICENSE.txt": {
+      "bytes": 1162,
+      "mode": "0o755",
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/moduleinfo.json": {
+      "bytes": 1070,
+      "mode": "0o644",
+      "sha256": "cdcbf8bafb26ce344a92a78c505ab5bf98dee635b728eb02f2d33d1ea0ec8b3e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.png": {
+      "bytes": 1434362,
+      "mode": "0o644",
+      "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.uidesc": {
+      "bytes": 651,
+      "mode": "0o644",
+      "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so": {
+      "bytes": 3204856,
+      "mode": "0o755",
+      "sha256": "f1a4c21b92c2091cfa4e2bdd750c987e7aef0bff9b212a3893de177b8538573b",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/Expat-LICENSE.txt": {
+      "bytes": 1208,
+      "mode": "0o644",
+      "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt": {
+      "bytes": 1094,
+      "mode": "0o644",
+      "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/RapidJSON-LICENSE.txt": {
+      "bytes": 5152,
+      "mode": "0o644",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md": {
+      "bytes": 8653,
+      "mode": "0o644",
+      "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/VSTGUI-LICENSE.txt": {
+      "bytes": 1858,
+      "mode": "0o644",
+      "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/miniz-LICENSE.txt": {
+      "bytes": 1162,
+      "mode": "0o755",
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/moduleinfo.json": {
+      "bytes": 1077,
+      "mode": "0o644",
+      "sha256": "2e801cb6d5912d633b8c443aae9e842247b53c664a2a36f744c65c17522e497e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.png": {
+      "bytes": 1434362,
+      "mode": "0o644",
+      "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.uidesc": {
+      "bytes": 651,
+      "mode": "0o644",
+      "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so": {
+      "bytes": 3217144,
+      "mode": "0o755",
+      "sha256": "9e643b72510f3e6e7c052ea73021a0fd315fc71ad9fb9a945de0c23baa808d37",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/Expat-LICENSE.txt": {
+      "bytes": 1208,
+      "mode": "0o644",
+      "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt": {
+      "bytes": 1094,
+      "mode": "0o644",
+      "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/RapidJSON-LICENSE.txt": {
+      "bytes": 5152,
+      "mode": "0o644",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md": {
+      "bytes": 8653,
+      "mode": "0o644",
+      "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/VSTGUI-LICENSE.txt": {
+      "bytes": 1858,
+      "mode": "0o644",
+      "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/miniz-LICENSE.txt": {
+      "bytes": 1162,
+      "mode": "0o755",
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/moduleinfo.json": {
+      "bytes": 1083,
+      "mode": "0o644",
+      "sha256": "f00b3c7c054130506e322627d5156832b22f4e6adce0d2aec34bdf5d8d4c5547",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.png": {
+      "bytes": 1434362,
+      "mode": "0o644",
+      "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.uidesc": {
+      "bytes": 651,
+      "mode": "0o644",
+      "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so": {
+      "bytes": 3208952,
+      "mode": "0o755",
+      "sha256": "9bd66d2d1ea7202346d9ef1dfa30bbeca57d06e3d1f0bda960793c55424ab268",
+      "symlink": false
+    }
+  },
+  "bundle_files_before": {
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/Expat-LICENSE.txt": {
+      "bytes": 1208,
+      "mode": "0o644",
+      "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt": {
+      "bytes": 1094,
+      "mode": "0o644",
+      "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/RapidJSON-LICENSE.txt": {
+      "bytes": 5152,
+      "mode": "0o644",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md": {
+      "bytes": 8653,
+      "mode": "0o644",
+      "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/VSTGUI-LICENSE.txt": {
+      "bytes": 1858,
+      "mode": "0o644",
+      "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/miniz-LICENSE.txt": {
+      "bytes": 1162,
+      "mode": "0o755",
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/moduleinfo.json": {
+      "bytes": 1070,
+      "mode": "0o644",
+      "sha256": "cdcbf8bafb26ce344a92a78c505ab5bf98dee635b728eb02f2d33d1ea0ec8b3e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.png": {
+      "bytes": 1434362,
+      "mode": "0o644",
+      "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.uidesc": {
+      "bytes": 651,
+      "mode": "0o644",
+      "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so": {
+      "bytes": 3204856,
+      "mode": "0o755",
+      "sha256": "f1a4c21b92c2091cfa4e2bdd750c987e7aef0bff9b212a3893de177b8538573b",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/Expat-LICENSE.txt": {
+      "bytes": 1208,
+      "mode": "0o644",
+      "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt": {
+      "bytes": 1094,
+      "mode": "0o644",
+      "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/RapidJSON-LICENSE.txt": {
+      "bytes": 5152,
+      "mode": "0o644",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md": {
+      "bytes": 8653,
+      "mode": "0o644",
+      "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/VSTGUI-LICENSE.txt": {
+      "bytes": 1858,
+      "mode": "0o644",
+      "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/miniz-LICENSE.txt": {
+      "bytes": 1162,
+      "mode": "0o755",
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/moduleinfo.json": {
+      "bytes": 1077,
+      "mode": "0o644",
+      "sha256": "2e801cb6d5912d633b8c443aae9e842247b53c664a2a36f744c65c17522e497e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.png": {
+      "bytes": 1434362,
+      "mode": "0o644",
+      "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.uidesc": {
+      "bytes": 651,
+      "mode": "0o644",
+      "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so": {
+      "bytes": 3217144,
+      "mode": "0o755",
+      "sha256": "9e643b72510f3e6e7c052ea73021a0fd315fc71ad9fb9a945de0c23baa808d37",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/Expat-LICENSE.txt": {
+      "bytes": 1208,
+      "mode": "0o644",
+      "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt": {
+      "bytes": 1094,
+      "mode": "0o644",
+      "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/RapidJSON-LICENSE.txt": {
+      "bytes": 5152,
+      "mode": "0o644",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md": {
+      "bytes": 8653,
+      "mode": "0o644",
+      "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/VSTGUI-LICENSE.txt": {
+      "bytes": 1858,
+      "mode": "0o644",
+      "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/miniz-LICENSE.txt": {
+      "bytes": 1162,
+      "mode": "0o755",
+      "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/moduleinfo.json": {
+      "bytes": 1083,
+      "mode": "0o644",
+      "sha256": "f00b3c7c054130506e322627d5156832b22f4e6adce0d2aec34bdf5d8d4c5547",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.png": {
+      "bytes": 1434362,
+      "mode": "0o644",
+      "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.uidesc": {
+      "bytes": 651,
+      "mode": "0o644",
+      "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+      "symlink": false
+    },
+    "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so": {
+      "bytes": 3208952,
+      "mode": "0o755",
+      "sha256": "9bd66d2d1ea7202346d9ef1dfa30bbeca57d06e3d1f0bda960793c55424ab268",
+      "symlink": false
+    }
+  },
+  "bundle_snapshot_unchanged": true,
+  "completed_utc": "2026-12-01T18:12:30.483734+00:00",
+  "environment": {
+    "glibc": {
+      "argv": [
+        "getconf",
+        "GNU_LIBC_VERSION"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "glibc 2.41\n"
+    },
+    "ld_library_path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu:/workspace/scratch/65a43d553c6e/.sysroot/usr/lib",
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "tools": {
+      "file": "/usr/bin/file",
+      "ldd": "/usr/bin/ldd",
+      "python3": "/workspace/scratch/65a43d553c6e/.tools/bin/python3",
+      "readelf": "/usr/bin/readelf"
+    },
+    "uname": {
+      "argv": [
+        "uname",
+        "-srmo"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Linux 6.18.57 x86_64 GNU/Linux\n"
+    }
+  },
+  "environment_script": "/workspace/scratch/65a43d553c6e/.tools/build-env.sh",
+  "environment_script_sha256": "92ed1c50fe50185b33e7acaaefda5ec493c2fe7f043d837c436338727e9b3db0",
+  "modules": [
+    {
+      "bundle": "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3",
+      "dynamic": {
+        "argv": [
+          "readelf",
+          "-dW",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nDynamic section at offset 0x30cc28 contains 41 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-util.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-cursor.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-xkb.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxkbcommon.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libxkbcommon-x11.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libglib-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libcairo.so.2]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangocairo-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangoft2-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpango-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libgobject-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libfontconfig.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libexpat.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x93000\n 0x000000000000000d (FINI)               0x25ac80\n 0x0000000000000019 (INIT_ARRAY)         0x2d8990\n 0x000000000000001b (INIT_ARRAYSZ)       488 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x2d8b78\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x260\n 0x0000000000000005 (STRTAB)             0x2f68\n 0x0000000000000006 (SYMTAB)             0x418\n 0x000000000000000a (STRSZ)              16803 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x30dfe8\n 0x0000000000000002 (PLTRELSZ)           9408 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x8fec0\n 0x0000000000000007 (RELA)               0x7738\n 0x0000000000000008 (RELASZ)             558984 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x74a8\n 0x000000006fffffff (VERNEEDNUM)         6\n 0x000000006ffffff0 (VERSYM)             0x710c\n 0x000000006ffffff9 (RELACOUNT)          22361\n 0x0000000000000000 (NULL)               0x0\n"
+      },
+      "elf_header": {
+        "argv": [
+          "readelf",
+          "-h",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - GNU\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          3203064 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         28\n  Section header string table index: 27\n"
+      },
+      "file": {
+        "argv": [
+          "file",
+          "-L",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=94fbcfedb333caf76522c4b0e493a6dba70368ad, stripped\n"
+      },
+      "has_gnu_property_isa": false,
+      "has_pt_interp": false,
+      "ldd_r_prepared": {
+        "argv": [
+          "ldd",
+          "-r",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "diagnostics": [],
+        "exit_code": 0,
+        "libraries": {
+          "libX11.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libX11.so.6",
+          "libXau.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXau.so.6",
+          "libXdmcp.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXdmcp.so.6",
+          "libXext.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXext.so.6",
+          "libXrender.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXrender.so.1",
+          "libatomic.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libatomic.so.1",
+          "libblkid.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+          "libbrotlicommon.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "libbrotlidec.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "libbz2.so.1.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "libc.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "libcairo.so.2": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libcairo.so.2",
+          "libdatrie.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libdatrie.so.1",
+          "libexpat.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "libffi.so.8": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "libfontconfig.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfontconfig.so.1",
+          "libfreetype.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfreetype.so.6",
+          "libfribidi.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfribidi.so.0",
+          "libgcc_s.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libgio-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "libglib-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "libgmodule-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "libgobject-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "libgraphite2.so.3": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgraphite2.so.3",
+          "libharfbuzz.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+          "libm.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "libmount.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libmount.so.1",
+          "libpango-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+          "libpangocairo-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+          "libpangoft2-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+          "libpcre2-8.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "libpixman-1.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "libpng16.so.16": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpng16.so.16",
+          "libselinux.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "libstdc++.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libthai.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libthai.so.0",
+          "libxcb-cursor.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+          "libxcb-image.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-image.so.0",
+          "libxcb-render-util.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+          "libxcb-render.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render.so.0",
+          "libxcb-shm.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+          "libxcb-util.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-util.so.1",
+          "libxcb-xkb.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+          "libxcb.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb.so.1",
+          "libxkbcommon-x11.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+          "libxkbcommon.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+          "libz.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libz.so.1"
+        },
+        "loader": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "output_line_count": 49,
+        "stderr": ""
+      },
+      "ldd_r_without_ld_library_path": {
+        "argv": [
+          "ldd",
+          "-r",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "diagnostics": [],
+        "exit_code": 0,
+        "libraries": {
+          "libX11.so.6": "/lib/x86_64-linux-gnu/libX11.so.6",
+          "libXau.so.6": "/lib/x86_64-linux-gnu/libXau.so.6",
+          "libXdmcp.so.6": "/lib/x86_64-linux-gnu/libXdmcp.so.6",
+          "libXext.so.6": "/lib/x86_64-linux-gnu/libXext.so.6",
+          "libXrender.so.1": "/lib/x86_64-linux-gnu/libXrender.so.1",
+          "libatomic.so.1": "/lib/x86_64-linux-gnu/libatomic.so.1",
+          "libblkid.so.1": "/lib/x86_64-linux-gnu/libblkid.so.1",
+          "libbrotlicommon.so.1": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "libbrotlidec.so.1": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "libbz2.so.1.0": "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+          "libcairo.so.2": "/lib/x86_64-linux-gnu/libcairo.so.2",
+          "libdatrie.so.1": "/lib/x86_64-linux-gnu/libdatrie.so.1",
+          "libexpat.so.1": "/lib/x86_64-linux-gnu/libexpat.so.1",
+          "libffi.so.8": "/lib/x86_64-linux-gnu/libffi.so.8",
+          "libfontconfig.so.1": "/lib/x86_64-linux-gnu/libfontconfig.so.1",
+          "libfreetype.so.6": "/lib/x86_64-linux-gnu/libfreetype.so.6",
+          "libfribidi.so.0": "/lib/x86_64-linux-gnu/libfribidi.so.0",
+          "libgcc_s.so.1": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libgio-2.0.so.0": "/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "libglib-2.0.so.0": "/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "libgmodule-2.0.so.0": "/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "libgobject-2.0.so.0": "/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "libgraphite2.so.3": "/lib/x86_64-linux-gnu/libgraphite2.so.3",
+          "libharfbuzz.so.0": "/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+          "libm.so.6": "/lib/x86_64-linux-gnu/libm.so.6",
+          "libmount.so.1": "/lib/x86_64-linux-gnu/libmount.so.1",
+          "libpango-1.0.so.0": "/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+          "libpangocairo-1.0.so.0": "/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+          "libpangoft2-1.0.so.0": "/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+          "libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "libpixman-1.so.0": "/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "libpng16.so.16": "/lib/x86_64-linux-gnu/libpng16.so.16",
+          "libselinux.so.1": "/lib/x86_64-linux-gnu/libselinux.so.1",
+          "libstdc++.so.6": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libthai.so.0": "/lib/x86_64-linux-gnu/libthai.so.0",
+          "libxcb-cursor.so.0": "/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+          "libxcb-image.so.0": "/lib/x86_64-linux-gnu/libxcb-image.so.0",
+          "libxcb-render-util.so.0": "/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+          "libxcb-render.so.0": "/lib/x86_64-linux-gnu/libxcb-render.so.0",
+          "libxcb-shm.so.0": "/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+          "libxcb-util.so.1": "/lib/x86_64-linux-gnu/libxcb-util.so.1",
+          "libxcb-xkb.so.1": "/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+          "libxcb.so.1": "/lib/x86_64-linux-gnu/libxcb.so.1",
+          "libxkbcommon-x11.so.0": "/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+          "libxkbcommon.so.0": "/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+          "libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1"
+        },
+        "loader": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "output_line_count": 49,
+        "stderr": ""
+      },
+      "module": "build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so",
+      "moduleinfo": {
+        "raw_text": "{\n  \"Name\": \"RhodesResearch\",\n  \"Version\": \"0.1.0\",\n  \"Factory Info\": {\n    \"Vendor\": \"Rhodes Research\",\n    \"URL\": \"https://github.com/tomasedisonn80/Fender-rhoades\",\n    \"E-Mail\": \"\",\n    \"Flags\": {\n      \"Unicode\": true,\n      \"Classes Discardable\": false,\n      \"Component Non Discardable\": false,\n    },\n  },\n  \"Classes\": [\n    {\n      \"CID\": \"BDDA70F46F9244C1A5639EE371A0B804\",\n      \"Category\": \"Audio Module Class\",\n      \"Name\": \"Rhodes Research Prototype\",\n      \"Vendor\": \"Rhodes Research\",\n      \"Version\": \"0.1.0\",\n      \"SDKVersion\": \"VST 3.8.1\",\n      \"Sub Categories\": [\n        \"Instrument\",\n        \"Synth\",\n      ],\n      \"Class Flags\": 1,\n      \"Cardinality\": 2147483647,\n      \"Snapshots\": [\n      ],\n    },\n    {\n      \"CID\": \"EA801E8B97864ED9B3A0E6572D81CE61\",\n      \"Category\": \"Component Controller Class\",\n      \"Name\": \"Rhodes Research Controller\",\n      \"Vendor\": \"Rhodes Research\",\n      \"Version\": \"0.1.0\",\n      \"SDKVersion\": \"VST 3.8.1\",\n      \"Class Flags\": 0,\n      \"Cardinality\": 2147483647,\n      \"Snapshots\": [\n      ],\n    },\n  ],\n}",
+        "strict_json_error": "Expecting property name enclosed in double quotes: line 12 column 5 (char 306)"
+      },
+      "needed": [
+        "libxcb.so.1",
+        "libxcb-util.so.1",
+        "libxcb-cursor.so.0",
+        "libxcb-xkb.so.1",
+        "libxkbcommon.so.0",
+        "libxkbcommon-x11.so.0",
+        "libglib-2.0.so.0",
+        "libcairo.so.2",
+        "libpangocairo-1.0.so.0",
+        "libpangoft2-1.0.so.0",
+        "libpango-1.0.so.0",
+        "libgobject-2.0.so.0",
+        "libfontconfig.so.1",
+        "libexpat.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "notes": {
+        "argv": [
+          "readelf",
+          "-n",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nDisplaying notes found in: .note.gnu.build-id\n  Owner                Data size \tDescription\n  GNU                  0x00000014\tNT_GNU_BUILD_ID (unique build ID bitstring)\n    Build ID: 94fbcfedb333caf76522c4b0e493a6dba70368ad\n"
+      },
+      "program_headers": {
+        "argv": [
+          "readelf",
+          "-lW",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nElf file type is DYN (Shared object file)\nEntry point 0x0\nThere are 9 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x092380 0x092380 R   0x1000\n  LOAD           0x093000 0x0000000000093000 0x0000000000093000 0x1c7c89 0x1c7c89 R E 0x1000\n  LOAD           0x25b000 0x000000000025b000 0x000000000025b000 0x07c5e7 0x07c5e7 R   0x1000\n  LOAD           0x2d7990 0x00000000002d8990 0x00000000002d8990 0x036548 0x06a170 RW  0x1000\n  DYNAMIC        0x30cc28 0x000000000030dc28 0x000000000030dc28 0x0002d0 0x0002d0 RW  0x8\n  NOTE           0x000238 0x0000000000000238 0x0000000000000238 0x000024 0x000024 R   0x4\n  GNU_EH_FRAME   0x279b28 0x0000000000279b28 0x0000000000279b28 0x00c72c 0x00c72c R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10\n  GNU_RELRO      0x2d7990 0x00000000002d8990 0x00000000002d8990 0x035670 0x035670 R   0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   01     .init .plt .plt.got .text .fini \n   02     .rodata .eh_frame_hdr .eh_frame .gcc_except_table \n   03     .init_array .fini_array .data.rel.ro .dynamic .got .got.plt .data .bss \n   04     .dynamic \n   05     .note.gnu.build-id \n   06     .eh_frame_hdr \n   07     \n   08     .init_array .fini_array .data.rel.ro .dynamic .got \n"
+      },
+      "resources": [
+        {
+          "bytes": 1208,
+          "matches_pinned_license": true,
+          "name": "Expat-LICENSE.txt",
+          "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c"
+        },
+        {
+          "bytes": 1094,
+          "matches_pinned_license": true,
+          "name": "LICENSE.txt",
+          "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e"
+        },
+        {
+          "bytes": 5152,
+          "matches_pinned_license": true,
+          "name": "RapidJSON-LICENSE.txt",
+          "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32"
+        },
+        {
+          "bytes": 8653,
+          "matches_source": true,
+          "name": "THIRD_PARTY_NOTICES.md",
+          "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+          "source": "plugins/vst3/THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "bytes": 1858,
+          "matches_pinned_license": true,
+          "name": "VSTGUI-LICENSE.txt",
+          "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66"
+        },
+        {
+          "bytes": 1162,
+          "matches_pinned_license": true,
+          "name": "miniz-LICENSE.txt",
+          "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
+        },
+        {
+          "bytes": 1070,
+          "name": "moduleinfo.json",
+          "sha256": "cdcbf8bafb26ce344a92a78c505ab5bf98dee635b728eb02f2d33d1ea0ec8b3e"
+        },
+        {
+          "bytes": 1434362,
+          "matches_source": true,
+          "name": "rhodes-suitcase.png",
+          "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+          "source": "plugins/vst3/resources/rhodes-suitcase.png"
+        },
+        {
+          "bytes": 651,
+          "matches_source": true,
+          "name": "rhodes-suitcase.uidesc",
+          "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+          "source": "plugins/vst3/resources/rhodes-suitcase.uidesc"
+        }
+      ],
+      "rpath_runpath": [],
+      "selected_dynamic_symbols": {
+        "argv": [
+          "readelf",
+          "--wide",
+          "--dyn-syms",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so"
+        ],
+        "exit_code": 0,
+        "lines": [
+          "57: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __isoc23_sscanf@GLIBC_2.38 (14)",
+          "188: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fmod@GLIBC_2.38 (26)",
+          "241: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_call_terminate@CXXABI_1.3.15 (29)",
+          "310: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt21ios_base_library_initv@GLIBCXX_3.4.32 (35)",
+          "408: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __isoc23_strtol@GLIBC_2.38 (14)",
+          "415: 00000000000f0690    48 FUNC    GLOBAL DEFAULT   12 ModuleExit",
+          "426: 00000000000ef880  3549 FUNC    GLOBAL DEFAULT   12 GetPluginFactory",
+          "449: 00000000000f0660    44 FUNC    GLOBAL DEFAULT   12 ModuleEntry"
+        ],
+        "stderr": ""
+      },
+      "sha256": "f1a4c21b92c2091cfa4e2bdd750c987e7aef0bff9b212a3893de177b8538573b",
+      "validate_bundle": {
+        "call": "tools.package_prealpha.validate_bundle(bundle, source, Linux, x86_64, expected_class_names)",
+        "error": "Malformed module metadata: /workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/moduleinfo.json: Expecting property name enclosed in double quotes: line 12 column 5 (char 306)",
+        "error_type": "PackageError",
+        "passed": false
+      },
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.32",
+          "GLIBC_2.17",
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.3",
+          "GLIBC_2.34",
+          "GLIBC_2.2.5"
+        ],
+        "libgcc_s.so.1": [
+          "GCC_3.0"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.27",
+          "GLIBC_2.38",
+          "GLIBC_2.29",
+          "GLIBC_2.2.5"
+        ],
+        "libstdc++.so.6": [
+          "GLIBCXX_3.4.32",
+          "GLIBCXX_3.4.20",
+          "GLIBCXX_3.4.17",
+          "GLIBCXX_3.4.19",
+          "CXXABI_1.3.15",
+          "CXXABI_1.3.3",
+          "CXXABI_1.3.9",
+          "CXXABI_1.3.13",
+          "CXXABI_1.3.2",
+          "GLIBCXX_3.4.18",
+          "GLIBCXX_3.4.9",
+          "GLIBCXX_3.4.29",
+          "GLIBCXX_3.4.11",
+          "CXXABI_1.3",
+          "GLIBCXX_3.4.14",
+          "GLIBCXX_3.4.21",
+          "GLIBCXX_3.4.30",
+          "CXXABI_1.3.5",
+          "GLIBCXX_3.4.22",
+          "GLIBCXX_3.4.15",
+          "GLIBCXX_3.4"
+        ],
+        "libxkbcommon-x11.so.0": [
+          "V_0.5.0"
+        ],
+        "libxkbcommon.so.0": [
+          "V_0.5.0"
+        ]
+      }
+    },
+    {
+      "bundle": "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3",
+      "dynamic": {
+        "argv": [
+          "readelf",
+          "-dW",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nDynamic section at offset 0x30fc28 contains 41 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-util.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-cursor.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-xkb.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxkbcommon.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libxkbcommon-x11.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libglib-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libcairo.so.2]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangocairo-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangoft2-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpango-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libgobject-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libfontconfig.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libexpat.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x93000\n 0x000000000000000d (FINI)               0x25b300\n 0x0000000000000019 (INIT_ARRAY)         0x2da990\n 0x000000000000001b (INIT_ARRAYSZ)       488 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x2dab78\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x260\n 0x0000000000000005 (STRTAB)             0x2f68\n 0x0000000000000006 (SYMTAB)             0x418\n 0x000000000000000a (STRSZ)              16803 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x30ffe8\n 0x0000000000000002 (PLTRELSZ)           9408 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x8fec0\n 0x0000000000000007 (RELA)               0x7738\n 0x0000000000000008 (RELASZ)             558984 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x74a8\n 0x000000006fffffff (VERNEEDNUM)         6\n 0x000000006ffffff0 (VERSYM)             0x710c\n 0x000000006ffffff9 (RELACOUNT)          22361\n 0x0000000000000000 (NULL)               0x0\n"
+      },
+      "elf_header": {
+        "argv": [
+          "readelf",
+          "-h",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - GNU\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          3215352 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         28\n  Section header string table index: 27\n"
+      },
+      "file": {
+        "argv": [
+          "file",
+          "-L",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=a5c8d7eb0bc2bf3eb0a6126e9ef1c9a31f7943db, stripped\n"
+      },
+      "has_gnu_property_isa": false,
+      "has_pt_interp": false,
+      "ldd_r_prepared": {
+        "argv": [
+          "ldd",
+          "-r",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "diagnostics": [],
+        "exit_code": 0,
+        "libraries": {
+          "libX11.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libX11.so.6",
+          "libXau.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXau.so.6",
+          "libXdmcp.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXdmcp.so.6",
+          "libXext.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXext.so.6",
+          "libXrender.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXrender.so.1",
+          "libatomic.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libatomic.so.1",
+          "libblkid.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+          "libbrotlicommon.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "libbrotlidec.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "libbz2.so.1.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "libc.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "libcairo.so.2": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libcairo.so.2",
+          "libdatrie.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libdatrie.so.1",
+          "libexpat.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "libffi.so.8": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "libfontconfig.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfontconfig.so.1",
+          "libfreetype.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfreetype.so.6",
+          "libfribidi.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfribidi.so.0",
+          "libgcc_s.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libgio-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "libglib-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "libgmodule-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "libgobject-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "libgraphite2.so.3": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgraphite2.so.3",
+          "libharfbuzz.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+          "libm.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "libmount.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libmount.so.1",
+          "libpango-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+          "libpangocairo-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+          "libpangoft2-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+          "libpcre2-8.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "libpixman-1.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "libpng16.so.16": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpng16.so.16",
+          "libselinux.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "libstdc++.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libthai.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libthai.so.0",
+          "libxcb-cursor.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+          "libxcb-image.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-image.so.0",
+          "libxcb-render-util.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+          "libxcb-render.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render.so.0",
+          "libxcb-shm.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+          "libxcb-util.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-util.so.1",
+          "libxcb-xkb.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+          "libxcb.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb.so.1",
+          "libxkbcommon-x11.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+          "libxkbcommon.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+          "libz.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libz.so.1"
+        },
+        "loader": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "output_line_count": 49,
+        "stderr": ""
+      },
+      "ldd_r_without_ld_library_path": {
+        "argv": [
+          "ldd",
+          "-r",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "diagnostics": [],
+        "exit_code": 0,
+        "libraries": {
+          "libX11.so.6": "/lib/x86_64-linux-gnu/libX11.so.6",
+          "libXau.so.6": "/lib/x86_64-linux-gnu/libXau.so.6",
+          "libXdmcp.so.6": "/lib/x86_64-linux-gnu/libXdmcp.so.6",
+          "libXext.so.6": "/lib/x86_64-linux-gnu/libXext.so.6",
+          "libXrender.so.1": "/lib/x86_64-linux-gnu/libXrender.so.1",
+          "libatomic.so.1": "/lib/x86_64-linux-gnu/libatomic.so.1",
+          "libblkid.so.1": "/lib/x86_64-linux-gnu/libblkid.so.1",
+          "libbrotlicommon.so.1": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "libbrotlidec.so.1": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "libbz2.so.1.0": "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+          "libcairo.so.2": "/lib/x86_64-linux-gnu/libcairo.so.2",
+          "libdatrie.so.1": "/lib/x86_64-linux-gnu/libdatrie.so.1",
+          "libexpat.so.1": "/lib/x86_64-linux-gnu/libexpat.so.1",
+          "libffi.so.8": "/lib/x86_64-linux-gnu/libffi.so.8",
+          "libfontconfig.so.1": "/lib/x86_64-linux-gnu/libfontconfig.so.1",
+          "libfreetype.so.6": "/lib/x86_64-linux-gnu/libfreetype.so.6",
+          "libfribidi.so.0": "/lib/x86_64-linux-gnu/libfribidi.so.0",
+          "libgcc_s.so.1": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libgio-2.0.so.0": "/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "libglib-2.0.so.0": "/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "libgmodule-2.0.so.0": "/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "libgobject-2.0.so.0": "/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "libgraphite2.so.3": "/lib/x86_64-linux-gnu/libgraphite2.so.3",
+          "libharfbuzz.so.0": "/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+          "libm.so.6": "/lib/x86_64-linux-gnu/libm.so.6",
+          "libmount.so.1": "/lib/x86_64-linux-gnu/libmount.so.1",
+          "libpango-1.0.so.0": "/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+          "libpangocairo-1.0.so.0": "/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+          "libpangoft2-1.0.so.0": "/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+          "libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "libpixman-1.so.0": "/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "libpng16.so.16": "/lib/x86_64-linux-gnu/libpng16.so.16",
+          "libselinux.so.1": "/lib/x86_64-linux-gnu/libselinux.so.1",
+          "libstdc++.so.6": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libthai.so.0": "/lib/x86_64-linux-gnu/libthai.so.0",
+          "libxcb-cursor.so.0": "/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+          "libxcb-image.so.0": "/lib/x86_64-linux-gnu/libxcb-image.so.0",
+          "libxcb-render-util.so.0": "/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+          "libxcb-render.so.0": "/lib/x86_64-linux-gnu/libxcb-render.so.0",
+          "libxcb-shm.so.0": "/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+          "libxcb-util.so.1": "/lib/x86_64-linux-gnu/libxcb-util.so.1",
+          "libxcb-xkb.so.1": "/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+          "libxcb.so.1": "/lib/x86_64-linux-gnu/libxcb.so.1",
+          "libxkbcommon-x11.so.0": "/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+          "libxkbcommon.so.0": "/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+          "libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1"
+        },
+        "loader": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "output_line_count": 49,
+        "stderr": ""
+      },
+      "module": "build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so",
+      "moduleinfo": {
+        "raw_text": "{\n  \"Name\": \"RhodesResearchFiltered\",\n  \"Version\": \"0.2.0\",\n  \"Factory Info\": {\n    \"Vendor\": \"Rhodes Research\",\n    \"URL\": \"https://github.com/tomasedisonn80/Fender-rhoades\",\n    \"E-Mail\": \"\",\n    \"Flags\": {\n      \"Unicode\": true,\n      \"Classes Discardable\": false,\n      \"Component Non Discardable\": false,\n    },\n  },\n  \"Classes\": [\n    {\n      \"CID\": \"4C0E773A24FC4BE9B804BC71B8B98B33\",\n      \"Category\": \"Audio Module Class\",\n      \"Name\": \"Rhodes Research Filtered\",\n      \"Vendor\": \"Rhodes Research\",\n      \"Version\": \"0.2.0\",\n      \"SDKVersion\": \"VST 3.8.1\",\n      \"Sub Categories\": [\n        \"Instrument\",\n        \"Synth\",\n      ],\n      \"Class Flags\": 1,\n      \"Cardinality\": 2147483647,\n      \"Snapshots\": [\n      ],\n    },\n    {\n      \"CID\": \"0569EDDBD21D4568A9ED52C3D8545B6D\",\n      \"Category\": \"Component Controller Class\",\n      \"Name\": \"Rhodes Filtered Controller\",\n      \"Vendor\": \"Rhodes Research\",\n      \"Version\": \"0.2.0\",\n      \"SDKVersion\": \"VST 3.8.1\",\n      \"Class Flags\": 0,\n      \"Cardinality\": 2147483647,\n      \"Snapshots\": [\n      ],\n    },\n  ],\n}",
+        "strict_json_error": "Expecting property name enclosed in double quotes: line 12 column 5 (char 314)"
+      },
+      "needed": [
+        "libxcb.so.1",
+        "libxcb-util.so.1",
+        "libxcb-cursor.so.0",
+        "libxcb-xkb.so.1",
+        "libxkbcommon.so.0",
+        "libxkbcommon-x11.so.0",
+        "libglib-2.0.so.0",
+        "libcairo.so.2",
+        "libpangocairo-1.0.so.0",
+        "libpangoft2-1.0.so.0",
+        "libpango-1.0.so.0",
+        "libgobject-2.0.so.0",
+        "libfontconfig.so.1",
+        "libexpat.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "notes": {
+        "argv": [
+          "readelf",
+          "-n",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nDisplaying notes found in: .note.gnu.build-id\n  Owner                Data size \tDescription\n  GNU                  0x00000014\tNT_GNU_BUILD_ID (unique build ID bitstring)\n    Build ID: a5c8d7eb0bc2bf3eb0a6126e9ef1c9a31f7943db\n"
+      },
+      "program_headers": {
+        "argv": [
+          "readelf",
+          "-lW",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nElf file type is DYN (Shared object file)\nEntry point 0x0\nThere are 9 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x092380 0x092380 R   0x1000\n  LOAD           0x093000 0x0000000000093000 0x0000000000093000 0x1c8309 0x1c8309 R E 0x1000\n  LOAD           0x25c000 0x000000000025c000 0x000000000025c000 0x07dbaf 0x07dbaf R   0x1000\n  LOAD           0x2da990 0x00000000002da990 0x00000000002da990 0x036548 0x06a170 RW  0x1000\n  DYNAMIC        0x30fc28 0x000000000030fc28 0x000000000030fc28 0x0002d0 0x0002d0 RW  0x8\n  NOTE           0x000238 0x0000000000000238 0x0000000000000238 0x000024 0x000024 R   0x4\n  GNU_EH_FRAME   0x27c068 0x000000000027c068 0x000000000027c068 0x00c734 0x00c734 R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10\n  GNU_RELRO      0x2da990 0x00000000002da990 0x00000000002da990 0x035670 0x035670 R   0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   01     .init .plt .plt.got .text .fini \n   02     .rodata .eh_frame_hdr .eh_frame .gcc_except_table \n   03     .init_array .fini_array .data.rel.ro .dynamic .got .got.plt .data .bss \n   04     .dynamic \n   05     .note.gnu.build-id \n   06     .eh_frame_hdr \n   07     \n   08     .init_array .fini_array .data.rel.ro .dynamic .got \n"
+      },
+      "resources": [
+        {
+          "bytes": 1208,
+          "matches_pinned_license": true,
+          "name": "Expat-LICENSE.txt",
+          "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c"
+        },
+        {
+          "bytes": 1094,
+          "matches_pinned_license": true,
+          "name": "LICENSE.txt",
+          "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e"
+        },
+        {
+          "bytes": 5152,
+          "matches_pinned_license": true,
+          "name": "RapidJSON-LICENSE.txt",
+          "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32"
+        },
+        {
+          "bytes": 8653,
+          "matches_source": true,
+          "name": "THIRD_PARTY_NOTICES.md",
+          "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+          "source": "plugins/vst3/THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "bytes": 1858,
+          "matches_pinned_license": true,
+          "name": "VSTGUI-LICENSE.txt",
+          "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66"
+        },
+        {
+          "bytes": 1162,
+          "matches_pinned_license": true,
+          "name": "miniz-LICENSE.txt",
+          "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
+        },
+        {
+          "bytes": 1077,
+          "name": "moduleinfo.json",
+          "sha256": "2e801cb6d5912d633b8c443aae9e842247b53c664a2a36f744c65c17522e497e"
+        },
+        {
+          "bytes": 1434362,
+          "matches_source": true,
+          "name": "rhodes-suitcase.png",
+          "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+          "source": "plugins/vst3/resources/rhodes-suitcase.png"
+        },
+        {
+          "bytes": 651,
+          "matches_source": true,
+          "name": "rhodes-suitcase.uidesc",
+          "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+          "source": "plugins/vst3/resources/rhodes-suitcase.uidesc"
+        }
+      ],
+      "rpath_runpath": [],
+      "selected_dynamic_symbols": {
+        "argv": [
+          "readelf",
+          "--wide",
+          "--dyn-syms",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so"
+        ],
+        "exit_code": 0,
+        "lines": [
+          "57: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __isoc23_sscanf@GLIBC_2.38 (14)",
+          "188: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fmod@GLIBC_2.38 (26)",
+          "241: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_call_terminate@CXXABI_1.3.15 (29)",
+          "310: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt21ios_base_library_initv@GLIBCXX_3.4.32 (35)",
+          "408: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __isoc23_strtol@GLIBC_2.38 (14)",
+          "415: 00000000000f0d10    48 FUNC    GLOBAL DEFAULT   12 ModuleExit",
+          "426: 00000000000eff00  3549 FUNC    GLOBAL DEFAULT   12 GetPluginFactory",
+          "449: 00000000000f0ce0    44 FUNC    GLOBAL DEFAULT   12 ModuleEntry"
+        ],
+        "stderr": ""
+      },
+      "sha256": "9e643b72510f3e6e7c052ea73021a0fd315fc71ad9fb9a945de0c23baa808d37",
+      "validate_bundle": {
+        "call": "tools.package_prealpha.validate_bundle(bundle, source, Linux, x86_64, expected_class_names)",
+        "error": "Malformed module metadata: /workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/moduleinfo.json: Expecting property name enclosed in double quotes: line 12 column 5 (char 314)",
+        "error_type": "PackageError",
+        "passed": false
+      },
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.32",
+          "GLIBC_2.17",
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.3",
+          "GLIBC_2.34",
+          "GLIBC_2.2.5"
+        ],
+        "libgcc_s.so.1": [
+          "GCC_3.0"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.27",
+          "GLIBC_2.38",
+          "GLIBC_2.29",
+          "GLIBC_2.2.5"
+        ],
+        "libstdc++.so.6": [
+          "GLIBCXX_3.4.32",
+          "GLIBCXX_3.4.20",
+          "GLIBCXX_3.4.17",
+          "GLIBCXX_3.4.19",
+          "CXXABI_1.3.15",
+          "CXXABI_1.3.3",
+          "CXXABI_1.3.9",
+          "CXXABI_1.3.13",
+          "CXXABI_1.3.2",
+          "GLIBCXX_3.4.18",
+          "GLIBCXX_3.4.9",
+          "GLIBCXX_3.4.29",
+          "GLIBCXX_3.4.11",
+          "CXXABI_1.3",
+          "GLIBCXX_3.4.14",
+          "GLIBCXX_3.4.21",
+          "GLIBCXX_3.4.30",
+          "CXXABI_1.3.5",
+          "GLIBCXX_3.4.22",
+          "GLIBCXX_3.4.15",
+          "GLIBCXX_3.4"
+        ],
+        "libxkbcommon-x11.so.0": [
+          "V_0.5.0"
+        ],
+        "libxkbcommon.so.0": [
+          "V_0.5.0"
+        ]
+      }
+    },
+    {
+      "bundle": "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3",
+      "dynamic": {
+        "argv": [
+          "readelf",
+          "-dW",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nDynamic section at offset 0x30dc28 contains 41 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-util.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-cursor.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libxcb-xkb.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libxkbcommon.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libxkbcommon-x11.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libglib-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libcairo.so.2]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangocairo-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpangoft2-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libpango-1.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libgobject-2.0.so.0]\n 0x0000000000000001 (NEEDED)             Shared library: [libfontconfig.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libexpat.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x93000\n 0x000000000000000d (FINI)               0x25ac80\n 0x0000000000000019 (INIT_ARRAY)         0x2d9990\n 0x000000000000001b (INIT_ARRAYSZ)       488 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x2d9b78\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x260\n 0x0000000000000005 (STRTAB)             0x2f68\n 0x0000000000000006 (SYMTAB)             0x418\n 0x000000000000000a (STRSZ)              16803 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x30efe8\n 0x0000000000000002 (PLTRELSZ)           9408 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x8fec0\n 0x0000000000000007 (RELA)               0x7738\n 0x0000000000000008 (RELASZ)             558984 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x74a8\n 0x000000006fffffff (VERNEEDNUM)         6\n 0x000000006ffffff0 (VERSYM)             0x710c\n 0x000000006ffffff9 (RELACOUNT)          22361\n 0x0000000000000000 (NULL)               0x0\n"
+      },
+      "elf_header": {
+        "argv": [
+          "readelf",
+          "-h",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - GNU\n  ABI Version:                       0\n  Type:                              DYN (Shared object file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x0\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          3207160 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         9\n  Size of section headers:           64 (bytes)\n  Number of section headers:         28\n  Section header string table index: 27\n"
+      },
+      "file": {
+        "argv": [
+          "file",
+          "-L",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=1023ad5b413a06598054624ef424524e36565b04, stripped\n"
+      },
+      "has_gnu_property_isa": false,
+      "has_pt_interp": false,
+      "ldd_r_prepared": {
+        "argv": [
+          "ldd",
+          "-r",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "diagnostics": [],
+        "exit_code": 0,
+        "libraries": {
+          "libX11.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libX11.so.6",
+          "libXau.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXau.so.6",
+          "libXdmcp.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXdmcp.so.6",
+          "libXext.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXext.so.6",
+          "libXrender.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXrender.so.1",
+          "libatomic.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libatomic.so.1",
+          "libblkid.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+          "libbrotlicommon.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "libbrotlidec.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "libbz2.so.1.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "libc.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "libcairo.so.2": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libcairo.so.2",
+          "libdatrie.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libdatrie.so.1",
+          "libexpat.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "libffi.so.8": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "libfontconfig.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfontconfig.so.1",
+          "libfreetype.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfreetype.so.6",
+          "libfribidi.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfribidi.so.0",
+          "libgcc_s.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libgio-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "libglib-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "libgmodule-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "libgobject-2.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "libgraphite2.so.3": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgraphite2.so.3",
+          "libharfbuzz.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+          "libm.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "libmount.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libmount.so.1",
+          "libpango-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+          "libpangocairo-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+          "libpangoft2-1.0.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+          "libpcre2-8.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "libpixman-1.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "libpng16.so.16": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpng16.so.16",
+          "libselinux.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+          "libstdc++.so.6": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libthai.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libthai.so.0",
+          "libxcb-cursor.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+          "libxcb-image.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-image.so.0",
+          "libxcb-render-util.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+          "libxcb-render.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render.so.0",
+          "libxcb-shm.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+          "libxcb-util.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-util.so.1",
+          "libxcb-xkb.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+          "libxcb.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb.so.1",
+          "libxkbcommon-x11.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+          "libxkbcommon.so.0": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+          "libz.so.1": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libz.so.1"
+        },
+        "loader": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "output_line_count": 49,
+        "stderr": ""
+      },
+      "ldd_r_without_ld_library_path": {
+        "argv": [
+          "ldd",
+          "-r",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "diagnostics": [],
+        "exit_code": 0,
+        "libraries": {
+          "libX11.so.6": "/lib/x86_64-linux-gnu/libX11.so.6",
+          "libXau.so.6": "/lib/x86_64-linux-gnu/libXau.so.6",
+          "libXdmcp.so.6": "/lib/x86_64-linux-gnu/libXdmcp.so.6",
+          "libXext.so.6": "/lib/x86_64-linux-gnu/libXext.so.6",
+          "libXrender.so.1": "/lib/x86_64-linux-gnu/libXrender.so.1",
+          "libatomic.so.1": "/lib/x86_64-linux-gnu/libatomic.so.1",
+          "libblkid.so.1": "/lib/x86_64-linux-gnu/libblkid.so.1",
+          "libbrotlicommon.so.1": "/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+          "libbrotlidec.so.1": "/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+          "libbz2.so.1.0": "/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+          "libcairo.so.2": "/lib/x86_64-linux-gnu/libcairo.so.2",
+          "libdatrie.so.1": "/lib/x86_64-linux-gnu/libdatrie.so.1",
+          "libexpat.so.1": "/lib/x86_64-linux-gnu/libexpat.so.1",
+          "libffi.so.8": "/lib/x86_64-linux-gnu/libffi.so.8",
+          "libfontconfig.so.1": "/lib/x86_64-linux-gnu/libfontconfig.so.1",
+          "libfreetype.so.6": "/lib/x86_64-linux-gnu/libfreetype.so.6",
+          "libfribidi.so.0": "/lib/x86_64-linux-gnu/libfribidi.so.0",
+          "libgcc_s.so.1": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libgio-2.0.so.0": "/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+          "libglib-2.0.so.0": "/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+          "libgmodule-2.0.so.0": "/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+          "libgobject-2.0.so.0": "/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+          "libgraphite2.so.3": "/lib/x86_64-linux-gnu/libgraphite2.so.3",
+          "libharfbuzz.so.0": "/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+          "libm.so.6": "/lib/x86_64-linux-gnu/libm.so.6",
+          "libmount.so.1": "/lib/x86_64-linux-gnu/libmount.so.1",
+          "libpango-1.0.so.0": "/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+          "libpangocairo-1.0.so.0": "/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+          "libpangoft2-1.0.so.0": "/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+          "libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+          "libpixman-1.so.0": "/lib/x86_64-linux-gnu/libpixman-1.so.0",
+          "libpng16.so.16": "/lib/x86_64-linux-gnu/libpng16.so.16",
+          "libselinux.so.1": "/lib/x86_64-linux-gnu/libselinux.so.1",
+          "libstdc++.so.6": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libthai.so.0": "/lib/x86_64-linux-gnu/libthai.so.0",
+          "libxcb-cursor.so.0": "/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+          "libxcb-image.so.0": "/lib/x86_64-linux-gnu/libxcb-image.so.0",
+          "libxcb-render-util.so.0": "/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+          "libxcb-render.so.0": "/lib/x86_64-linux-gnu/libxcb-render.so.0",
+          "libxcb-shm.so.0": "/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+          "libxcb-util.so.1": "/lib/x86_64-linux-gnu/libxcb-util.so.1",
+          "libxcb-xkb.so.1": "/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+          "libxcb.so.1": "/lib/x86_64-linux-gnu/libxcb.so.1",
+          "libxkbcommon-x11.so.0": "/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+          "libxkbcommon.so.0": "/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+          "libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1"
+        },
+        "loader": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "output_line_count": 49,
+        "stderr": ""
+      },
+      "module": "build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so",
+      "moduleinfo": {
+        "raw_text": "{\n  \"Name\": \"RhodesResearchQuadrature\",\n  \"Version\": \"0.3.0\",\n  \"Factory Info\": {\n    \"Vendor\": \"Rhodes Research\",\n    \"URL\": \"https://github.com/tomasedisonn80/Fender-rhoades\",\n    \"E-Mail\": \"\",\n    \"Flags\": {\n      \"Unicode\": true,\n      \"Classes Discardable\": false,\n      \"Component Non Discardable\": false,\n    },\n  },\n  \"Classes\": [\n    {\n      \"CID\": \"D73B886A72E04FC892435F1DC5F0B6A9\",\n      \"Category\": \"Audio Module Class\",\n      \"Name\": \"Rhodes Research Quadrature\",\n      \"Vendor\": \"Rhodes Research\",\n      \"Version\": \"0.3.0\",\n      \"SDKVersion\": \"VST 3.8.1\",\n      \"Sub Categories\": [\n        \"Instrument\",\n        \"Synth\",\n      ],\n      \"Class Flags\": 1,\n      \"Cardinality\": 2147483647,\n      \"Snapshots\": [\n      ],\n    },\n    {\n      \"CID\": \"A45F23E1B68A4D79AF31472C8E909D52\",\n      \"Category\": \"Component Controller Class\",\n      \"Name\": \"Rhodes Quadrature Controller\",\n      \"Vendor\": \"Rhodes Research\",\n      \"Version\": \"0.3.0\",\n      \"SDKVersion\": \"VST 3.8.1\",\n      \"Class Flags\": 0,\n      \"Cardinality\": 2147483647,\n      \"Snapshots\": [\n      ],\n    },\n  ],\n}",
+        "strict_json_error": "Expecting property name enclosed in double quotes: line 12 column 5 (char 316)"
+      },
+      "needed": [
+        "libxcb.so.1",
+        "libxcb-util.so.1",
+        "libxcb-cursor.so.0",
+        "libxcb-xkb.so.1",
+        "libxkbcommon.so.0",
+        "libxkbcommon-x11.so.0",
+        "libglib-2.0.so.0",
+        "libcairo.so.2",
+        "libpangocairo-1.0.so.0",
+        "libpangoft2-1.0.so.0",
+        "libpango-1.0.so.0",
+        "libgobject-2.0.so.0",
+        "libfontconfig.so.1",
+        "libexpat.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "notes": {
+        "argv": [
+          "readelf",
+          "-n",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nDisplaying notes found in: .note.gnu.build-id\n  Owner                Data size \tDescription\n  GNU                  0x00000014\tNT_GNU_BUILD_ID (unique build ID bitstring)\n    Build ID: 1023ad5b413a06598054624ef424524e36565b04\n"
+      },
+      "program_headers": {
+        "argv": [
+          "readelf",
+          "-lW",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "\nElf file type is DYN (Shared object file)\nEntry point 0x0\nThere are 9 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x092380 0x092380 R   0x1000\n  LOAD           0x093000 0x0000000000093000 0x0000000000093000 0x1c7c89 0x1c7c89 R E 0x1000\n  LOAD           0x25b000 0x000000000025b000 0x000000000025b000 0x07d87f 0x07d87f R   0x1000\n  LOAD           0x2d8990 0x00000000002d9990 0x00000000002d9990 0x036548 0x06a170 RW  0x1000\n  DYNAMIC        0x30dc28 0x000000000030ec28 0x000000000030ec28 0x0002d0 0x0002d0 RW  0x8\n  NOTE           0x000238 0x0000000000000238 0x0000000000000238 0x000024 0x000024 R   0x4\n  GNU_EH_FRAME   0x27ad48 0x000000000027ad48 0x000000000027ad48 0x00c734 0x00c734 R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10\n  GNU_RELRO      0x2d8990 0x00000000002d9990 0x00000000002d9990 0x035670 0x035670 R   0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   01     .init .plt .plt.got .text .fini \n   02     .rodata .eh_frame_hdr .eh_frame .gcc_except_table \n   03     .init_array .fini_array .data.rel.ro .dynamic .got .got.plt .data .bss \n   04     .dynamic \n   05     .note.gnu.build-id \n   06     .eh_frame_hdr \n   07     \n   08     .init_array .fini_array .data.rel.ro .dynamic .got \n"
+      },
+      "resources": [
+        {
+          "bytes": 1208,
+          "matches_pinned_license": true,
+          "name": "Expat-LICENSE.txt",
+          "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c"
+        },
+        {
+          "bytes": 1094,
+          "matches_pinned_license": true,
+          "name": "LICENSE.txt",
+          "sha256": "e86d79e19e4a33ebc442d2e0d083887dfc75a2a8de9fe17eeddedb84810ad74e"
+        },
+        {
+          "bytes": 5152,
+          "matches_pinned_license": true,
+          "name": "RapidJSON-LICENSE.txt",
+          "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32"
+        },
+        {
+          "bytes": 8653,
+          "matches_source": true,
+          "name": "THIRD_PARTY_NOTICES.md",
+          "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901",
+          "source": "plugins/vst3/THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "bytes": 1858,
+          "matches_pinned_license": true,
+          "name": "VSTGUI-LICENSE.txt",
+          "sha256": "605bcd2152176b365cf0ba6cca331a988fa885b4f43f20ceff4e264e6576ca66"
+        },
+        {
+          "bytes": 1162,
+          "matches_pinned_license": true,
+          "name": "miniz-LICENSE.txt",
+          "sha256": "6f20fa7672b00e2e975c291df737cf227addf3ad32e36fef3fe0f416e4664d3d"
+        },
+        {
+          "bytes": 1083,
+          "name": "moduleinfo.json",
+          "sha256": "f00b3c7c054130506e322627d5156832b22f4e6adce0d2aec34bdf5d8d4c5547"
+        },
+        {
+          "bytes": 1434362,
+          "matches_source": true,
+          "name": "rhodes-suitcase.png",
+          "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26",
+          "source": "plugins/vst3/resources/rhodes-suitcase.png"
+        },
+        {
+          "bytes": 651,
+          "matches_source": true,
+          "name": "rhodes-suitcase.uidesc",
+          "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e",
+          "source": "plugins/vst3/resources/rhodes-suitcase.uidesc"
+        }
+      ],
+      "rpath_runpath": [],
+      "selected_dynamic_symbols": {
+        "argv": [
+          "readelf",
+          "--wide",
+          "--dyn-syms",
+          "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so"
+        ],
+        "exit_code": 0,
+        "lines": [
+          "57: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __isoc23_sscanf@GLIBC_2.38 (14)",
+          "188: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND fmod@GLIBC_2.38 (26)",
+          "241: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __cxa_call_terminate@CXXABI_1.3.15 (29)",
+          "310: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND _ZSt21ios_base_library_initv@GLIBCXX_3.4.32 (35)",
+          "408: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __isoc23_strtol@GLIBC_2.38 (14)",
+          "415: 00000000000f0690    48 FUNC    GLOBAL DEFAULT   12 ModuleExit",
+          "426: 00000000000ef880  3549 FUNC    GLOBAL DEFAULT   12 GetPluginFactory",
+          "449: 00000000000f0660    44 FUNC    GLOBAL DEFAULT   12 ModuleEntry"
+        ],
+        "stderr": ""
+      },
+      "sha256": "9bd66d2d1ea7202346d9ef1dfa30bbeca57d06e3d1f0bda960793c55424ab268",
+      "validate_bundle": {
+        "call": "tools.package_prealpha.validate_bundle(bundle, source, Linux, x86_64, expected_class_names)",
+        "error": "Malformed module metadata: /workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/moduleinfo.json: Expecting property name enclosed in double quotes: line 12 column 5 (char 316)",
+        "error_type": "PackageError",
+        "passed": false
+      },
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.32",
+          "GLIBC_2.17",
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.3",
+          "GLIBC_2.34",
+          "GLIBC_2.2.5"
+        ],
+        "libgcc_s.so.1": [
+          "GCC_3.0"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.27",
+          "GLIBC_2.38",
+          "GLIBC_2.29",
+          "GLIBC_2.2.5"
+        ],
+        "libstdc++.so.6": [
+          "GLIBCXX_3.4.32",
+          "GLIBCXX_3.4.20",
+          "GLIBCXX_3.4.17",
+          "GLIBCXX_3.4.19",
+          "CXXABI_1.3.15",
+          "CXXABI_1.3.3",
+          "CXXABI_1.3.9",
+          "CXXABI_1.3.13",
+          "CXXABI_1.3.2",
+          "GLIBCXX_3.4.18",
+          "GLIBCXX_3.4.9",
+          "GLIBCXX_3.4.29",
+          "GLIBCXX_3.4.11",
+          "CXXABI_1.3",
+          "GLIBCXX_3.4.14",
+          "GLIBCXX_3.4.21",
+          "GLIBCXX_3.4.30",
+          "CXXABI_1.3.5",
+          "GLIBCXX_3.4.22",
+          "GLIBCXX_3.4.15",
+          "GLIBCXX_3.4"
+        ],
+        "libxkbcommon-x11.so.0": [
+          "V_0.5.0"
+        ],
+        "libxkbcommon.so.0": [
+          "V_0.5.0"
+        ]
+      }
+    }
+  ],
+  "package_validator_source_sha256": "8f4696fd14019f31b8b6a4e11e3247b4903595bc8019c92dd27a84f757503880",
+  "package_validator_source_unchanged": true,
+  "prepared_dependency_closure": {
+    "libX11.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libX11.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "b03e563b316b8b53c7988f0ee91d6656cc425538e00947a8b14482d179e80099",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.15",
+          "GLIBC_2.4",
+          "GLIBC_2.26",
+          "GLIBC_2.3.2",
+          "GLIBC_2.38",
+          "GLIBC_2.2.5",
+          "GLIBC_2.3.4",
+          "GLIBC_2.3"
+        ]
+      }
+    },
+    "libXau.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXau.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.25",
+          "GLIBC_2.33",
+          "GLIBC_2.4",
+          "GLIBC_2.3.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libXdmcp.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXdmcp.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.36",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libXext.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXext.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "74cef58f0855cbbe23fce87566249f717e5c8ebeceee09efee393616a9b17697",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5",
+          "GLIBC_2.3.4"
+        ]
+      }
+    },
+    "libXrender.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libXrender.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "39fed75f787ac251cba86e30ccd979e3df1f84dd73c63a75eeb86a18fd413e64",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libatomic.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libatomic.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "9558489f171274c220104894258f483055853ed8a23d4ff754c850ce55765aa2",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libblkid.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libblkid.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "116b712c143ac68bb59f6d8e32ed8e05e0772c730a9ba55ec544dd28916af58c",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.3"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.25",
+          "GLIBC_2.14",
+          "GLIBC_2.33",
+          "GLIBC_2.8",
+          "GLIBC_2.7",
+          "GLIBC_2.3",
+          "GLIBC_2.4",
+          "GLIBC_2.26",
+          "GLIBC_2.17",
+          "GLIBC_2.3.4",
+          "GLIBC_2.38",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libbrotlicommon.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "0697dd09666e2a080974470950075ee959f2391ecb173ceee50423f969032d79",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libbrotlidec.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "ff4baf3141862726c25ab08cdd94bced37dcae0c6827943d3e40fc1079969814",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libbz2.so.1.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+      "readelf_exit_code": 0,
+      "sha256": "c630f057efedc12f848710d71f40283895591e5b4608539f387895c64e0553da",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libc.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.2.5",
+          "GLIBC_2.3",
+          "GLIBC_2.35",
+          "GLIBC_PRIVATE"
+        ]
+      }
+    },
+    "libcairo.so.2": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libcairo.so.2",
+      "readelf_exit_code": 0,
+      "sha256": "55e6961d9c35923426aca75b85e10d69977428ffb6569719be13a87eb4fcab66",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.28",
+          "GLIBC_2.38",
+          "GLIBC_2.3.4",
+          "GLIBC_2.17",
+          "GLIBC_2.11",
+          "GLIBC_2.3",
+          "GLIBC_2.34",
+          "GLIBC_2.2.5"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.29",
+          "GLIBC_2.38",
+          "GLIBC_2.35",
+          "GLIBC_2.2.5"
+        ],
+        "libpng16.so.16": [
+          "PNG16_0"
+        ]
+      }
+    },
+    "libdatrie.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libdatrie.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "ce632159af92e1d1ceec68652920c412fb105ea579c97c26896a29d1b876abde",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libexpat.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3.4",
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.36",
+          "GLIBC_2.25",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libffi.so.8": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libffi.so.8",
+      "readelf_exit_code": 0,
+      "sha256": "922024ec5a23f7de1095b1cff2f6cbfb377b5d58cd51fd0ec2e8fe35427653e2",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.27",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libfontconfig.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfontconfig.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "d6344f71a0cfd5fcb154278f0be706021f75f79d1fcc973fc4ddb1dff40ab0ee",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3",
+          "GLIBC_2.14",
+          "GLIBC_2.33",
+          "GLIBC_2.4",
+          "GLIBC_2.7",
+          "GLIBC_2.38",
+          "GLIBC_2.3.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libfreetype.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfreetype.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "ed0d261ba36446b43a101662c177805035537404b6925fd097e7724c36da362a",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.33",
+          "GLIBC_2.11",
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.3.4",
+          "GLIBC_2.2.5"
+        ],
+        "libpng16.so.16": [
+          "PNG16_0"
+        ]
+      }
+    },
+    "libfribidi.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libfribidi.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "bbd962bd1c3ac1c25dc983d2951962caf55acb46a80e33ef93e31392edd5a222",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libgcc_s.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.3"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.35",
+          "GLIBC_2.14",
+          "GLIBC_2.34",
+          "GLIBC_2.3.2",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libgio-2.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "ada55aa768da50c23a114736ac39dd8d8c62f77a5519747f99e8836e86a1fd35",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.10",
+          "GLIBC_2.28",
+          "GLIBC_2.6",
+          "GLIBC_2.38",
+          "GLIBC_2.3.2",
+          "GLIBC_2.33",
+          "GLIBC_2.4",
+          "GLIBC_2.27",
+          "GLIBC_2.3.4",
+          "GLIBC_2.12",
+          "GLIBC_2.5",
+          "GLIBC_2.14",
+          "GLIBC_2.17",
+          "GLIBC_2.34",
+          "GLIBC_2.3",
+          "GLIBC_2.9",
+          "GLIBC_2.2.5"
+        ],
+        "libmount.so.1": [
+          "MOUNT_2_40",
+          "MOUNT_2.20",
+          "MOUNT_2.26",
+          "MOUNT_2.19"
+        ],
+        "libselinux.so.1": [
+          "LIBSELINUX_1.0"
+        ],
+        "libz.so.1": [
+          "ZLIB_1.2.2"
+        ]
+      }
+    },
+    "libglib-2.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libglib-2.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "980ab64e995225de1543779e3bafafac9d705904d42ca3b5eb76e7a336cc5e1d",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.8",
+          "GLIBC_2.14",
+          "GLIBC_2.10",
+          "GLIBC_2.28",
+          "GLIBC_2.6",
+          "GLIBC_2.15",
+          "GLIBC_2.3.3",
+          "GLIBC_2.33",
+          "GLIBC_2.4",
+          "GLIBC_2.7",
+          "GLIBC_2.38",
+          "GLIBC_2.3.4",
+          "GLIBC_2.17",
+          "GLIBC_2.32",
+          "GLIBC_2.16",
+          "GLIBC_2.3",
+          "GLIBC_2.34",
+          "GLIBC_2.9",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libgmodule-2.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "cb391dc09732706a0b2b9e2bf44ebe5539708cdeb8e8dd9c4ba910a958b78bb4",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.4",
+          "GLIBC_2.2.5",
+          "GLIBC_2.34"
+        ]
+      }
+    },
+    "libgobject-2.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "ea1b3b14267d075022abfb2a8ab1c61d568124ebba97553d7b45a4f6444abebe",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ],
+        "libffi.so.8": [
+          "LIBFFI_BASE_8.0"
+        ]
+      }
+    },
+    "libgraphite2.so.3": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libgraphite2.so.3",
+      "readelf_exit_code": 0,
+      "sha256": "5c4b17bdbd121d3c65f28c22d9c2a0504ca493d9e8fa7d7d31383c72237416b4",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libharfbuzz.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "c0cc41333a8fc0c24428a61ba0af6380aabb1f0d91ac48c13ed743b06c8ccc87",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.4",
+          "GLIBC_2.33",
+          "GLIBC_2.3.4",
+          "GLIBC_2.3",
+          "GLIBC_2.2.5"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.35",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libm.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_PRIVATE"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.36",
+          "GLIBC_ABI_DT_RELR",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5",
+          "GLIBC_PRIVATE"
+        ]
+      }
+    },
+    "libmount.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libmount.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "1654d2cf948e3608cc0d38340807d4ddac1114315a3a77f7b274c4c859cb2181",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.3"
+        ],
+        "libblkid.so.1": [
+          "BLKID_1.0",
+          "BLKID_2.17",
+          "BLKID_2.15"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.9",
+          "GLIBC_2.25",
+          "GLIBC_2.28",
+          "GLIBC_2.8",
+          "GLIBC_2.33",
+          "GLIBC_2.3.2",
+          "GLIBC_2.15",
+          "GLIBC_2.14",
+          "GLIBC_2.7",
+          "GLIBC_2.3",
+          "GLIBC_2.4",
+          "GLIBC_2.26",
+          "GLIBC_2.17",
+          "GLIBC_2.6",
+          "GLIBC_2.34",
+          "GLIBC_2.3.4",
+          "GLIBC_2.36",
+          "GLIBC_2.38",
+          "GLIBC_2.2.5"
+        ],
+        "libselinux.so.1": [
+          "LIBSELINUX_1.0"
+        ]
+      }
+    },
+    "libpango-1.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpango-1.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "3aeb194a48f427b907d77986cc8b1d7a2f43f8dab6a91abb3fa0416d5b071132",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.2.5"
+        ],
+        "libthai.so.0": [
+          "LIBTHAI_0.1",
+          "LIBTHAI_0.1.25"
+        ]
+      }
+    },
+    "libpangocairo-1.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "cd9ea0195bea8dc358774b5c7d3b4ef345d0bfc34c69a76f4e9e6d6d17bc6a91",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libpangoft2-1.0.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "f0a0ac4128a21eaec63b8d9811ab670cdf1763abfcde5d2d6d4693ecc8c7af99",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.4",
+          "GLIBC_2.28",
+          "GLIBC_2.6",
+          "GLIBC_2.3.4",
+          "GLIBC_2.17",
+          "GLIBC_2.34",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libpcre2-8.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "92e9b4167f9bbc237ca8f5526d82ee99ec9f8dbd0270ef1dd0ab24e2217f48e3",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5",
+          "GLIBC_2.3"
+        ]
+      }
+    },
+    "libpixman-1.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpixman-1.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "806ef6cd6ff8dace4332b8d611afe2f1c5ec0c1b743ea7ed0ebd48ed307618cd",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.3"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.3.4",
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.29",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libpng16.so.16": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libpng16.so.16",
+      "readelf_exit_code": 0,
+      "sha256": "7dd8e62ca2f3b2b3bb642e485b1324b01950aad82eb63bad2c783ac94d80c001",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.3.4",
+          "GLIBC_2.11",
+          "GLIBC_2.2.5"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.29",
+          "GLIBC_2.2.5"
+        ],
+        "libz.so.1": [
+          "ZLIB_1.2.3.4"
+        ]
+      }
+    },
+    "libselinux.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libselinux.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "5cb5293b4e7590463b94f7b23152d54807a6a2ccaf8cac9e343908c6692c086c",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.3"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.28",
+          "GLIBC_2.7",
+          "GLIBC_2.14",
+          "GLIBC_2.8",
+          "GLIBC_2.4",
+          "GLIBC_2.23",
+          "GLIBC_2.33",
+          "GLIBC_2.3.2",
+          "GLIBC_2.3",
+          "GLIBC_2.26",
+          "GLIBC_2.30",
+          "GLIBC_2.38",
+          "GLIBC_2.2.5",
+          "GLIBC_2.34",
+          "GLIBC_2.3.4"
+        ]
+      }
+    },
+    "libstdc++.so.6": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "readelf_exit_code": 0,
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+      "version_needs": {
+        "ld-linux-x86-64.so.2": [
+          "GLIBC_2.3"
+        ],
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.38",
+          "GLIBC_2.6",
+          "GLIBC_2.26",
+          "GLIBC_2.25",
+          "GLIBC_2.18",
+          "GLIBC_2.32",
+          "GLIBC_2.4",
+          "GLIBC_2.33",
+          "GLIBC_2.17",
+          "GLIBC_2.3",
+          "GLIBC_2.36",
+          "GLIBC_2.3.2",
+          "GLIBC_2.34",
+          "GLIBC_2.2.5"
+        ],
+        "libgcc_s.so.1": [
+          "GCC_4.2.0",
+          "GCC_3.3",
+          "GCC_4.3.0",
+          "GCC_3.0"
+        ],
+        "libm.so.6": [
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libthai.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libthai.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "68da865e0efbc99eedc429f5e0c93a788cff55e85c0ecd37abc0279044a0cc32",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3.4",
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ],
+        "libdatrie.so.1": [
+          "DATRIE_0.2"
+        ]
+      }
+    },
+    "libxcb-cursor.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-cursor.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "54a692c826449c001cddb1282820ba22a44e38fb757decd3139f8944b5de787d",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3",
+          "GLIBC_2.38",
+          "GLIBC_2.8",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxcb-image.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-image.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "4cbc9f5fcf9f935c1eb83f3e9c2b45843d6b4bdc73081036ff41030397d7458a",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.3.4",
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxcb-render-util.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render-util.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "417e351039cd6701d3de6fbe6e48a505cf4e87d71733cfeb31a7cfdae98580c1",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxcb-render.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-render.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "6ceffcf824902eb4d9566e2c646511d6914073d355016134f1260d8891e563b5",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxcb-shm.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "4a57cf736337398b8dda5fd842da9d8d040ff484ee7b418836f499f875623e9c",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.2.5",
+          "GLIBC_2.4"
+        ]
+      }
+    },
+    "libxcb-util.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-util.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "7b24e07fe033b8e6362dcb78bd632c29a437194723e9020ca3f9104cf8959e88",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.8",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxcb-xkb.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb-xkb.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "594cc3c2ea1d668f34d01d93c676ce0e42553110a4534eba877dd3eba27a7a0c",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxcb.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxcb.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.33",
+          "GLIBC_2.4",
+          "GLIBC_2.3.2",
+          "GLIBC_2.3.4",
+          "GLIBC_2.38",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libxkbcommon-x11.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon-x11.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "026f10295a4aa9a0a8996c2fa76bc0d4adecb8ef328db48a97ad8d72bc8345fe",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.4",
+          "GLIBC_2.17",
+          "GLIBC_2.2.5"
+        ],
+        "libxkbcommon.so.0": [
+          "V_0.5.0"
+        ]
+      }
+    },
+    "libxkbcommon.so.0": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0",
+      "readelf_exit_code": 0,
+      "sha256": "9f26c41577e0e036cbf42352e85b13db6bce953fb730555b4fc7de5362dc93bb",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.8",
+          "GLIBC_2.14",
+          "GLIBC_2.33",
+          "GLIBC_2.4",
+          "GLIBC_2.17",
+          "GLIBC_2.3.4",
+          "GLIBC_2.38",
+          "GLIBC_2.2.5"
+        ]
+      }
+    },
+    "libz.so.1": {
+      "path": "/workspace/scratch/65a43d553c6e/.sysroot/usr/lib/x86_64-linux-gnu/libz.so.1",
+      "readelf_exit_code": 0,
+      "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+      "version_needs": {
+        "libc.so.6": [
+          "GLIBC_2.14",
+          "GLIBC_2.4",
+          "GLIBC_2.2.5",
+          "GLIBC_2.3.4"
+        ]
+      }
+    }
+  },
+  "schema": "rhodes-linux-runtime-audit-v1",
+  "scope": "Read-only ELF/linker/resource inspection of existing bundle bytes; no host/audio/window execution or rebuild.",
+  "started_utc": "2026-12-01T18:12:29.865738+00:00",
+  "working_directory": "/workspace/scratch/65a43d553c6e/Fender-rhoades"
+}

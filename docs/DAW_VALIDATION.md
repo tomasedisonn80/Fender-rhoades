@@ -7,7 +7,11 @@ cover the stated harnesses and validators at their recorded source revisions;
 they predate the [MIDI continuation](specs/HOST_MIDI_20261124.md) and do not
 establish native acceptance of its changes. The later
 [Expression and mono contract](specs/HOST_EXPRESSION_MONO_20261124.md) defines
-the current additional cases below. Its
+the Expression cases below; the
+[photo-editor contract](specs/PHOTO_EDITOR_20261124.md) adds five persistent panel
+controls, version-3 state and stereo modulation. This protocol now includes
+those current controls and qualifies earlier scalar comparisons. The Expression
+contract's
 [build and focused-check instructions](VST3.md#select-expression-and-output-layout-checks),
 [state and rollback guide](VST3.md#saving-and-resetting-state), and
 [source-bound verification status](VST3.md#current-expression-and-output-layout-verification--24-november-2026)
@@ -15,6 +19,11 @@ are separate references; a recipe or native VST3 harness pass is not a named-DAW
 pass. Every proposed case here remains **Not run**. A future session using this
 guide covers its named DAW, machine, settings and build only; it does not establish
 measured Rhodes fidelity, complete RT-001, or qualify a release.
+
+For installation and a short first-sound check, start with the
+[pre-alpha quickstart](PREALPHA.md). The longer procedure below is for recording
+reproducible observations; its **Not run** entries remain unchanged by this
+documentation update.
 
 ## 1. Identify the build and session
 
@@ -64,13 +73,17 @@ reported latency and any scan/load error. The current identities are defined in
 Use the host's generic controls if it shows no custom editor. Monitoring Gain
 defaults to **16x** and spans **0–32x**; Sustain is **Off/On**. **Expression** is
 an automatable continuous multiplier, ID `2`, range **0–1x**, default **1x**.
-Expect **19 host parameters**: those three controls plus `All Notes Off Ch 1`
-through `All Notes Off Ch 16`. Gain and sustain retain IDs `0` and `1`; the channel
-commands use `0x1000..0x100f`. Commands are writable and nonautomatable, with
+Expect **24 host parameters**: those three controls, `All Notes Off Ch 1`
+through `All Notes Off Ch 16`, and Bass, Treble, Intensity, Speed and Vibrato.
+Gain and sustain retain IDs `0` and `1`; Expression uses `2`, the five panel
+controls use `3..7`, and the channel commands use `0x1000..0x100f`. The original
+19 parameter positions remain unchanged; the five panel controls are appended.
+Channel commands are writable and nonautomatable, with
 numeric normalized values `0..1`, and are not hidden or read-only. A host may
 omit them from its automation chooser while still exposing them in its generic
 parameter view. Record what each view actually shows. If discovery still shows
-the old two- or eighteen-parameter inventory, use the host's documented rescan/refresh
+an older two-, eighteen- or nineteen-parameter inventory, use the host's
+documented rescan/refresh
 procedure and restart its plug-in-host process where available; retain the
 before/after inventory and loaded-build identity rather than assuming a rescan
 loaded the intended module.
@@ -78,9 +91,11 @@ loaded the intended module.
 The [factory](../plugins/vst3/factory.cpp) category is `Instrument|Synth`; that
 category is not a channel-layout declaration. There is one audio output and no
 audio input. Before host negotiation the default is `Stereo Out`, two channels;
-an accepted standard mono arrangement reports `Mono Out`, one channel. Stereo
-duplicates the same synthetic scalar signal; mono emits that scalar without
-summing the stereo channels or applying a new pan-law gain. A host can negotiate
+an accepted standard mono arrangement reports `Mono Out`, one channel. At
+settled neutral panel settings, stereo duplicates the same synthetic scalar
+signal and mono emits that scalar without an added pan-law gain. Active panel
+modulation can produce different stereo channels; negotiated mono then computes
+`0.5 * left + 0.5 * right`. A host can negotiate
 immediately on insertion, so an initial track display alone does not establish
 the pre-negotiation default. Keep unavailable bus metadata unknown.
 
@@ -91,6 +106,13 @@ or pan law; unavailable routing or boundary captures make exact plug-in scalar
 comparisons **inconclusive**. Do not substitute a host stereo-to-mono downmix for
 confirmed mono bus negotiation. The layout is host configuration, outside the
 instrument state chunk, and does not change latency or tail reporting.
+
+Unless a case explicitly changes the panel, use **Bass/Treble 0 dB, Intensity
+0x, Speed 6.25 Hz and Vibrato Off**, and let any prior control smoothing settle
+before capturing. This neutral-panel condition applies to gain/Expression
+scaling, mono/stereo scalar and legacy comparisons. It also selects the v1/v2
+state exports discussed below. Merely turning Vibrato off does not restore the
+other saved panel values.
 
 Create a short MIDI clip at a fixed nonzero velocity, recording the actual
 events and channel assignments. Use MIDI pitch numbers because octave labels
@@ -138,7 +160,7 @@ but mark the corresponding delivery or exact-ordering claim **inconclusive**.
 
 | Case | Procedure | Expected outcome if the stated input is delivered | Result |
 | --- | --- | --- | --- |
-| Parameter discovery | Record the generic parameter inventory, IDs/flags/defaults if exposed, and any rescan/restart used. | 19 parameters: gain `0`, sustain `1`, continuous automatable Expression `2` (default `1x`), and 16 writable, nonautomatable channel commands `0x1000..0x100f`. Unknown host metadata remains unknown. | Not run |
+| Parameter discovery | Record the generic parameter inventory, IDs/flags/defaults if exposed, and any rescan/restart used. | 24 parameters: gain `0`, sustain `1`, continuous automatable Expression `2` (default `1x`), five panel controls `3..7`, and 16 writable, nonautomatable channel commands `0x1000..0x100f`. The first 19 positions retain their IDs/order. Unknown host metadata remains unknown. | Not run |
 | Channel-specific CC123 | Hold pitch 64 on channel 1 and pitch 67 on channel 2; send CC123 only on channel 1, then on channel 2. | Each command removes only its channel's holders. The other channel remains held until its own release; existing mechanical motion and filter tails remain. | Not run |
 | First CC123 at default zero | Use a fresh instance with the channel command at its default normalized value `0`; do not prime it with a nonzero command or a UI edit. Strike 64 on channel 1, then send the first CC123 with MIDI value `0`. Retain evidence of the default and separately of the incoming zero point. | The first delivered zero point releases the holder despite matching the parameter default. A value remaining at zero in the UI does not prove delivery or omission. | Not run |
 | Repeated unchanged / zero CC123 | Send strike 64 → CC123(0) → restrike 64 → CC123(0) on channel 1, first at four distinct observed sample offsets in one callback, then with the commands in different callbacks and a restrike between them. Retain both zero points and callback boundaries. Repeat from reset with two identical nonzero values, such as MIDI 127. | Every delivered point releases the current channel holders, including zero and unchanged repeats within or across blocks. Commands are not rising-edge controls and do not automatically return to zero. | Not run |
@@ -147,7 +169,7 @@ but mark the corresponding delivery or exact-ordering claim **inconclusive**.
 | Sustained release / CC120 | With CC64 down, strike 64, send CC123, then lift CC64. Separately send CC120 while a note remains held, recording any host panic translation. | CC123 preserves shared sustain; ringing may continue until pedal-up and decay afterward. CC120 is unmapped and has no advertised plug-in action; host-generated note-offs or resets are separate observations. | Not run |
 | Equal-offset ordering | If the host permits, place a sustain change, CC123 on channels 1 and 2, and a new strike at one sample offset. Retain actual delivered order/offsets. | Sustain applies first, channel releases in ascending channel order, then notes in input-list order. The new strike survives the prior channel release; duplicate same-channel/same-offset commands have one release effect as checked separately above. | Not run |
 | Pressure with releases | Compare a clip with and without valid polyphonic key-pressure events around note-offs. Where traces permit, verify pressure and releases share a callback; distinguish typed polyphonic pressure from channel pressure or note expression. | Pressure produces no synthesis or ownership response, and co-batched ordinary releases still take effect. The pressure traffic must not discard those releases or leave their holders stuck. | Not run |
-| Generic text and recall | Perform the text checks and own-variant/legacy preset recall in section 3, recording which input reaches the plug-in. | Strict text conversion, unchanged gain/sustain IDs, and the exact legacy 16-byte configuration at unity Expression; non-unity saves use version 2. Transient commands remain excluded. | Not run |
+| Generic text and recall | Perform the text checks and own-variant/legacy preset recall in section 3, recording which input reaches the plug-in. | Strict text conversion and unchanged gain/sustain IDs. With exact panel defaults, unity Expression saves the legacy 16-byte configuration and non-unity saves version 2; any nondefault panel setting requires version 3. Transient commands remain excluded. | Not run |
 
 The [pinned public-source review](research/HOST_MIDI_DELIVERY_20261124.md)
 provides the rationale for these separate cases, **not native validation**. Its
@@ -169,8 +191,8 @@ pressure batching remain harness-only claims when the host cannot expose them.
 ### Expression and output-layout cases — not run
 
 Repeat these cases for each variant and each layout/processing format the host
-actually offers. Start from identical reset, note, gain and sustain conditions;
-use fixed unnormalized render intervals, such as four seconds with leading
+actually offers. Start from identical reset, note, gain and sustain conditions,
+with the exact neutral panel settings listed above. Use fixed unnormalized render intervals, such as four seconds with leading
 silence. Compare each variant only with itself. Record requested UI values,
 raw MIDI, the host's mapping, and actual delivered Expression ID `2` points as
 separate evidence. Capture gain ID `0` points, note/release events, sample offsets
@@ -194,8 +216,9 @@ recall. Distinct delivered points are canonical binary32 anchors, the last point
 at an equal offset wins, and the final value is held. The output uses binary64
 interpolation; saved control values are canonical binary32. For normalized gain
 `g` and Expression `e`, the output uses the checked monitored value
-`(32 * g) * volts`, then applies `e`; unity retains the legacy arithmetic path.
-Do not interpolate a single combined gain/expression curve as a substitute for
+`(32 * g) * volts`, then applies the panel effects and any mono fold-down,
+followed by `e`. At settled neutral panel settings, unity retains the legacy
+arithmetic path. Do not interpolate a single combined gain/expression curve as a substitute for
 the product of the two independently interpolated curves.
 
 Declare the comparison rule and capture precision before assessing a render.
@@ -216,8 +239,9 @@ scalar, interpolation or partition claim remains **inconclusive**.
 | Equal offsets and changed block partition | Where actual queue traces are available, deliver differing Expression points at one offset and record whether the host coalesces them. Repeat equivalent gain/Expression curves at two callback partitions with the necessary boundary anchors. | The final delivered point at an equal offset wins. Equivalent piecewise-linear curves agree under the declared comparison rule; changing only the device-buffer request does not prove equivalent callback inputs or partitioning. | Not run |
 | Zero Expression through ordinary release | Compare an all-unity reference with note-on at 0.5 s, Expression zero by 1 s, note-off at 1.5 s, and unity restored at 2 s. Hold an explicit zero plateau across note-off, adding boundary anchors through the sample before restoration where supported. Capture through 4 s. | The zero plateau is silent while synthesis and release continue. Once delivered unity is reached, the remaining tail follows the reference's continuing timeline; restoration must not restart the strike or resume a frozen waveform. Confirm continued callbacks and unchanged lifecycle before attributing hidden-state behavior. | Not run |
 | Zero Expression with sustain and channel release | Repeat the zero-plateau comparison with a sustained note, a delivered CC123 or ordinary note-off while Expression is zero, and pedal-up before unity restoration. Retain the matched unity-reference events. | Shared sustain and holder removal retain their ordinary semantics while the output is zero. Pedal-up and release continue damping/filter evolution; the resumed tail follows the reference. A later note-on or host note chase must not be mistaken for the surviving tail. | Not run |
-| Default and explicit unity versus legacy stereo | With an authenticated own-variant pre-Expression build available, compare its stereo render with current default Expression and explicit unity, using identical delivered controls, notes, reset and capture boundary. Retain both loaded-build identities. | Unity keeps the legacy stereo calculation and output. If the earlier build or equivalent host delivery/capture is unavailable, leave the exact legacy-audio claim not run or inconclusive as applicable; a newer build cannot serve as a relabeled legacy baseline. | Not run |
-| Negotiated mono versus each stereo channel | Render the same delivered timeline from reset through confirmed mono and stereo arrangements. Retain each pre-pan/pre-fader channel, actual bus width, routing and format. Include unity and non-unity Expression conditions. | Mono equals the scalar of either stereo channel; stereo channels equal one another. No stereo summing or added pan-law factor is expected. Unknown host downmixing/panning or unavailable boundary captures leave the exact scalar comparison inconclusive. | Not run |
+| Default and explicit unity versus legacy stereo | With an authenticated own-variant pre-Expression build available, compare its stereo render with current default Expression and explicit unity, using identical delivered controls, notes, reset and capture boundary. Retain both loaded-build identities. | With the exact neutral panel, unity keeps the legacy stereo calculation and output. If the earlier build or equivalent host delivery/capture is unavailable, leave the exact legacy-audio claim not run or inconclusive as applicable; a newer build cannot serve as a relabeled legacy baseline. | Not run |
+| Negotiated mono versus each stereo channel | Render the same delivered timeline from reset through confirmed mono and stereo arrangements. Retain each pre-pan/pre-fader channel, actual bus width, routing and format. Include unity and non-unity Expression conditions. | With the exact neutral panel, mono equals the scalar of either stereo channel and stereo channels equal one another. No stereo summing or added pan-law factor is expected. Unknown host downmixing/panning or unavailable boundary captures leave the exact scalar comparison inconclusive. | Not run |
+| Active stereo modulation and mono fold-down | With neutral EQ, enable Vibrato, set Intensity to 0.25x and Speed to 2.5 Hz, and capture after smoothing settles. Repeat the same timeline with confirmed mono negotiation. Retain delivered control values and pre-routing output channels. | Stereo amplitude modulation is opposed between channels; this is not pitch vibrato. Mono averages differing channels, producing steady attenuation at a fixed depth rather than cyclic mono tremolo. Unknown host downmixing or a capture made before settling leaves the exact comparison inconclusive. | Not run |
 | Omitted inactive output with continued callbacks | Only where the named host exposes bus activation and callback traces, deactivate its output bus while processing continues. Retain positive-frame calls, inactive-bus status and `numOutputs = 0`, delivered events/automation, then the observed reactivation/lifecycle sequence. | Accepted events, controls, synthesis and fault checks continue without output-buffer access while the bus is omitted. Compare any resumed audio with a matching reference only if no reset occurred. An inactive bus still supplied with buffers is a different case; an unavailable trace or a host that suspends processing does not establish omission coverage. | Not run |
 
 Host track mute, bypass, disabled monitoring and silent-track suspension are
@@ -274,8 +298,10 @@ part of the observation. Null pointers, invalid IDs, unterminated strings and
 caller-output preservation belong to the API harnesses, not this manual UI trial.
 
 Save separate own-variant projects or plug-in presets with distinctive gain and
-sustain settings at Expression `1x` and `0.375x`. Change all three controls, then
-restore each preset. Check the controls and a fresh strike. Where the
+sustain settings at Expression `1x` and `0.375x`, using the exact panel defaults
+for these v1/v2 cases. Also save a version-3 case with nondefault Bass/Treble,
+Intensity, Speed and Vibrato. Change the persistent settings, then restore each
+preset. Check all eight controls and a fresh strike. Where the
 host supports saving during playback, record whether saving itself interrupts
 the sound and whether the host changed processing lifecycle at that moment.
 Successful recall restores configuration and resets notes, mechanics and filter
@@ -289,28 +315,33 @@ build. Otherwise mark legacy recall **Not run**; do not manufacture a legacy
 artifact by relabeling a new preset. Gain/sustain IDs remain `0`/`1`, Expression
 uses `2`, and the six class identities and model tags `1/2/3` remain unchanged.
 An own-model version-1 chunk is exactly 16 bytes and recalls Expression at `1x`.
-Saving canonical unity Expression retains the exact legacy version-1 encoding;
-non-unity Expression requires a 20-byte version-2 chunk. A valid own-model
-version-2 unity chunk is accepted and may save canonically as version 1. See the
+With exact panel defaults, saving canonical unity Expression retains the exact
+legacy version-1 encoding; non-unity Expression requires a 20-byte version-2
+chunk. Any nondefault panel setting, including inactive modulation settings,
+requires a 40-byte version-3 chunk. Own-model v1/v2 recall restores panel defaults;
+v3 recalls all eight settings. A valid own-model version-2 unity chunk is
+accepted and may save canonically as version 1. See the
 [adaptive state contract](VST3.md#saving-and-resetting-state) for field details.
-CC123 command values are transient and excluded from both formats. Repeat
+CC123 command values are transient and excluded from all three formats. Repeat
 own-variant recall after using channel commands and verify restored
-gain/sustain/Expression and a fresh strike.
+all eight persistent controls and a fresh strike.
 Record any additional parameter replay, command delivery or note chasing by
 the DAW; its project/preset container may store more than the plug-in's state
 chunk. File size or a command's displayed value alone cannot prove the exact
-16-/20-byte wire contract or that recall executed a command. Keep a raw chunk
+16-/20-/40-byte wire contract or that recall executed a command. Keep a raw chunk
 observation separate from its enclosing project/preset; retain the exact bytes
 and their provenance if the host exposes them. Byte compatibility and all
 rejected-state paths remain harness checks unless directly observed.
 
-**Rollback limit:** an older version-1-only build cannot load version-2 chunks.
-Keep the original project, presets and producing build. In the current build,
-set Expression to `1x` and save a separate own-model preset before testing an
-older build in a fresh host process. This prepares a compatible configuration;
-it cannot retain the previous non-unity Expression value. Use a disposable
+**Rollback limits:** an older version-1-only build cannot load version-2 or
+version-3 chunks; a version-2-only build cannot load version 3. Keep the original
+project, presets and producing build. To export v1/v2, restore all five exact
+panel defaults listed above. Set Expression to `1x` as well for v1, and save a
+separate own-model preset before testing an older build in a fresh host process.
+Those older formats cannot retain nondefault panel values; v1 also cannot retain
+non-unity Expression. Use a disposable
 project and supported stereo routing for that older build. A host project may
-also store Expression automation, parameter inventory and mono routing outside
+also store Expression/panel automation, parameter inventory and mono routing outside
 the plug-in chunk, so a version-1 preset does not guarantee whole-project
 rollback. Record host refusal, parameter replay or conversion separately from
 an observed plug-in load result; preserve failed trials.
@@ -318,11 +349,12 @@ an observed plug-in load result; preserve failed trials.
 | Configuration/text case | Procedure and evidence | Expected contract | Result |
 | --- | --- | --- | --- |
 | Strict Expression text | Perform the accepted/rejected strings above from a distinctive prior value; record the exact input reaching the plug-in, displayed result and host validation. | Accepted forms produce the stated factor; invalid input leaves prior configuration unchanged. If the host parses or rejects text first, the plug-in parser result remains inconclusive. | Not run |
-| Unity save and recall | Save Expression `1x` with distinctive gain/sustain, change all controls, then restore. Retain raw chunk bytes only if directly available. | All persistent controls restore; the plug-in writer emits exact legacy 16-byte version 1 at canonical unity. UI/project-container observations alone do not establish those bytes. | Not run |
-| Non-unity save and recall | Repeat at Expression `0.375x` for each own-model preset, including a project reopen. | Expression, gain and sustain restore through the adaptive 20-byte version-2 configuration; recall resets dynamics, and transient commands are not recalled. Exact chunk length remains unobserved without a raw chunk. | Not run |
-| Authentic legacy version-1 recall | Retain an authentic earlier own-model artifact and producing build/source; change current Expression away from unity before loading it. | Legacy gain/sustain restore and Expression becomes `1x`. Suppress or account for host automation/parameter replay that could overwrite the recalled value. An unavailable authentic artifact leaves this case not run. | Not run |
+| Unity save and recall | With exact panel defaults, save Expression `1x` with distinctive gain/sustain, change all controls, then restore. Retain raw chunk bytes only if directly available. | All persistent controls restore; the plug-in writer emits exact legacy 16-byte version 1 with exact panel defaults and canonical unity. UI/project-container observations alone do not establish those bytes. | Not run |
+| Non-unity save and recall | Repeat with exact panel defaults and Expression `0.375x` for each own-model preset, including a project reopen. | Expression, gain and sustain restore through the adaptive 20-byte version-2 configuration; recall resets dynamics, and transient commands are not recalled. Exact chunk length remains unobserved without a raw chunk. | Not run |
+| Panel version-3 save and recall | Set distinctive values for all eight controls, including at least one nondefault panel value; save, change them, and reopen the project or load the same-variant preset. Also test nondefault Speed/Intensity with Vibrato Off. | All eight settings restore; inactive settings are preserved. The plug-in chunk is 40-byte version 3, dynamics reset, and transient channel commands are excluded. Raw-chunk length remains unobserved unless captured directly. | Not run |
+| Authentic legacy version-1 recall | Retain an authentic earlier own-model artifact and producing build/source; change current Expression away from unity before loading it. | Legacy gain/sustain restore, Expression becomes `1x`, and all panel controls return to defaults. Suppress or account for host automation/parameter replay that could overwrite the recalled value. An unavailable authentic artifact leaves this case not run. | Not run |
 | Valid version-2 unity recall | Only if a trustworthy existing valid own-model version-2 unity fixture is available through an ordinary host load path, retain its bytes/provenance, load it, and save separately. | Unity is accepted; the plug-in may write version 1 afterward. Without raw chunks, byte canonicalization is inconclusive; do not manufacture the case by assuming a newly saved unity preset is version 2. | Not run |
-| Rollback to a version-1-only build | Prepare the separate unity preset above, then use the identified older build in a fresh host process and disposable project; retain loaded paths and any rescan. | The unity configuration is representable in version 1. Non-unity version-2 presets cannot be loaded by that older decoder; whole-project compatibility is a separate host observation. | Not run |
+| Rollback to a version-1-only build | Prepare the separate unity preset above, then use the identified older build in a fresh host process and disposable project; retain loaded paths and any rescan. | The exact-default-panel, unity configuration is representable in version 1. Version-2 and version-3 presets cannot be loaded by that older decoder; whole-project compatibility is a separate host observation. | Not run |
 
 Exercise the host's documented deactivate/reactivate or unload/reload operation
 and record what it actually does. A transport stop or bypass button alone does
@@ -346,7 +378,7 @@ the host actually supports them, retaining each accepted bus name/count.
 | Coexistence case | Procedure and observation | Result |
 | --- | --- | --- |
 | Independent controls and routing | Use distinctive gain/sustain/Expression settings on models 1, 2 and 3. Send CC11 only to one instance, then change its direct controls. Confirm the other instances retain their settings and matched reference output; retain any fan-out or linked-control routing. | Not run |
-| Mixed saved configurations and layouts | Save a project with all three present, at least one unity Expression configuration and one non-unity configuration, and available mixed layouts. Reopen and verify all three controls, intended model identities, host-restored routing and fresh strikes. A layout restored by the host is not evidence that it was inside the instrument chunk. | Not run |
+| Mixed saved configurations and layouts | Save a project with all three present, at least one unity Expression configuration, one non-unity configuration, one nondefault panel configuration, and available mixed layouts. Reopen and verify all eight controls, intended model identities, host-restored routing and fresh strikes. A layout restored by the host is not evidence that it was inside the instrument chunk. | Not run |
 | Own-preset recall and instance replacement | Recall each own-model preset, then remove/reinsert only that instance while the other two remain loaded. Check names, control inventory and state isolation; do not compare different model audio paths as if they should null. | Not run |
 
 This produces a named-host coexistence observation. The [retained loader-fixture

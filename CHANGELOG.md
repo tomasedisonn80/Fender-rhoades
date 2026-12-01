@@ -1,5 +1,22 @@
 # Change log
 
+## 2026-12-01 — Usable development pre-alpha preparation
+
+- Added a musician first-play guide with installation, MIDI routing, headroom,
+  preset recall, rollback and troubleshooting instructions; corrected current
+  fork links and the manual protocol's 24-control and version-3 state coverage.
+- Added six synthetic starter presets for each of the three existing VST3
+  identities, a deterministic generator and actual-module preset verification.
+  Init preserves the exact legacy default state. Bright Bell starts at 7x gain
+  after a bounded ten-note headroom check.
+- Added complete-bundle packaging with manifests, checksums, preset/resource and
+  identity validation, plus a build/test/package helper and a playback issue form.
+- Extended CI to verify presets and retain pre-alpha packages for 90 days.
+- This product usability scope preserves physical calibration, separate numerical
+  research gates, and the existing public-release prerequisites. Current results
+  and remaining platform limits are recorded in the pre-alpha campaign evidence.
+
+
 ## Unreleased — experimental VST3 and research foundation
 
 - Continued [native photo editor](docs/specs/PHOTO_EDITOR_20261124.md) preserves

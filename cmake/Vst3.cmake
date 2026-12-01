@@ -129,6 +129,15 @@ function(rhodes_add_plugin target package filtered bundle_id)
     if(SMTG_MAC)
         smtg_target_set_bundle(${target} BUNDLE_IDENTIFIER "${bundle_id}"
             COMPANY_NAME "Independent Rhodes Research")
+        # The pinned SDK only supplies plist metadata for Xcode. Select a
+        # VST3 bundle template and identity for every macOS generator; CMake's
+        # default application template would otherwise declare APPL.
+        set_target_properties(${target} PROPERTIES
+            MACOSX_BUNDLE_INFO_PLIST "${PROJECT_SOURCE_DIR}/plugins/vst3/resources/Info.plist.in"
+            MACOSX_BUNDLE_BUNDLE_NAME "${package}"
+            MACOSX_BUNDLE_GUI_IDENTIFIER "${bundle_id}"
+            MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+            MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
     endif()
     # The pinned SDK associates copy commands with MAIN_DEPENDENCY source
     # paths. Reusing a source across bundles in a directory collides, so each
@@ -704,6 +713,20 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
         add_test(NAME vst3.loaded_panel_audio COMMAND rhodes_vst3_loaded_panel_audio_tests
             "${rhodes_plugin_bundle}" "${rhodes_filtered_bundle}" "${rhodes_quadrature_bundle}")
         set_tests_properties(vst3.loaded_panel_audio PROPERTIES TIMEOUT 120)
+        add_executable(rhodes_vst3_starter_presets_tests
+            "${PROJECT_SOURCE_DIR}/tests/cpp/vst3_starter_presets_test.cpp")
+        target_compile_features(rhodes_vst3_starter_presets_tests PRIVATE cxx_std_20)
+        target_include_directories(rhodes_vst3_starter_presets_tests SYSTEM PRIVATE
+            "${RHODES_VST3_SDK_ROOT}")
+        target_link_libraries(rhodes_vst3_starter_presets_tests PRIVATE rhodes_vst3_loader_support)
+        rhodes_target_options(rhodes_vst3_starter_presets_tests)
+        add_dependencies(rhodes_vst3_starter_presets_tests
+            rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature)
+        add_dependencies(rhodes_vst3_checks rhodes_vst3_starter_presets_tests)
+        add_test(NAME vst3.starter_presets COMMAND rhodes_vst3_starter_presets_tests
+            "${rhodes_plugin_bundle}" "${rhodes_filtered_bundle}" "${rhodes_quadrature_bundle}"
+            "${PROJECT_SOURCE_DIR}/presets/starter")
+        set_tests_properties(vst3.starter_presets PROPERTIES TIMEOUT 120)
         if(RHODES_BUILD_VST3_EDITOR)
             add_executable(rhodes_vst3_photo_editor_tests
                 "${PROJECT_SOURCE_DIR}/tests/cpp/vst3_photo_editor_test.cpp")
@@ -791,7 +814,7 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
             foreach(target IN ITEMS rhodes_vst3_dual_module_tests
                     rhodes_vst3_triple_module_tests rhodes_vst3_loaded_midi_tests
                     rhodes_vst3_loaded_expression_tests rhodes_vst3_loaded_panel_audio_tests
-                    rhodes_vst3_legacy_capture)
+                    rhodes_vst3_starter_presets_tests rhodes_vst3_legacy_capture)
                 smtg_target_setup_universal_binary(${target})
                 smtg_target_codesign(${target})
             endforeach()

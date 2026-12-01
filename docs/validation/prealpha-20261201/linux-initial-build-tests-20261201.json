@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Initial full Linux pre-alpha helper run; compilation and 577 CTests passed, packaging failed on SDK metadata trailing commas. Not a completed package result.",
+  "run_id": "20261201T180957040738Z-453fc900",
+  "tests": 577,
+  "passed": 577,
+  "failures": 0,
+  "skipped": 0,
+  "preset_loader": {
+    "files": 18,
+    "formats": 2,
+    "cases": 36,
+    "rejection_cases": 324,
+    "callbacks": 2520,
+    "bit_compared_samples": 608256,
+    "checks": 657095
+  },
+  "package_result": "failed: strict JSON rejected SDK-generated trailing commas; fix assigned agent022",
+  "archive": "linux-initial-build-tests-20261201.tar.gz",
+  "archive_sha256": "b9e1ce1b52ea8f04635ab48196aa1c1daf4a7220d30af2ddf28327dd9f22a91d",
+  "starting_git_commit": "fe5d935521368567e3bb26ca786da43c9da12245",
+  "source_scope": "The archive retains before/after input hashes for the modified working tree; starting commit alone is not the tested source."
+}

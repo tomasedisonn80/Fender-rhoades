@@ -20,6 +20,11 @@ on:
       - tools/verify_native_photo_editor.py
       - tools/verify_photo_interactions.py
       - tools/run_xvfb_test.py
+      - tools/package_prealpha.py
+      - tools/generate_starter_presets.py
+      - presets/**
+      - docs/PREALPHA.md
+      - RIGHTS.md
       - docs/DEPENDENCIES.md
   workflow_dispatch:
 
@@ -90,6 +95,8 @@ jobs:
             libxkbcommon-x11-dev libglib2.0-dev libcairo2-dev libpango1.0-dev \
             libfontconfig1-dev libwayland-dev wayland-protocols libgtkmm-3.0-dev \
             libatkmm-1.6-dev libsqlite3-dev xvfb xauth x11-utils
+      - name: Verify reproducible model-specific starter presets
+        run: python source/tools/generate_starter_presets.py --check
       - name: Verify original and lossless editor assets
         run: python source/tools/verify_editor_assets.py
       - name: Verify and retain source, SDK and all required submodule revisions
@@ -164,63 +171,14 @@ jobs:
           VST3_BUNDLE_ROOT: build/vst3/VST3/Release
           VST3_ARTIFACT_NAME: experimental-vst3-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
+          python source/tools/package_prealpha.py \
+            --source-root source --bundle-root "$VST3_BUNDLE_ROOT" \
+            --output-dir build/vst3-artifacts --architecture "${{ runner.arch }}" \
+            --name "$VST3_ARTIFACT_NAME"
           python - <<'PY'
-          from pathlib import Path
-          import hashlib
           import os
-          import platform
-          import stat
-          import tarfile
-
-          bundle_root = Path(os.environ['VST3_BUNDLE_ROOT'])
-          artifact_name = os.environ['VST3_ARTIFACT_NAME']
-          suffix = {'Linux': '.so', 'Windows': '.vst3', 'Darwin': ''}[platform.system()]
-          bundles = [bundle_root / f'{name}.vst3' for name in
-                     ('RhodesResearch', 'RhodesResearchFiltered',
-                      'RhodesResearchQuadrature')]
-          sources = {}
-          for bundle in bundles:
-              if not bundle.is_dir() or bundle.is_symlink():
-                  raise SystemExit(f'Missing complete bundle directory: {bundle}')
-              required = [bundle / 'Contents/Resources' / name for name in
-                          ('LICENSE.txt', 'THIRD_PARTY_NOTICES.md', 'moduleinfo.json',
-                           'VSTGUI-LICENSE.txt', 'RapidJSON-LICENSE.txt', 'miniz-LICENSE.txt',
-                           'Expat-LICENSE.txt', 'rhodes-suitcase.png', 'rhodes-suitcase.uidesc')]
-              modules = list(bundle.glob(f'Contents/*/{bundle.stem}{suffix}'))
-              if not modules:
-                  raise SystemExit(f'Missing native module in {bundle}')
-              for path in required + modules:
-                  if not path.is_file() or path.is_symlink() or path.stat().st_size == 0:
-                      raise SystemExit(f'Missing or empty bundle file: {path}')
-              for path in (bundle, *bundle.rglob('*')):
-                  sources[path.relative_to(bundle_root).as_posix()] = path
-
-          archive_path = Path('build/vst3-artifacts') / f'{artifact_name}.tar.gz'
-          archive_path.parent.mkdir(parents=True, exist_ok=True)
-          # The inner tar preserves complete bundles, modes and symlinks inside
-          # GitHub's artifact ZIP. Never upload individual module binaries.
-          with tarfile.open(archive_path, 'w:gz', format=tarfile.PAX_FORMAT,
-                            dereference=False) as archive:
-              for bundle in bundles:
-                  archive.add(bundle, arcname=bundle.name)
-          with tarfile.open(archive_path, 'r:gz') as archive:
-              if set(archive.getnames()) != set(sources):
-                  raise SystemExit('Archive does not contain all three complete bundles')
-              for name, source in sources.items():
-                  member = archive.getmember(name)
-                  if member.mode != stat.S_IMODE(source.lstat().st_mode):
-                      raise SystemExit(f'Archive permission mismatch: {name}')
-                  if source.is_symlink():
-                      if not member.issym() or member.linkname != os.readlink(source):
-                          raise SystemExit(f'Archive symlink mismatch: {name}')
-                  elif source.is_file():
-                      with archive.extractfile(member) as archived:
-                          if hashlib.file_digest(archived, 'sha256').digest() != \
-                                  hashlib.sha256(source.read_bytes()).digest():
-                              raise SystemExit(f'Archive content mismatch: {name}')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
-              output.write(f'name={artifact_name}\npath={archive_path.as_posix()}\n')
-          print(f'Verified {len(sources)} entries in {archive_path}')
+              output.write(f"name={os.environ['VST3_ARTIFACT_NAME']}\npath=build/vst3-artifacts/\n")
           PY
       - name: Upload validated experimental bundles
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -228,7 +186,7 @@ jobs:
           name: ${{ steps.vst3-archive.outputs.name }}
           path: ${{ steps.vst3-archive.outputs.path }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
           compression-level: 0
       - name: Upload raw native diagnostics and legacy comparison captures
         if: always()
