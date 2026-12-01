@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "source_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "scope": "Exact source excerpts for a future portable CLI floating-point parser repair; only contact_reference.cpp and render.cpp produced compiler errors in this run. No parser changes or product test execution performed by this audit.",
+  "source_files": [
+    {
+      "path": "apps/audio_probe.cpp",
+      "source_sha256": "f9232693eb3a332dcc48f35f0f165a99647b3462e3995e259dbeb014ac189206",
+      "from_chars_sites": [
+        {
+          "line": 59,
+          "context": [
+            {
+              "line": 53,
+              "text": "    std::size_t event_count = 0;"
+            },
+            {
+              "line": 54,
+              "text": "};"
+            },
+            {
+              "line": 55,
+              "text": ""
+            },
+            {
+              "line": 56,
+              "text": "template<class Number>"
+            },
+            {
+              "line": 57,
+              "text": "Number number(std::string_view token) {"
+            },
+            {
+              "line": 58,
+              "text": "    Number value{};"
+            },
+            {
+              "line": 59,
+              "text": "    const auto result = std::from_chars(token.data(), token.data() + token.size(), value);"
+            },
+            {
+              "line": 60,
+              "text": "    if (token.empty() || result.ec != std::errc{} || result.ptr != token.data() + token.size()) {"
+            },
+            {
+              "line": 61,
+              "text": "        throw std::runtime_error(\"Invalid numeric syntax or numeric overflow/underflow\");"
+            },
+            {
+              "line": 62,
+              "text": "    }"
+            },
+            {
+              "line": 63,
+              "text": "    return value;"
+            },
+            {
+              "line": 64,
+              "text": "}"
+            },
+            {
+              "line": 65,
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "floating_instantiations": [
+        {
+          "line": 89,
+          "text": "    result.value = number<double>(token[3]);"
+        },
+        {
+          "line": 162,
+          "text": "            input.sample_rate = number<double>(value);"
+        }
+      ]
+    },
+    {
+      "path": "apps/benchmark.cpp",
+      "source_sha256": "f05cefbe22b93274bc51f6b3fedad532d333b8c577196059c04e0559530e5705",
+      "from_chars_sites": [
+        {
+          "line": 49,
+          "context": [
+            {
+              "line": 43,
+              "text": "        \"no hardware fidelity, CPU utilization, or real-time scheduling guarantee.\\n\";"
+            },
+            {
+              "line": 44,
+              "text": "}"
+            },
+            {
+              "line": 45,
+              "text": ""
+            },
+            {
+              "line": 46,
+              "text": "template<typename T>"
+            },
+            {
+              "line": 47,
+              "text": "T number(std::string_view text, std::string_view flag) {"
+            },
+            {
+              "line": 48,
+              "text": "    T result{};"
+            },
+            {
+              "line": 49,
+              "text": "    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), result);"
+            },
+            {
+              "line": 50,
+              "text": "    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()) {"
+            },
+            {
+              "line": 51,
+              "text": "        throw std::runtime_error(\"Invalid value for \" + std::string(flag));"
+            },
+            {
+              "line": 52,
+              "text": "    }"
+            },
+            {
+              "line": 53,
+              "text": "    return result;"
+            },
+            {
+              "line": 54,
+              "text": "}"
+            },
+            {
+              "line": 55,
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "floating_instantiations": []
+    },
+    {
+      "path": "apps/contact_reference.cpp",
+      "source_sha256": "36f30eebe08856989eeefd940acdff491c8f9cfc217342893f8d113c61865113",
+      "from_chars_sites": [
+        {
+          "line": 152,
+          "context": [
+            {
+              "line": 146,
+              "text": "    }"
+            },
+            {
+              "line": 147,
+              "text": "    return f;"
+            },
+            {
+              "line": 148,
+              "text": "}"
+            },
+            {
+              "line": 149,
+              "text": ""
+            },
+            {
+              "line": 150,
+              "text": "double number(std::string_view text) {"
+            },
+            {
+              "line": 151,
+              "text": "    double value = 0.0;"
+            },
+            {
+              "line": 152,
+              "text": "    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);"
+            },
+            {
+              "line": 153,
+              "text": "    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size() || !std::isfinite(value)) {"
+            },
+            {
+              "line": 154,
+              "text": "        throw std::runtime_error(\"Expected a finite number\");"
+            },
+            {
+              "line": 155,
+              "text": "    }"
+            },
+            {
+              "line": 156,
+              "text": "    return value;"
+            },
+            {
+              "line": 157,
+              "text": "}"
+            },
+            {
+              "line": 158,
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "floating_instantiations": []
+    },
+    {
+      "path": "apps/render.cpp",
+      "source_sha256": "4fe901544c9faa0992f4517ad1958cc2969d6d4b5d0426b101b4fe52aa265fe2",
+      "from_chars_sites": [
+        {
+          "line": 64,
+          "context": [
+            {
+              "line": 58,
+              "text": "        \"No normalization, clipping, measured parameters, or recorded samples are used.\\n\";"
+            },
+            {
+              "line": 59,
+              "text": "}"
+            },
+            {
+              "line": 60,
+              "text": ""
+            },
+            {
+              "line": 61,
+              "text": "template<typename T>"
+            },
+            {
+              "line": 62,
+              "text": "T number(std::string_view text, std::string_view flag) {"
+            },
+            {
+              "line": 63,
+              "text": "    T result{};"
+            },
+            {
+              "line": 64,
+              "text": "    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), result);"
+            },
+            {
+              "line": 65,
+              "text": "    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()) {"
+            },
+            {
+              "line": 66,
+              "text": "        throw std::runtime_error(\"Invalid value for \" + std::string(flag));"
+            },
+            {
+              "line": 67,
+              "text": "    }"
+            },
+            {
+              "line": 68,
+              "text": "    return result;"
+            },
+            {
+              "line": 69,
+              "text": "}"
+            },
+            {
+              "line": 70,
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "floating_instantiations": [
+        {
+          "line": 327,
+          "text": "            else if (flag == \"--seconds\") { options.seconds = number<double>(value, flag); }"
+        },
+        {
+          "line": 330,
+          "text": "            else if (flag == \"--velocity\") { options.velocity = number<double>(value, flag); }"
+        },
+        {
+          "line": 331,
+          "text": "            else if (flag == \"--gain\") { options.gain = number<double>(value, flag); }"
+        }
+      ]
+    },
+    {
+      "path": "apps/vst3_benchmark.cpp",
+      "source_sha256": "2129c52bda0337b4cfa71fc39eab31e66696883977dfbfc3c8d52e69ebccc2ed",
+      "from_chars_sites": [
+        {
+          "line": 76,
+          "context": [
+            {
+              "line": 70,
+              "text": "        \"ownership, automation, output clearing, rendering and state publication.\\n\""
+            },
+            {
+              "line": 71,
+              "text": "        \"Prints JSON with raw timings and output checks. No device/realtime guarantee.\\n\";"
+            },
+            {
+              "line": 72,
+              "text": "}"
+            },
+            {
+              "line": 73,
+              "text": ""
+            },
+            {
+              "line": 74,
+              "text": "template<class T> T number(std::string_view text, std::string_view flag) {"
+            },
+            {
+              "line": 75,
+              "text": "    T value{};"
+            },
+            {
+              "line": 76,
+              "text": "    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);"
+            },
+            {
+              "line": 77,
+              "text": "    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()) {"
+            },
+            {
+              "line": 78,
+              "text": "        throw std::runtime_error(\"Invalid value for \" + std::string(flag));"
+            },
+            {
+              "line": 79,
+              "text": "    }"
+            },
+            {
+              "line": 80,
+              "text": "    return value;"
+            },
+            {
+              "line": 81,
+              "text": "}"
+            },
+            {
+              "line": 82,
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "floating_instantiations": []
+    },
+    {
+      "path": "apps/runtime_benchmark.cpp",
+      "source_sha256": "514955b4245ba5ec6c18fb2379cb790185e029df1d4c387588d2547621c476c0",
+      "from_chars_sites": [
+        {
+          "line": 75,
+          "context": [
+            {
+              "line": 69,
+              "text": "        \"are timed together. Schedule generation, initial conditions, output checks and JSON\\n\""
+            },
+            {
+              "line": 70,
+              "text": "        \"are excluded. No host/device scheduling, allocation or realtime guarantee.\\n\";"
+            },
+            {
+              "line": 71,
+              "text": "}"
+            },
+            {
+              "line": 72,
+              "text": ""
+            },
+            {
+              "line": 73,
+              "text": "template<class T> T number(std::string_view text, std::string_view flag) {"
+            },
+            {
+              "line": 74,
+              "text": "    T value{};"
+            },
+            {
+              "line": 75,
+              "text": "    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);"
+            },
+            {
+              "line": 76,
+              "text": "    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()) {"
+            },
+            {
+              "line": 77,
+              "text": "        throw std::runtime_error(\"Invalid value for \" + std::string(flag));"
+            },
+            {
+              "line": 78,
+              "text": "    }"
+            },
+            {
+              "line": 79,
+              "text": "    return value;"
+            },
+            {
+              "line": 80,
+              "text": "}"
+            },
+            {
+              "line": 81,
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "floating_instantiations": []
+    }
+  ]
+}

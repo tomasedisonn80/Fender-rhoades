@@ -7,15 +7,17 @@ mechanical motion, electromagnetic pickup conversion, and the connected electric
 network. The first target is one **73-key Stage specimen, once identified**, at a defined
 loaded output. The repository name is retained for existing links.
 
-**Start playing with the [development pre-alpha quickstart](docs/PREALPHA.md)**
-for complete bundles, installation, a first MIDI note, starter presets and
-troubleshooting. The [current VST3 workflow](https://github.com/tomasedisonn80/Fender-rhoades/actions/workflows/vst3.yml)
-is the build entry point for this repository.
+**Get a [verified development build](docs/PREALPHA_STATUS.md), then follow the
+[pre-alpha quickstart](docs/PREALPHA.md).** The status page identifies evaluated
+packages and platform limits; the quickstart covers installation, a first MIDI
+note, starter presets and troubleshooting. The
+[current VST3 workflow](https://github.com/tomasedisonn80/Fender-rhoades/actions/workflows/vst3.yml)
+is the source-build entry point for this repository.
 
-**Current stage: experimental VST3 instrument and physical-model research.**
+**Current stage: Windows/Linux development pre-alpha and physical-model research.**
 The C++20 synthetic core now has bounded sample-offset events, MIDI note ownership,
 versioned state recall, and three optional VST3 variants with a native photo
-editor with recorded Linux verification. All three retain their class identities, saved-state
+editor verified within the recorded Linux and Windows test scope. All three retain their class identities, saved-state
 model IDs and default neutral-panel/unity-expression rendering path.
 **Rhodes Research Quadrature** batches six prepared observations of
 the synthetic source inside each host-frame interval and reports 48 frames
@@ -26,6 +28,9 @@ Parameters remain synthetic; no physical specimen has been measured, no fidelity
 claim has been established, and no plug-in release has been published.
 The [live project state](docs/PROJECT_STATE.md) is generated from the
 [canonical task graph](project/state.json).
+The [100-agent campaign record](docs/agents/prealpha-20261201/README.md) and
+[acceptance review](docs/validation/prealpha-acceptance-20261201.md) record the
+verified packages, source revisions, retained failures and remaining limits.
 
 The [full quadrature study](docs/validation/quadrature-audio-full-20261123.json)
 passed both independent comparisons for **2,097 cases / 2,534,400 output frames**
@@ -97,9 +102,11 @@ including removal inside host callbacks, repeated reopening and sibling windows.
 Fresh current-module captures preserve **608,256 paired legacy stereo frames**
 exactly. **HOST-004 is complete for this recorded Linux scope**, with a
 [criterion-by-criterion review](docs/validation/photo-editor-acceptance-20261124.md)
-and registered numerical evidence. Native Windows/macOS editor behavior, non-unit display scaling and
-named-DAW operation remain unverified; see the
-[current editor checkpoint](docs/VST3.md#current-photo-editor-checkpoint--24-november-2026).
+and registered numerical evidence. These historical results cover Linux; see
+the [pre-alpha platform status](docs/PREALPHA_STATUS.md) for subsequent Windows
+and macOS qualification. Non-unit display scaling and named-DAW operation remain
+unverified. The [dated editor checkpoint](docs/VST3.md#current-photo-editor-checkpoint--24-november-2026)
+preserves the earlier scope.
 
 The separate [four-fixture contact diagnostic](docs/CONTACT_PEAK_DIAGNOSTIC.md)
 compares synthetic compression and force maxima with independent references,
@@ -112,7 +119,7 @@ validation gates.
 
 | I want to… | Read or run |
 |---|---|
-| Install and play the instrument | [Pre-alpha quickstart](docs/PREALPHA.md) · [Starter preset settings](presets/README.md) |
+| Install and play the instrument | [Verified downloads and platform status](docs/PREALPHA_STATUS.md) · [Pre-alpha quickstart](docs/PREALPHA.md) · [Starter preset settings](presets/README.md) |
 | Understand the physical model | [Architecture](docs/ARCHITECTURE.md) |
 | Inspect the current numerical equations | [Numerical contract](docs/NUMERICS.md) |
 | See completed work and blockers | [Generated project state](docs/PROJECT_STATE.md) |

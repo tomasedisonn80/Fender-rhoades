@@ -1,0 +1,216 @@
+{
+  "source_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "run_id": 46736783778,
+  "job": {
+    "id": 142962696533,
+    "name": "VST3 prototype / ubuntu-latest",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46736783778,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Check out project",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Check out the fixed same-repository legacy source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Check out the pinned official SDK",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Initialize the pinned SDK and native editor dependency",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Install Linux native editor development libraries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Verify reproducible model-specific starter presets",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Verify reproducible original MIDI demo",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Verify original and lossless editor assets",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Verify and retain source, SDK and all required submodule revisions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Configure the fixed legacy modules with the same native toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Build only the three fixed legacy module targets",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Bind each baseline native module to its source and SHA-256",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Configure all three instruments with the native photo editor",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Require identical baseline and candidate compilers and generators",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Build all three actual modules and retained host tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Run host tests, legacy unity comparisons and all three SDK validators",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Retain final source, SDK, compiler and actual module metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Archive all three validated experimental bundles",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Upload validated experimental bundles",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Upload raw native diagnostics and legacy comparison captures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Post Check out the pinned official SDK",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41
+      },
+      {
+        "name": "Post Check out the fixed same-repository legacy source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42
+      },
+      {
+        "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43
+      },
+      {
+        "name": "Post Check out project",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 44
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 45
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15536258957,
+      "name": "vst3-diagnostics-Linux-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783778-1",
+      "size_in_bytes": 6156712,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15536258957",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15536258957/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:28:47Z",
+      "expires_at": "2027-03-01T20:21:26Z",
+      "updated_at": "2026-12-01T20:28:47Z",
+      "digest": "sha256:369f54b8d5d013bb82329bd8fef63247b98fb5165904dda3ccbe986ea07b83ba",
+      "workflow_run": {
+        "id": 46736783778,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c"
+      }
+    },
+    {
+      "id": 15536204107,
+      "name": "experimental-vst3-Linux-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783778-1",
+      "size_in_bytes": 8007788,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15536204107",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15536204107/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:28:44Z",
+      "expires_at": "2027-03-01T20:21:26Z",
+      "updated_at": "2026-12-01T20:28:44Z",
+      "digest": "sha256:e86ec0b99763964cdebd1809063fef675038224b44051b4ba11bcb402ff63423",
+      "workflow_run": {
+        "id": 46736783778,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c"
+      }
+    }
+  ]
+}

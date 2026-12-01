@@ -1,0 +1,388 @@
+{
+  "before_snapshot_sha256": "4ca9051a4dbfff07f662c013309c73591728e3996cceefa856455ea6b8253d62",
+  "commands": {
+    "ci-evidence/build.command.json": {
+      "command": [
+        "cmake",
+        "--build",
+        "build/vst3",
+        "--config",
+        "Release",
+        "--target",
+        "rhodes_vst3_checks",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 326.23400000000004,
+      "ended_at": "2026-12-01T20:28:14.542511+00:00",
+      "log": "build.log",
+      "log_bytes": 46262,
+      "log_sha256": "b349b505fc1778047b4835fb01e8d82ccff78aa8da59d28f043681bbfe1e9ae4",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:22:48.308810+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/configure.command.json": {
+      "command": [
+        "cmake",
+        "-S",
+        "source",
+        "-B",
+        "build/vst3",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=ON",
+        "-DRHODES_BUILD_VST3=ON",
+        "-DRHODES_BUILD_VST3_EDITOR=ON",
+        "-DRHODES_VST3_SDK_ROOT=D:\\a\\Fender-rhoades\\Fender-rhoades/vst3sdk",
+        "-DRHODES_VST3_LEGACY_BUNDLE_ROOT=D:\\a\\Fender-rhoades\\Fender-rhoades/legacy-build/VST3/Release",
+        "-DSMTG_ENABLE_VSTGUI_SUPPORT=ON",
+        "-DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF",
+        "-DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF",
+        "-DSMTG_CREATE_PLUGIN_LINK=OFF",
+        "-A",
+        "x64"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 6.453000000000003,
+      "ended_at": "2026-12-01T20:22:48.080926+00:00",
+      "log": "configure.log",
+      "log_bytes": 2051,
+      "log_sha256": "ac736c58fec6fc7d64bdfb845dae3d951196ed2bcef1e0e6c636357a02bd20cf",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:22:41.618520+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/ctest-inventory.command.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/vst3",
+        "-C",
+        "Release",
+        "-R",
+        "^vst3\\.",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--show-only=json-v1"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 3.9840000000000373,
+      "ended_at": "2026-12-01T20:28:18.662679+00:00",
+      "log": "ctest-inventory.json",
+      "log_bytes": 250246,
+      "log_sha256": "8ab100008a0a347b0c7245611323d353ec52732255ec242eab2eab4055d52b08",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:28:14.683367+00:00",
+      "status": "completed",
+      "stderr": "ctest-inventory.stderr.log",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/ctest.command.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/vst3",
+        "-C",
+        "Release",
+        "-R",
+        "^vst3\\.",
+        "--output-on-failure",
+        "--no-tests=error",
+        "--output-log",
+        "D:\\a\\Fender-rhoades\\Fender-rhoades\\ci-evidence\\ctest-output.log",
+        "--output-junit",
+        "D:\\a\\Fender-rhoades\\Fender-rhoades\\ci-evidence\\ctest-junit.xml"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 88.51599999999996,
+      "ended_at": "2026-12-01T20:29:47.187840+00:00",
+      "log": "ctest.log",
+      "log_bytes": 49866,
+      "log_sha256": "e4d68416fb821a470c15c0b5448da2fdf552d6641497d6f5489fc5411c47528d",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:28:18.666446+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/legacy-build.command.json": {
+      "command": [
+        "cmake",
+        "--build",
+        "legacy-build",
+        "--config",
+        "Release",
+        "--target",
+        "rhodes_vst3",
+        "rhodes_vst3_filtered",
+        "rhodes_vst3_quadrature",
+        "--parallel",
+        "2"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 30.639999999999986,
+      "ended_at": "2026-12-01T20:22:40.080594+00:00",
+      "log": "legacy-build.log",
+      "log_bytes": 7911,
+      "log_sha256": "71442ed4b116320eee554a9048d265d1d964178533cdfad046dcfa62c4b50885",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:22:09.443097+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/legacy-configure.command.json": {
+      "command": [
+        "cmake",
+        "-S",
+        "legacy-source",
+        "-B",
+        "legacy-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DRHODES_BUILD_VST3=ON",
+        "-DRHODES_BUILD_VST3_EDITOR=OFF",
+        "-DRHODES_VST3_SDK_ROOT=D:\\a\\Fender-rhoades\\Fender-rhoades/vst3sdk",
+        "-DSMTG_ENABLE_VSTGUI_SUPPORT=OFF",
+        "-DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF",
+        "-DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF",
+        "-DSMTG_CREATE_PLUGIN_LINK=OFF",
+        "-A",
+        "x64"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 13.828000000000003,
+      "ended_at": "2026-12-01T20:22:09.325832+00:00",
+      "log": "legacy-configure.log",
+      "log_bytes": 1527,
+      "log_sha256": "923b0cd5b63fc3ed9043e31bd495dcd7f7ed104c19ec76e1954ba8a778f58686",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:21:55.499003+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/prealpha-demo.command.json": {
+      "command": [
+        "python",
+        "source/tools/generate_prealpha_demo.py",
+        "--check"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 0.046999999999997044,
+      "ended_at": "2026-12-01T20:21:51.825119+00:00",
+      "log": "prealpha-demo.log",
+      "log_bytes": 117,
+      "log_sha256": "9fb5ad489bd8d51d587c373a8fae2c89beb424cc08fb756af04ad7c3db386b84",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:21:51.782811+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    },
+    "ci-evidence/sdk-initialize.command.json": {
+      "command": [
+        "git",
+        "-C",
+        "vst3sdk",
+        "submodule",
+        "update",
+        "--init",
+        "--depth",
+        "1",
+        "base",
+        "cmake",
+        "pluginterfaces",
+        "public.sdk",
+        "vstgui4"
+      ],
+      "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+      "elapsed_seconds": 5.296999999999997,
+      "ended_at": "2026-12-01T20:21:51.203754+00:00",
+      "log": "sdk-initialize.log",
+      "log_bytes": 1386,
+      "log_sha256": "136992f7271d9eeb01baeb51f6d1e1989aff8ef282d1918a231843a4f6e7738a",
+      "returncode": 0,
+      "started_at": "2026-12-01T20:21:45.907231+00:00",
+      "status": "completed",
+      "wrapper_returncode": 0
+    }
+  },
+  "ctest": {
+    "failed": 0,
+    "host_arithmetic_injection_unavailable_cases": 18,
+    "internal_skips": [],
+    "moduleinfo_validator_passes": 3,
+    "passed": 313,
+    "sdk_validator_passes_each": 47,
+    "skipped": 0,
+    "windows_photo_window": {
+      "attachments": 12,
+      "checks": 873,
+      "duration_seconds": "5.07989",
+      "junit_output_truncated": true,
+      "observation_deadlines": 11,
+      "observed_dpi": {
+        "direct": "96",
+        "filtered": "96",
+        "quadrature": "96"
+      },
+      "output": "direct: parent DPI=96 (default process DPI context; no scaling qualification)\r\ndirect: observation reached 20 ms with queued messages; continuing native assertions\r\ndirect: observation reached 20 ms with queued messages; continuing native assertions\r\ndirect: observation reached 20 ms with queued messages; continuing native assertions\r\nPASS direct native attach/resize/focus/remove/reopen\r\nfiltered: parent DPI=96 (default process DPI context; no scaling qualification)\r\nfiltered: observation reached 20 ms with queued messages; continuing native assertions\r\nfiltered: observation reached 20 ms with queued messages; continuing native assertions\r\nfiltered: observation reached 20 ms with queued messages; continuing native assertions\r\nfiltered: observation reached 20 ms with queued messages; continuing native assertions\r\nfiltered: observation reached 20 ms with queued messages; continuing native assertions\r\nfiltered: observation reached 20 ms with queued messages; continuing native assertions\r\nPASS filtered native attach/resize/focus/remove/reopen\r\nquadrature: parent DPI=96 (default process DPI context; no scaling qualification)\r\nquadrature: observation reached 20 ms with queued messages; continuing native assertions\r\nquadrature: observation reached 20 ms with queued messages; continuing native assertions\r\nPASS quadrature native attach/resize/focus/remove/reopen\r\nPASS Windows photo window: 873 checks, 12 attachments, 12 removals, 135 HWND-less timer messages, 11 observation deadlines with queued messages; native lifecycle only",
+      "output_source": "build/vst3/Testing/Temporary/LastTest.log",
+      "removals": 12,
+      "timer_messages": 135
+    }
+  },
+  "diagnostic_retention": {
+    "all_payloads_reread_equal": true,
+    "archive": "windows-diagnostics-full-25f0f8a.tar.xz",
+    "archive_members": 997,
+    "bytes": 1008224,
+    "empty_payload_files": 530,
+    "payload_bytes": 21289393,
+    "payload_files": 996,
+    "sha256": "61e9927d1810ee7c88cb219e8064e586c59dcef238490d07061d26f112abc892"
+  },
+  "environment": {
+    "github": {
+      "GITHUB_EVENT_NAME": "push",
+      "GITHUB_JOB": "vst3",
+      "GITHUB_REF": "refs/heads/main",
+      "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "46736783778",
+      "GITHUB_RUN_NUMBER": "4",
+      "GITHUB_SERVER_URL": "https://github.com",
+      "GITHUB_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+      "GITHUB_WORKFLOW": "Experimental VST3 CI",
+      "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/vst3.yml@refs/heads/main",
+      "GITHUB_WORKFLOW_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+      "ImageOS": "win25-vs2026",
+      "ImageVersion": "20261123.321.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_ENVIRONMENT": "github-hosted",
+      "RUNNER_OS": "Windows"
+    },
+    "machine": "AMD64",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "process_bits": 64,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "python_executable": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+    "release": "10",
+    "system": "Windows",
+    "tools": {
+      "cmake": {
+        "command": [
+          "cmake",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "cmake version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "ctest": {
+        "command": [
+          "ctest",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "ctest version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+      },
+      "git": {
+        "command": [
+          "git",
+          "--version"
+        ],
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "git version 2.56.1.windows.1\n"
+      }
+    }
+  },
+  "inspection_script_sha256": "ea8e2cd84e88c41df2384c193bf069f035d9b4c5e40143493bfff9a42c376a0f",
+  "job_id": 142962696959,
+  "legacy": {
+    "baseline_current_pairs": 144,
+    "complete": true,
+    "dense_partition_groups": 36,
+    "dense_partition_groups_passed": 36,
+    "expected_fixtures": 72,
+    "expected_loaded_processes": 216,
+    "fixtures": 72,
+    "loaded_callbacks_total": 7992,
+    "loaded_processes": 216,
+    "modules_recorder_manifest_and_relevant_sources_unchanged": true,
+    "paired_stereo_frames": 608256,
+    "passed": true,
+    "passed_pairs": 144,
+    "valid_captures": 216
+  },
+  "legacy_raw_files_rehashed": 649,
+  "legacy_raw_manifest_sha256": "bf41c0da207bd1beaf0d642d40a1929c802e18747b43ab49ae433676d8c9e668",
+  "observed_job_conclusion": "success",
+  "package": {
+    "all_bundle_files_match_observed_current_ci_modules": true,
+    "all_payload_hashes_sizes_modes_verified": true,
+    "archive_members": 79,
+    "bytes": 9857673,
+    "demos": [
+      "demos/README.md",
+      "demos/prealpha-demo.mid"
+    ],
+    "manifest_sha256": "c130401d79bec89c3f5d05ac441a2083b963e0d3e63b6326a3ac97825a149a02",
+    "modules": [
+      {
+        "bytes": 5182976,
+        "path": "RhodesResearch.vst3/Contents/x86_64-win/RhodesResearch.vst3",
+        "sha256": "305ab52a200ddae3f19e12f4efb120327c9e50279b88f20046b61716f53c7768"
+      },
+      {
+        "bytes": 5192704,
+        "path": "RhodesResearchFiltered.vst3/Contents/x86_64-win/RhodesResearchFiltered.vst3",
+        "sha256": "1fbcc91b98e7d154227e2a68df82fcde1f9c466796b9dfed2be8a4dd3aafe886"
+      },
+      {
+        "bytes": 5192192,
+        "path": "RhodesResearchQuadrature.vst3/Contents/x86_64-win/RhodesResearchQuadrature.vst3",
+        "sha256": "f7b0568464f4faa70bfb5e17d54e10668cbf34f332bbbc450f8047be81312b00"
+      }
+    ],
+    "name": "experimental-vst3-Windows-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783778-1.tar.gz",
+    "payload_entries": 78,
+    "payload_files": 60,
+    "presets": 18,
+    "sha256": "313bfbe32ab7c7f2c50b74e7bcc21f16a9436c76e99ede6fe8f51b8c9e3945e7"
+  },
+  "run_id": 46736783778,
+  "schema_version": 1,
+  "scope": "Artifact, log, source/object and retained-byte inspection only. No fresh build, CTest, plug-in execution, installation, DAW session, listening, device timing, clean-machine or minimum-OS qualification or fidelity claim.",
+  "sdk_before_after_identical_clean": true,
+  "source_before_after_identical_clean": true,
+  "source_git_objects_and_bytes_rechecked": true,
+  "source_inventory_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8",
+  "source_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "source_tracked_files": 1940,
+  "source_tree": "79f31030bd50cec98dc53d7b3ba9d5b2e15b5b3f",
+  "status": "passed",
+  "toolchain": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+    "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x64",
+    "CMAKE_CXX_COMPILER_ID": "MSVC",
+    "CMAKE_CXX_COMPILER_TARGET": "",
+    "CMAKE_CXX_COMPILER_VERSION": "19.52.37029.0",
+    "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /EHsc",
+    "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+    "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+    "CMAKE_C_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+    "CMAKE_C_COMPILER_ID": "MSVC",
+    "CMAKE_C_COMPILER_VERSION": "19.52.37029.0",
+    "CMAKE_GENERATOR": "Visual Studio 18 2026",
+    "CMAKE_GENERATOR_PLATFORM": "x64",
+    "CMAKE_GENERATOR_TOOLSET": "",
+    "CMAKE_OSX_ARCHITECTURES": "",
+    "CMAKE_OSX_DEPLOYMENT_TARGET": "10.13",
+    "CMAKE_SYSTEM_NAME": "Windows",
+    "CMAKE_SYSTEM_PROCESSOR": "AMD64"
+  }
+}

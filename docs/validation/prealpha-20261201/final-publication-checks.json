@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-12-01T21:00:46.743630+00:00",
+  "stage": "After evidence registration and HOST-005 completion; before final publication",
+  "accepted_runtime_commit": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "task": "HOST-005",
+  "status": "done",
+  "state_revision": 55,
+  "evidence": [
+    "EVD-PREALPHA-NATIVE-20261201",
+    "EVD-PREALPHA-FINAL-REVIEW-20261201"
+  ],
+  "unchanged_existing_tasks": 17,
+  "fidelity_status": "unvalidated",
+  "unchanged_input_files": 310,
+  "unchanged_frozen_documents": 10,
+  "state_sha256": "9167cf9a56d7e3febca6916cf3fd747d14ab3328856ac192dae626c453357d7c",
+  "evidence_registry_sha256": "3b423a93cfc745b61e712afb0d5093743292066783e0306b5f72634dad6334c7",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tools/project.py",
+        "validate"
+      ],
+      "started_at": "2026-12-01T21:00:44.929921+00:00",
+      "elapsed_seconds": 0.24728448499990918,
+      "returncode": 0,
+      "stdout": "Valid: 18 tasks, 38 evidence records; fidelity=unvalidated\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/project.py",
+        "sync",
+        "--check"
+      ],
+      "started_at": "2026-12-01T21:00:45.177229+00:00",
+      "elapsed_seconds": 0.25253299700034404,
+      "returncode": 0,
+      "stdout": "Generated state is current.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/validate_prealpha_campaign.py",
+        "--require-complete",
+        "--json"
+      ],
+      "started_at": "2026-12-01T21:00:45.429773+00:00",
+      "elapsed_seconds": 0.08156223000059981,
+      "returncode": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"campaign_id\": \"prealpha-20261201\",\n  \"task_id\": \"HOST-005\",\n  \"status\": \"complete\",\n  \"requested_agents\": 100,\n  \"recorded_agents\": 100,\n  \"completed_agents\": 100,\n  \"running_agents\": 0,\n  \"max_concurrent_workers\": 3,\n  \"starting_commit\": \"fe5d935521368567e3bb26ca786da43c9da12245\",\n  \"limitation\": \"Metadata and report bytes only; cannot attest actual agent spawning or execution, work acceptance, or physical fidelity. The coordinator must verify the agent tool record.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/check_docs.py"
+      ],
+      "started_at": "2026-12-01T21:00:45.511347+00:00",
+      "elapsed_seconds": 1.219711417000326,
+      "returncode": 0,
+      "stdout": "Documentation integrity checks passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".github/workflows/ci.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "docs/PREALPHA.md",
+        "docs/PREALPHA_STATUS.md",
+        "docs/PROJECT_STATE.md",
+        "project/evidence.json",
+        "project/state.json",
+        "project/prealpha-campaign-20261201.json",
+        "docs/agents/prealpha-20261201/README.md",
+        "docs/validation/prealpha-acceptance-20261201.md",
+        "docs/validation/prealpha-20261201/final-campaign-validation.json",
+        "docs/validation/prealpha-20261201/final-invocation-attestation.json",
+        "docs/validation/prealpha-20261201/final-input-snapshot.json",
+        "docs/validation/prealpha-20261201/final-integration-checks.json"
+      ],
+      "started_at": "2026-12-01T21:00:46.731145+00:00",
+      "elapsed_seconds": 0.012504108999564778,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "limits": [
+    "These are final integration/metadata checks, not a new native build or product test run.",
+    "Whitespace checking is scoped to coordinator-authored integration files. Immutable worker reports and raw diagnostic bytes remain unchanged."
+  ]
+}

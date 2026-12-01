@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scope": "Committed source comparison only; does not establish native execution or binary equivalence.",
+  "previous_revision": "3c7613540a67f7b569b5331179dd533a8e332d9d",
+  "revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "production_files": 48,
+  "unchanged_production_files": 47,
+  "changed_production_path": "plugins/vst3/photo_editor.cpp",
+  "old_sha256": "caf54d88c871bab05ec572904ef4e3de7c985c0b713e65c398e0010786679fcf",
+  "new_sha256": "c539e5cea64ef6620f1b1e6a3931221bae5cead61d4e03051f93e2ea109483a8",
+  "exact_reversal_verified": true,
+  "preset_demo_files_unchanged": 22
+}

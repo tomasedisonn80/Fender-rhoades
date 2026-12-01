@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/validate_prealpha_campaign.py",
+    "--require-complete",
+    "--json"
+  ],
+  "cwd": "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+  "started_at": "2026-12-01T20:59:24.898211+00:00",
+  "ended_at": "2026-12-01T20:59:24.974754+00:00",
+  "elapsed_seconds": 0.07654776700019283,
+  "returncode": 0,
+  "stdout": "{\n  \"schema_version\": 1,\n  \"campaign_id\": \"prealpha-20261201\",\n  \"task_id\": \"HOST-005\",\n  \"status\": \"complete\",\n  \"requested_agents\": 100,\n  \"recorded_agents\": 100,\n  \"completed_agents\": 100,\n  \"running_agents\": 0,\n  \"max_concurrent_workers\": 3,\n  \"starting_commit\": \"fe5d935521368567e3bb26ca786da43c9da12245\",\n  \"limitation\": \"Metadata and report bytes only; cannot attest actual agent spawning or execution, work acceptance, or physical fidelity. The coordinator must verify the agent tool record.\"\n}\n",
+  "stderr": ""
+}

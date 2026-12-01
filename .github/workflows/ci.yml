@@ -68,7 +68,7 @@ jobs:
       - name: Validate pre-alpha agent report integrity
         run: >-
           python tools/capture_ci_diagnostics.py run --output-dir ci-evidence
-          --label prealpha-campaign -- python tools/validate_prealpha_campaign.py
+          --label prealpha-campaign -- python tools/validate_prealpha_campaign.py --require-complete
       - name: Validate development assignments and report hashes
         run: >-
           python tools/capture_ci_diagnostics.py run --output-dir ci-evidence

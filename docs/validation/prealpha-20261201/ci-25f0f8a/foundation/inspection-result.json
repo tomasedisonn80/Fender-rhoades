@@ -1,0 +1,2203 @@
+{
+  "jobs": {
+    "foundation-contracts-Linux-X64": {
+      "after_metadata_sha256": "df53f45cfd59d494fd41d2ba5fe9a8c0042d41c7791790afdfd831aefd75e218",
+      "artifact_id": 15533704829,
+      "artifact_zip_sha256": "6640cadf26ed2264c739e95868396063c81095c3f54628c21a69ff81629dd3ca",
+      "before_metadata_sha256": "a7204eb81aafd5bfbe40e826858f9422caa632e46856b6bf3a2dbe64cac2803f",
+      "commands": [
+        {
+          "command": [
+            "python",
+            "tools/generate_audio_filter.py",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.06514247600000189,
+          "ended_at": "2026-12-01T20:21:40.370560+00:00",
+          "log": "audio-filter.log",
+          "log_bytes": 125,
+          "log_sha256": "a34c976942af02652f946724f033a06ad27f52a2fa6ad247027a513ec0c6fb1b",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:40.305295+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/campaign.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.0521480160000003,
+          "ended_at": "2026-12-01T20:21:38.362217+00:00",
+          "log": "campaign-sync.log",
+          "log_bytes": 35,
+          "log_sha256": "5bbc5f93a31076152d695706ae9d5f6f4c474daabca3e1b6c3e7294c7d25cb16",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.309941+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/campaign.py",
+            "validate",
+            "--require-complete"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.052475596999997265,
+          "ended_at": "2026-12-01T20:21:38.250831+00:00",
+          "log": "campaign-validate.log",
+          "log_bytes": 35,
+          "log_sha256": "5bbc5f93a31076152d695706ae9d5f6f4c474daabca3e1b6c3e7294c7d25cb16",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.198227+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_continuation_campaign.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.04181548399999713,
+          "ended_at": "2026-12-01T20:21:38.835950+00:00",
+          "log": "continuation.log",
+          "log_bytes": 86,
+          "log_sha256": "0875565ad788f1ec7c4433f9e9ad9fb1cdc2c4a6a45705a5a46c9ac047362f6f",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.794008+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/generate_control_text_vectors.py",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.05603974499999964,
+          "ended_at": "2026-12-01T20:21:40.599716+00:00",
+          "log": "control-text.log",
+          "log_bytes": 69,
+          "log_sha256": "bfe2884d3156ccf85f4b44ec8778052da350f1f494ae3d7530e942bce2c16b2d",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:40.543540+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_data.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.03878748099999996,
+          "ended_at": "2026-12-01T20:21:36.767196+00:00",
+          "log": "data.log",
+          "log_bytes": 111,
+          "log_sha256": "0d403d1932f892f89f6dc1b79bb4b42f806524e6888b2b3784d536b44e0ec73f",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:36.728263+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/development_campaign.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.06050189300000142,
+          "ended_at": "2026-12-01T20:21:38.737971+00:00",
+          "log": "development-sync.log",
+          "log_bytes": 60,
+          "log_sha256": "915f3b074aec19542647e99f75233d2d889525dcec3cfd266122fd96955c55d2",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.677312+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/development_campaign.py",
+            "validate"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.06463550599999834,
+          "ended_at": "2026-12-01T20:21:38.616429+00:00",
+          "log": "development-validate.log",
+          "log_bytes": 60,
+          "log_sha256": "915f3b074aec19542647e99f75233d2d889525dcec3cfd266122fd96955c55d2",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.551646+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_development_waves.py",
+            "--require-complete"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.06099659199999863,
+          "ended_at": "2026-12-01T20:21:39.617768+00:00",
+          "log": "development-waves.log",
+          "log_bytes": 223,
+          "log_sha256": "4edbb918f2b51d291bdb8e723516a3438fb1b90d3a553a62705145b899f7f3c0",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.556609+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/check_docs.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 1.0934157310000003,
+          "ended_at": "2026-12-01T20:21:38.141457+00:00",
+          "log": "documentation.log",
+          "log_bytes": 39,
+          "log_sha256": "616579f24dc2a318c8dc24112117ce2c829e99055f72869f73b50b898920f259",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:37.047899+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_continuation_d.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.043242727999999175,
+          "ended_at": "2026-12-01T20:21:39.044022+00:00",
+          "log": "expression-campaign.log",
+          "log_bytes": 73,
+          "log_sha256": "a75e7e58f926b49236958431535e2fc2c2d035dd8ce593816c3ce44babdb58b4",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.000647+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_continuation_c.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.04888492699999958,
+          "ended_at": "2026-12-01T20:21:38.944919+00:00",
+          "log": "host-interoperability.log",
+          "log_bytes": 75,
+          "log_sha256": "ddcb99b725799f231069303dfec71d429dac4a2edcd06a451be8cbd90676cbf8",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.895884+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/verify_host_midi_archive.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.0660344689999981,
+          "ended_at": "2026-12-01T20:21:39.288108+00:00",
+          "log": "host-midi-evidence.log",
+          "log_bytes": 583,
+          "log_sha256": "99b4e060aae5dc368ea590fb081c85f7688a61f17ee85619aea3ec0a67418abe",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.221929+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_photo_continuation.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.06349834900000317,
+          "ended_at": "2026-12-01T20:21:39.165359+00:00",
+          "log": "photo-continuation.log",
+          "log_bytes": 214,
+          "log_sha256": "9bd557d1a21e4f6dda3dd36a1d0adf45d54511950222f46aa249a6daf71ac943",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.101690+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_prealpha_campaign.py"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.06477250900000087,
+          "ended_at": "2026-12-01T20:21:38.491264+00:00",
+          "log": "prealpha-campaign.log",
+          "log_bytes": 268,
+          "log_sha256": "6c320f5e161b61189b88180053d08b8e97e809bf2541a112c1f5d596e559ebff",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.426359+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/generate_prealpha_demo.py",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.03188213399999995,
+          "ended_at": "2026-12-01T20:21:36.988906+00:00",
+          "log": "prealpha-demo.log",
+          "log_bytes": 122,
+          "log_sha256": "97af187e671b2e087275d599371a2d69569743896ec97907a2c6678cbead707d",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:36.956842+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/python",
+            "-v"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 65.869723584,
+          "ended_at": "2026-12-01T20:22:46.529124+00:00",
+          "log": "python-tests.log",
+          "log_bytes": 185037,
+          "log_sha256": "3efd4a69e8ff81794ae6a887781df6fa4e0373470b0281eef6ca1efebd8a9b88",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:40.659250+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/generate_quadrature_filter.py",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.0625978190000005,
+          "ended_at": "2026-12-01T20:21:40.487238+00:00",
+          "log": "quadrature-filter.log",
+          "log_bytes": 135,
+          "log_sha256": "d1e1fcbc8701ff855520717c7c80fffbb000ae37dbb3ad86ed812c6736ab1940",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:40.424495+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/quadrature_campaign.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.048268954000000974,
+          "ended_at": "2026-12-01T20:21:39.499848+00:00",
+          "log": "quadrature-sync.log",
+          "log_bytes": 86,
+          "log_sha256": "1bad99cf5a9f5e025cfdc845b1f771dbe0bc1aa2ca357f4128cedaae4be1a66e",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.451424+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/quadrature_campaign.py",
+            "validate"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.04533836699999938,
+          "ended_at": "2026-12-01T20:21:39.395348+00:00",
+          "log": "quadrature-validate.log",
+          "log_bytes": 86,
+          "log_sha256": "1bad99cf5a9f5e025cfdc845b1f771dbe0bc1aa2ca357f4128cedaae4be1a66e",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.349820+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/project.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.1405813810000005,
+          "ended_at": "2026-12-01T20:21:36.672938+00:00",
+          "log": "state-sync.log",
+          "log_bytes": 28,
+          "log_sha256": "c12e780f2a1a15c90a6d501dfecabab0d47d98a75abbe9c3e8939353ba9612e9",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:36.532215+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/project.py",
+            "validate"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.19512643399999874,
+          "ended_at": "2026-12-01T20:21:36.474486+00:00",
+          "log": "state-validate.log",
+          "log_bytes": 59,
+          "log_sha256": "88183dab8c928f76fc5e761a55bba5f61cbe1f41b3dcc973e4ffafed6ae1f7d3",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:36.279107+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/verify_vst3_matrix_archive.py",
+            "docs/validation/vst3-matrix-20261124.json",
+            "docs/validation/vst3-matrix-batched-20261124.json",
+            "docs/validation/vst3-matrix-batch-final-20261124.json"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.5757929900000001,
+          "ended_at": "2026-12-01T20:21:40.251677+00:00",
+          "log": "vst3-timing-evidence.log",
+          "log_bytes": 8153,
+          "log_sha256": "165610cb08eec77b773420ef67bac3eddf3ddd9bcc2c53eac4ad422570b1d694",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:39.675694+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        }
+      ],
+      "environment": {
+        "github": {
+          "CI_JOB_STATUS": "success",
+          "GITHUB_EVENT_NAME": "push",
+          "GITHUB_JOB": "contracts",
+          "GITHUB_REF": "refs/heads/main",
+          "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "46736783761",
+          "GITHUB_RUN_NUMBER": "4",
+          "GITHUB_SERVER_URL": "https://github.com",
+          "GITHUB_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "GITHUB_WORKFLOW": "Foundation CI",
+          "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/ci.yml@refs/heads/main",
+          "GITHUB_WORKFLOW_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261122.9.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "process_bits": 64,
+        "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+        "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+        "release": "7.0.0-1020-azure",
+        "system": "Linux",
+        "tools": {
+          "cmake": {
+            "command": [
+              "cmake",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "ctest": {
+            "command": [
+              "ctest",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "git": {
+            "command": [
+              "git",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "git version 2.56.1\n"
+          }
+        }
+      },
+      "python": {
+        "errors": 0,
+        "failures": 0,
+        "interleaved_traceback_cases": [],
+        "seconds": 65.062,
+        "selected_suites": {
+          "test_build_prealpha": {
+            "skipped": 0,
+            "successful": 23,
+            "total": 23
+          },
+          "test_package_prealpha": {
+            "skipped": 0,
+            "successful": 44,
+            "total": 44
+          },
+          "test_prealpha_campaign": {
+            "skipped": 0,
+            "successful": 24,
+            "total": 24
+          },
+          "test_prealpha_demo": {
+            "skipped": 0,
+            "successful": 8,
+            "total": 8
+          },
+          "test_starter_presets": {
+            "skipped": 0,
+            "successful": 13,
+            "total": 13
+          }
+        },
+        "skipped": 51,
+        "skipped_case_lines": [
+          "test_scipy_coefficients_and_frozen_dense_frequency_gates (test_audio_filter_generation.IndependentAudioFilterTests.test_scipy_coefficients_and_frozen_dense_frequency_gates) ... skipped 'Optional independent audit needs installed NumPy/SciPy'",
+          "test_changed_raw_archive_cannot_reuse_successful_pointwise_cache (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_changed_raw_archive_cannot_reuse_successful_pointwise_cache) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_independent_complete_and_partial_cubics_load_and_evaluate (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_independent_complete_and_partial_cubics_load_and_evaluate) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_loader_parses_exact_hashed_snapshot_when_path_changes_before_numpy_load (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_loader_parses_exact_hashed_snapshot_when_path_changes_before_numpy_load) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_replacing_reference_identity_invalidates_previous_pointwise_cache (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_replacing_reference_identity_invalidates_previous_pointwise_cache) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_one_accepted_step_retains_partial_arrays_checkpoints_and_explicit_failure (test_contact_extrema_reference.ContactExtremaLiveCapTests.test_one_accepted_step_retains_partial_arrays_checkpoints_and_explicit_failure) ... skipped 'optional NumPy/SciPy not installed'",
+          "test_rhs_search_and_candidate_caps_stop_at_one_and_keep_initial_mesh (test_contact_extrema_reference.ContactExtremaLiveCapTests.test_rhs_search_and_candidate_caps_stop_at_one_and_keep_initial_mesh) ... skipped 'optional NumPy/SciPy not installed'",
+          "test_close_roots_hidden_from_quarter_scan_keep_separate_brackets (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_close_roots_hidden_from_quarter_scan_keep_separate_brackets) ... skipped 'optional NumPy not installed'",
+          "test_even_and_triple_roots_keep_conditioning_or_tangency_unresolved (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_even_and_triple_roots_keep_conditioning_or_tangency_unresolved) ... skipped 'optional NumPy not installed'",
+          "test_noncubic_nonvector_and_collapsed_sample_times_are_rejected (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_noncubic_nonvector_and_collapsed_sample_times_are_rejected) ... skipped 'optional NumPy not installed'",
+          "test_normalized_derivative_includes_physical_time_scale (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_normalized_derivative_includes_physical_time_scale) ... skipped 'optional NumPy not installed'",
+          "test_tiny_interval_uses_actual_representable_abscissae (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_tiny_interval_uses_actual_representable_abscissae) ... skipped 'optional NumPy not installed'",
+          "test_vector_cubic_reconstructs_known_coefficients_from_public_calls (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_vector_cubic_reconstructs_known_coefficients_from_public_calls) ... skipped 'optional NumPy not installed'",
+          "test_zero_plateau_near_flat_nonzero_and_endpoint_labels_are_distinct (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_zero_plateau_near_flat_nonzero_and_endpoint_labels_are_distinct) ... skipped 'optional NumPy not installed'",
+          "test_exact_mesh_endpoint_side_selection_and_no_extrapolation (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_exact_mesh_endpoint_side_selection_and_no_extrapolation) ... skipped 'optional NumPy not installed'",
+          "test_inline_array_mutation_is_rejected_by_independent_manifest (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_inline_array_mutation_is_rejected_by_independent_manifest) ... skipped 'optional NumPy not installed'",
+          "test_npz_array_hash_shape_and_dtype_survive_recomputed_file_hash (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_npz_array_hash_shape_and_dtype_survive_recomputed_file_hash) ... skipped 'optional NumPy not installed'",
+          "test_npz_byte_hash_rejects_trailing_bytes (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_npz_byte_hash_rejects_trailing_bytes) ... skipped 'optional NumPy not installed'",
+          "test_physical_velocity_and_dense_derivative_have_distinct_stationary_times (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_physical_velocity_and_dense_derivative_have_distinct_stationary_times) ... skipped 'optional NumPy not installed'",
+          "test_signed_coordinate_transform_preserves_physical_observables (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_signed_coordinate_transform_preserves_physical_observables) ... skipped 'optional NumPy not installed'",
+          "test_optional_time_refinement_separates_force_and_compression (test_contact_peak_oracles.ContactPeakOracleTests.test_optional_time_refinement_separates_force_and_compression) ... skipped 'optional SciPy not installed'",
+          "test_analytic_modes_against_independent_matrix_exponential (test_filtered_audio_reference.FilteredAudioNumericalTests.test_analytic_modes_against_independent_matrix_exponential) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_both_refinement_gates_are_mandatory_and_failures_remain_inconclusive (test_filtered_audio_reference.FilteredAudioNumericalTests.test_both_refinement_gates_are_mandatory_and_failures_remain_inconclusive) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_continuous_result_against_separate_adaptive_integrals (test_filtered_audio_reference.FilteredAudioNumericalTests.test_continuous_result_against_separate_adaptive_integrals) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_fir_recipe_matches_frozen_serialization_without_importing_it (test_filtered_audio_reference.FilteredAudioNumericalTests.test_fir_recipe_matches_frozen_serialization_without_importing_it) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_full_record_and_inclusive_event_window_metrics (test_filtered_audio_reference.FilteredAudioNumericalTests.test_full_record_and_inclusive_event_window_metrics) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_incomplete_run_preserves_bad_stdout_and_nonzero_probe_failures (test_filtered_audio_reference.FilteredAudioNumericalTests.test_incomplete_run_preserves_bad_stdout_and_nonzero_probe_failures) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_local_nonlinearity_then_loaded_sum (test_filtered_audio_reference.FilteredAudioNumericalTests.test_local_nonlinearity_then_loaded_sum) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_probe_metadata_samples_and_raw_hash_precision (test_filtered_audio_reference.FilteredAudioNumericalTests.test_probe_metadata_samples_and_raw_hash_precision) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_refinement_rms_and_exploratory_rms_are_separate_limits (test_filtered_audio_reference.FilteredAudioNumericalTests.test_refinement_rms_and_exploratory_rms_are_separate_limits) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_reset_order_erases_prior_motion_and_history_without_alignment (test_filtered_audio_reference.FilteredAudioNumericalTests.test_reset_order_erases_prior_motion_and_history_without_alignment) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_retrigger_release_pedal_and_all_off_preserve_mechanics (test_filtered_audio_reference.FilteredAudioNumericalTests.test_retrigger_release_pedal_and_all_off_preserve_mechanics) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_three_small_production_comparisons_keep_exact_internal_phase (test_filtered_audio_reference.FilteredAudioNumericalTests.test_three_small_production_comparisons_keep_exact_internal_phase) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_unit_cell_kernel_has_correct_zero_history_delay_and_reset (test_filtered_audio_reference.FilteredAudioNumericalTests.test_unit_cell_kernel_has_correct_zero_history_delay_and_reset) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_unresolved_reference_raw_arrays_and_hashes_are_retained (test_filtered_audio_reference.FilteredAudioNumericalTests.test_unresolved_reference_raw_arrays_and_hashes_are_retained) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_failed_comparison_b_survives_perfect_bookkeeping_and_hashes_bind_retention (test_filtered_decomposition_cli.DecompositionProvenanceTests.test_failed_comparison_b_survives_perfect_bookkeeping_and_hashes_bind_retention) ... skipped 'Optional retained-array checks need NumPy/SciPy'",
+          "test_source_or_probe_mutation_prevents_diagnostic_completion (test_filtered_decomposition_cli.DecompositionProvenanceTests.test_source_or_probe_mutation_prevents_diagnostic_completion) ... skipped 'Optional retained-array checks need NumPy/SciPy'",
+          "test_unresolved_reference_and_resolved_pass_keep_distinct_exit_codes (test_filtered_decomposition_cli.DecompositionProvenanceTests.test_unresolved_reference_and_resolved_pass_keep_distinct_exit_codes) ... skipped 'Optional retained-array checks need NumPy/SciPy'",
+          "test_constant_source_retains_both_finite_support_endpoints (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_constant_source_retains_both_finite_support_endpoints) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_decomposition_exposes_missing_attribution_and_cannot_pass_original_b (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_decomposition_exposes_missing_attribution_and_cannot_pass_original_b) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_exact_left_propagation_uses_no_epsilon_or_off_grid_query (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_exact_left_propagation_uses_no_epsilon_or_off_grid_query) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_malformed_values_shapes_epochs_and_event_rows_are_rejected (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_malformed_values_shapes_epochs_and_event_rows_are_rejected) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_reset_erases_old_and_same_time_pre_reset_strikes (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_reset_erases_old_and_same_time_pre_reset_strikes) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_single_and_adjacent_steps_match_manual_cells_and_event_weights (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_single_and_adjacent_steps_match_manual_cells_and_event_weights) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_smooth_source_has_only_support_endpoint_attribution (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_smooth_source_has_only_support_endpoint_attribution) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_zero_intensity_release_has_no_jump_but_keeps_its_event_window (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_zero_intensity_release_has_no_jump_but_keeps_its_event_window) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_pack_photo_evidence (unittest.loader.ModuleSkipped.test_pack_photo_evidence) ... skipped 'photo evidence checks require the optional developer Pillow installation'",
+          "test_a_b_and_refinement_are_independent_and_preserve_inputs (test_quadrature_audio_validation.QuadratureNumericalAssessmentTests.test_a_b_and_refinement_are_independent_and_preserve_inputs) ... skipped 'Optional numerical assessment/NPZ checks need NumPy/SciPy'",
+          "test_execute_case_retains_exact_five_arrays_even_when_unresolved (test_quadrature_audio_validation.QuadratureNumericalAssessmentTests.test_execute_case_retains_exact_five_arrays_even_when_unresolved) ... skipped 'Optional numerical assessment/NPZ checks need NumPy/SciPy'",
+          "test_execute_case_retains_malformed_stdout_and_probe_failure_streams (test_quadrature_audio_validation.QuadratureNumericalAssessmentTests.test_execute_case_retains_malformed_stdout_and_probe_failure_streams) ... skipped 'Optional numerical assessment/NPZ checks need NumPy/SciPy'",
+          "test_scipy_rule_and_independent_continuous_kernel_recipe (test_quadrature_filter_generation.IndependentQuadratureFilterTests.test_scipy_rule_and_independent_continuous_kernel_recipe) ... skipped 'Optional independent Q6 audit needs NumPy/SciPy'"
+        ],
+        "successful": 1014,
+        "total": 1065
+      },
+      "source_clean_unchanged": true,
+      "source_files": 1940,
+      "source_files_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8"
+    },
+    "foundation-contracts-Windows-X64": {
+      "after_metadata_sha256": "dae9178928dab91a5c25d8e092d9c67fce11704f85c4ba6e339978e3231495d8",
+      "artifact_id": 15536970549,
+      "artifact_zip_sha256": "a83a08befd1ca400519def42fc994e37e0af68b5a1bfeea1cfb7712b2280a85e",
+      "before_metadata_sha256": "b21561d866f90947a295d7949c265d42600fad1ac4b6d092eda236a1612e2b21",
+      "commands": [
+        {
+          "command": [
+            "python",
+            "tools/generate_audio_filter.py",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.13999999999998636,
+          "ended_at": "2026-12-01T20:22:00.630953+00:00",
+          "log": "audio-filter.log",
+          "log_bytes": 113,
+          "log_sha256": "3eb34c0de0f3277f188bf0706eba557b3f2c9d2f7e863fa381b1183314773de4",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:00.490232+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/campaign.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.14100000000001955,
+          "ended_at": "2026-12-01T20:21:51.453149+00:00",
+          "log": "campaign-sync.log",
+          "log_bytes": 36,
+          "log_sha256": "566be010a8bfebb756fad3500f4492072308ee751a2985ef6bbbb680e6e6b702",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:51.311777+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/campaign.py",
+            "validate",
+            "--require-complete"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.14099999999999113,
+          "ended_at": "2026-12-01T20:21:50.793614+00:00",
+          "log": "campaign-validate.log",
+          "log_bytes": 36,
+          "log_sha256": "566be010a8bfebb756fad3500f4492072308ee751a2985ef6bbbb680e6e6b702",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:50.654832+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_continuation_campaign.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.10899999999998045,
+          "ended_at": "2026-12-01T20:21:54.177323+00:00",
+          "log": "continuation.log",
+          "log_bytes": 87,
+          "log_sha256": "85c8d779eb8faf308585dafa02d14339cd82f1328e174d6d94b92f70f96fd6a6",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:54.078674+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/generate_control_text_vectors.py",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.09299999999998931,
+          "ended_at": "2026-12-01T20:22:01.838558+00:00",
+          "log": "control-text.log",
+          "log_bytes": 70,
+          "log_sha256": "b038ed7d5ab6183b168098a3440ce362b6ed5ed5656bf434b955e77353a73e28",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:01.745236+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_data.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.07800000000000296,
+          "ended_at": "2026-12-01T20:21:46.354735+00:00",
+          "log": "data.log",
+          "log_bytes": 112,
+          "log_sha256": "bdab8a9d5a8e6975ae511307b081975ce8bfeee6cc704362d80233ab6db6502c",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:46.272830+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/development_campaign.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.1560000000000059,
+          "ended_at": "2026-12-01T20:21:53.574275+00:00",
+          "log": "development-sync.log",
+          "log_bytes": 61,
+          "log_sha256": "d05730b7ef35f2d74ce311a0e3ccfd7a5f3eeb50720a192246cb2c3e7c5fd7f6",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:53.411489+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/development_campaign.py",
+            "validate"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.17199999999999704,
+          "ended_at": "2026-12-01T20:21:52.906228+00:00",
+          "log": "development-validate.log",
+          "log_bytes": 61,
+          "log_sha256": "d05730b7ef35f2d74ce311a0e3ccfd7a5f3eeb50720a192246cb2c3e7c5fd7f6",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:52.732264+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_development_waves.py",
+            "--require-complete"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.2189999999999941,
+          "ended_at": "2026-12-01T20:21:58.679866+00:00",
+          "log": "development-waves.log",
+          "log_bytes": 225,
+          "log_sha256": "11720cc9da7d7fe0c716dd77fe87fe89f72853cd5a4fcc793db108f0dd565e15",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:58.463902+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/check_docs.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 1.875,
+          "ended_at": "2026-12-01T20:21:50.133910+00:00",
+          "log": "documentation.log",
+          "log_bytes": 40,
+          "log_sha256": "fa1cad3a51fb1ced9de42a4583788f8ec1217053f54401a0ace40c3fb29a6fb9",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:48.256251+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_continuation_d.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.09399999999999409,
+          "ended_at": "2026-12-01T20:21:55.422661+00:00",
+          "log": "expression-campaign.log",
+          "log_bytes": 74,
+          "log_sha256": "e4c38658ade18908dd66a1944b0a1ee08ecbed736c82b22f889954f9b8068eb5",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:55.328395+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_continuation_c.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.10899999999998045,
+          "ended_at": "2026-12-01T20:21:54.808205+00:00",
+          "log": "host-interoperability.log",
+          "log_bytes": 76,
+          "log_sha256": "facf52f6d8dfc351267130dc2e97f755fcc508a19579dcec08dd42004e477eb5",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:54.694874+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/verify_host_midi_archive.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.10899999999998045,
+          "ended_at": "2026-12-01T20:21:56.715728+00:00",
+          "log": "host-midi-evidence.log",
+          "log_bytes": 594,
+          "log_sha256": "10a1902f2c6f5b49d8f9bdddebee5accec7928fe567bd58da81f3dbeaed2327b",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:56.596496+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_photo_continuation.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.18700000000001182,
+          "ended_at": "2026-12-01T20:21:56.106748+00:00",
+          "log": "photo-continuation.log",
+          "log_bytes": 216,
+          "log_sha256": "4ee30380dffdd3c818e741879a2da0580e8518ee7a6fea896f3a6b1342b0b7bf",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:55.923671+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/validate_prealpha_campaign.py"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.23399999999998045,
+          "ended_at": "2026-12-01T20:21:52.220902+00:00",
+          "log": "prealpha-campaign.log",
+          "log_bytes": 270,
+          "log_sha256": "216fa6191f16b9a6d88e13a3679767933096abe95aa146c9ad3c2dffd648e88d",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:51.971150+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/generate_prealpha_demo.py",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.06200000000001182,
+          "ended_at": "2026-12-01T20:21:47.732029+00:00",
+          "log": "prealpha-demo.log",
+          "log_bytes": 110,
+          "log_sha256": "61e3a75ee10543f30f38a96c78f31fe2c479f7eabbaaa676d172c8ed57d4fb82",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:47.667382+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/python",
+            "-v"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 155.406,
+          "ended_at": "2026-12-01T20:24:37.735641+00:00",
+          "log": "python-tests.log",
+          "log_bytes": 188045,
+          "log_sha256": "abb75966f41c711c64808b3a125417da2852e4b3f1d544fdde19cced74bd01f7",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:02.331166+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/generate_quadrature_filter.py",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.11000000000001364,
+          "ended_at": "2026-12-01T20:22:01.245375+00:00",
+          "log": "quadrature-filter.log",
+          "log_bytes": 123,
+          "log_sha256": "d1cc9858db13120b4a56cf1cac79dcf9d761c359e12b04661f47b3e3b572be55",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:01.139626+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/quadrature_campaign.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.09299999999998931,
+          "ended_at": "2026-12-01T20:21:57.961521+00:00",
+          "log": "quadrature-sync.log",
+          "log_bytes": 87,
+          "log_sha256": "cd61353fb263051cd2054192b9353945ab03499e7499b79aa40b19ecace915ef",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:57.864746+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/quadrature_campaign.py",
+            "validate"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.10899999999998045,
+          "ended_at": "2026-12-01T20:21:57.334246+00:00",
+          "log": "quadrature-validate.log",
+          "log_bytes": 87,
+          "log_sha256": "cd61353fb263051cd2054192b9353945ab03499e7499b79aa40b19ecace915ef",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:57.234620+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/project.py",
+            "sync",
+            "--check"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.42199999999999704,
+          "ended_at": "2026-12-01T20:21:45.740857+00:00",
+          "log": "state-sync.log",
+          "log_bytes": 29,
+          "log_sha256": "72ee11c22a6adbe19a74a6f50bcc672f377c8529bac4de9011dd8f39b1883aad",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:45.317817+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/project.py",
+            "validate"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.5,
+          "ended_at": "2026-12-01T20:21:44.803879+00:00",
+          "log": "state-validate.log",
+          "log_bytes": 60,
+          "log_sha256": "df0338a4f728692e11e49f0bec9fe14e3071f5c8066863a952e128631c6f381b",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:44.301561+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "tools/verify_vst3_matrix_archive.py",
+            "docs/validation/vst3-matrix-20261124.json",
+            "docs/validation/vst3-matrix-batched-20261124.json",
+            "docs/validation/vst3-matrix-batch-final-20261124.json"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.8120000000000118,
+          "ended_at": "2026-12-01T20:21:59.983762+00:00",
+          "log": "vst3-timing-evidence.log",
+          "log_bytes": 8412,
+          "log_sha256": "b35d1b242afa1da724cf6c9cf3ef489f95219c20fecab25a1dc294a35c6ad147",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:59.172393+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        }
+      ],
+      "environment": {
+        "github": {
+          "CI_JOB_STATUS": "success",
+          "GITHUB_EVENT_NAME": "push",
+          "GITHUB_JOB": "contracts",
+          "GITHUB_REF": "refs/heads/main",
+          "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "46736783761",
+          "GITHUB_RUN_NUMBER": "4",
+          "GITHUB_SERVER_URL": "https://github.com",
+          "GITHUB_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "GITHUB_WORKFLOW": "Foundation CI",
+          "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/ci.yml@refs/heads/main",
+          "GITHUB_WORKFLOW_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "ImageOS": "win25-vs2026",
+          "ImageVersion": "20261123.321.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_OS": "Windows"
+        },
+        "machine": "AMD64",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "process_bits": 64,
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "python_executable": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+        "release": "10",
+        "system": "Windows",
+        "tools": {
+          "cmake": {
+            "command": [
+              "cmake",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "cmake version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "ctest": {
+            "command": [
+              "ctest",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "ctest version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "git": {
+            "command": [
+              "git",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "git version 2.56.1.windows.1\n"
+          }
+        }
+      },
+      "python": {
+        "errors": 0,
+        "failures": 0,
+        "interleaved_traceback_cases": [
+          {
+            "terminal_status": "ok",
+            "test": "test_real_nonzero_garbled_and_undecodable_workers_preserve_values (test_contact_peak_backend_boundaries.ContactPeakBackendBoundaryTests.test_real_nonzero_garbled_and_undecodable_workers_preserve_values) ..."
+          }
+        ],
+        "seconds": 154.075,
+        "selected_suites": {
+          "test_build_prealpha": {
+            "skipped": 0,
+            "successful": 23,
+            "total": 23
+          },
+          "test_package_prealpha": {
+            "skipped": 9,
+            "successful": 35,
+            "total": 44
+          },
+          "test_prealpha_campaign": {
+            "skipped": 1,
+            "successful": 23,
+            "total": 24
+          },
+          "test_prealpha_demo": {
+            "skipped": 1,
+            "successful": 7,
+            "total": 8
+          },
+          "test_starter_presets": {
+            "skipped": 1,
+            "successful": 12,
+            "total": 13
+          }
+        },
+        "skipped": 72,
+        "skipped_case_lines": [
+          "test_scipy_coefficients_and_frozen_dense_frequency_gates (test_audio_filter_generation.IndependentAudioFilterTests.test_scipy_coefficients_and_frozen_dense_frequency_gates) ... skipped 'Optional independent audit needs installed NumPy/SciPy'",
+          "test_signal_status_is_retained_and_forwarded_as_shell_status (test_ci_diagnostics.CIDiagnosticsTests.test_signal_status_is_retained_and_forwarded_as_shell_status) ... skipped 'POSIX signal exit convention'",
+          "test_fifo_is_rejected_without_any_open_or_blocking_read (test_contact_extrema_driver.ContactExtremaBoundedReadTests.test_fifo_is_rejected_without_any_open_or_blocking_read) ... skipped 'FIFO creation requires a POSIX-like platform'",
+          "test_fifo_is_rejected_without_opening_or_reading_it (test_contact_extrema_raw.ContactExtremaRawFileTests.test_fifo_is_rejected_without_opening_or_reading_it) ... skipped 'FIFO creation requires a POSIX-like platform'",
+          "test_replacing_path_during_snapshot_read_is_rejected (test_contact_extrema_raw.ContactExtremaRawFileTests.test_replacing_path_during_snapshot_read_is_rejected) ... skipped \"native replacement of a read-only open file is unavailable: [WinError 5] Access is denied: 'C:\\\\\\\\Users\\\\\\\\runneradmin\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\tmpkeg0_p2_\\\\\\\\replacement.npz' -> 'C:\\\\\\\\Users\\\\\\\\runneradmin\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\tmpkeg0_p2_\\\\\\\\retained.npz'\"",
+          "test_changed_raw_archive_cannot_reuse_successful_pointwise_cache (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_changed_raw_archive_cannot_reuse_successful_pointwise_cache) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_independent_complete_and_partial_cubics_load_and_evaluate (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_independent_complete_and_partial_cubics_load_and_evaluate) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_loader_parses_exact_hashed_snapshot_when_path_changes_before_numpy_load (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_loader_parses_exact_hashed_snapshot_when_path_changes_before_numpy_load) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_replacing_reference_identity_invalidates_previous_pointwise_cache (test_contact_extrema_raw.ContactExtremaRawReplayTests.test_replacing_reference_identity_invalidates_previous_pointwise_cache) ... skipped 'optional NumPy not installed; stdlib raw inspection remains covered'",
+          "test_one_accepted_step_retains_partial_arrays_checkpoints_and_explicit_failure (test_contact_extrema_reference.ContactExtremaLiveCapTests.test_one_accepted_step_retains_partial_arrays_checkpoints_and_explicit_failure) ... skipped 'optional NumPy/SciPy not installed'",
+          "test_rhs_search_and_candidate_caps_stop_at_one_and_keep_initial_mesh (test_contact_extrema_reference.ContactExtremaLiveCapTests.test_rhs_search_and_candidate_caps_stop_at_one_and_keep_initial_mesh) ... skipped 'optional NumPy/SciPy not installed'",
+          "test_close_roots_hidden_from_quarter_scan_keep_separate_brackets (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_close_roots_hidden_from_quarter_scan_keep_separate_brackets) ... skipped 'optional NumPy not installed'",
+          "test_even_and_triple_roots_keep_conditioning_or_tangency_unresolved (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_even_and_triple_roots_keep_conditioning_or_tangency_unresolved) ... skipped 'optional NumPy not installed'",
+          "test_noncubic_nonvector_and_collapsed_sample_times_are_rejected (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_noncubic_nonvector_and_collapsed_sample_times_are_rejected) ... skipped 'optional NumPy not installed'",
+          "test_normalized_derivative_includes_physical_time_scale (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_normalized_derivative_includes_physical_time_scale) ... skipped 'optional NumPy not installed'",
+          "test_tiny_interval_uses_actual_representable_abscissae (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_tiny_interval_uses_actual_representable_abscissae) ... skipped 'optional NumPy not installed'",
+          "test_vector_cubic_reconstructs_known_coefficients_from_public_calls (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_vector_cubic_reconstructs_known_coefficients_from_public_calls) ... skipped 'optional NumPy not installed'",
+          "test_zero_plateau_near_flat_nonzero_and_endpoint_labels_are_distinct (test_contact_extrema_reference.ContactExtremaPolynomialTests.test_zero_plateau_near_flat_nonzero_and_endpoint_labels_are_distinct) ... skipped 'optional NumPy not installed'",
+          "test_exact_mesh_endpoint_side_selection_and_no_extrapolation (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_exact_mesh_endpoint_side_selection_and_no_extrapolation) ... skipped 'optional NumPy not installed'",
+          "test_inline_array_mutation_is_rejected_by_independent_manifest (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_inline_array_mutation_is_rejected_by_independent_manifest) ... skipped 'optional NumPy not installed'",
+          "test_npz_array_hash_shape_and_dtype_survive_recomputed_file_hash (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_npz_array_hash_shape_and_dtype_survive_recomputed_file_hash) ... skipped 'optional NumPy not installed'",
+          "test_npz_byte_hash_rejects_trailing_bytes (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_npz_byte_hash_rejects_trailing_bytes) ... skipped 'optional NumPy not installed'",
+          "test_physical_velocity_and_dense_derivative_have_distinct_stationary_times (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_physical_velocity_and_dense_derivative_have_distinct_stationary_times) ... skipped 'optional NumPy not installed'",
+          "test_signed_coordinate_transform_preserves_physical_observables (test_contact_extrema_reference.ContactExtremaRetainedEvaluationTests.test_signed_coordinate_transform_preserves_physical_observables) ... skipped 'optional NumPy not installed'",
+          "test_optional_time_refinement_separates_force_and_compression (test_contact_peak_oracles.ContactPeakOracleTests.test_optional_time_refinement_separates_force_and_compression) ... skipped 'optional SciPy not installed'",
+          "test_posix_surrogate_escaped_paths_survive_retention (test_contact_peak_portability.ContactPeakPortabilityTests.test_posix_surrogate_escaped_paths_survive_retention) ... skipped 'surrogate-escaped filenames are POSIX-specific'",
+          "test_fifo_and_final_symlink_are_refused_before_opening (test_contact_peak_retention_errors.ContactPeakRetentionErrorTests.test_fifo_and_final_symlink_are_refused_before_opening) ... skipped 'requires POSIX FIFO support'",
+          "test_fifo_report_is_rejected_without_blocking (test_continuation_b.ContinuationBTests.test_fifo_report_is_rejected_without_blocking) ... skipped 'FIFO unavailable'",
+          "test_fifo_hash_input_is_rejected_before_open_without_blocking (test_direct_alias_driver.ArtifactTests.test_fifo_hash_input_is_rejected_before_open_without_blocking) ... skipped 'FIFO creation unavailable'",
+          "test_analytic_modes_against_independent_matrix_exponential (test_filtered_audio_reference.FilteredAudioNumericalTests.test_analytic_modes_against_independent_matrix_exponential) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_both_refinement_gates_are_mandatory_and_failures_remain_inconclusive (test_filtered_audio_reference.FilteredAudioNumericalTests.test_both_refinement_gates_are_mandatory_and_failures_remain_inconclusive) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_continuous_result_against_separate_adaptive_integrals (test_filtered_audio_reference.FilteredAudioNumericalTests.test_continuous_result_against_separate_adaptive_integrals) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_fir_recipe_matches_frozen_serialization_without_importing_it (test_filtered_audio_reference.FilteredAudioNumericalTests.test_fir_recipe_matches_frozen_serialization_without_importing_it) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_full_record_and_inclusive_event_window_metrics (test_filtered_audio_reference.FilteredAudioNumericalTests.test_full_record_and_inclusive_event_window_metrics) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_incomplete_run_preserves_bad_stdout_and_nonzero_probe_failures (test_filtered_audio_reference.FilteredAudioNumericalTests.test_incomplete_run_preserves_bad_stdout_and_nonzero_probe_failures) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_local_nonlinearity_then_loaded_sum (test_filtered_audio_reference.FilteredAudioNumericalTests.test_local_nonlinearity_then_loaded_sum) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_probe_metadata_samples_and_raw_hash_precision (test_filtered_audio_reference.FilteredAudioNumericalTests.test_probe_metadata_samples_and_raw_hash_precision) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_refinement_rms_and_exploratory_rms_are_separate_limits (test_filtered_audio_reference.FilteredAudioNumericalTests.test_refinement_rms_and_exploratory_rms_are_separate_limits) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_reset_order_erases_prior_motion_and_history_without_alignment (test_filtered_audio_reference.FilteredAudioNumericalTests.test_reset_order_erases_prior_motion_and_history_without_alignment) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_retrigger_release_pedal_and_all_off_preserve_mechanics (test_filtered_audio_reference.FilteredAudioNumericalTests.test_retrigger_release_pedal_and_all_off_preserve_mechanics) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_three_small_production_comparisons_keep_exact_internal_phase (test_filtered_audio_reference.FilteredAudioNumericalTests.test_three_small_production_comparisons_keep_exact_internal_phase) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_unit_cell_kernel_has_correct_zero_history_delay_and_reset (test_filtered_audio_reference.FilteredAudioNumericalTests.test_unit_cell_kernel_has_correct_zero_history_delay_and_reset) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_unresolved_reference_raw_arrays_and_hashes_are_retained (test_filtered_audio_reference.FilteredAudioNumericalTests.test_unresolved_reference_raw_arrays_and_hashes_are_retained) ... skipped 'Optional offline numerical selfchecks need NumPy/SciPy'",
+          "test_failed_comparison_b_survives_perfect_bookkeeping_and_hashes_bind_retention (test_filtered_decomposition_cli.DecompositionProvenanceTests.test_failed_comparison_b_survives_perfect_bookkeeping_and_hashes_bind_retention) ... skipped 'Optional retained-array checks need NumPy/SciPy'",
+          "test_source_or_probe_mutation_prevents_diagnostic_completion (test_filtered_decomposition_cli.DecompositionProvenanceTests.test_source_or_probe_mutation_prevents_diagnostic_completion) ... skipped 'Optional retained-array checks need NumPy/SciPy'",
+          "test_unresolved_reference_and_resolved_pass_keep_distinct_exit_codes (test_filtered_decomposition_cli.DecompositionProvenanceTests.test_unresolved_reference_and_resolved_pass_keep_distinct_exit_codes) ... skipped 'Optional retained-array checks need NumPy/SciPy'",
+          "test_constant_source_retains_both_finite_support_endpoints (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_constant_source_retains_both_finite_support_endpoints) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_decomposition_exposes_missing_attribution_and_cannot_pass_original_b (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_decomposition_exposes_missing_attribution_and_cannot_pass_original_b) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_exact_left_propagation_uses_no_epsilon_or_off_grid_query (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_exact_left_propagation_uses_no_epsilon_or_off_grid_query) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_malformed_values_shapes_epochs_and_event_rows_are_rejected (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_malformed_values_shapes_epochs_and_event_rows_are_rejected) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_reset_erases_old_and_same_time_pre_reset_strikes (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_reset_erases_old_and_same_time_pre_reset_strikes) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_single_and_adjacent_steps_match_manual_cells_and_event_weights (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_single_and_adjacent_steps_match_manual_cells_and_event_weights) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_smooth_source_has_only_support_endpoint_attribution (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_smooth_source_has_only_support_endpoint_attribution) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_zero_intensity_release_has_no_jump_but_keeps_its_event_window (test_filtered_error_bridge.FilteredErrorBridgeNumericalTests.test_zero_intensity_release_has_no_jump_but_keeps_its_event_window) ... skipped 'Optional offline bridge checks need NumPy/SciPy'",
+          "test_pack_photo_evidence (unittest.loader.ModuleSkipped.test_pack_photo_evidence) ... skipped 'photo evidence checks require the optional developer Pillow installation'",
+          "test_case_colliding_demo_paths_cannot_publish (test_package_prealpha.PrealphaPackageTests.test_case_colliding_demo_paths_cannot_publish) ... skipped 'Filesystem cannot represent both case-colliding filenames'",
+          "test_linux_arm64_path_and_header (test_package_prealpha.PrealphaPackageTests.test_linux_arm64_path_and_header) ... skipped 'Linux bundle fixtures require POSIX executable permission bits'",
+          "test_missing_or_malformed_macos_plist_cannot_publish (test_package_prealpha.PrealphaPackageTests.test_missing_or_malformed_macos_plist_cannot_publish) ... skipped 'Darwin bundle fixtures require POSIX executable permission bits'",
+          "test_nonexecutable_posix_module_cannot_publish (test_package_prealpha.PrealphaPackageTests.test_nonexecutable_posix_module_cannot_publish) ... skipped 'Requires POSIX executable permission bits'",
+          "test_posix_archive_preserves_file_and_directory_permission_bits (test_package_prealpha.PrealphaPackageTests.test_posix_archive_preserves_file_and_directory_permission_bits) ... skipped 'Requires POSIX executable permission bits'",
+          "test_symlink_macos_plist_cannot_publish (test_package_prealpha.PrealphaPackageTests.test_symlink_macos_plist_cannot_publish) ... skipped 'Darwin bundle fixtures require POSIX executable permission bits'",
+          "test_universal_macos_package_retains_safe_internal_symlink (test_package_prealpha.PrealphaPackageTests.test_universal_macos_package_retains_safe_internal_symlink) ... skipped 'Darwin bundle fixtures require POSIX executable permission bits'",
+          "test_unsafe_file_names_are_rejected (test_package_prealpha.PrealphaPackageTests.test_unsafe_file_names_are_rejected) ... skipped 'Windows itself rejects this fixture filename'",
+          "test_wrong_or_unsafe_macos_executable_and_bundle_type_are_rejected (test_package_prealpha.PrealphaPackageTests.test_wrong_or_unsafe_macos_executable_and_bundle_type_are_rejected) ... skipped 'Darwin bundle fixtures require POSIX executable permission bits'",
+          "test_path_replacement_after_final_fstat_is_detected (test_payloads.PayloadVerificationTests.test_path_replacement_after_final_fstat_is_detected) ... skipped 'Host cannot replace an open file'",
+          "test_special_files_are_rejected_before_reading (test_prealpha_campaign.PrealphaCampaignTests.test_special_files_are_rejected_before_reading) ... skipped 'FIFO fixtures require POSIX'",
+          "test_fifo_is_refused_without_reading_or_writing (test_prealpha_demo.PrealphaDemoTests.test_fifo_is_refused_without_reading_or_writing) ... skipped 'FIFOs unavailable on this platform'",
+          "test_a_b_and_refinement_are_independent_and_preserve_inputs (test_quadrature_audio_validation.QuadratureNumericalAssessmentTests.test_a_b_and_refinement_are_independent_and_preserve_inputs) ... skipped 'Optional numerical assessment/NPZ checks need NumPy/SciPy'",
+          "test_execute_case_retains_exact_five_arrays_even_when_unresolved (test_quadrature_audio_validation.QuadratureNumericalAssessmentTests.test_execute_case_retains_exact_five_arrays_even_when_unresolved) ... skipped 'Optional numerical assessment/NPZ checks need NumPy/SciPy'",
+          "test_execute_case_retains_malformed_stdout_and_probe_failure_streams (test_quadrature_audio_validation.QuadratureNumericalAssessmentTests.test_execute_case_retains_malformed_stdout_and_probe_failure_streams) ... skipped 'Optional numerical assessment/NPZ checks need NumPy/SciPy'",
+          "test_scipy_rule_and_independent_continuous_kernel_recipe (test_quadrature_filter_generation.IndependentQuadratureFilterTests.test_scipy_rule_and_independent_continuous_kernel_recipe) ... skipped 'Optional independent Q6 audit needs NumPy/SciPy'",
+          "test_special_files_refuse_both_modes_and_preserve_the_bank (test_starter_presets.StarterPresetTests.test_special_files_refuse_both_modes_and_preserve_the_bank) ... skipped 'FIFOs unavailable on this platform'"
+        ],
+        "successful": 993,
+        "total": 1065
+      },
+      "source_clean_unchanged": true,
+      "source_files": 1940,
+      "source_files_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8"
+    },
+    "foundation-cpp-Linux-X64": {
+      "after_metadata_sha256": "d1a8d31f6c9078617e3d5cd85a787ed671b0ae1cabc9ad5837c1385edf078392",
+      "artifact_id": 15535072817,
+      "artifact_zip_sha256": "26da981a1ca0efc156806184c088ed389c90031bbf27b0cdd245784baccd257c",
+      "before_metadata_sha256": "50f43f312b9675c8efaec0f74968498ebe5bd73b4f20b9d9ce39a6eca32716da",
+      "builds": [
+        {
+          "configured": true,
+          "files": [
+            {
+              "path": "CMakeCache.txt",
+              "sha256": "cbe533462522c87672b40aaf223e338de475e12ebd823b6d2660dac0b4b1483e"
+            },
+            {
+              "path": "CMakeFiles/4.5.1/CMakeCXXCompiler.cmake",
+              "sha256": "6ebfae7175c94517b403f9f78fedb5b0cb2a6a9e96932cd799f0451feb04d73b"
+            },
+            {
+              "path": "CMakeFiles/4.5.1/CMakeSystem.cmake",
+              "sha256": "8630e413ce2360d926ccc3cc946260109536928f5e93154f0728834b8f8cad4b"
+            }
+          ],
+          "root": "/home/runner/work/Fender-rhoades/Fender-rhoades/build",
+          "settings": {
+            "BUILD_TESTING": "ON",
+            "CMAKE_ADDR2LINE": "/usr/bin/addr2line",
+            "CMAKE_ADDR2LINE-ADVANCED": "1",
+            "CMAKE_AR": "/usr/bin/ar",
+            "CMAKE_AR-ADVANCED": "1",
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_CACHEFILE_DIR": "/home/runner/work/Fender-rhoades/Fender-rhoades/build",
+            "CMAKE_CACHE_MAJOR_VERSION": "4",
+            "CMAKE_CACHE_MINOR_VERSION": "5",
+            "CMAKE_CACHE_PATCH_VERSION": "1",
+            "CMAKE_COLOR_MAKEFILE": "ON",
+            "CMAKE_COLOR_MAKEFILE-ADVANCED": "1",
+            "CMAKE_COMMAND": "/usr/local/bin/cmake",
+            "CMAKE_CPACK_COMMAND": "/usr/local/bin/cpack",
+            "CMAKE_CTEST_COMMAND": "/usr/local/bin/ctest",
+            "CMAKE_CTEST_COMMAND-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+            "CMAKE_CXX_COMPILER-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER_AR": "/usr/bin/gcc-ar-15",
+            "CMAKE_CXX_COMPILER_AR-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x86_64",
+            "CMAKE_CXX_COMPILER_ID": "GNU",
+            "CMAKE_CXX_COMPILER_RANLIB": "/usr/bin/gcc-ranlib-15",
+            "CMAKE_CXX_COMPILER_RANLIB-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER_VERSION": "15.2.0",
+            "CMAKE_CXX_FLAGS": "",
+            "CMAKE_CXX_FLAGS-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_DEBUG": "-g",
+            "CMAKE_CXX_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+            "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+            "CMAKE_DIAGNOSTIC_INIT": "CMD_AUTHOR=WARN;CMD_DEPRECATED=WARN;CMD_EXPERIMENTAL=WARN;CMD_STRICT=IGNORE;CMD_INSTALL_ABSOLUTE_DESTINATION=IGNORE;CMD_NON_TARGET_DIRECTIVE=IGNORE;CMD_POLICY=WARN;CMD_UNINITIALIZED=IGNORE;CMD_UNUSED_CLI=WARN",
+            "CMAKE_DLLTOOL": "CMAKE_DLLTOOL-NOTFOUND",
+            "CMAKE_DLLTOOL-ADVANCED": "1",
+            "CMAKE_EDIT_COMMAND": "/usr/local/bin/ccmake",
+            "CMAKE_ERROR_DEPRECATED": "OFF",
+            "CMAKE_EXECUTABLE_FORMAT": "ELF",
+            "CMAKE_EXE_LINKER_FLAGS": "",
+            "CMAKE_EXE_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_EXPORT_COMPILE_COMMANDS": "",
+            "CMAKE_EXPORT_COMPILE_COMMANDS-ADVANCED": "1",
+            "CMAKE_EXTRA_GENERATOR": "",
+            "CMAKE_FIND_PACKAGE_REDIRECTS_DIR": "/home/runner/work/Fender-rhoades/Fender-rhoades/build/CMakeFiles/pkgRedirects",
+            "CMAKE_GENERATOR": "Unix Makefiles",
+            "CMAKE_GENERATOR_INSTANCE": "",
+            "CMAKE_GENERATOR_PLATFORM": "",
+            "CMAKE_GENERATOR_TOOLSET": "",
+            "CMAKE_HAVE_LIBC_PTHREAD": "1",
+            "CMAKE_HOME_DIRECTORY": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+            "CMAKE_INSTALL_PREFIX": "/usr/local",
+            "CMAKE_INSTALL_SO_NO_EXE": "1",
+            "CMAKE_LINKER": "/usr/bin/ld",
+            "CMAKE_LINKER-ADVANCED": "1",
+            "CMAKE_LIST_FILE_NAME": "CMakeLists.txt",
+            "CMAKE_MAKE_PROGRAM": "/usr/bin/gmake",
+            "CMAKE_MAKE_PROGRAM-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS": "",
+            "CMAKE_MODULE_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_NM": "/usr/bin/nm",
+            "CMAKE_NM-ADVANCED": "1",
+            "CMAKE_NUMBER_OF_MAKEFILES": "1",
+            "CMAKE_OBJCOPY": "/usr/bin/objcopy",
+            "CMAKE_OBJCOPY-ADVANCED": "1",
+            "CMAKE_OBJDUMP": "/usr/bin/objdump",
+            "CMAKE_OBJDUMP-ADVANCED": "1",
+            "CMAKE_PLATFORM_INFO_INITIALIZED": "1",
+            "CMAKE_PROJECT_COMPAT_VERSION": "",
+            "CMAKE_PROJECT_DESCRIPTION": "",
+            "CMAKE_PROJECT_HOMEPAGE_URL": "",
+            "CMAKE_PROJECT_NAME": "RhodesResearch",
+            "CMAKE_PROJECT_SPDX_LICENSE": "",
+            "CMAKE_PROJECT_VERSION": "0.1.0",
+            "CMAKE_PROJECT_VERSION_MAJOR": "0",
+            "CMAKE_PROJECT_VERSION_MINOR": "1",
+            "CMAKE_PROJECT_VERSION_PATCH": "0",
+            "CMAKE_PROJECT_VERSION_TWEAK": "",
+            "CMAKE_RANLIB": "/usr/bin/ranlib",
+            "CMAKE_RANLIB-ADVANCED": "1",
+            "CMAKE_READELF": "/usr/bin/readelf",
+            "CMAKE_READELF-ADVANCED": "1",
+            "CMAKE_ROOT": "/usr/local/share/cmake-4.5",
+            "CMAKE_SHARED_LINKER_FLAGS": "",
+            "CMAKE_SHARED_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_SKIP_INSTALL_RPATH": "NO",
+            "CMAKE_SKIP_INSTALL_RPATH-ADVANCED": "1",
+            "CMAKE_SKIP_RPATH": "NO",
+            "CMAKE_SKIP_RPATH-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS": "",
+            "CMAKE_STATIC_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_STRIP": "/usr/bin/strip",
+            "CMAKE_STRIP-ADVANCED": "1",
+            "CMAKE_SYSTEM_ENVIRONMENT_ID": "",
+            "CMAKE_SYSTEM_NAME": "Linux",
+            "CMAKE_SYSTEM_PROCESSOR": "x86_64",
+            "CMAKE_TAPI": "CMAKE_TAPI-NOTFOUND",
+            "CMAKE_TAPI-ADVANCED": "1",
+            "CMAKE_UNAME": "/usr/bin/uname",
+            "CMAKE_VERBOSE_MAKEFILE": "FALSE",
+            "CMAKE_VERBOSE_MAKEFILE-ADVANCED": "1",
+            "CMAKE_WARN_DEPRECATED": "ON",
+            "RHODES_BUILD_VST3": "OFF",
+            "RHODES_BUILD_VST3_EDITOR": "ON",
+            "RHODES_ENABLE_SANITIZERS": "OFF",
+            "RHODES_VST3_SDK_ROOT": "",
+            "RHODES_WARNINGS_AS_ERRORS": "ON"
+          },
+          "toolchain": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+            "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x86_64",
+            "CMAKE_CXX_COMPILER_ID": "GNU",
+            "CMAKE_CXX_COMPILER_TARGET": "",
+            "CMAKE_CXX_COMPILER_VERSION": "15.2.0",
+            "CMAKE_CXX_FLAGS": "",
+            "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+            "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+            "CMAKE_C_COMPILER": "",
+            "CMAKE_C_COMPILER_ID": "",
+            "CMAKE_C_COMPILER_VERSION": "",
+            "CMAKE_GENERATOR": "Unix Makefiles",
+            "CMAKE_GENERATOR_PLATFORM": "",
+            "CMAKE_GENERATOR_TOOLSET": "",
+            "CMAKE_OSX_ARCHITECTURES": "",
+            "CMAKE_OSX_DEPLOYMENT_TARGET": "",
+            "CMAKE_SYSTEM_NAME": "Linux",
+            "CMAKE_SYSTEM_PROCESSOR": "x86_64"
+          }
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "build",
+            "-DCMAKE_BUILD_TYPE=Release"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 2.8085057230000032,
+          "ended_at": "2026-12-01T20:21:38.720022+00:00",
+          "log": "configure.log",
+          "log_bytes": 522,
+          "log_sha256": "7fe56b04f81eae16f7c412a06ba282391adfbc2d701de4675858225ac557a740",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:35.911412+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "build",
+            "--config",
+            "Release",
+            "--parallel",
+            "2"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 36.191402157,
+          "ended_at": "2026-12-01T20:22:14.958143+00:00",
+          "log": "build.log",
+          "log_bytes": 9226,
+          "log_sha256": "e44830a92c0ffb2c0b63439351f8a87da158d075e921fd9513674c6293c24f7c",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.766626+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "ctest",
+            "--test-dir",
+            "build",
+            "-C",
+            "Release",
+            "--output-on-failure",
+            "--no-tests=error",
+            "--show-only=json-v1"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.1133981480000017,
+          "ended_at": "2026-12-01T20:22:15.122291+00:00",
+          "log": "ctest-inventory.json",
+          "log_bytes": 124186,
+          "log_sha256": "c8f1b4eaf2f4550a286776361e16763434f2a96395b59366a43623e7257979fb",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:15.008785+00:00",
+          "status": "completed",
+          "stderr": "ctest-inventory.stderr.log",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "ctest",
+            "--test-dir",
+            "build",
+            "-C",
+            "Release",
+            "--output-on-failure",
+            "--no-tests=error",
+            "--output-log",
+            "/home/runner/work/Fender-rhoades/Fender-rhoades/ci-evidence/ctest-output.log",
+            "--output-junit",
+            "/home/runner/work/Fender-rhoades/Fender-rhoades/ci-evidence/ctest-junit.xml"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 6.662992665999994,
+          "ended_at": "2026-12-01T20:22:21.787323+00:00",
+          "log": "ctest.log",
+          "log_bytes": 29275,
+          "log_sha256": "b6ed0bdd9eed50e73f8172805f4c234cfd0329715fc4b09c2c060c5497627898",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:15.124243+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        }
+      ],
+      "ctest": {
+        "ctest_skips": 0,
+        "failures": 0,
+        "internal_skips": [
+          "SKIP comma-decimal locale: no installed candidate"
+        ],
+        "passed": 207,
+        "seconds": 6.0,
+        "tests": 207
+      },
+      "environment": {
+        "github": {
+          "CI_JOB_STATUS": "success",
+          "GITHUB_EVENT_NAME": "push",
+          "GITHUB_JOB": "cpp",
+          "GITHUB_REF": "refs/heads/main",
+          "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "46736783761",
+          "GITHUB_RUN_NUMBER": "4",
+          "GITHUB_SERVER_URL": "https://github.com",
+          "GITHUB_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "GITHUB_WORKFLOW": "Foundation CI",
+          "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/ci.yml@refs/heads/main",
+          "GITHUB_WORKFLOW_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261122.9.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "process_bits": 64,
+        "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+        "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+        "release": "7.0.0-1020-azure",
+        "system": "Linux",
+        "tools": {
+          "cmake": {
+            "command": [
+              "cmake",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "ctest": {
+            "command": [
+              "ctest",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "git": {
+            "command": [
+              "git",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "git version 2.56.1\n"
+          }
+        }
+      },
+      "source_clean_unchanged": true,
+      "source_files": 1940,
+      "source_files_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8"
+    },
+    "foundation-cpp-Windows-X64": {
+      "after_metadata_sha256": "61d31778f36a44cb08ab34ee29422850826c1a1e542dfa803ee23341d754ac2a",
+      "artifact_id": 15537055120,
+      "artifact_zip_sha256": "cd03b3265fd7793ffcb8020999b09d03d6f0e5de13c1551adeb7890190ca63c3",
+      "before_metadata_sha256": "8d6eaf69fabd3be4aac4d3bab07b1536b3f3fad7f07d89f6603ae9a8104f9ae7",
+      "builds": [
+        {
+          "configured": true,
+          "files": [
+            {
+              "path": "CMakeCache.txt",
+              "sha256": "88d1828730eb6a6894cf5535d12c3c0871aaaf3309967773956a3706c21ce0ac"
+            },
+            {
+              "path": "CMakeFiles/4.5.0/CMakeCXXCompiler.cmake",
+              "sha256": "0b3afc2b0a7ee1659901caa2580973089e0e8e6e42feac7d95fc2c5770966007"
+            },
+            {
+              "path": "CMakeFiles/4.5.0/CMakeRCCompiler.cmake",
+              "sha256": "85223e3627ab66035651f1bc87d7ab01c67bccd4c1132ea0ebcf6fd87de0c7d1"
+            },
+            {
+              "path": "CMakeFiles/4.5.0/CMakeSystem.cmake",
+              "sha256": "5bfde5e3c20aeedb180dd5fed3e3d2929cc47cdedc6eb9bce2398809322ce5fe"
+            }
+          ],
+          "root": "D:\\a\\Fender-rhoades\\Fender-rhoades\\build",
+          "settings": {
+            "BUILD_TESTING": "ON",
+            "CMAKE_AR": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/lib.exe",
+            "CMAKE_AR-ADVANCED": "1",
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_CACHEFILE_DIR": "d:/a/Fender-rhoades/Fender-rhoades/build",
+            "CMAKE_CACHE_MAJOR_VERSION": "4",
+            "CMAKE_CACHE_MINOR_VERSION": "5",
+            "CMAKE_CACHE_PATCH_VERSION": "0",
+            "CMAKE_COMMAND": "C:/Program Files/CMake/bin/cmake.exe",
+            "CMAKE_CONFIGURATION_TYPES": "Debug;Release;MinSizeRel;RelWithDebInfo",
+            "CMAKE_CPACK_COMMAND": "C:/Program Files/CMake/bin/cpack.exe",
+            "CMAKE_CTEST_COMMAND": "C:/Program Files/CMake/bin/ctest.exe",
+            "CMAKE_CTEST_COMMAND-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+            "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x64",
+            "CMAKE_CXX_COMPILER_ID": "MSVC",
+            "CMAKE_CXX_COMPILER_VERSION": "19.52.37029.0",
+            "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /EHsc",
+            "CMAKE_CXX_FLAGS-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_DEBUG": "/Zi /Ob0 /Od /RTC1",
+            "CMAKE_CXX_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_MINSIZEREL": "/O1 /Ob1 /DNDEBUG",
+            "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "/Zi /O2 /Ob1 /DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+            "CMAKE_CXX_STANDARD_LIBRARIES": "kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib",
+            "CMAKE_CXX_STANDARD_LIBRARIES-ADVANCED": "1",
+            "CMAKE_DIAGNOSTIC_INIT": "CMD_AUTHOR=WARN;CMD_DEPRECATED=WARN;CMD_EXPERIMENTAL=WARN;CMD_STRICT=IGNORE;CMD_INSTALL_ABSOLUTE_DESTINATION=IGNORE;CMD_NON_TARGET_DIRECTIVE=IGNORE;CMD_POLICY=WARN;CMD_UNINITIALIZED=IGNORE;CMD_UNUSED_CLI=WARN",
+            "CMAKE_ERROR_DEPRECATED": "OFF",
+            "CMAKE_EXECUTABLE_FORMAT": "Unknown",
+            "CMAKE_EXE_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_EXE_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_EXTRA_GENERATOR": "",
+            "CMAKE_FIND_PACKAGE_REDIRECTS_DIR": "D:/a/Fender-rhoades/Fender-rhoades/build/CMakeFiles/pkgRedirects",
+            "CMAKE_GENERATOR": "Visual Studio 18 2026",
+            "CMAKE_GENERATOR_INSTANCE": "C:/Program Files/Microsoft Visual Studio/18/Enterprise",
+            "CMAKE_GENERATOR_PLATFORM": "",
+            "CMAKE_GENERATOR_TOOLSET": "",
+            "CMAKE_HAVE_LIBC_PTHREAD": "",
+            "CMAKE_HAVE_PTHREADS_CREATE": "",
+            "CMAKE_HAVE_PTHREAD_CREATE": "",
+            "CMAKE_HOME_DIRECTORY": "D:/a/Fender-rhoades/Fender-rhoades",
+            "CMAKE_INSTALL_PREFIX": "C:/Program Files (x86)/RhodesResearch",
+            "CMAKE_LINKER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/link.exe",
+            "CMAKE_LINKER-ADVANCED": "1",
+            "CMAKE_LIST_FILE_NAME": "CMakeLists.txt",
+            "CMAKE_MODULE_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_MODULE_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_MT": "CMAKE_MT-NOTFOUND",
+            "CMAKE_MT-ADVANCED": "1",
+            "CMAKE_NUMBER_OF_MAKEFILES": "1",
+            "CMAKE_PLATFORM_INFO_INITIALIZED": "1",
+            "CMAKE_PROJECT_COMPAT_VERSION": "",
+            "CMAKE_PROJECT_DESCRIPTION": "",
+            "CMAKE_PROJECT_HOMEPAGE_URL": "",
+            "CMAKE_PROJECT_NAME": "RhodesResearch",
+            "CMAKE_PROJECT_SPDX_LICENSE": "",
+            "CMAKE_PROJECT_VERSION": "0.1.0",
+            "CMAKE_PROJECT_VERSION_MAJOR": "0",
+            "CMAKE_PROJECT_VERSION_MINOR": "1",
+            "CMAKE_PROJECT_VERSION_PATCH": "0",
+            "CMAKE_PROJECT_VERSION_TWEAK": "",
+            "CMAKE_RANLIB": ":",
+            "CMAKE_RC_COMPILER": "rc",
+            "CMAKE_RC_COMPILER-ADVANCED": "1",
+            "CMAKE_RC_COMPILER_WORKS": "1",
+            "CMAKE_RC_FLAGS": "-DWIN32",
+            "CMAKE_RC_FLAGS-ADVANCED": "1",
+            "CMAKE_RC_FLAGS_DEBUG": "-D_DEBUG",
+            "CMAKE_RC_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_RC_FLAGS_MINSIZEREL": "",
+            "CMAKE_RC_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_RC_FLAGS_RELEASE": "",
+            "CMAKE_RC_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_RC_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_RC_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_ROOT": "C:/Program Files/CMake/share/cmake-4.5",
+            "CMAKE_SHARED_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_SHARED_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "/debug /INCREMENTAL",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "/INCREMENTAL:NO",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "/INCREMENTAL:NO",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "/debug /INCREMENTAL",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_SKIP_INSTALL_RPATH": "NO",
+            "CMAKE_SKIP_INSTALL_RPATH-ADVANCED": "1",
+            "CMAKE_SKIP_RPATH": "NO",
+            "CMAKE_SKIP_RPATH-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS": "/machine:x64",
+            "CMAKE_STATIC_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_SYSTEM_ENVIRONMENT_ID": "",
+            "CMAKE_SYSTEM_NAME": "Windows",
+            "CMAKE_SYSTEM_PROCESSOR": "AMD64",
+            "CMAKE_VERBOSE_MAKEFILE": "FALSE",
+            "CMAKE_VERBOSE_MAKEFILE-ADVANCED": "1",
+            "CMAKE_WARN_DEPRECATED": "ON",
+            "RHODES_BUILD_VST3": "OFF",
+            "RHODES_BUILD_VST3_EDITOR": "ON",
+            "RHODES_ENABLE_SANITIZERS": "OFF",
+            "RHODES_VST3_SDK_ROOT": "",
+            "RHODES_WARNINGS_AS_ERRORS": "ON"
+          },
+          "toolchain": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+            "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x64",
+            "CMAKE_CXX_COMPILER_ID": "MSVC",
+            "CMAKE_CXX_COMPILER_TARGET": "",
+            "CMAKE_CXX_COMPILER_VERSION": "19.52.37029.0",
+            "CMAKE_CXX_FLAGS": "/DWIN32 /D_WINDOWS /EHsc",
+            "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+            "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+            "CMAKE_C_COMPILER": "",
+            "CMAKE_C_COMPILER_ID": "",
+            "CMAKE_C_COMPILER_VERSION": "",
+            "CMAKE_GENERATOR": "Visual Studio 18 2026",
+            "CMAKE_GENERATOR_PLATFORM": "",
+            "CMAKE_GENERATOR_TOOLSET": "",
+            "CMAKE_OSX_ARCHITECTURES": "",
+            "CMAKE_OSX_DEPLOYMENT_TARGET": "",
+            "CMAKE_SYSTEM_NAME": "Windows",
+            "CMAKE_SYSTEM_PROCESSOR": "AMD64"
+          }
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "build",
+            "--config",
+            "Release",
+            "--parallel",
+            "2"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 30.015999999999963,
+          "ended_at": "2026-12-01T20:22:21.469724+00:00",
+          "log": "build.log",
+          "log_bytes": 10066,
+          "log_sha256": "838029122b51ad0d69d2c0cdefd537d88321db2fd0e26f4b85ab7f087cc16440",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:51.452633+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "build",
+            "-DCMAKE_BUILD_TYPE=Release"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 10.328000000000031,
+          "ended_at": "2026-12-01T20:21:51.162487+00:00",
+          "log": "configure.log",
+          "log_bytes": 950,
+          "log_sha256": "638fe3594df459a88278789bee31ac3dc0db08a40f0f2b3c0f4ba37611eef2a7",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:40.837121+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "ctest",
+            "--test-dir",
+            "build",
+            "-C",
+            "Release",
+            "--output-on-failure",
+            "--no-tests=error",
+            "--show-only=json-v1"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 0.125,
+          "ended_at": "2026-12-01T20:22:21.876096+00:00",
+          "log": "ctest-inventory.json",
+          "log_bytes": 118667,
+          "log_sha256": "cdc0428eac3ca072e9b6edcdac1ddad4216126c26c5af877265da05ee161c191",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:21.753230+00:00",
+          "status": "completed",
+          "stderr": "ctest-inventory.stderr.log",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "ctest",
+            "--test-dir",
+            "build",
+            "-C",
+            "Release",
+            "--output-on-failure",
+            "--no-tests=error",
+            "--output-log",
+            "D:\\a\\Fender-rhoades\\Fender-rhoades\\ci-evidence\\ctest-output.log",
+            "--output-junit",
+            "D:\\a\\Fender-rhoades\\Fender-rhoades\\ci-evidence\\ctest-junit.xml"
+          ],
+          "cwd": "D:\\a\\Fender-rhoades\\Fender-rhoades",
+          "elapsed_seconds": 6.125,
+          "ended_at": "2026-12-01T20:22:27.994937+00:00",
+          "log": "ctest.log",
+          "log_bytes": 28856,
+          "log_sha256": "5718666336165ffd7d73414974f0e17e5308f68d0e22ce80176bde6e592b0edc",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:21.878112+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        }
+      ],
+      "ctest": {
+        "ctest_skips": 0,
+        "failures": 0,
+        "internal_skips": [
+          "-- SKIP read-only-directory rejection: current account can write there"
+        ],
+        "passed": 204,
+        "seconds": 6.0,
+        "tests": 204
+      },
+      "environment": {
+        "github": {
+          "CI_JOB_STATUS": "success",
+          "GITHUB_EVENT_NAME": "push",
+          "GITHUB_JOB": "cpp",
+          "GITHUB_REF": "refs/heads/main",
+          "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "46736783761",
+          "GITHUB_RUN_NUMBER": "4",
+          "GITHUB_SERVER_URL": "https://github.com",
+          "GITHUB_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "GITHUB_WORKFLOW": "Foundation CI",
+          "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/ci.yml@refs/heads/main",
+          "GITHUB_WORKFLOW_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "ImageOS": "win25-vs2026",
+          "ImageVersion": "20261123.321.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_OS": "Windows"
+        },
+        "machine": "AMD64",
+        "platform": "Windows-10-10.0.26100-SP0",
+        "process_bits": 64,
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "python_executable": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+        "release": "10",
+        "system": "Windows",
+        "tools": {
+          "cmake": {
+            "command": [
+              "cmake",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "cmake version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "ctest": {
+            "command": [
+              "ctest",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "ctest version 4.5.0\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "git": {
+            "command": [
+              "git",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "git version 2.56.1.windows.1\n"
+          }
+        }
+      },
+      "source_clean_unchanged": true,
+      "source_files": 1940,
+      "source_files_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8"
+    },
+    "foundation-sanitizers-Linux-X64": {
+      "after_metadata_sha256": "922c10e8ecfa22cb085396f47c12bb89ee7d4b24692f534825e767ea56d88883",
+      "artifact_id": 15535072911,
+      "artifact_zip_sha256": "8104f09ea8c60689e711829f9782ca556ad79fe9688ac686eb631c4cfc4a72d6",
+      "before_metadata_sha256": "59d2bec0081d435c44c5da33f968f69337a4040053972476e2d30bd8fceb1739",
+      "builds": [
+        {
+          "configured": true,
+          "files": [
+            {
+              "path": "CMakeCache.txt",
+              "sha256": "f67b695973d2bc5b83b11d6023c8956db211a49cfe051ff32bd2a12530067377"
+            },
+            {
+              "path": "CMakeFiles/4.5.1/CMakeCXXCompiler.cmake",
+              "sha256": "e4f489cd4f7d442d63440710c1299172f806aff6715a4c79ba64858c7cfe9d6f"
+            },
+            {
+              "path": "CMakeFiles/4.5.1/CMakeSystem.cmake",
+              "sha256": "8630e413ce2360d926ccc3cc946260109536928f5e93154f0728834b8f8cad4b"
+            }
+          ],
+          "root": "/home/runner/work/Fender-rhoades/Fender-rhoades/build/sanitize",
+          "settings": {
+            "BUILD_TESTING": "ON",
+            "CMAKE_ADDR2LINE": "/usr/bin/addr2line",
+            "CMAKE_ADDR2LINE-ADVANCED": "1",
+            "CMAKE_AR": "/usr/bin/ar",
+            "CMAKE_AR-ADVANCED": "1",
+            "CMAKE_BUILD_TYPE": "Debug",
+            "CMAKE_CACHEFILE_DIR": "/home/runner/work/Fender-rhoades/Fender-rhoades/build/sanitize",
+            "CMAKE_CACHE_MAJOR_VERSION": "4",
+            "CMAKE_CACHE_MINOR_VERSION": "5",
+            "CMAKE_CACHE_PATCH_VERSION": "1",
+            "CMAKE_COMMAND": "/usr/local/bin/cmake",
+            "CMAKE_CPACK_COMMAND": "/usr/local/bin/cpack",
+            "CMAKE_CTEST_COMMAND": "/usr/local/bin/ctest",
+            "CMAKE_CTEST_COMMAND-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+            "CMAKE_CXX_COMPILER-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER_AR": "/usr/bin/gcc-ar-15",
+            "CMAKE_CXX_COMPILER_AR-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x86_64",
+            "CMAKE_CXX_COMPILER_ID": "GNU",
+            "CMAKE_CXX_COMPILER_RANLIB": "/usr/bin/gcc-ranlib-15",
+            "CMAKE_CXX_COMPILER_RANLIB-ADVANCED": "1",
+            "CMAKE_CXX_COMPILER_VERSION": "15.2.0",
+            "CMAKE_CXX_FLAGS": "",
+            "CMAKE_CXX_FLAGS-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_DEBUG": "-g",
+            "CMAKE_CXX_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_MINSIZEREL": "-Os -DNDEBUG",
+            "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g -DNDEBUG",
+            "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+            "CMAKE_DIAGNOSTIC_INIT": "CMD_AUTHOR=WARN;CMD_DEPRECATED=WARN;CMD_EXPERIMENTAL=WARN;CMD_STRICT=IGNORE;CMD_INSTALL_ABSOLUTE_DESTINATION=IGNORE;CMD_NON_TARGET_DIRECTIVE=IGNORE;CMD_POLICY=WARN;CMD_UNINITIALIZED=IGNORE;CMD_UNUSED_CLI=WARN",
+            "CMAKE_DLLTOOL": "CMAKE_DLLTOOL-NOTFOUND",
+            "CMAKE_DLLTOOL-ADVANCED": "1",
+            "CMAKE_EDIT_COMMAND": "/usr/local/bin/ccmake",
+            "CMAKE_ERROR_DEPRECATED": "OFF",
+            "CMAKE_EXECUTABLE_FORMAT": "ELF",
+            "CMAKE_EXE_LINKER_FLAGS": "",
+            "CMAKE_EXE_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_EXE_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_EXE_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_EXE_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_EXPORT_BUILD_DATABASE": "",
+            "CMAKE_EXPORT_BUILD_DATABASE-ADVANCED": "1",
+            "CMAKE_EXPORT_COMPILE_COMMANDS": "",
+            "CMAKE_EXPORT_COMPILE_COMMANDS-ADVANCED": "1",
+            "CMAKE_EXTRA_GENERATOR": "",
+            "CMAKE_FIND_PACKAGE_REDIRECTS_DIR": "/home/runner/work/Fender-rhoades/Fender-rhoades/build/sanitize/CMakeFiles/pkgRedirects",
+            "CMAKE_GENERATOR": "Ninja",
+            "CMAKE_GENERATOR_INSTANCE": "",
+            "CMAKE_GENERATOR_PLATFORM": "",
+            "CMAKE_GENERATOR_TOOLSET": "",
+            "CMAKE_HAVE_LIBC_PTHREAD": "1",
+            "CMAKE_HOME_DIRECTORY": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+            "CMAKE_INSTALL_PREFIX": "/usr/local",
+            "CMAKE_INSTALL_SO_NO_EXE": "1",
+            "CMAKE_LINKER": "/usr/bin/ld",
+            "CMAKE_LINKER-ADVANCED": "1",
+            "CMAKE_LIST_FILE_NAME": "CMakeLists.txt",
+            "CMAKE_MAKE_PROGRAM": "/usr/local/bin/ninja",
+            "CMAKE_MAKE_PROGRAM-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS": "",
+            "CMAKE_MODULE_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_MODULE_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_MODULE_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_NM": "/usr/bin/nm",
+            "CMAKE_NM-ADVANCED": "1",
+            "CMAKE_NUMBER_OF_MAKEFILES": "1",
+            "CMAKE_OBJCOPY": "/usr/bin/objcopy",
+            "CMAKE_OBJCOPY-ADVANCED": "1",
+            "CMAKE_OBJDUMP": "/usr/bin/objdump",
+            "CMAKE_OBJDUMP-ADVANCED": "1",
+            "CMAKE_PLATFORM_INFO_INITIALIZED": "1",
+            "CMAKE_PROJECT_COMPAT_VERSION": "",
+            "CMAKE_PROJECT_DESCRIPTION": "",
+            "CMAKE_PROJECT_HOMEPAGE_URL": "",
+            "CMAKE_PROJECT_NAME": "RhodesResearch",
+            "CMAKE_PROJECT_SPDX_LICENSE": "",
+            "CMAKE_PROJECT_VERSION": "0.1.0",
+            "CMAKE_PROJECT_VERSION_MAJOR": "0",
+            "CMAKE_PROJECT_VERSION_MINOR": "1",
+            "CMAKE_PROJECT_VERSION_PATCH": "0",
+            "CMAKE_PROJECT_VERSION_TWEAK": "",
+            "CMAKE_RANLIB": "/usr/bin/ranlib",
+            "CMAKE_RANLIB-ADVANCED": "1",
+            "CMAKE_READELF": "/usr/bin/readelf",
+            "CMAKE_READELF-ADVANCED": "1",
+            "CMAKE_ROOT": "/usr/local/share/cmake-4.5",
+            "CMAKE_SHARED_LINKER_FLAGS": "",
+            "CMAKE_SHARED_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_SHARED_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_SHARED_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_SKIP_INSTALL_RPATH": "NO",
+            "CMAKE_SKIP_INSTALL_RPATH-ADVANCED": "1",
+            "CMAKE_SKIP_RPATH": "NO",
+            "CMAKE_SKIP_RPATH-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS": "",
+            "CMAKE_STATIC_LINKER_FLAGS-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG": "",
+            "CMAKE_STATIC_LINKER_FLAGS_DEBUG-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL": "",
+            "CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED": "1",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO": "",
+            "CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED": "1",
+            "CMAKE_STRIP": "/usr/bin/strip",
+            "CMAKE_STRIP-ADVANCED": "1",
+            "CMAKE_SYSTEM_ENVIRONMENT_ID": "",
+            "CMAKE_SYSTEM_NAME": "Linux",
+            "CMAKE_SYSTEM_PROCESSOR": "x86_64",
+            "CMAKE_TAPI": "CMAKE_TAPI-NOTFOUND",
+            "CMAKE_TAPI-ADVANCED": "1",
+            "CMAKE_UNAME": "/usr/bin/uname",
+            "CMAKE_VERBOSE_MAKEFILE": "FALSE",
+            "CMAKE_VERBOSE_MAKEFILE-ADVANCED": "1",
+            "CMAKE_WARN_DEPRECATED": "ON",
+            "RHODES_BUILD_VST3": "OFF",
+            "RHODES_BUILD_VST3_EDITOR": "ON",
+            "RHODES_ENABLE_SANITIZERS": "ON",
+            "RHODES_VST3_SDK_ROOT": "",
+            "RHODES_WARNINGS_AS_ERRORS": "ON"
+          },
+          "toolchain": {
+            "CMAKE_BUILD_TYPE": "Debug",
+            "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+            "CMAKE_CXX_COMPILER_ARCHITECTURE_ID": "x86_64",
+            "CMAKE_CXX_COMPILER_ID": "GNU",
+            "CMAKE_CXX_COMPILER_TARGET": "",
+            "CMAKE_CXX_COMPILER_VERSION": "15.2.0",
+            "CMAKE_CXX_FLAGS": "",
+            "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+            "CMAKE_CXX_SIZEOF_DATA_PTR": "8",
+            "CMAKE_C_COMPILER": "",
+            "CMAKE_C_COMPILER_ID": "",
+            "CMAKE_C_COMPILER_VERSION": "",
+            "CMAKE_GENERATOR": "Ninja",
+            "CMAKE_GENERATOR_PLATFORM": "",
+            "CMAKE_GENERATOR_TOOLSET": "",
+            "CMAKE_OSX_ARCHITECTURES": "",
+            "CMAKE_OSX_DEPLOYMENT_TARGET": "",
+            "CMAKE_SYSTEM_NAME": "Linux",
+            "CMAKE_SYSTEM_PROCESSOR": "x86_64"
+          }
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "cmake",
+            "--build",
+            "--preset",
+            "sanitize",
+            "--parallel",
+            "2"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 23.779578603000004,
+          "ended_at": "2026-12-01T20:22:01.803896+00:00",
+          "log": "build.log",
+          "log_bytes": 7250,
+          "log_sha256": "2b5285cd64210687c316d54270f97b4db7e5d4ac142678a2665c11392a51e40b",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:38.024179+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "cmake",
+            "--preset",
+            "sanitize"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 1.829215927000007,
+          "ended_at": "2026-12-01T20:21:37.979013+00:00",
+          "log": "configure.log",
+          "log_bytes": 531,
+          "log_sha256": "1f5f215ae88d59b4e469000455e482d72a14dd23d9f26a2f502a7c4ed75411e9",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:21:36.149680+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "ctest",
+            "--preset",
+            "sanitize",
+            "--no-tests=error",
+            "--show-only=json-v1"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 0.2697969669999907,
+          "ended_at": "2026-12-01T20:22:02.119042+00:00",
+          "log": "ctest-inventory.json",
+          "log_bytes": 122197,
+          "log_sha256": "552d6dcc2759840c3eb2490a0e232f5e0d63440bc65770e9f7c7e2f0f391b93b",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:01.849148+00:00",
+          "status": "completed",
+          "stderr": "ctest-inventory.stderr.log",
+          "wrapper_returncode": 0
+        },
+        {
+          "command": [
+            "ctest",
+            "--preset",
+            "sanitize",
+            "--no-tests=error",
+            "--output-log",
+            "/home/runner/work/Fender-rhoades/Fender-rhoades/ci-evidence/ctest-output.log",
+            "--output-junit",
+            "/home/runner/work/Fender-rhoades/Fender-rhoades/ci-evidence/ctest-junit.xml"
+          ],
+          "cwd": "/home/runner/work/Fender-rhoades/Fender-rhoades",
+          "elapsed_seconds": 65.43647615099997,
+          "ended_at": "2026-12-01T20:23:07.557432+00:00",
+          "log": "ctest.log",
+          "log_bytes": 29284,
+          "log_sha256": "3e328cf348fe6f832197248af8c07ac97e18d15c90e26104f3b80dc7fbbf3c43",
+          "returncode": 0,
+          "started_at": "2026-12-01T20:22:02.120876+00:00",
+          "status": "completed",
+          "wrapper_returncode": 0
+        }
+      ],
+      "ctest": {
+        "ctest_skips": 0,
+        "failures": 0,
+        "internal_skips": [
+          "SKIP comma-decimal locale: no installed candidate"
+        ],
+        "passed": 207,
+        "seconds": 65.0,
+        "tests": 207
+      },
+      "environment": {
+        "github": {
+          "CI_JOB_STATUS": "success",
+          "GITHUB_EVENT_NAME": "push",
+          "GITHUB_JOB": "sanitizers",
+          "GITHUB_REF": "refs/heads/main",
+          "GITHUB_REPOSITORY": "tomasedisonn80/Fender-rhoades",
+          "GITHUB_RUN_ATTEMPT": "1",
+          "GITHUB_RUN_ID": "46736783761",
+          "GITHUB_RUN_NUMBER": "4",
+          "GITHUB_SERVER_URL": "https://github.com",
+          "GITHUB_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "GITHUB_WORKFLOW": "Foundation CI",
+          "GITHUB_WORKFLOW_REF": "tomasedisonn80/Fender-rhoades/.github/workflows/ci.yml@refs/heads/main",
+          "GITHUB_WORKFLOW_SHA": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+          "ImageOS": "ubuntu26",
+          "ImageVersion": "20261122.9.1",
+          "RUNNER_ARCH": "X64",
+          "RUNNER_ENVIRONMENT": "github-hosted",
+          "RUNNER_OS": "Linux"
+        },
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "process_bits": 64,
+        "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+        "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+        "release": "7.0.0-1020-azure",
+        "system": "Linux",
+        "tools": {
+          "cmake": {
+            "command": [
+              "cmake",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "ctest": {
+            "command": [
+              "ctest",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+          },
+          "git": {
+            "command": [
+              "git",
+              "--version"
+            ],
+            "returncode": 0,
+            "stderr": "",
+            "stdout": "git version 2.56.1\n"
+          }
+        }
+      },
+      "source_clean_unchanged": true,
+      "source_files": 1940,
+      "source_files_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8"
+    }
+  },
+  "limitations": [
+    "Not a whole-workflow green result: current ARM macOS jobs were queued at observation.",
+    "Internal CTest subcheck skips and optional/platform Python skips remain explicit. The Windows intentionally undecodable-worker test logs a reader-thread UnicodeDecodeError and then reports ok; raw output and its case identity are retained.",
+    "No product command, DAW, audio-device, listening or physical measurement was executed by this inspection."
+  ],
+  "retention": {
+    "all_payloads_reread_equal": true,
+    "archive": "foundation-diagnostics-full.tar.xz",
+    "bytes": 295512,
+    "payload_bytes": 8990449,
+    "payload_files": 765,
+    "sha256": "673da5bb75f79ef00b9ef0951743dd4d32053dd37816a77e0b5311bfcc96e7f8"
+  },
+  "run_id": 46736783761,
+  "schema_version": 1,
+  "scope": "Five completed Linux/Windows Foundation jobs; macOS queued jobs are not included.",
+  "source_commit": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "source_inventory": {
+    "all_five_source_inventories_equal": true,
+    "all_git_objects_modes_sizes_bytes_verified": true,
+    "files": 1940,
+    "platform_checkout_roots": [
+      "/home/runner/work/Fender-rhoades/Fender-rhoades",
+      "D:\\a\\Fender-rhoades\\Fender-rhoades"
+    ],
+    "sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8"
+  }
+}

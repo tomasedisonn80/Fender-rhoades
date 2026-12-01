@@ -1,6 +1,6 @@
 # Change log
 
-## 2026-12-01 — Usable development pre-alpha preparation
+## 2026-12-01 — Usable Windows/Linux development pre-alpha
 
 - Added a musician first-play guide with installation, MIDI routing, headroom,
   preset recall, rollback and troubleshooting instructions; corrected current
@@ -18,6 +18,14 @@
 - Preserved a failed Linux paint-observation gate and repaired its test-harness
   synchronization without weakening image checks. Final source-snapshot interrupts
   now retain an explicit failed build summary and nonzero exit.
+- Accepted source-bound Windows x64 and Linux x86_64 packages after complete
+  native verification and independent archive audits; the Windows attached-editor
+  smoke passes 873 checks across all three variants. Current downloads and exact
+  platform boundaries are in [the pre-alpha status page](docs/PREALPHA_STATUS.md).
+- Completed the requested 100-worker engineering campaign with immutable reports,
+  retained failures and criterion-by-criterion acceptance. Intel macOS remains
+  blocked by CLI floating-parser availability before full tests and packaging;
+  no macOS runtime, named-DAW, listening or physical-fidelity pass is claimed.
 - This product usability scope preserves physical calibration, separate numerical
   research gates, and the existing public-release prerequisites. Current results
   and remaining platform limits are recorded in the pre-alpha campaign evidence.

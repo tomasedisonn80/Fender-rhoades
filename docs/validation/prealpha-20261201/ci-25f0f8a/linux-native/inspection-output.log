@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "source_files": 1940,
+  "ctest": {
+    "passed": 371,
+    "failed": 0,
+    "skipped": 0,
+    "internal_skips": [
+      "SKIP comma-decimal locale: no installed candidate",
+      "SKIP comma-decimal locale: no installed candidate",
+      "SKIP comma-decimal locale: no installed candidate"
+    ],
+    "sdk_validator_passes_each": 47,
+    "moduleinfo_validator_passes": 3,
+    "photo_lifecycle_cases": 13
+  },
+  "package": {
+    "name": "experimental-vst3-Linux-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783778-1.tar.gz",
+    "bytes": 7982134,
+    "sha256": "f2553b52994182d47cf077bd4bb370ffd010953805a0fa00193f9574f585f2f8",
+    "manifest_sha256": "2735539d9b036f15648b73eddaf17b6ab83cb63d022143ae327521c72c93d29d",
+    "payload_entries": 72,
+    "payload_files": 54,
+    "presets": 18,
+    "demos": [
+      "demos/README.md",
+      "demos/prealpha-demo.mid"
+    ],
+    "modules": [
+      {
+        "bytes": 3528576,
+        "path": "RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so",
+        "sha256": "afb29360ef8de98d6f677dce573526e6e9541e319f92d22b28b107aaf4ace3fe"
+      },
+      {
+        "bytes": 3540864,
+        "path": "RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so",
+        "sha256": "5de4838cd312ef9f72b66b7b41d30e547ce2d54132d3f40914674ee7eba1ba66"
+      },
+      {
+        "bytes": 3536768,
+        "path": "RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so",
+        "sha256": "4f2d960c01cac77d51667e60850b1e2ec5ecb7f055f64b7b0578f51c1271aa22"
+      }
+    ],
+    "archive_members": 73,
+    "all_payload_hashes_sizes_modes_verified": true,
+    "all_bundle_files_match_observed_current_ci_modules": true
+  },
+  "retention": {
+    "archive": "linux-diagnostics-full.tar.xz",
+    "bytes": 1006548,
+    "sha256": "c802f390f6fd4d398d4b0b6113250de78f376adc0be162085c2addf6b069d5e5",
+    "payload_files": 1053,
+    "payload_bytes": 22075565,
+    "empty_payload_files": 588,
+    "archive_members": 1054,
+    "all_payloads_reread_equal": true
+  }
+}

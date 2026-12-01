@@ -770,25 +770,41 @@
       "number": 96,
       "agent_name": "/root/a096_final_linux_delivery",
       "scope": "Bounded HOST-005 assignment: final linux delivery.",
-      "status": "running",
+      "status": "completed",
       "report": "docs/agents/prealpha-20261201/096-final-linux-delivery.md",
-      "report_sha256": null
+      "report_sha256": "98568a0cf7e0d0a25b9c94228f83d66c14633ad448bd9a2f008cf18de14a9408"
     },
     {
       "number": 97,
       "agent_name": "/root/a097_delivery_documentation",
       "scope": "Bounded HOST-005 assignment: delivery documentation.",
-      "status": "running",
+      "status": "completed",
       "report": "docs/agents/prealpha-20261201/097-delivery-documentation.md",
-      "report_sha256": null
+      "report_sha256": "f65f52be7522082195ceba443a787e1faf00f9f0264a0c2e33c12b38fff31795"
     },
     {
       "number": 98,
       "agent_name": "/root/a098_final_windows_delivery",
       "scope": "Bounded HOST-005 assignment: final windows delivery.",
-      "status": "running",
+      "status": "completed",
       "report": "docs/agents/prealpha-20261201/098-final-windows-delivery.md",
-      "report_sha256": null
+      "report_sha256": "e4c9e12bb6fcb4a1ce52232ed68275175b6bcdbb522cfe333cc5d046ae615ee3"
+    },
+    {
+      "number": 99,
+      "agent_name": "/root/a099_final_macos_delivery",
+      "scope": "Bounded HOST-005 assignment: final macos delivery.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/099-final-macos-delivery.md",
+      "report_sha256": "85426b62f1a813d06b07a91e6726295f30c70b057bcb98874ffbc0bd4b3c7b45"
+    },
+    {
+      "number": 100,
+      "agent_name": "/root/a100_final_acceptance_review",
+      "scope": "Bounded HOST-005 assignment: final acceptance review.",
+      "status": "completed",
+      "report": "docs/agents/prealpha-20261201/100-final-acceptance-review.md",
+      "report_sha256": "c5d13fa6225b8c949f79cf81bdc4ba389bd795694b1a766bee29c45afb098df9"
     }
   ]
 }

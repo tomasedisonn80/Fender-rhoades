@@ -5,6 +5,9 @@ for a first audition. It is a development build with three separate sound paths,
 a photographic editor and saved settings. The model has no measured instrument
 calibration, and this guide does not certify a named DAW or a public release.
 
+Check the [verified downloads and platform status](https://github.com/tomasedisonn80/Fender-rhoades/blob/main/docs/PREALPHA_STATUS.md)
+for evaluated package revisions and the remaining platform checks.
+
 ## 1. Get a build for your computer
 
 Use a complete package built for your operating system and CPU architecture.

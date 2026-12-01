@@ -1,0 +1,624 @@
+{
+  "campaign_id": "prealpha-20261201",
+  "task_id": "HOST-005",
+  "created_at": "2026-12-01T20:59:24.976221+00:00",
+  "coordinator": "/root",
+  "requested_workers": 100,
+  "observed_successful_distinct_worker_invocations": 100,
+  "max_concurrent_workers": 3,
+  "coordinator_concurrency_slots": 1,
+  "statement": "The coordinating assistant observed 100 successful, distinct collaboration.spawn_agent invocations in this session. Each named worker performed its bounded assignment and produced the linked report. Follow-up turns and failed spawn attempts are excluded.",
+  "provenance": "Coordinator observation of the session collaboration tool record; the report validator independently checks declared identities, completion and bytes, not invocation authenticity.",
+  "starting_commit": "fe5d935521368567e3bb26ca786da43c9da12245",
+  "accepted_runtime_commit": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "ledger": {
+    "path": "project/prealpha-campaign-20261201.json",
+    "sha256": "1c1f0cb57eb19075ebf80eb668d3d5d25a4c6721a91039336c7527d9ae176445"
+  },
+  "workers": [
+    {
+      "number": 1,
+      "agent_name": "/root/a001_product_audit",
+      "report": "docs/agents/prealpha-20261201/001-product-audit.md",
+      "report_sha256": "cac6d18e4f6c1aa69419d87c98a144a39cfc2e55907e654cc03ba70efad2f3ae"
+    },
+    {
+      "number": 2,
+      "agent_name": "/root/a002_audio_audit",
+      "report": "docs/agents/prealpha-20261201/002-audio-audit.md",
+      "report_sha256": "0e41fcc7e4ae54fb356e653b4db0c4e80a0716daf2099833b526c9c88038aa4b"
+    },
+    {
+      "number": 3,
+      "agent_name": "/root/a003_delivery_audit",
+      "report": "docs/agents/prealpha-20261201/003-delivery-audit.md",
+      "report_sha256": "ad5f0a6052bb25ac8912f019205e8bd177e8062894a45fdb704ac2e977c98883"
+    },
+    {
+      "number": 4,
+      "agent_name": "/root/a004_preset_implementation",
+      "report": "docs/agents/prealpha-20261201/004-preset-implementation.md",
+      "report_sha256": "406b8485d7f5a01d4ecc1e855b01e1e52f6cd82851d226a319e88c047387d610"
+    },
+    {
+      "number": 5,
+      "agent_name": "/root/a005_packaging_implementation",
+      "report": "docs/agents/prealpha-20261201/005-packaging-implementation.md",
+      "report_sha256": "1c4c99df0ddd55a7a303dbb3c375327afb7269f1dc4c23647a3b168d65abd19b"
+    },
+    {
+      "number": 6,
+      "agent_name": "/root/a006_first_play_docs",
+      "report": "docs/agents/prealpha-20261201/006-first-play-docs.md",
+      "report_sha256": "1bfbf4f764000c9420ef61dd5c222e3f98b7ea73641430d29c6bb57fb138cb55"
+    },
+    {
+      "number": 7,
+      "agent_name": "/root/a007_loaded_presets",
+      "report": "docs/agents/prealpha-20261201/007-loaded-presets.md",
+      "report_sha256": "d73df2eaaa70c68f4a3b86c4d7533e76d9985cfca0c7541a347a520e79e01cdb"
+    },
+    {
+      "number": 8,
+      "agent_name": "/root/a008_build_helper",
+      "report": "docs/agents/prealpha-20261201/008-build-helper.md",
+      "report_sha256": "c7e893255da80ba65a5304d9eba951455015e7d1602ed72666ef956a8a4a3a14"
+    },
+    {
+      "number": 9,
+      "agent_name": "/root/a009_package_review",
+      "report": "docs/agents/prealpha-20261201/009-package-review.md",
+      "report_sha256": "2ce4b4c0663a3bcaab5391eeb7e49d80e643d719ba0495ce6b9d31f58858b172"
+    },
+    {
+      "number": 10,
+      "agent_name": "/root/a010_package_fixes",
+      "report": "docs/agents/prealpha-20261201/010-package-fixes.md",
+      "report_sha256": "9da1a8ea5069d07aece010ac10e5f4232a7f1b435625fed135dea5c34f5b03af"
+    },
+    {
+      "number": 11,
+      "agent_name": "/root/a011_preset_levels",
+      "report": "docs/agents/prealpha-20261201/011-preset-levels.md",
+      "report_sha256": "6b0efaff62135822bdae0444d5e2ffb10cb72e92532d301bd17b59650ae84e6c"
+    },
+    {
+      "number": 12,
+      "agent_name": "/root/a012_preset_headroom_fix",
+      "report": "docs/agents/prealpha-20261201/012-preset-headroom-fix.md",
+      "report_sha256": "bdda0c7c981ed6e444ba3e8d46a998baa557ac8eea48038321ec0f810f3f66fc"
+    },
+    {
+      "number": 13,
+      "agent_name": "/root/a013_delivery_pipeline_review",
+      "report": "docs/agents/prealpha-20261201/013-delivery-pipeline-review.md",
+      "report_sha256": "dcfa44244900ec073e7567db210e0536e0a3c8af6b282c265a81cb3e777962b0"
+    },
+    {
+      "number": 14,
+      "agent_name": "/root/a014_playback_issue_template",
+      "report": "docs/agents/prealpha-20261201/014-playback-issue-template.md",
+      "report_sha256": "8ec4e526e8e61faac041aecc43947a91bb28a75896ac0bd87c3316ec43717b67"
+    },
+    {
+      "number": 15,
+      "agent_name": "/root/a015_macos_bundle_fix",
+      "report": "docs/agents/prealpha-20261201/015-macos-bundle-fix.md",
+      "report_sha256": "85756fb7c3ab225a725f8470e8587fdb04388ae51ce8898200fde6ed9954b282"
+    },
+    {
+      "number": 16,
+      "agent_name": "/root/a016_build_helper_fix",
+      "report": "docs/agents/prealpha-20261201/016-build-helper-fix.md",
+      "report_sha256": "1f099c1ab7bdd33538d0ae5ab4320a7b4b491dcc1575482d9c3dbc43936f6d8e"
+    },
+    {
+      "number": 17,
+      "agent_name": "/root/a017_loaded_preset_review",
+      "report": "docs/agents/prealpha-20261201/017-loaded-preset-review.md",
+      "report_sha256": "47d235fb10f7db5ba2c1700e397148ad3b042323d09824fe2df7937f5dcc7696"
+    },
+    {
+      "number": 18,
+      "agent_name": "/root/a018_linux_runtime_audit",
+      "report": "docs/agents/prealpha-20261201/018-linux-runtime-audit.md",
+      "report_sha256": "5734451a93231d96c45c921390511743e9e1b6abfddaa045464a2df0d4441673"
+    },
+    {
+      "number": 19,
+      "agent_name": "/root/a019_preset_generator_review",
+      "report": "docs/agents/prealpha-20261201/019-preset-generator-review.md",
+      "report_sha256": "47a860aab5feaf0649026f70cb5ba62aa5f9eade7e7410cb29fecb574c05e1b4"
+    },
+    {
+      "number": 20,
+      "agent_name": "/root/a020_midi_boundary_review",
+      "report": "docs/agents/prealpha-20261201/020-midi-boundary-review.md",
+      "report_sha256": "a08ccc524c89c02c82ddf4c50485e91f8f4e1e26da8a50203c571b3d9888eab9"
+    },
+    {
+      "number": 21,
+      "agent_name": "/root/a021_preset_safety_metadata",
+      "report": "docs/agents/prealpha-20261201/021-preset-safety-metadata.md",
+      "report_sha256": "02173f18fe59ca042597fe68e4e373cd978d1b65eed20f3c4a97531dca84c4c1"
+    },
+    {
+      "number": 22,
+      "agent_name": "/root/a022_sdk_metadata_parser",
+      "report": "docs/agents/prealpha-20261201/022-sdk-metadata-parser.md",
+      "report_sha256": "655b4c7bd8da295a3d8b96935106a67f8b2217b38c887021bddd8069e27483a3"
+    },
+    {
+      "number": 23,
+      "agent_name": "/root/a023_ci_review",
+      "report": "docs/agents/prealpha-20261201/023-ci-review.md",
+      "report_sha256": "0aeaef888a0f0a96b88d89bb33f7545ede7c3b2a7f932b79f78af9d8eaf45594"
+    },
+    {
+      "number": 24,
+      "agent_name": "/root/a024_metadata_parser_review",
+      "report": "docs/agents/prealpha-20261201/024-metadata-parser-review.md",
+      "report_sha256": "e2549db73c0b164dc732affbfeb16ee8115eda9fef99735eec701543844def26"
+    },
+    {
+      "number": 25,
+      "agent_name": "/root/a025_windows_fixture_portability",
+      "report": "docs/agents/prealpha-20261201/025-windows-fixture-portability.md",
+      "report_sha256": "0cfe61ac17335fffce729338fd23f4910362609f28e0268eea53327c7bb1d3f4"
+    },
+    {
+      "number": 26,
+      "agent_name": "/root/a026_extracted_package_review",
+      "report": "docs/agents/prealpha-20261201/026-extracted-package-review.md",
+      "report_sha256": "ba4cd413abf4717d280e888b3466cb41d027ec4c38d451c246dda0e37ce104bc"
+    },
+    {
+      "number": 27,
+      "agent_name": "/root/a027_packaged_docs_fix",
+      "report": "docs/agents/prealpha-20261201/027-packaged-docs-fix.md",
+      "report_sha256": "9b5ff39c1b38a1fa30526efa9bfc651a39e5cd00b20fa13ae8cb4d197b849ddb"
+    },
+    {
+      "number": 28,
+      "agent_name": "/root/a028_windows_runtime_review",
+      "report": "docs/agents/prealpha-20261201/028-windows-runtime-review.md",
+      "report_sha256": "159ccd0e79d384127f5e9d31fa21dc6d5f31f83335481ec9d08c942ef4a9c304"
+    },
+    {
+      "number": 29,
+      "agent_name": "/root/a029_windows_quickstart_fix",
+      "report": "docs/agents/prealpha-20261201/029-windows-quickstart-fix.md",
+      "report_sha256": "576014f4d16e42cdfbd488341f531b1066ddcb1460c4e08ea18689b563ae9e5a"
+    },
+    {
+      "number": 30,
+      "agent_name": "/root/a030_windows_generator_guard",
+      "report": "docs/agents/prealpha-20261201/030-windows-generator-guard.md",
+      "report_sha256": "fe9b14f3db764535384ecb451314b1bdfbd5696983035934619e9cfee52427a4"
+    },
+    {
+      "number": 31,
+      "agent_name": "/root/a031_state_recall_audit",
+      "report": "docs/agents/prealpha-20261201/031-state-recall-audit.md",
+      "report_sha256": "3d79514665d4874b251f471a9c3a1a5497155689118ef4695450a906a4859b1f"
+    },
+    {
+      "number": 32,
+      "agent_name": "/root/a032_parameter_contract_audit",
+      "report": "docs/agents/prealpha-20261201/032-parameter-contract-audit.md",
+      "report_sha256": "3fae3ffd8469450ee7a034786ed5105f20c7c9cf2f68423f84d68e85ad8e20aa"
+    },
+    {
+      "number": 33,
+      "agent_name": "/root/a033_editor_firstplay_audit",
+      "report": "docs/agents/prealpha-20261201/033-editor-firstplay-audit.md",
+      "report_sha256": "ca833aacb7333e0e569ab2d6e56d390063ffd494fcc35ed1ab3142782981652c"
+    },
+    {
+      "number": 34,
+      "agent_name": "/root/a034_output_bus_audit",
+      "report": "docs/agents/prealpha-20261201/034-output-bus-audit.md",
+      "report_sha256": "fa1cb5d348d5aab2ad791c3a70e69f201038807b9f78c9ead58793b2018f22b6"
+    },
+    {
+      "number": 35,
+      "agent_name": "/root/a035_firstplay_precision_fix",
+      "report": "docs/agents/prealpha-20261201/035-firstplay-precision-fix.md",
+      "report_sha256": "fb2197204e1dd92ae7024818f93b09eeac398df8bbe87307099dd4e4a377fdb4"
+    },
+    {
+      "number": 36,
+      "agent_name": "/root/a036_campaign_integrity_tool",
+      "report": "docs/agents/prealpha-20261201/036-campaign-integrity-tool.md",
+      "report_sha256": "277b498d7fb791f825ae9b18cfe1022cd12716014e7df3bddf826a46cfa1e601"
+    },
+    {
+      "number": 37,
+      "agent_name": "/root/a037_windows_core_evidence",
+      "report": "docs/agents/prealpha-20261201/037-windows-core-evidence.md",
+      "report_sha256": "a37d757f695cff87c7449625c5d37063aaf9e0b405726fcbc9fccf7dd7007e06"
+    },
+    {
+      "number": 38,
+      "agent_name": "/root/a038_linux_sanitizer_evidence",
+      "report": "docs/agents/prealpha-20261201/038-linux-sanitizer-evidence.md",
+      "report_sha256": "f342eb5c44bbcff35519573512d79216a11c0d109d1275b414c5a585e751f96c"
+    },
+    {
+      "number": 39,
+      "agent_name": "/root/a039_windows_python_evidence",
+      "report": "docs/agents/prealpha-20261201/039-windows-python-evidence.md",
+      "report_sha256": "58f1dd0729644b351f0d2ba6f02889d786e69aef3668b4191659dc48e414186a"
+    },
+    {
+      "number": 40,
+      "agent_name": "/root/a040_campaign_validator_review",
+      "report": "docs/agents/prealpha-20261201/040-campaign-validator-review.md",
+      "report_sha256": "7e34d530fefbdc9738fb21b5563699e40fc1580bc7b47377c67dac579dca0ebf"
+    },
+    {
+      "number": 41,
+      "agent_name": "/root/a041_sustain_ownership_review",
+      "report": "docs/agents/prealpha-20261201/041-sustain-ownership-review.md",
+      "report_sha256": "ebb8af055483a71de6dff190aae29389bda935167ddfa4c2efc5dfd0092fc316"
+    },
+    {
+      "number": 42,
+      "agent_name": "/root/a042_gain_headroom_review",
+      "report": "docs/agents/prealpha-20261201/042-gain-headroom-review.md",
+      "report_sha256": "e8ac8e48d1b6132ad36be01657c3bb4afad054964e6bf3c2fc32d19f4dc42908"
+    },
+    {
+      "number": 43,
+      "agent_name": "/root/a043_event_capacity_review",
+      "report": "docs/agents/prealpha-20261201/043-event-capacity-review.md",
+      "report_sha256": "88a92a81057d0afcd89f65831ffe6caad44d000b01d8d60e2dd191cf18b41fb8"
+    },
+    {
+      "number": 44,
+      "agent_name": "/root/a044_ci_linux_host_evidence",
+      "report": "docs/agents/prealpha-20261201/044-ci-linux-host-evidence.md",
+      "report_sha256": "e061046e5bd85e598e9e4e567588bc2f5f47cbbfbd0d1c36d2e9202fa8109e40"
+    },
+    {
+      "number": 45,
+      "agent_name": "/root/a045_windows_host_evidence",
+      "report": "docs/agents/prealpha-20261201/045-windows-host-evidence.md",
+      "report_sha256": "b75e76059ef9db4943728ea200e5135e6ed4c94cdd45f90695b60ab685bb6a97"
+    },
+    {
+      "number": 46,
+      "agent_name": "/root/a046_linux_ci_package_review",
+      "report": "docs/agents/prealpha-20261201/046-linux-ci-package-review.md",
+      "report_sha256": "71f89d3cb2b108f4991e49d75e260bc42696b43c9a9d3a819f70d24b776d366c"
+    },
+    {
+      "number": 47,
+      "agent_name": "/root/a047_windows_ci_package_review",
+      "report": "docs/agents/prealpha-20261201/047-windows-ci-package-review.md",
+      "report_sha256": "348d9650d20ea8fcea640719fc84e58e48f7495c96b9ccb28f5d356ba59d90e5"
+    },
+    {
+      "number": 48,
+      "agent_name": "/root/a048_windows_window_test_design",
+      "report": "docs/agents/prealpha-20261201/048-windows-window-test-design.md",
+      "report_sha256": "937114a21a492334bef7a50d6139902734fcb7a0b79b9882991d56961cafac96"
+    },
+    {
+      "number": 49,
+      "agent_name": "/root/a049_native_evidence_retention",
+      "report": "docs/agents/prealpha-20261201/049-native-evidence-retention.md",
+      "report_sha256": "469f3ca01ea2883859523199bdacc474a83fb4c6bda2a99c009ae83085df5eda"
+    },
+    {
+      "number": 50,
+      "agent_name": "/root/a050_windows_window_smoke",
+      "report": "docs/agents/prealpha-20261201/050-windows-window-smoke.md",
+      "report_sha256": "e90a3be8cb40be58bba813e33321bd35822e885e8c88cfc11f4121b399cbdd39"
+    },
+    {
+      "number": 51,
+      "agent_name": "/root/a051_linux_ci_abi_review",
+      "report": "docs/agents/prealpha-20261201/051-linux-ci-abi-review.md",
+      "report_sha256": "15ef8653896d133a73ffd648af3e5dd05631f189f6c5986901d1889f6eea2116"
+    },
+    {
+      "number": 52,
+      "agent_name": "/root/a052_windows_runtime_imports",
+      "report": "docs/agents/prealpha-20261201/052-windows-runtime-imports.md",
+      "report_sha256": "d760a2c311f69ecda3de9281aa9532f7442649b1545b522fa197e03f8044427b"
+    },
+    {
+      "number": 53,
+      "agent_name": "/root/a053_dense_input_docs_fix",
+      "report": "docs/agents/prealpha-20261201/053-dense-input-docs-fix.md",
+      "report_sha256": "a09d97e0163640ecb9bf612ff3f985a70d5a931970b86a7f20919aed751753b5"
+    },
+    {
+      "number": 54,
+      "agent_name": "/root/a054_macos_metadata_review",
+      "report": "docs/agents/prealpha-20261201/054-macos-metadata-review.md",
+      "report_sha256": "34e439697df855cd56005c819da7432a6a0c8e2fcd1a872b20ddca0d0dc43b73"
+    },
+    {
+      "number": 55,
+      "agent_name": "/root/a055_midi_demo_asset",
+      "report": "docs/agents/prealpha-20261201/055-midi-demo-asset.md",
+      "report_sha256": "a584a66bc809ba5f5f403af42855b5acf8e5cf1248e45cf70fd4f10adf2591d0"
+    },
+    {
+      "number": 56,
+      "agent_name": "/root/a056_demo_packaging",
+      "report": "docs/agents/prealpha-20261201/056-demo-packaging.md",
+      "report_sha256": "7c99ba0c7bc6b9c3bec2da935a47bcf2e86b34dcb72ba78ddc7cf8d69b950e04"
+    },
+    {
+      "number": 57,
+      "agent_name": "/root/a057_demo_build_integration",
+      "report": "docs/agents/prealpha-20261201/057-demo-build-integration.md",
+      "report_sha256": "cef41590fbcdab6c70b7e7f365d3441d15c05655f84fade2b5887fbf71b3363e"
+    },
+    {
+      "number": 58,
+      "agent_name": "/root/a058_windows_window_review",
+      "report": "docs/agents/prealpha-20261201/058-windows-window-review.md",
+      "report_sha256": "7f5d1eb1e69224f938325197ee5cc160846e5983cdb8918f8e4af14abcf3715e"
+    },
+    {
+      "number": 59,
+      "agent_name": "/root/a059_midi_demo_review",
+      "report": "docs/agents/prealpha-20261201/059-midi-demo-review.md",
+      "report_sha256": "407544b543df264e60f3b951e9000c0e79f6695d196b4dcf795850d71ee0b24f"
+    },
+    {
+      "number": 60,
+      "agent_name": "/root/a060_demo_delivery_review",
+      "report": "docs/agents/prealpha-20261201/060-demo-delivery-review.md",
+      "report_sha256": "9559d94c964da6be96c483345306895553a03b49b09fd6ad03d1dfcdc70aa008"
+    },
+    {
+      "number": 61,
+      "agent_name": "/root/a061_host_install_guide_review",
+      "report": "docs/agents/prealpha-20261201/061-host-install-guide-review.md",
+      "report_sha256": "d1004a2b68cce8de0ae8ad398a29f6790fcd30063d71d7dc12c673f8617c5632"
+    },
+    {
+      "number": 62,
+      "agent_name": "/root/a062_build_failure_review",
+      "report": "docs/agents/prealpha-20261201/062-build-failure-review.md",
+      "report_sha256": "845501ccc0e0e9b7f81b432990dd4a25649221640c6615b42a1c68b2b121841e"
+    },
+    {
+      "number": 63,
+      "agent_name": "/root/a063_playback_feedback_review",
+      "report": "docs/agents/prealpha-20261201/063-playback-feedback-review.md",
+      "report_sha256": "9f536525096681e729b13c35fbe94d21986529e0857db3dda3528c217e33b944"
+    },
+    {
+      "number": 64,
+      "agent_name": "/root/a064_linux_reopen_failure",
+      "report": "docs/agents/prealpha-20261201/064-linux-reopen-failure.md",
+      "report_sha256": "c394bfa8b0f41cd570df4d9749988b8b23d86d1c4029b9662b2384ddc663de0a"
+    },
+    {
+      "number": 65,
+      "agent_name": "/root/a065_build_summary_interrupt_fix",
+      "report": "docs/agents/prealpha-20261201/065-build-summary-interrupt-fix.md",
+      "report_sha256": "7221d9f2a0daea32f7739d90db4e8cbfac1e844a17fe427e3601a2d88675fb04"
+    },
+    {
+      "number": 66,
+      "agent_name": "/root/a066_linux_paint_sync_fix",
+      "report": "docs/agents/prealpha-20261201/066-linux-paint-sync-fix.md",
+      "report_sha256": "b7f2bb553ea690b32d0bb65e7bef9ac23b2a8efc689015e64905970b8e368ff7"
+    },
+    {
+      "number": 67,
+      "agent_name": "/root/a067_build_verdict_docs",
+      "report": "docs/agents/prealpha-20261201/067-build-verdict-docs.md",
+      "report_sha256": "0e1502dfb9c900aae59e7d6d3e87308486e5f0a537bbb3cf07d29efbfbfb512c"
+    },
+    {
+      "number": 68,
+      "agent_name": "/root/a068_paint_sync_independent_review",
+      "report": "docs/agents/prealpha-20261201/068-paint-sync-independent-review.md",
+      "report_sha256": "7797765910ae36eb72e67964d295fae5ce90468229b45dafbde28ebf8dfb748b"
+    },
+    {
+      "number": 69,
+      "agent_name": "/root/a069_macos_ci_availability",
+      "report": "docs/agents/prealpha-20261201/069-macos-ci-availability.md",
+      "report_sha256": "379721fdfa8e17f5b6d3343c0d3853c5647224271c05d9582d5dc4c95b80f4fe"
+    },
+    {
+      "number": 70,
+      "agent_name": "/root/a070_compatibility_diff_review",
+      "report": "docs/agents/prealpha-20261201/070-compatibility-diff-review.md",
+      "report_sha256": "cbd958a046c892b7e1ba0ba8ab8ebf7e7e04bac3f3c8c98bee5760927dbd4058"
+    },
+    {
+      "number": 71,
+      "agent_name": "/root/a071_finding_closure_review",
+      "report": "docs/agents/prealpha-20261201/071-finding-closure-review.md",
+      "report_sha256": "c6aff07d40261090a103860912cf146e8c12ae36bbc48afc40837460d84c2e26"
+    },
+    {
+      "number": 72,
+      "agent_name": "/root/a072_macos_intel_probe_workflow",
+      "report": "docs/agents/prealpha-20261201/072-macos-intel-probe-workflow.md",
+      "report_sha256": "104c5149a9112a07b056d22238329cc92278541d1a6282071799cff91b2f423e"
+    },
+    {
+      "number": 73,
+      "agent_name": "/root/a073_fresh_package_acceptance",
+      "report": "docs/agents/prealpha-20261201/073-fresh-package-acceptance.md",
+      "report_sha256": "5aca9f0d7d90952ade915f462d93be112daeb0271636125ed27014d4243a9830"
+    },
+    {
+      "number": 74,
+      "agent_name": "/root/a074_final_helper_review",
+      "report": "docs/agents/prealpha-20261201/074-final-helper-review.md",
+      "report_sha256": "cfd9dfec5c5742edd03e3bf470dae18acd21facabd76d9290cd661f90b3f973d"
+    },
+    {
+      "number": 75,
+      "agent_name": "/root/a075_intel_workflow_review",
+      "report": "docs/agents/prealpha-20261201/075-intel-workflow-review.md",
+      "report_sha256": "f2fcf0064ceab997488d8017d4e7cf7d46ba683c3fae5a5bea73abfa7ccf36f4"
+    },
+    {
+      "number": 76,
+      "agent_name": "/root/a076_scope_rights_review",
+      "report": "docs/agents/prealpha-20261201/076-scope-rights-review.md",
+      "report_sha256": "afe222f456058cf977ef260da919cd8e897ce4eda69e6151c2e405793969643d"
+    },
+    {
+      "number": 77,
+      "agent_name": "/root/a077_loaded_demo_probe",
+      "report": "docs/agents/prealpha-20261201/077-loaded-demo-probe.md",
+      "report_sha256": "3c5994a2288ac87b66a5d6127cfa3a0c973ef21734006da7a70bea3b302f63cf"
+    },
+    {
+      "number": 78,
+      "agent_name": "/root/a078_windows_compiler_failure",
+      "report": "docs/agents/prealpha-20261201/078-windows-compiler-failure.md",
+      "report_sha256": "a1d51b6eda8178014cc13d80a350f36e8325e414031e8a8f0acb9a4076aa424f"
+    },
+    {
+      "number": 79,
+      "agent_name": "/root/a079_preset_acceptance_review",
+      "report": "docs/agents/prealpha-20261201/079-preset-acceptance-review.md",
+      "report_sha256": "1e34cbad864370bd2315bbc3da134f24ab50109d09dfd9690671c08a52d05797"
+    },
+    {
+      "number": 80,
+      "agent_name": "/root/a080_package_acceptance_review",
+      "report": "docs/agents/prealpha-20261201/080-package-acceptance-review.md",
+      "report_sha256": "3107b67c94a840f929026dd9734f092ed6b118c4ffb993fb10c49cf2839974eb"
+    },
+    {
+      "number": 81,
+      "agent_name": "/root/a081_windows_shadow_fix",
+      "report": "docs/agents/prealpha-20261201/081-windows-shadow-fix.md",
+      "report_sha256": "f9b90a65c6b7a2e0e415ca6f0b4d5fc00075ebe150c0015810b82c56c1cfcd87"
+    },
+    {
+      "number": 82,
+      "agent_name": "/root/a082_macos_language_fix",
+      "report": "docs/agents/prealpha-20261201/082-macos-language-fix.md",
+      "report_sha256": "ec77fd57127e57cc46e0290433e7e8c2c23115702a2332e2eaeed9c7a08fc08a"
+    },
+    {
+      "number": 83,
+      "agent_name": "/root/a083_firstplay_acceptance_review",
+      "report": "docs/agents/prealpha-20261201/083-firstplay-acceptance-review.md",
+      "report_sha256": "7dac50449d04e44d81e9d3fca2e2c448e0a71c72378c18f1813b42f04321a169"
+    },
+    {
+      "number": 84,
+      "agent_name": "/root/a084_native_fixes_review",
+      "report": "docs/agents/prealpha-20261201/084-native-fixes-review.md",
+      "report_sha256": "26aff7a3136c332b75154401b5eb441f2634635259dcaf8845d367edd95a4676"
+    },
+    {
+      "number": 85,
+      "agent_name": "/root/a085_current_linux_delivery_review",
+      "report": "docs/agents/prealpha-20261201/085-current-linux-delivery-review.md",
+      "report_sha256": "d03efe7043b6000c5ee255c17e93d93954232590ec38c4f219ea620c7363bab7"
+    },
+    {
+      "number": 86,
+      "agent_name": "/root/a086_windows_core_followthrough",
+      "report": "docs/agents/prealpha-20261201/086-windows-core-followthrough.md",
+      "report_sha256": "d9b1eb62c5a72a081979613f328df36e30728938ea418a86ea382bff6a065189"
+    },
+    {
+      "number": 87,
+      "agent_name": "/root/a087_recovered_probe_integrity",
+      "report": "docs/agents/prealpha-20261201/087-recovered-probe-integrity.md",
+      "report_sha256": "0d23aec54a1f0945c262213d1f19761d16c1153acd4d9c02a688fb676bf4b205"
+    },
+    {
+      "number": 88,
+      "agent_name": "/root/a088_macos_native_followthrough",
+      "report": "docs/agents/prealpha-20261201/088-macos-native-followthrough.md",
+      "report_sha256": "8e7bc5260e1efff374e881c703161ccbf39d228b3e32b5f74ed17377a44c587b"
+    },
+    {
+      "number": 89,
+      "agent_name": "/root/a089_linux_foundation_evidence",
+      "report": "docs/agents/prealpha-20261201/089-linux-foundation-evidence.md",
+      "report_sha256": "3992a52d737d843e581650e666b43f4b42d39d385c123924e64a884466dc0467"
+    },
+    {
+      "number": 90,
+      "agent_name": "/root/a090_current_source_bridge",
+      "report": "docs/agents/prealpha-20261201/090-current-source-bridge.md",
+      "report_sha256": "6e144a77bfb87a607e7cccb08b3848ddd169970f65312e60e67228616a48343d"
+    },
+    {
+      "number": 91,
+      "agent_name": "/root/a091_windows_native_delivery",
+      "report": "docs/agents/prealpha-20261201/091-windows-native-delivery.md",
+      "report_sha256": "9ee415287d7da4e3ba8c7b904b3e4915e7d293e7d7c9de66d183d18fee41703d"
+    },
+    {
+      "number": 92,
+      "agent_name": "/root/a092_windows_pump_repair",
+      "report": "docs/agents/prealpha-20261201/092-windows-pump-repair.md",
+      "report_sha256": "cf23dfb0d4e57e3e7ff373cdff35e10bca80178d237467dffaf1b798491c4e27"
+    },
+    {
+      "number": 93,
+      "agent_name": "/root/a093_windows_pump_review",
+      "report": "docs/agents/prealpha-20261201/093-windows-pump-review.md",
+      "report_sha256": "b5d96b94f419ded0c91316ecd338c175ccaa6f79a951a910cfd6d89201f4b733"
+    },
+    {
+      "number": 94,
+      "agent_name": "/root/a094_macos_overload_repair",
+      "report": "docs/agents/prealpha-20261201/094-macos-overload-repair.md",
+      "report_sha256": "3917180dbc9f64d00722d28db3b699a4b3ae119ced89d3374c27474d84648648"
+    },
+    {
+      "number": 95,
+      "agent_name": "/root/a095_macos_overload_review",
+      "report": "docs/agents/prealpha-20261201/095-macos-overload-review.md",
+      "report_sha256": "f582ec893245b29865055b1528b0f8ba0a3ab389b3a0dc82b56a92798333d75e"
+    },
+    {
+      "number": 96,
+      "agent_name": "/root/a096_final_linux_delivery",
+      "report": "docs/agents/prealpha-20261201/096-final-linux-delivery.md",
+      "report_sha256": "98568a0cf7e0d0a25b9c94228f83d66c14633ad448bd9a2f008cf18de14a9408"
+    },
+    {
+      "number": 97,
+      "agent_name": "/root/a097_delivery_documentation",
+      "report": "docs/agents/prealpha-20261201/097-delivery-documentation.md",
+      "report_sha256": "f65f52be7522082195ceba443a787e1faf00f9f0264a0c2e33c12b38fff31795"
+    },
+    {
+      "number": 98,
+      "agent_name": "/root/a098_final_windows_delivery",
+      "report": "docs/agents/prealpha-20261201/098-final-windows-delivery.md",
+      "report_sha256": "e4c9e12bb6fcb4a1ce52232ed68275175b6bcdbb522cfe333cc5d046ae615ee3"
+    },
+    {
+      "number": 99,
+      "agent_name": "/root/a099_final_macos_delivery",
+      "report": "docs/agents/prealpha-20261201/099-final-macos-delivery.md",
+      "report_sha256": "85426b62f1a813d06b07a91e6726295f30c70b057bcb98874ffbc0bd4b3c7b45"
+    },
+    {
+      "number": 100,
+      "agent_name": "/root/a100_final_acceptance_review",
+      "report": "docs/agents/prealpha-20261201/100-final-acceptance-review.md",
+      "report_sha256": "c5d13fa6225b8c949f79cf81bdc4ba389bd795694b1a766bee29c45afb098df9"
+    }
+  ],
+  "limitations": [
+    "Worker count is not a correctness, independence, fidelity or performance score.",
+    "The coordinator integrates reviewed changes and owns the acceptance decision."
+  ]
+}

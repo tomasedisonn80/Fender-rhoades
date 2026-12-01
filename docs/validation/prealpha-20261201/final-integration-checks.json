@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-12-01T20:59:27.593843+00:00",
+  "stage": "Before evidence registration and HOST-005 completion",
+  "checks": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        ".agent-work/sync_prealpha_ledger.py"
+      ],
+      "cwd": "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+      "started_at": "2026-12-01T20:59:24.845171+00:00",
+      "ended_at": "2026-12-01T20:59:24.897844+00:00",
+      "elapsed_seconds": 0.05267089900007704,
+      "returncode": 0,
+      "stdout": "Recorded 100 actual workers; 100 complete; 0 active\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/validate_prealpha_campaign.py",
+        "--require-complete",
+        "--json"
+      ],
+      "cwd": "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+      "started_at": "2026-12-01T20:59:24.898211+00:00",
+      "ended_at": "2026-12-01T20:59:24.974754+00:00",
+      "elapsed_seconds": 0.07654776700019283,
+      "returncode": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"campaign_id\": \"prealpha-20261201\",\n  \"task_id\": \"HOST-005\",\n  \"status\": \"complete\",\n  \"requested_agents\": 100,\n  \"recorded_agents\": 100,\n  \"completed_agents\": 100,\n  \"running_agents\": 0,\n  \"max_concurrent_workers\": 3,\n  \"starting_commit\": \"fe5d935521368567e3bb26ca786da43c9da12245\",\n  \"limitation\": \"Metadata and report bytes only; cannot attest actual agent spawning or execution, work acceptance, or physical fidelity. The coordinator must verify the agent tool record.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/project.py",
+        "validate"
+      ],
+      "cwd": "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+      "started_at": "2026-12-01T20:59:25.836828+00:00",
+      "ended_at": "2026-12-01T20:59:26.137721+00:00",
+      "elapsed_seconds": 0.3009028759997818,
+      "returncode": 0,
+      "stdout": "Valid: 18 tasks, 37 evidence records; fidelity=unvalidated\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/project.py",
+        "sync",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+      "started_at": "2026-12-01T20:59:26.137757+00:00",
+      "ended_at": "2026-12-01T20:59:26.320416+00:00",
+      "elapsed_seconds": 0.1826836509999339,
+      "returncode": 0,
+      "stdout": "Generated state is current.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/check_docs.py"
+      ],
+      "cwd": "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+      "started_at": "2026-12-01T20:59:26.320453+00:00",
+      "ended_at": "2026-12-01T20:59:27.593714+00:00",
+      "elapsed_seconds": 1.2732998900000894,
+      "returncode": 0,
+      "stdout": "Documentation integrity checks passed.\n",
+      "stderr": ""
+    }
+  ]
+}

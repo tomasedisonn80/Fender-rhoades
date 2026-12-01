@@ -1,0 +1,25 @@
+{
+  "source_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "run_id": 46736783856,
+  "artifacts": [
+    {
+      "id": 15535244817,
+      "name": "vst3-diagnostics-macOS-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783856-1",
+      "size_in_bytes": 1067792,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15535244817",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15535244817/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:34:46Z",
+      "expires_at": "2027-03-01T20:21:26Z",
+      "updated_at": "2026-12-01T20:34:46Z",
+      "digest": "sha256:c4f46bbbc061c6723250528a519832278d08873237d7b7fc1e2a6b86d1aab5a8",
+      "workflow_run": {
+        "id": 46736783856,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c"
+      }
+    }
+  ]
+}

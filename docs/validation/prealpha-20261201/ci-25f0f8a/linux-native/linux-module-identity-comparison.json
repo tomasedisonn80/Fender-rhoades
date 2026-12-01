@@ -1,0 +1,52 @@
+{
+  "previous_revision": "8ca56c496dbad166de5d988557baaf81004caf99",
+  "current_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "previous_inspection_sha256": "cb3f71471a04833ecca7d18f09fad23bcbbb5a27cb87c8dfef689240c7dcf83a",
+  "current_inspection_sha256": "7f62ba0f674f8cc0cccf1fc9d259da6a4140b2c57b3ad00da56e7b9f592f8ba8",
+  "scope": "Comparison of module byte counts and content digests independently verified from both install archives and bound to their native diagnostics; not an extra execution.",
+  "modules": [
+    {
+      "path": "RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so",
+      "previous": {
+        "bytes": 3528576,
+        "path": "RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so",
+        "sha256": "afb29360ef8de98d6f677dce573526e6e9541e319f92d22b28b107aaf4ace3fe"
+      },
+      "current": {
+        "bytes": 3528576,
+        "path": "RhodesResearch.vst3/Contents/x86_64-linux/RhodesResearch.so",
+        "sha256": "afb29360ef8de98d6f677dce573526e6e9541e319f92d22b28b107aaf4ace3fe"
+      },
+      "identical_bytes_and_sha256": true
+    },
+    {
+      "path": "RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so",
+      "previous": {
+        "bytes": 3540864,
+        "path": "RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so",
+        "sha256": "5de4838cd312ef9f72b66b7b41d30e547ce2d54132d3f40914674ee7eba1ba66"
+      },
+      "current": {
+        "bytes": 3540864,
+        "path": "RhodesResearchFiltered.vst3/Contents/x86_64-linux/RhodesResearchFiltered.so",
+        "sha256": "5de4838cd312ef9f72b66b7b41d30e547ce2d54132d3f40914674ee7eba1ba66"
+      },
+      "identical_bytes_and_sha256": true
+    },
+    {
+      "path": "RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so",
+      "previous": {
+        "bytes": 3536768,
+        "path": "RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so",
+        "sha256": "4f2d960c01cac77d51667e60850b1e2ec5ecb7f055f64b7b0578f51c1271aa22"
+      },
+      "current": {
+        "bytes": 3536768,
+        "path": "RhodesResearchQuadrature.vst3/Contents/x86_64-linux/RhodesResearchQuadrature.so",
+        "sha256": "4f2d960c01cac77d51667e60850b1e2ec5ecb7f055f64b7b0578f51c1271aa22"
+      },
+      "identical_bytes_and_sha256": true
+    }
+  ],
+  "all_identical": true
+}

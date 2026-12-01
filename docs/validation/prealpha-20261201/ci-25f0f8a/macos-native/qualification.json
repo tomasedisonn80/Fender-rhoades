@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "source_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "source_tree": "79f31030bd50cec98dc53d7b3ba9d5b2e15b5b3f",
+  "run_id": 46736783856,
+  "job_id": 142962695108,
+  "job_url": "https://github.com/tomasedisonn80/Fender-rhoades/actions/runs/46736783856/job/142962695108",
+  "status": "failed_before_tests",
+  "accepted_package": false,
+  "job_conclusion": "failure",
+  "completed_builds": [
+    "three fixed legacy modules",
+    "three current native editor modules",
+    "rhodes_vst3_checks"
+  ],
+  "all_target_build": {
+    "returncode": 2,
+    "errors": [
+      {
+        "path": "apps/contact_reference.cpp",
+        "line": 152,
+        "column": 30,
+        "diagnostic": "'from_chars' is unavailable: introduced in macOS 26.0"
+      },
+      {
+        "path": "apps/render.cpp",
+        "line": 64,
+        "column": 30,
+        "diagnostic": "'from_chars' is unavailable: introduced in macOS 26.0"
+      }
+    ],
+    "declaration_note": "MacOSX.sdk/usr/include/c++/v1/__charconv/from_chars_floating_point.h:63:1"
+  },
+  "workflow_skips": [
+    {
+      "name": "Run all core and host tests, legacy comparisons and SDK validators",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 19
+    },
+    {
+      "name": "Archive all three validated experimental bundles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 21
+    },
+    {
+      "name": "Upload validated experimental bundles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 22
+    },
+    {
+      "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 45
+    }
+  ],
+  "ctest": {
+    "executed": false,
+    "per_case_results": null,
+    "per_case_skips": null,
+    "reason": "The all-target build failed before the CTest step."
+  },
+  "sdk_validator_executions": 0,
+  "moduleinfo_validator_executions": 0,
+  "legacy_comparisons_executed": false,
+  "preset_application_checks_executed": false,
+  "prebuild_checks": {
+    "starter_preset_reproducibility": "success",
+    "original_midi_demo_reproducibility": "success",
+    "editor_asset_verification": "success"
+  },
+  "environment": {
+    "os": "macOS 15.7.9",
+    "architecture": "x86_64",
+    "xcode": "26.3",
+    "xcode_build": "17C529",
+    "selected_sdk_path": "/Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "cmake": "4.4.2",
+    "configured_deployment_target": "11.0",
+    "minimum_os_runtime_validated": false
+  },
+  "binding": {
+    "source_files_verified": 1940,
+    "source_inventory_sha256": "34b338b5fc899ddbab6855dae7dde83aa5d083096d6e720625750e5607025da8",
+    "source_objects_and_bytes_verified": true,
+    "source_sdk_baseline_before_after_clean_identical": true,
+    "sdk_pins_verified": {
+      ".": "3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96",
+      "base": "fcf9da0bd27a16f7f03773a3a39822f28f5c8477",
+      "cmake": "054c9143cbb8d47fc4694e473f2ee3b4d951a8f5",
+      "pluginterfaces": "4f547e8e102b47de4a8b8aaf343c73b700786372",
+      "public.sdk": "586dc5e6c8012c3e4b01c79389375cbe96bdb1da",
+      "vstgui4": "5db272256172557818b6158cf0bb2c4410bddb25"
+    },
+    "baseline_revision": "6c91dab00855b67a559e92edb79ae49e567be469",
+    "command_logs_verified": 10,
+    "successful_command_logs": 9,
+    "failed_command_logs": 1,
+    "metadata_after_valid": true,
+    "metadata_after_errors": []
+  },
+  "diagnostics": {
+    "artifact_id": 15535244817,
+    "original_zip_bytes": 1067792,
+    "original_zip_sha256": "c4f46bbbc061c6723250528a519832278d08873237d7b7fc1e2a6b86d1aab5a8",
+    "retention": {
+      "all_payloads_reread_equal": true,
+      "archive": "macos-diagnostics-full-25f0f8a.tar.xz",
+      "bytes": 308652,
+      "payload_bytes": 5322199,
+      "payload_files": 29,
+      "sha256": "d759aab97c8359c2c6e2a58c46d5f43c3250344cadcc26782917123cc4a90653"
+    },
+    "retention_members_including_manifest": 30
+  },
+  "package": {
+    "created": false,
+    "artifact_id": null,
+    "audit_executed": false,
+    "prepared_inspector": "inspect-package.py",
+    "prepared_inspector_syntax_checked": true,
+    "mach_o_and_plist_inspection_executed": false
+  },
+  "evidence": [
+    "status-terminal.json",
+    "macos-artifacts-observed.json",
+    "macos-diagnostic-artifact.json",
+    "job-142962695108.log",
+    "macos-native-inspection-25f0f8a.json",
+    "macos-diagnostics-full-25f0f8a.tar.xz",
+    "cli-parser-followup.json"
+  ],
+  "scope": "Read-only native CI evidence audit. No local product tests or native execution; no ARM/universal, attached macOS window, DAW, listening, audio-device deadline, signing, minimum-OS or physical-fidelity qualification."
+}

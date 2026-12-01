@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source_revision": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+  "run_id": 46736783778,
+  "job_id": 142962696959,
+  "observed_at": "2026-12-01 20:30:43 UTC",
+  "artifacts": [
+    {
+      "id": 15537380263,
+      "name": "vst3-diagnostics-Windows-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783778-1",
+      "size_in_bytes": 6122693,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15537380263",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15537380263/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:29:56Z",
+      "expires_at": "2027-03-01T20:21:26Z",
+      "updated_at": "2026-12-01T20:29:56Z",
+      "digest": "sha256:89676c72a2d8b84796448c3e57d9a8dc334d2e1f962a275ff2ba6e114c292476",
+      "workflow_run": {
+        "id": 46736783778,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c"
+      }
+    },
+    {
+      "id": 15537026353,
+      "name": "experimental-vst3-Windows-X64-25f0f8a025f1d2e132f3d0d1688381b4f4e3271c-46736783778-1",
+      "size_in_bytes": 9884644,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15537026353",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15537026353/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:29:53Z",
+      "expires_at": "2027-03-01T20:21:26Z",
+      "updated_at": "2026-12-01T20:29:53Z",
+      "digest": "sha256:6bc44013e7169b9ab6185b4fb7229a0ecc92c32115a1fa822ee821400af4633f",
+      "workflow_run": {
+        "id": 46736783778,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c"
+      }
+    }
+  ]
+}

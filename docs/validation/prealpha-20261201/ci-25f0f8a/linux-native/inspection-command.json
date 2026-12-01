@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python3",
+    "docs/validation/prealpha-20261201/ci-25f0f8a/linux-native/linux-delivery-inspection.py",
+    "--revision",
+    "25f0f8a025f1d2e132f3d0d1688381b4f4e3271c",
+    "--run-id",
+    "46736783778",
+    "--job-id",
+    "142962696533",
+    "--install-id",
+    "15536204107",
+    "--diagnostic-id",
+    "15536258957",
+    "--root",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades",
+    "--input",
+    "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-ci-25f0f8a/linux-native"
+  ],
+  "returncode": 0,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "log": "inspection-output.log",
+  "log_bytes": 2059,
+  "log_sha256": "be91e78303ad2fc45c2d3535719333a3a15482ae7b95bd80063b25f2eef10500",
+  "inspection_script_sha256": "d6be0f6c9fcb99d6c5bc28f86b7b01ef14caf01f47d0180ed2a212b8f0b5cb39",
+  "record_created_at": "2026-12-01T20:32:08.457775+00:00",
+  "record_time_is_execution_start": false
+}
