@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Completed current Linux seven-stage build/test/package helper after the retained paint-harness repair and final-summary fix. Original failure remains preserved separately.",
+  "run_id": "20261201T192511568794Z-6fda14b2",
+  "tests": 577,
+  "passed": 577,
+  "failures": 0,
+  "skips": 0,
+  "source_unchanged": true,
+  "archive": "linux-complete-demo-package-20261201.tar.gz",
+  "archive_sha256": "5978493cd6a2f326838b82ac64c16a28ada0264cea37d24481b768dfe2f4b811",
+  "package": {
+    "archive": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-packages/rhodes-prealpha-linux-x86_64-20261201T192511568794Z-6fda14b2.tar.gz",
+    "archive_sha256": "374ce7d6232b0d96f07865a1daa3a2ae94344a47cd67467b2ba6cf779c3830b7",
+    "checksum": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-packages/rhodes-prealpha-linux-x86_64-20261201T192511568794Z-6fda14b2.tar.gz.sha256",
+    "manifest": "/workspace/scratch/65a43d553c6e/Fender-rhoades/build/prealpha-packages/rhodes-prealpha-linux-x86_64-20261201T192511568794Z-6fda14b2.manifest.json",
+    "payload_entries": 72,
+    "source_dirty": true,
+    "source_revision": "36512d6e846c679173dc825648ae6a5ab729acb2"
+  },
+  "starting_commit": "36512d6e846c679173dc825648ae6a5ab729acb2",
+  "source_scope": "Modified working tree explicitly identified by equal archived before/after source manifests; starting Git commit alone is not the tested snapshot."
+}

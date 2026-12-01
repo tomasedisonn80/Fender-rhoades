@@ -11,7 +11,13 @@
   after a bounded ten-note headroom check.
 - Added complete-bundle packaging with manifests, checksums, preset/resource and
   identity validation, plus a build/test/package helper and a playback issue form.
-- Extended CI to verify presets and retain pre-alpha packages for 90 days.
+- Included an original eight-bar MIDI audition, deterministic generation and
+  structural/ownership checks so the package can be tried without a MIDI keyboard.
+- Extended CI to verify presets and the demo and retain pre-alpha packages for
+  90 days; added a native Windows attached-editor smoke test for all three variants.
+- Preserved a failed Linux paint-observation gate and repaired its test-harness
+  synchronization without weakening image checks. Final source-snapshot interrupts
+  now retain an explicit failed build summary and nonzero exit.
 - This product usability scope preserves physical calibration, separate numerical
   research gates, and the existing public-release prerequisites. Current results
   and remaining platform limits are recorded in the pre-alpha campaign evidence.

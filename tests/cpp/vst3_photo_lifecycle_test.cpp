@@ -478,6 +478,11 @@ private:
             }
         }
         require(rgb_visual, "native photo drawable must use a true-color RGB visual");
+        // Finish pending paint on the plug-in's separate XCB connection before
+        // this host connection clears the baseline. The pinned native event
+        // handler ends with xcb_aux_sync; exclude timers so no new redraw can
+        // follow that synchronization and race the clear below.
+        host.pump(false);
         // Establish a known unpainted state, even if the X server recycled old
         // drawable pixels. An Expose must then produce the actual photo through
         // the plug-in's native redraw timer before removal can be armed.

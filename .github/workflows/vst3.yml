@@ -22,7 +22,9 @@ on:
       - tools/run_xvfb_test.py
       - tools/package_prealpha.py
       - tools/generate_starter_presets.py
+      - tools/generate_prealpha_demo.py
       - presets/**
+      - demos/**
       - docs/PREALPHA.md
       - RIGHTS.md
       - docs/DEPENDENCIES.md
@@ -97,6 +99,10 @@ jobs:
             libatkmm-1.6-dev libsqlite3-dev xvfb xauth x11-utils
       - name: Verify reproducible model-specific starter presets
         run: python source/tools/generate_starter_presets.py --check
+      - name: Verify reproducible original MIDI demo
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label prealpha-demo -- python source/tools/generate_prealpha_demo.py --check
       - name: Verify original and lossless editor assets
         run: python source/tools/verify_editor_assets.py
       - name: Verify and retain source, SDK and all required submodule revisions

@@ -1,0 +1,103 @@
+{
+  "captured_utc": "2026-12-01T18:46:35.088Z",
+  "repository": "tomasedisonn80/Fender-rhoades",
+  "commit": "36512d6e846c679173dc825648ae6a5ab729acb2",
+  "run_id": 46717637329,
+  "artifacts": [
+    {
+      "id": 15526516457,
+      "name": "foundation-cpp-Linux-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637329-1",
+      "size_in_bytes": 373049,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526516457",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526516457/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:42:13Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:42:13Z",
+      "digest": "sha256:4e2cd7dfabb5c1b470839d59ba2ff6447b90b10cca348bedb3dddfb820b45d20",
+      "workflow_run": {
+        "id": 46717637329,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15526101157,
+      "name": "foundation-contracts-Linux-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637329-1",
+      "size_in_bytes": 302924,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526101157",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526101157/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:42:38Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:42:38Z",
+      "digest": "sha256:e8c3b6b0baaed1885e47de4f929b4313b84f974c0ce3af88fa36480869557b5f",
+      "workflow_run": {
+        "id": 46717637329,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15526001194,
+      "name": "foundation-sanitizers-Linux-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637329-1",
+      "size_in_bytes": 377230,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526001194",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526001194/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:43:17Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:43:17Z",
+      "digest": "sha256:00bd719d905512e1049ad6ff4058186b070f7088f16b3b5520158e8763d71a74",
+      "workflow_run": {
+        "id": 46717637329,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15525226494,
+      "name": "foundation-cpp-Windows-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637329-1",
+      "size_in_bytes": 384143,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15525226494",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15525226494/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:42:55Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:42:55Z",
+      "digest": "sha256:ce6aef6d35649aa08aa0cf581744fc0909bd5506e7f5b7b24bab84a25ce1dad8",
+      "workflow_run": {
+        "id": 46717637329,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15524244656,
+      "name": "foundation-contracts-Windows-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637329-1",
+      "size_in_bytes": 303913,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15524244656",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15524244656/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:43:40Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:43:40Z",
+      "digest": "sha256:3f5bf42bd9356f4532df737ef8d27043fec34c9cfec358252c86b4ff0d404088",
+      "workflow_run": {
+        "id": 46717637329,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    }
+  ]
+}

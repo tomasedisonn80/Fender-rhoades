@@ -4,8 +4,8 @@
   "goal": "Physically model a Fender Rhodes Mark I from evolving mechanical, electromagnetic and circuit states without recorded-note playback.",
   "target": "One documented 73-key Mark I Stage specimen at its specified loaded electrical output; identity and measurements pending.",
   "fidelity_status": "unvalidated",
-  "revision": 53,
-  "updated_at": "2026-12-01T17:43:49Z",
+  "revision": 54,
+  "updated_at": "2026-12-01T19:05:53Z",
   "tasks": [
     {
       "id": "FND-001",
@@ -641,7 +641,8 @@
         "docs",
         "project",
         "README.md",
-        "CHANGELOG.md"
+        "CHANGELOG.md",
+        "demos"
       ]
     }
   ],
@@ -1069,6 +1070,14 @@
       "task": "HOST-005",
       "owner": "prealpha-root",
       "detail": "Lease until 2026-12-02T17:43:49Z"
+    },
+    {
+      "revision": 54,
+      "at": "2026-12-01T19:05:53Z",
+      "action": "definition_updated",
+      "task": "HOST-005",
+      "owner": "prealpha-root",
+      "detail": "Include original MIDI audition demo assets in the authorized usable pre-alpha scope; acceptance text, dependencies, evidence kinds and all physical/fidelity gates remain unchanged."
     }
   ]
 }

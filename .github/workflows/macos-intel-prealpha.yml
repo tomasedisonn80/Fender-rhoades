@@ -1,0 +1,196 @@
+name: macOS Intel pre-alpha qualification
+
+on:
+  push:
+    branches: [main]
+    # One bounded alternate-runner probe; ordinary source pushes do not trigger it.
+    paths:
+      - .github/workflows/macos-intel-prealpha.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Keep explicitly requested verification independent of push supersession.
+  group: macos-intel-prealpha-${{ github.workflow }}-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' || github.run_attempt > 1) && github.run_id || 'automatic' }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && github.run_attempt == 1 }}
+
+jobs:
+  macos-intel:
+    name: macOS Intel / core and VST3 / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15-intel
+            # Preserve the native architecture, non-Xcode generator and target.
+            configure_args: '-G "Unix Makefiles" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0'
+    runs-on: ${{ matrix.os }}
+    # Two native module builds, the complete CTest suite and legacy captures.
+    timeout-minutes: 45
+    env:
+      # DEVELOPMENT.md requires Xcode 26+ for the retained concurrency tests.
+      # Installed path: actions/runner-images images/macos/macos-15-Readme.md.
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out project
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Record the selected supported Xcode, compiler and macOS SDK
+        run: |
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \
+            --label xcode-version -- xcodebuild -version
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \
+            --label xcode-compiler -- xcrun --sdk macosx clang++ --version
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \
+            --label xcode-sdk -- xcrun --sdk macosx --show-sdk-path
+      - name: Check out the fixed same-repository legacy source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: ${{ github.repository }}
+          ref: 6c91dab00855b67a559e92edb79ae49e567be469
+          path: legacy-source
+          persist-credentials: false
+      - name: Check out the pinned official SDK
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: steinbergmedia/vst3sdk
+          ref: 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+          path: vst3sdk
+          persist-credentials: false
+          submodules: false
+      - name: Initialize the pinned SDK and native editor dependency
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label sdk-initialize --
+          git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk vstgui4
+      - name: Verify reproducible model-specific starter presets
+        run: python source/tools/generate_starter_presets.py --check
+      - name: Verify reproducible original MIDI demo
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label prealpha-demo -- python source/tools/generate_prealpha_demo.py --check
+      - name: Verify original and lossless editor assets
+        run: python source/tools/verify_editor_assets.py
+      - name: Verify and retain source, SDK and all required submodule revisions
+        run: >-
+          python source/tools/capture_ci_diagnostics.py metadata --phase before
+          --source-root source --expected-sha ${{ github.sha }} --output-dir ci-evidence
+          --baseline-source legacy-source --sdk-root vst3sdk
+      - name: Configure the fixed legacy modules with the same native toolchain
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label legacy-configure -- cmake -S legacy-source -B legacy-build
+          -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          -DRHODES_BUILD_VST3=ON
+          -DRHODES_BUILD_VST3_EDITOR=OFF
+          -DRHODES_VST3_SDK_ROOT="${{ github.workspace }}/vst3sdk"
+          -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF
+          -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF
+          -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+          -DSMTG_CREATE_PLUGIN_LINK=OFF
+          ${{ matrix.configure_args }}
+      - name: Build only the three fixed legacy module targets
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label legacy-build -- cmake --build legacy-build --config Release
+          --target rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature --parallel 2
+      - name: Bind each baseline native module to its source and SHA-256
+        run: >-
+          python source/tools/capture_ci_diagnostics.py baseline-manifest
+          --source-root legacy-source --bundle-root legacy-build/VST3/Release
+          --build-dir legacy-build --sdk-root vst3sdk --output-dir ci-evidence
+      - name: Configure all three instruments with the native photo editor
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label configure -- cmake -S source -B build/vst3
+          -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+          -DRHODES_BUILD_VST3=ON
+          -DRHODES_BUILD_VST3_EDITOR=ON
+          -DRHODES_VST3_SDK_ROOT="${{ github.workspace }}/vst3sdk"
+          -DRHODES_VST3_LEGACY_BUNDLE_ROOT="${{ github.workspace }}/legacy-build/VST3/Release"
+          -DSMTG_ENABLE_VSTGUI_SUPPORT=ON
+          -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF
+          -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+          -DSMTG_CREATE_PLUGIN_LINK=OFF
+          ${{ matrix.configure_args }}
+      - name: Require identical baseline and candidate compilers and generators
+        run: >-
+          python source/tools/capture_ci_diagnostics.py verify-toolchains
+          --baseline-build legacy-build --current-build build/vst3 --output-dir ci-evidence
+      - name: Build all three actual modules and retained host tests
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label build -- cmake --build build/vst3 --config Release
+          --target rhodes_vst3_checks --parallel 2
+      - name: Build all core, application and test targets
+        run: >-
+          python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label build-all -- cmake --build build/vst3 --config Release --parallel 2
+      - name: Run all core and host tests, legacy comparisons and SDK validators
+        run: >-
+          python source/tools/capture_ci_diagnostics.py ctest --output-dir ci-evidence
+          --label ctest -- ctest --test-dir build/vst3 -C Release
+          --output-on-failure --no-tests=error
+      - name: Retain final source, SDK, compiler and actual module metadata
+        if: always()
+        env:
+          CI_JOB_STATUS: ${{ job.status }}
+        run: >-
+          python source/tools/capture_ci_diagnostics.py metadata --phase after
+          --source-root source --expected-sha ${{ github.sha }} --output-dir ci-evidence
+          --baseline-source legacy-source --sdk-root vst3sdk
+          --build-dir legacy-build --build-dir build/vst3
+          --bundle-root legacy-build/VST3/Release --bundle-root build/vst3/VST3/Release
+      - name: Archive all three validated experimental bundles
+        id: vst3-archive
+        env:
+          VST3_BUNDLE_ROOT: build/vst3/VST3/Release
+          VST3_ARTIFACT_NAME: experimental-vst3-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python source/tools/package_prealpha.py \
+            --source-root source --bundle-root "$VST3_BUNDLE_ROOT" \
+            --output-dir build/vst3-artifacts --architecture "${{ runner.arch }}" \
+            --name "$VST3_ARTIFACT_NAME"
+          python - <<'PY'
+          import os
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write(f"name={os.environ['VST3_ARTIFACT_NAME']}\npath=build/vst3-artifacts/\n")
+          PY
+      - name: Upload validated experimental bundles
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.vst3-archive.outputs.name }}
+          path: ${{ steps.vst3-archive.outputs.path }}
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+      - name: Upload raw native diagnostics and legacy comparison captures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vst3-diagnostics-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ci-evidence/
+            build/vst3/Testing/Temporary/
+            build/vst3/legacy-comparison/
+            build/vst3/CMakeCache.txt
+            build/vst3/CMakeFiles/CMakeConfigureLog.yaml
+            build/vst3/CMakeFiles/CMakeOutput.log
+            build/vst3/CMakeFiles/CMakeError.log
+            legacy-build/VST3/Release/manifest.json
+            legacy-build/CMakeCache.txt
+            legacy-build/CMakeFiles/CMakeConfigureLog.yaml
+            legacy-build/CMakeFiles/CMakeOutput.log
+            legacy-build/CMakeFiles/CMakeError.log
+          if-no-files-found: error
+          retention-days: 90

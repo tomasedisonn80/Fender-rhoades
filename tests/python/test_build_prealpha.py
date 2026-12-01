@@ -36,6 +36,8 @@ class PrealphaBuildTests(unittest.TestCase):
             self.write(relative, f"Synthetic input: {relative}\n".encode())
         for relative in builder.SOURCE_DIRECTORIES:
             self.write(f"{relative}/fixture.txt", f"Synthetic input in {relative}\n".encode())
+        self.write("demos/prealpha-demo.mid", b"Synthetic MIDI demo input\n")
+        self.write("demos/README.md", b"Synthetic demo instructions\n")
         self.addCleanup(patch.stopall)
         patch.object(builder, "ROOT", self.source).start()
         patch.object(builder.platform, "system", return_value="Linux").start()
@@ -94,7 +96,10 @@ class PrealphaBuildTests(unittest.TestCase):
         self.assertEqual(plan["execution"], "planned-only")
         self.assertTrue(plan["dry_run"])
         self.assertEqual([item["stage"] for item in plan["commands"]],
-                         ["starter-presets", "configure", "build-all", "build-vst3-checks", "ctest", "package"])
+                         ["starter-presets", "prealpha-demo", "configure", "build-all",
+                          "build-vst3-checks", "ctest", "package"])
+        self.assertEqual(plan["commands"][1]["argv"],
+                         [sys.executable, str(self.source / "tools/generate_prealpha_demo.py"), "--check"])
         self.assertTrue(all(isinstance(arg, str) for item in plan["commands"] for arg in item["argv"]))
         self.assertFalse(self.build.exists())
         self.assertFalse(self.output.exists())
@@ -105,7 +110,7 @@ class PrealphaBuildTests(unittest.TestCase):
         with patch.object(builder.subprocess, "run", side_effect=self.successful_command) as run:
             result, stdout, stderr = self.invoke("--jobs", "3")
         self.assertEqual(result, 0, stderr)
-        self.assertEqual(run.call_count, 6)
+        self.assertEqual(run.call_count, 7)
         evidence = self.only_evidence()
         plan = json.loads((evidence / "plan.json").read_text())
         self.assertFalse(plan["dry_run"])
@@ -118,36 +123,38 @@ class PrealphaBuildTests(unittest.TestCase):
             self.assertFalse(call.kwargs["check"])
             self.assertEqual(call.kwargs["stderr"], subprocess.STDOUT)
         self.assertEqual(commands[0], [sys.executable, str(self.source / "tools/generate_starter_presets.py"), "--check"])
+        self.assertEqual(commands[1], [sys.executable, str(self.source / "tools/generate_prealpha_demo.py"), "--check"])
         for flag in ("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=ON", "-DRHODES_BUILD_VST3=ON",
                      "-DRHODES_BUILD_VST3_EDITOR=ON", "-DSMTG_CREATE_PLUGIN_LINK=OFF"):
-            self.assertIn(flag, commands[1])
-        self.assertIn(f"-DRHODES_VST3_SDK_ROOT={self.sdk}", commands[1])
-        self.assertNotIn("--target", commands[2])
-        self.assertEqual(commands[3][-2:], ["--target", "rhodes_vst3_checks"])
-        self.assertEqual(commands[4][0], "ctest")
-        self.assertIn("--no-tests=error", commands[4])
-        self.assertEqual(commands[4][commands[4].index("--output-junit") + 1], str(evidence / "ctest.xml"))
-        self.assertEqual(commands[4][commands[4].index("--output-log") + 1], str(evidence / "ctest.log"))
-        self.assertFalse(set(("-R", "-E", "-L", "-LE", "--tests-regex", "--exclude-regex")) & set(commands[4]))
-        self.assertEqual(commands[5][commands[5].index("--bundle-root") + 1], str(self.build / "VST3/Release"))
-        self.assertEqual(commands[5][commands[5].index("--source-root") + 1], str(self.source))
+            self.assertIn(flag, commands[2])
+        self.assertIn(f"-DRHODES_VST3_SDK_ROOT={self.sdk}", commands[2])
+        self.assertNotIn("--target", commands[3])
+        self.assertEqual(commands[4][-2:], ["--target", "rhodes_vst3_checks"])
+        self.assertEqual(commands[5][0], "ctest")
+        self.assertIn("--no-tests=error", commands[5])
+        self.assertEqual(commands[5][commands[5].index("--output-junit") + 1], str(evidence / "ctest.xml"))
+        self.assertEqual(commands[5][commands[5].index("--output-log") + 1], str(evidence / "ctest.log"))
+        self.assertFalse(set(("-R", "-E", "-L", "-LE", "--tests-regex", "--exclude-regex")) & set(commands[5]))
+        self.assertEqual(commands[6][commands[6].index("--bundle-root") + 1], str(self.build / "VST3/Release"))
+        self.assertEqual(commands[6][commands[6].index("--source-root") + 1], str(self.source))
         summary = self.summary()
         self.assertEqual(summary["status"], "passed")
         self.assertTrue(summary["source_unchanged"])
-        self.assertEqual([entry["returncode"] for entry in summary["results"]], [0] * 6)
-        self.assertEqual([entry["status"] for entry in summary["results"]], ["passed"] * 6)
+        self.assertEqual([entry["returncode"] for entry in summary["results"]], [0] * 7)
+        self.assertEqual([entry["status"] for entry in summary["results"]], ["passed"] * 7)
         before = json.loads((evidence / "source-before.json").read_text())
         tested = json.loads((evidence / "source-after-tests.json").read_text())
         after = json.loads((evidence / "source-after.json").read_text())
         self.assertEqual(before["inventory_sha256"], tested["inventory_sha256"])
         self.assertEqual(tested["inventory_sha256"], after["inventory_sha256"])
-        recorded = next(item for item in before["files"] if item["path"] == "src/fixture.txt")
-        self.assertEqual(recorded["sha256"], hashlib.sha256((self.source / "src/fixture.txt").read_bytes()).hexdigest())
-        self.assertEqual(len(list(evidence.glob("[0-9][0-9]-*.json"))), 6)
+        for relative in ("src/fixture.txt", "demos/prealpha-demo.mid", "demos/README.md"):
+            recorded = next(item for item in before["files"] if item["path"] == relative)
+            self.assertEqual(recorded["sha256"], hashlib.sha256((self.source / relative).read_bytes()).hexdigest())
+        self.assertEqual(len(list(evidence.glob("[0-9][0-9]-*.json"))), 7)
         self.assertIn("packaging completed", stdout)
 
     def test_every_command_failure_stops_the_pipeline_and_records_result(self):
-        for failed_index in range(6):
+        for failed_index in range(7):
             with self.subTest(failed_index=failed_index):
                 self.build = self.root / f"failed-stage-{failed_index}"
                 calls = []
@@ -161,8 +168,10 @@ class PrealphaBuildTests(unittest.TestCase):
                     result, stdout, stderr = self.invoke()
                 self.assertEqual(result, 1)
                 self.assertEqual(len(calls), failed_index + 1)
-                if failed_index < 5:
+                if failed_index < 6:
                     self.assertFalse(any("package_prealpha.py" in arg for cmd in calls for arg in cmd))
+                if failed_index == 1:
+                    self.assertFalse(any(cmd[0] in ("cmake", "ctest") for cmd in calls))
                 self.assertFalse(self.output.exists())
                 summary = self.summary()
                 self.assertEqual(summary["status"], "failed")
@@ -180,7 +189,7 @@ class PrealphaBuildTests(unittest.TestCase):
         with patch.object(builder.subprocess, "run", side_effect=missing_cmake) as run:
             result, _, stderr = self.invoke()
         self.assertEqual(result, 1)
-        self.assertEqual(run.call_count, 2)
+        self.assertEqual(run.call_count, 3)
         self.assertEqual(self.summary()["failed_stage"], "configure")
         self.assertIsNone(self.summary()["results"][-1]["returncode"])
         self.assertIn("cmake missing", stderr)
@@ -194,18 +203,123 @@ class PrealphaBuildTests(unittest.TestCase):
         self.assertIn("Interrupted", stderr)
 
     def test_source_change_during_tests_blocks_packaging(self):
-        def mutate_source(argv, **kwargs):
-            if argv[0] == "ctest":
-                self.write("src/fixture.txt", b"Changed after the simulated build\n")
+        for index, relative in enumerate(("src/fixture.txt", "demos/prealpha-demo.mid", "demos/README.md")):
+            with self.subTest(relative=relative):
+                self.build = self.root / f"changed-source-{index}"
+
+                def mutate_source(argv, **kwargs):
+                    if argv[0] == "ctest":
+                        self.write(relative, b"Changed after the simulated build\n")
+                    return self.successful_command(argv, **kwargs)
+
+                with patch.object(builder.subprocess, "run", side_effect=mutate_source) as run:
+                    result, _, stderr = self.invoke()
+                self.assertEqual(result, 1)
+                self.assertEqual(run.call_count, 6)
+                self.assertEqual(self.summary()["failed_stage"], "source-consistency")
+                self.assertFalse(self.summary()["source_unchanged"])
+                self.assertIn("packaging was not started", stderr)
+
+    def test_final_snapshot_errors_retain_failed_verdict_and_published_outputs(self):
+        original_snapshot = builder.source_snapshot
+        failures = (builder.BuildError("Synthetic final snapshot rejected"),
+                    OSError("Synthetic final snapshot unavailable"), KeyboardInterrupt())
+        for index, failure in enumerate(failures):
+            with self.subTest(failure=type(failure).__name__):
+                self.build = self.root / f"snapshot-error-build-{index}"
+                self.output = self.root / f"snapshot-error-output-{index}"
+                self.output.mkdir()
+                historical = self.output / "historical-package.marker"
+                historical.write_bytes(b"Synthetic historical output; preserve unchanged\n")
+                published = self.output / "new-package.marker"
+
+                def publish_marker(argv, **kwargs):
+                    if str(self.source / "tools/package_prealpha.py") in argv:
+                        published.write_bytes(b"Synthetic package output, not a native bundle\n")
+                    return self.successful_command(argv, **kwargs)
+
+                def fail_final_snapshot(source):
+                    if snapshot.call_count == 3:
+                        raise failure
+                    return original_snapshot(source)
+
+                with patch.object(builder.subprocess, "run", side_effect=publish_marker) as run, \
+                        patch.object(builder, "source_snapshot", side_effect=fail_final_snapshot) as snapshot:
+                    result, stdout, stderr = self.invoke()
+                interrupted = isinstance(failure, KeyboardInterrupt)
+                self.assertEqual(result, 130 if interrupted else 1)
+                self.assertEqual(run.call_count, 7)
+                self.assertEqual(snapshot.call_count, 3)
+                summary = self.summary()
+                self.assertEqual(summary["status"], "failed")
+                self.assertEqual(summary["failed_stage"], "source-snapshot")
+                self.assertIsNone(summary["source_unchanged"])
+                self.assertEqual(summary["error"], summary["source_snapshot_error"])
+                self.assertIn("Interrupted" if interrupted else str(failure), summary["error"])
+                if interrupted:
+                    self.assertIn("source verification unavailable", summary["error"])
+                self.assertIn(summary["error"], stderr)
+                self.assertIn("finished_utc", summary)
+                self.assertEqual([entry["status"] for entry in summary["results"]], ["passed"] * 7)
+                evidence = self.only_evidence()
+                self.assertTrue((evidence / "source-before.json").is_file())
+                self.assertTrue((evidence / "source-after-tests.json").is_file())
+                self.assertFalse((evidence / "source-after.json").exists())
+                self.assertEqual(json.loads((evidence / "07-package.json").read_text())["status"], "passed")
+                self.assertEqual(historical.read_bytes(), b"Synthetic historical output; preserve unchanged\n")
+                self.assertEqual(published.read_bytes(), b"Synthetic package output, not a native bundle\n")
+                self.assertNotIn("packaging completed", stdout)
+
+    def test_final_snapshot_error_preserves_earlier_command_failure(self):
+        original_snapshot = builder.source_snapshot
+        for index, failure in enumerate((OSError("Synthetic snapshot unavailable"), KeyboardInterrupt())):
+            with self.subTest(failure=type(failure).__name__):
+                self.build = self.root / f"earlier-failure-{index}"
+
+                def fail_final_snapshot(source):
+                    if snapshot.call_count == 2:
+                        raise failure
+                    return original_snapshot(source)
+
+                with patch.object(builder.subprocess, "run", return_value=subprocess.CompletedProcess([], 29)) as run, \
+                        patch.object(builder, "source_snapshot", side_effect=fail_final_snapshot) as snapshot:
+                    result, stdout, stderr = self.invoke()
+                self.assertEqual(result, 130 if isinstance(failure, KeyboardInterrupt) else 1)
+                self.assertEqual(run.call_count, 1)
+                summary = self.summary()
+                self.assertEqual(summary["status"], "failed")
+                self.assertEqual(summary["failed_stage"], "starter-presets")
+                self.assertIn("Command returned 29", summary["error"])
+                self.assertIn("29", stderr)
+                self.assertIsNone(summary["source_unchanged"])
+                self.assertIn("Interrupted" if isinstance(failure, KeyboardInterrupt) else str(failure),
+                              summary["source_snapshot_error"])
+                self.assertEqual(summary["results"][0]["returncode"], 29)
+                self.assertFalse(self.output.exists())
+                self.assertNotIn("packaging completed", stdout)
+
+    def test_source_change_during_packaging_retains_failed_verdict_and_output(self):
+        published = self.output / "new-package.marker"
+
+        def mutate_during_package(argv, **kwargs):
+            if str(self.source / "tools/package_prealpha.py") in argv:
+                self.output.mkdir()
+                published.write_bytes(b"Synthetic package output, not a native bundle\n")
+                self.write("demos/prealpha-demo.mid", b"Changed during synthetic packaging\n")
             return self.successful_command(argv, **kwargs)
 
-        with patch.object(builder.subprocess, "run", side_effect=mutate_source) as run:
-            result, _, stderr = self.invoke()
+        with patch.object(builder.subprocess, "run", side_effect=mutate_during_package) as run:
+            result, stdout, stderr = self.invoke()
         self.assertEqual(result, 1)
-        self.assertEqual(run.call_count, 5)
-        self.assertEqual(self.summary()["failed_stage"], "source-consistency")
-        self.assertFalse(self.summary()["source_unchanged"])
-        self.assertIn("packaging was not started", stderr)
+        self.assertEqual(run.call_count, 7)
+        summary = self.summary()
+        self.assertEqual(summary["status"], "failed")
+        self.assertEqual(summary["failed_stage"], "source-consistency")
+        self.assertFalse(summary["source_unchanged"])
+        self.assertEqual(summary["results"][-1]["status"], "passed")
+        self.assertIn("Source changed during packaging", stderr)
+        self.assertEqual(published.read_bytes(), b"Synthetic package output, not a native bundle\n")
+        self.assertNotIn("packaging completed", stdout)
 
     def test_repeat_runs_keep_prior_logs_and_existing_output_files(self):
         self.output.mkdir()
@@ -234,7 +348,7 @@ class PrealphaBuildTests(unittest.TestCase):
                     patch.object(builder.platform, "system", return_value=system), \
                     patch.object(builder.platform, "machine", return_value=machine):
                 plan = self.dry_plan()
-                configure = plan["commands"][1]["argv"]
+                configure = plan["commands"][2]["argv"]
                 self.assertEqual(plan["generator"], generator)
                 self.assertEqual(plan["architecture"], architecture)
                 if generator:
@@ -261,7 +375,7 @@ class PrealphaBuildTests(unittest.TestCase):
                 with self.subTest(system=system, machine=machine, generator=generator), \
                         patch.object(builder.platform, "system", return_value=system), \
                         patch.object(builder.platform, "machine", return_value=machine):
-                    configure = self.dry_plan("--generator", generator)["commands"][1]["argv"]
+                    configure = self.dry_plan("--generator", generator)["commands"][2]["argv"]
                     self.assertEqual(configure[configure.index("-G") + 1], generator)
                     if target:
                         self.assertEqual(configure[configure.index("-A") + 1], target)
@@ -269,7 +383,7 @@ class PrealphaBuildTests(unittest.TestCase):
                         self.assertNotIn("-A", configure)
             with patch.object(builder.platform, "system", return_value="Windows"), \
                     patch.dict(builder.os.environ, {"CMAKE_GENERATOR": "Visual Studio 17 2022"}):
-                configure = self.dry_plan()["commands"][1]["argv"]
+                configure = self.dry_plan()["commands"][2]["argv"]
                 self.assertIn("Visual Studio 17 2022", configure)
                 self.assertEqual(configure[configure.index("-A") + 1], "x64")
         run.assert_not_called()
@@ -367,7 +481,7 @@ class PrealphaBuildTests(unittest.TestCase):
                 patch.object(builder.subprocess, "run", side_effect=self.successful_command) as run:
             result, _, stderr = self.invoke()
         self.assertEqual(result, 0, stderr)
-        configure = run.call_args_list[1].args[0]
+        configure = run.call_args_list[2].args[0]
         self.assertIn("Visual Studio 17 2022", configure)
         self.assertEqual(configure[configure.index("-A") + 1], "x64")
         self.assertEqual(existing.read_bytes(), b"Preserve\n")
@@ -402,15 +516,17 @@ class PrealphaBuildTests(unittest.TestCase):
         self.assertEqual(personal.read_bytes(), b"Personal file\n")
 
     def test_paths_inside_source_inputs_or_sdk_are_rejected_before_execution(self):
-        for destination in (self.source, self.source / "src/new-build", self.sdk / "build"):
+        for destination in (self.source, self.source / "src/new-build", self.source / "demos/new-build", self.sdk / "build"):
             with self.subTest(destination=destination), patch.object(builder.subprocess, "run") as run:
                 result, _, _ = self.invoke("--build-dir", str(destination))
                 self.assertEqual(result, 2)
                 run.assert_not_called()
-        with patch.object(builder.subprocess, "run") as run:
-            result, _, _ = self.invoke("--output-dir", str(self.source / "presets/packages"))
-        self.assertEqual(result, 2)
-        run.assert_not_called()
+        for destination in (self.source / "presets/packages", self.source / "demos/packages"):
+            with self.subTest(destination=destination), patch.object(builder.subprocess, "run") as run:
+                result, _, _ = self.invoke("--output-dir", str(destination))
+                self.assertEqual(result, 2)
+                run.assert_not_called()
+                self.assertFalse(destination.exists())
         self.assertFalse(self.build.exists())
 
     def test_symlink_destination_is_refused_without_touching_target(self):

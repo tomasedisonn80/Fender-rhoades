@@ -28,6 +28,12 @@ path. Save your own sound in the host before replacing it.
 | Slow Pan | 10x | 0 dB | −2 dB | On, 0.25 intensity, 2.5 Hz |
 | Gentle Pulse | 9x | −1 dB | +1 dB | On, 0.375 intensity, 5 Hz |
 
+When entering these settings by hand, set **Expression to `1x`** and **Sustain
+Off** for every preset. For an **Off** modulation row, set **Vibrato Off**,
+**Intensity to `0x`** and **Speed to `6.25 Hz`**. Turning Vibrato off alone leaves
+any prior intensity and speed values in place, so set all three to recreate the
+full preset configuration.
+
 The control labeled **Vibrato** enables opposed left/right amplitude modulation;
 it is not pitch vibrato. Use a stereo output to hear its movement. The two
 modulation presets use the same mono collapse behavior as the existing panel.

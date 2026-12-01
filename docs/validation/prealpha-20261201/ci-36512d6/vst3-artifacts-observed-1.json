@@ -1,0 +1,84 @@
+{
+  "captured_utc": "2026-12-01T18:51:24.024Z",
+  "repository": "tomasedisonn80/Fender-rhoades",
+  "commit": "36512d6e846c679173dc825648ae6a5ab729acb2",
+  "run_id": 46717637325,
+  "artifacts": [
+    {
+      "id": 15527085916,
+      "name": "experimental-vst3-Linux-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637325-1",
+      "size_in_bytes": 8003698,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15527085916",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15527085916/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:50:26Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:50:26Z",
+      "digest": "sha256:81568589760113822c5e5f40c52279dd7e137ea947c0598db803773eb73513a8",
+      "workflow_run": {
+        "id": 46717637325,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15526951199,
+      "name": "vst3-diagnostics-Linux-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637325-1",
+      "size_in_bytes": 6135086,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526951199",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526951199/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:50:28Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:50:28Z",
+      "digest": "sha256:89362b0c29f0c9bd6111b2b852524e3112c9e34cf1cfab5ffe9982a17b4bba52",
+      "workflow_run": {
+        "id": 46717637325,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15526512565,
+      "name": "vst3-diagnostics-Windows-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637325-1",
+      "size_in_bytes": 6100001,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526512565",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15526512565/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:50:06Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:50:06Z",
+      "digest": "sha256:31ca65344388e5085ab7e3b10120ecc0a3e9dc727021070cad85ad340b8f25a8",
+      "workflow_run": {
+        "id": 46717637325,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    },
+    {
+      "id": 15524837780,
+      "name": "experimental-vst3-Windows-X64-36512d6e846c679173dc825648ae6a5ab729acb2-46717637325-1",
+      "size_in_bytes": 9880420,
+      "url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15524837780",
+      "archive_download_url": "https://api.github.com/repos/tomasedisonn80/Fender-rhoades/actions/artifacts/15524837780/zip",
+      "expired": false,
+      "created_at": "2026-12-01T18:50:03Z",
+      "expires_at": "2027-03-01T18:41:13Z",
+      "updated_at": "2026-12-01T18:50:03Z",
+      "digest": "sha256:0c71b35c8aa99c7835ff0e3269d00f7b67ed55c2a29ccd46205bc982ee03925b",
+      "workflow_run": {
+        "id": 46717637325,
+        "repository_id": 1471454763,
+        "head_repository_id": 1471454763,
+        "head_branch": "main",
+        "head_sha": "36512d6e846c679173dc825648ae6a5ab729acb2"
+      }
+    }
+  ]
+}

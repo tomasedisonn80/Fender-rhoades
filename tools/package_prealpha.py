@@ -9,8 +9,9 @@ Example (run the SDK/module tests separately before packaging)::
 The new .tar.gz, .manifest.json and .tar.gz.sha256 outputs are never overwritten.
 The archive is published last, after its bytes and every payload entry have been
 verified. It contains complete bundles, QUICKSTART.md, RIGHTS.md, the complete
-documented starter presets, and MANIFEST.json. Modes and safe internal symlinks are preserved; archive
-ownership and timestamps are normalized. Input files are never modified.
+documented starter presets and MIDI demo, and MANIFEST.json. Modes and safe
+internal symlinks are preserved; archive ownership and timestamps are normalized.
+Input files are never modified.
 
 This checks packaging integrity, native binary headers, resource identities and
 recorded source bytes. It neither runs plug-ins nor proves a binary was built from
@@ -353,6 +354,33 @@ def starter_payloads(source: Path) -> list:
     return payloads
 
 
+def demo_payloads(source: Path) -> list:
+    """Require the original MIDI demo and preserve its complete documented tree."""
+    demos = clean_directory(source / "demos", "Demos")
+    regular_file(demos / "README.md")
+    regular_file(demos / "prealpha-demo.mid")
+    # As for starter presets, execute only the trusted generator adjacent to
+    # this packager, never a Python file supplied through --source-root.
+    generator_path = Path(__file__).resolve().with_name("generate_prealpha_demo.py")
+    regular_file(generator_path)
+    spec = importlib.util.spec_from_file_location("_package_demo_generator", generator_path)
+    require(spec is not None and spec.loader is not None, "Cannot load the MIDI demo generator")
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    expected = generator.generated_midi()
+    payloads = list(walk_payload(demos, "demos", demos, False))
+    observed = {entry["path"]: entry for entry, _ in payloads}
+    for filename in ("README.md", "prealpha-demo.mid"):
+        entry = observed.get(f"demos/{filename}")
+        require(entry is not None and entry["type"] == "file" and entry["size_bytes"] > 0,
+                f"Missing regular nonempty demo file in inventory: {demos / filename}")
+    entry = observed["demos/prealpha-demo.mid"]
+    require(entry["type"] == "file" and entry["size_bytes"] == len(expected)
+            and entry["sha256"] == digest(expected),
+            f"Generated MIDI demo is stale or changed: {demos / 'prealpha-demo.mid'}")
+    return payloads
+
+
 def git_text(source: Path, *arguments: str) -> str:
     result = subprocess.run(["git", "-C", str(source), *arguments], check=False,
                             capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -439,6 +467,7 @@ def package(bundle_root: Path, output_dir: Path, source_root: Path = ROOT,
             "Output directory has a symlink component")
     require(not output.is_relative_to(bundles), "Output directory must be outside the bundle root")
     require(not output.is_relative_to(source / "presets"), "Output directory must be outside presets")
+    require(not output.is_relative_to(source / "demos"), "Output directory must be outside demos")
     metadata = source_metadata(source)
     name = safe_name(name or f"rhodes-prealpha-{target_platform.lower()}-{architecture}-{metadata['revision'][:12]}")
     outputs = {"archive": output / f"{name}.tar.gz", "manifest": output / f"{name}.manifest.json",
@@ -456,6 +485,7 @@ def package(bundle_root: Path, output_dir: Path, source_root: Path = ROOT,
         regular_file(path)
         payloads.extend(walk_payload(path, archive_name, source, False))
     payloads.extend(starter_payloads(source))
+    payloads.extend(demo_payloads(source))
     entries = [entry for entry, _ in payloads]
     require(len({entry["path"].casefold() for entry in entries}) == len(entries),
             "Package contains duplicate or case-colliding paths")
@@ -465,11 +495,11 @@ def package(bundle_root: Path, output_dir: Path, source_root: Path = ROOT,
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "platform": target_platform, "architecture": architecture, "source": metadata,
         "verification": {
-            "scope": "Complete editor bundles, frozen class identities, pinned notices, source resources, generated starter bank, native bundle metadata/header architecture and archive integrity only.",
+            "scope": "Complete editor bundles, frozen class identities, pinned notices, source resources, generated starter bank, generated MIDI demo, native bundle metadata/header architecture and archive integrity only.",
             "plugin_execution": "Not performed by this tool; retain SDK, module and host test evidence separately.",
             "release_authorization": "Not established by packaging; RIGHTS.md remains applicable.",
         },
-        "modules": modules, "presets_included": True,
+        "modules": modules, "presets_included": True, "demos_included": True,
         "entries_scope": "Payload entries only; MANIFEST.json is identical to the external manifest and is excluded from its own hash inventory.",
         "entries": entries,
     })

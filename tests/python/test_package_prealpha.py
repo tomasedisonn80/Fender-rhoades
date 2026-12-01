@@ -200,6 +200,7 @@ class PrealphaPackageTests(unittest.TestCase):
         for name, relative in packager.PROJECT_RESOURCES.items():
             self.write(relative, b"synthetic resource: " + name.encode() + b"\n")
         shutil.copytree(ROOT / "presets", self.source / "presets")
+        shutil.copytree(ROOT / "demos", self.source / "demos")
         self.licenses = {name: f"Synthetic notice {name}\n".encode() for name in packager.LICENSE_SHA256}
         self.addCleanup(patch.stopall)
         patch.object(packager, "LICENSE_SHA256", {k: hashlib.sha256(v).hexdigest()
@@ -265,6 +266,7 @@ class PrealphaPackageTests(unittest.TestCase):
     def test_archive_preserves_all_files_modes_and_records_source_without_execution_claim(self):
         modules = self.fixture_bundles()
         self.write("docs/PREALPHA.md", b"# Updated synthetic first-play instructions\n")
+        self.write("demos/notes/fixture.txt", b"Additional synthetic demo documentation\n")
         result = self.package()
         manifest_bytes = Path(result["manifest"]).read_bytes()
         manifest = json.loads(manifest_bytes)
@@ -272,6 +274,8 @@ class PrealphaPackageTests(unittest.TestCase):
         self.assertTrue(manifest["source"]["dirty"])
         self.assertIn("Not performed", manifest["verification"]["plugin_execution"])
         self.assertTrue(manifest["presets_included"])
+        self.assertTrue(manifest["demos_included"])
+        self.assertIn("generated MIDI demo", manifest["verification"]["scope"])
         self.assertGreater(len(manifest["source"]["build_input_files"]), 4)
         self.assertEqual(manifest["platform"], FIXTURE_PLATFORM)
         self.assertEqual(manifest["modules"], [
@@ -295,6 +299,10 @@ class PrealphaPackageTests(unittest.TestCase):
                              (ROOT / "presets/starter/manifest.json").read_bytes())
             self.assertEqual(archive.extractfile("presets/README.md").read(),
                              (ROOT / "presets/README.md").read_bytes())
+            for path in sorted((self.source / "demos").rglob("*")):
+                if path.is_file():
+                    relative = path.relative_to(self.source).as_posix()
+                    self.assertEqual(archive.extractfile(relative).read(), path.read_bytes())
         observed = hashlib.sha256(Path(result["archive"]).read_bytes()).hexdigest()
         self.assertEqual(observed, result["archive_sha256"])
         self.assertEqual(Path(result["checksum"]).read_text(), f"{observed}  test-package.tar.gz\n")
@@ -383,10 +391,11 @@ class PrealphaPackageTests(unittest.TestCase):
             info.write_text(json.dumps(metadata), encoding="utf-8")
         self.assertTrue(Path(self.package()["archive"]).is_file())
 
-    def test_source_root_generator_is_never_executed(self):
+    def test_source_root_generators_are_never_executed(self):
         self.fixture_bundles()
-        self.write("tools/generate_starter_presets.py",
-                   b"raise AssertionError('source-root code must not be executed')\n")
+        for filename in ("generate_starter_presets.py", "generate_prealpha_demo.py"):
+            self.write(f"tools/{filename}",
+                       b"raise AssertionError('source-root code must not be executed')\n")
         self.assertTrue(Path(self.package()["archive"]).is_file())
 
     def test_missing_presets_tree_or_empty_starter_bank_cannot_publish(self):
@@ -436,6 +445,88 @@ class PrealphaPackageTests(unittest.TestCase):
         manifest.write_bytes(original_manifest)
         (bank / "unexpected.vstpreset").write_bytes(original_preset)
         with self.assertRaisesRegex(packager.PackageError, "Starter bank files differ"):
+            self.package()
+        self.assertFalse(self.output.exists())
+
+    def test_missing_demos_tree_cannot_publish(self):
+        self.fixture_bundles()
+        shutil.rmtree(self.source / "demos")
+        with self.assertRaisesRegex(packager.PackageError, "Demos must be a real directory"):
+            self.package()
+        self.assertFalse(self.output.exists())
+
+    def test_each_required_demo_file_missing_or_empty_cannot_publish(self):
+        self.fixture_bundles()
+        for filename in ("README.md", "prealpha-demo.mid"):
+            path = self.source / "demos" / filename
+            original = path.read_bytes()
+            with self.subTest(filename=filename):
+                path.unlink()
+                try:
+                    with self.assertRaisesRegex(packager.PackageError, "Missing regular file"):
+                        self.package()
+                    path.write_bytes(b"")
+                    with self.assertRaisesRegex(packager.PackageError, "Empty or oversized file"):
+                        self.package()
+                    self.assertFalse(self.output.exists())
+                finally:
+                    path.write_bytes(original)
+
+    def test_changed_truncated_or_invalid_midi_demo_cannot_publish(self):
+        self.fixture_bundles()
+        path = self.source / "demos/prealpha-demo.mid"
+        original = path.read_bytes()
+        for content in (original[:-1] + bytes([original[-1] ^ 1]),
+                        original[:-1], b"not a MIDI file\n"):
+            with self.subTest(content_length=len(content)):
+                path.write_bytes(content)
+                with self.assertRaisesRegex(packager.PackageError, "Generated MIDI demo is stale or changed"):
+                    self.package()
+                self.assertFalse(self.output.exists())
+
+    def test_demo_symlinks_cannot_publish(self):
+        self.fixture_bundles()
+        demos = self.source / "demos"
+        for filename in ("README.md", "prealpha-demo.mid", "alias.mid"):
+            path = demos / filename
+            original = path.read_bytes() if path.exists() else None
+            if original is not None:
+                path.unlink()
+            try:
+                try:
+                    path.symlink_to("prealpha-demo.mid" if filename != "prealpha-demo.mid" else "README.md")
+                except (OSError, NotImplementedError):
+                    self.skipTest("Symlink creation is unavailable")
+                with self.subTest(filename=filename):
+                    with self.assertRaisesRegex(packager.PackageError,
+                                                "Missing regular file|Symlink outside a plug-in bundle"):
+                        self.package()
+                    self.assertFalse(self.output.exists())
+            finally:
+                if path.is_symlink():
+                    path.unlink()
+                if original is not None:
+                    path.write_bytes(original)
+
+    def test_symlink_demo_root_cannot_publish(self):
+        self.fixture_bundles()
+        demos = self.source / "demos"
+        target = self.root / "original-demos"
+        demos.rename(target)
+        try:
+            demos.symlink_to(target, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("Symlink creation is unavailable")
+        with self.assertRaisesRegex(packager.PackageError, "Demos must be a real directory"):
+            self.package()
+        self.assertFalse(self.output.exists())
+
+    def test_case_colliding_demo_paths_cannot_publish(self):
+        self.fixture_bundles()
+        if (self.source / "demos/readme.md").exists():
+            self.skipTest("Filesystem cannot represent both case-colliding filenames")
+        self.write("demos/readme.md", b"Conflicting synthetic documentation\n")
+        with self.assertRaisesRegex(packager.PackageError, "duplicate or case-colliding paths"):
             self.package()
         self.assertFalse(self.output.exists())
 
@@ -623,6 +714,20 @@ class PrealphaPackageTests(unittest.TestCase):
                 self.package()
         self.assertEqual(list(self.output.iterdir()), [])
 
+    def test_changed_demo_during_packaging_is_detected_before_publication(self):
+        self.fixture_bundles()
+        original_add = packager.add_entry
+
+        def change_then_add(archive, entry, path, data=None):
+            if entry["path"] == "demos/prealpha-demo.mid":
+                path.write_bytes(b"x" * entry["size_bytes"])
+            return original_add(archive, entry, path, data)
+
+        with patch.object(packager, "add_entry", side_effect=change_then_add):
+            with self.assertRaisesRegex(packager.PackageError, "content mismatch"):
+                self.package()
+        self.assertEqual(list(self.output.iterdir()), [])
+
     def test_publication_failure_rolls_back_only_new_outputs(self):
         self.fixture_bundles()
         original_link = os.link
@@ -644,6 +749,13 @@ class PrealphaPackageTests(unittest.TestCase):
         self.fixture_bundles()
         self.output = self.bundles / "output"
         with self.assertRaisesRegex(packager.PackageError, "outside the bundle root"):
+            self.package()
+        self.assertFalse(self.output.exists())
+
+    def test_output_cannot_be_inside_demos(self):
+        self.fixture_bundles()
+        self.output = self.source / "demos/output"
+        with self.assertRaisesRegex(packager.PackageError, "outside demos"):
             self.package()
         self.assertFalse(self.output.exists())
 

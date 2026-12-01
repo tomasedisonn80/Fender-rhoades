@@ -76,6 +76,12 @@ full CTest inventory, and calls the complete-bundle packager. `--dry-run` prints
 its command plan. It retains separate evidence and package directories for each
 run; see the [first-play guide](PREALPHA.md) for the resulting package layout.
 
+Accept the local package only when that run's completed `summary.json` has
+`"status": "passed"` and `"source_unchanged": true`. Failed or interrupted final
+source verification returns nonzero and retains a failed summary, but can leave
+an already-created archive. The archive or a successful package-stage record
+alone is not the run's success verdict.
+
 Requirements are Git, a C++20 compiler with lock-free 64-bit atomics, and
 **CMake 3.25 or later** for the optional SDK. Use the platform's normal C++ build
 environment: GCC/Clang on Linux, Apple's developer toolchain on macOS, or an

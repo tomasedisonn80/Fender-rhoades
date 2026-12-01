@@ -739,6 +739,23 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
             add_test(NAME vst3.photo_editor_contract COMMAND rhodes_vst3_photo_editor_tests
                 "${rhodes_plugin_bundle}" "${rhodes_filtered_bundle}" "${rhodes_quadrature_bundle}")
             set_tests_properties(vst3.photo_editor_contract PROPERTIES TIMEOUT 60)
+            if(WIN32)
+                add_executable(rhodes_vst3_windows_photo_window_tests
+                    "${PROJECT_SOURCE_DIR}/tests/cpp/vst3_windows_photo_window_test.cpp")
+                target_compile_features(rhodes_vst3_windows_photo_window_tests PRIVATE cxx_std_20)
+                target_include_directories(rhodes_vst3_windows_photo_window_tests SYSTEM PRIVATE
+                    "${RHODES_VST3_SDK_ROOT}")
+                target_link_libraries(rhodes_vst3_windows_photo_window_tests PRIVATE
+                    rhodes_vst3_loader_support user32 ole32)
+                rhodes_target_options(rhodes_vst3_windows_photo_window_tests)
+                add_dependencies(rhodes_vst3_windows_photo_window_tests
+                    rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature)
+                add_dependencies(rhodes_vst3_checks rhodes_vst3_windows_photo_window_tests)
+                add_test(NAME vst3.windows_photo_window COMMAND rhodes_vst3_windows_photo_window_tests
+                    "${rhodes_plugin_bundle}" "${rhodes_filtered_bundle}" "${rhodes_quadrature_bundle}")
+                set_tests_properties(vst3.windows_photo_window PROPERTIES
+                    TIMEOUT 60 RUN_SERIAL TRUE LABELS "editor;windows-native")
+            endif()
             if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
                 # Drive the public loaded editor through real native X11
                 # dispatch, without linking its implementation into the host.

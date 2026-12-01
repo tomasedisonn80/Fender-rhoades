@@ -1,0 +1,1402 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-12-01T18:41:41.632416+00:00",
+  "scope": "Local Linux full Python aggregate; no native Windows or macOS result.",
+  "command": "PATH includes chat-local CMake/Ninja; RHODES_AUDIO_PROBE=build/prealpha-core/rhodes_audio_probe /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m unittest discover -s tests/python -v",
+  "exit_code": 0,
+  "tests": 1037,
+  "failures": 0,
+  "skips": 0,
+  "duration_seconds": 105.105,
+  "log": "python-aggregate-20261201.log",
+  "log_sha256": "6b636fd6bdff60e754f7bcb4d32b3f191ca190a5c7d3912c63dbb37ab465de7a",
+  "committed_implementation": "36512d6e846c679173dc825648ae6a5ab729acb2",
+  "binding": "Product and test inputs were unchanged during this run; source snapshot captured after completion. Worker report additions and README wording did not modify executed inputs.",
+  "source_snapshot": {
+    "captured_utc": "2026-12-01T18:41:41.632291+00:00",
+    "inventory_sha256": "07a8afeedf7782d97ede6cc732e4ee9527a22e2b59f08dcf387a72805d9c2684",
+    "files": [
+      {
+        "path": "CMakeLists.txt",
+        "size_bytes": 25944,
+        "sha256": "aa7d1e9f2db5686323e60de4e95ebfd3f9e5fcdddd5364569e160164175771e8"
+      },
+      {
+        "path": "CMakePresets.json",
+        "size_bytes": 1483,
+        "sha256": "a06e2a16dba0b4947352cbbcec2a7668d29b3f777c6f460f9d65f6bd0bb7f0aa"
+      },
+      {
+        "path": "RIGHTS.md",
+        "size_bytes": 1362,
+        "sha256": "b9ceeec2a73487a305be1c0fb579a52ec3b25efd81301983f53d08b3f16562af"
+      },
+      {
+        "path": "apps/alias_primitive_probe.cpp",
+        "size_bytes": 10473,
+        "sha256": "e1cba5cd3b31e07954afae6b6740ab6fd22914becea50eede959506c2a41c808"
+      },
+      {
+        "path": "apps/audio_probe.cpp",
+        "size_bytes": 13080,
+        "sha256": "f9232693eb3a332dcc48f35f0f165a99647b3462e3995e259dbeb014ac189206"
+      },
+      {
+        "path": "apps/benchmark.cpp",
+        "size_bytes": 13315,
+        "sha256": "f05cefbe22b93274bc51f6b3fedad532d333b8c577196059c04e0559530e5705"
+      },
+      {
+        "path": "apps/contact_reference.cpp",
+        "size_bytes": 21152,
+        "sha256": "36f30eebe08856989eeefd940acdff491c8f9cfc217342893f8d113c61865113"
+      },
+      {
+        "path": "apps/render.cpp",
+        "size_bytes": 15561,
+        "sha256": "4fe901544c9faa0992f4517ad1958cc2969d6d4b5d0426b101b4fe52aa265fe2"
+      },
+      {
+        "path": "apps/runtime_benchmark.cpp",
+        "size_bytes": 20662,
+        "sha256": "514955b4245ba5ec6c18fb2379cb790185e029df1d4c387588d2547621c476c0"
+      },
+      {
+        "path": "apps/vst3_benchmark.cpp",
+        "size_bytes": 26642,
+        "sha256": "2129c52bda0337b4cfa71fc39eab31e66696883977dfbfc3c8d52e69ebccc2ed"
+      },
+      {
+        "path": "cmake/Vst3.cmake",
+        "size_bytes": 62759,
+        "sha256": "b89e14e36bb67a23ebb3f5032ac2801c8cbeab5191c47338f910b79c4a12b0e0"
+      },
+      {
+        "path": "cmake/VstguiWin32Timer.cmake",
+        "size_bytes": 2532,
+        "sha256": "211484666fff1fe57c8e442dbc98b3a0c76fd1119fbd21a5ce1d280368fd5c85"
+      },
+      {
+        "path": "cmake/VstguiX11ChildWindow.cmake",
+        "size_bytes": 3567,
+        "sha256": "74ad962f03a3581fcc424d85a2a6f7bf836655843e858285609f087033754e3e"
+      },
+      {
+        "path": "cmake/VstguiX11Keyboard.cmake",
+        "size_bytes": 2424,
+        "sha256": "3f1b1de7d27a74c1d6d2dae21152b125e4b5c1bf349a78f3aa4bfa3848a76a9c"
+      },
+      {
+        "path": "cmake/VstguiX11Lifetime.cmake",
+        "size_bytes": 7796,
+        "sha256": "2b1291c584fc285d219a09b84a752b548b3085a0f7b725464a2806a21afffb60"
+      },
+      {
+        "path": "docs/PREALPHA.md",
+        "size_bytes": 14103,
+        "sha256": "352dcc494cc547371ea17bee0186f4c75b418ebe8310efe4c9e455a594c32f1c"
+      },
+      {
+        "path": "include/rhodes/audio_engine.hpp",
+        "size_bytes": 4216,
+        "sha256": "10efac8150c07e69ef41eed415a6e7403b4339179af902f91cd17ef498da7b97"
+      },
+      {
+        "path": "include/rhodes/audio_filter_coefficients.hpp",
+        "size_bytes": 17719,
+        "sha256": "c1ab39356d7e44348f9dc56f9120ff2598889d1fa144e5294b084585655eb76d"
+      },
+      {
+        "path": "include/rhodes/contact_reference.hpp",
+        "size_bytes": 13870,
+        "sha256": "00b99e61dc73686c22675bedf647c3ad1b27ba13332180431f5a42e485057fda"
+      },
+      {
+        "path": "include/rhodes/control_text.hpp",
+        "size_bytes": 17207,
+        "sha256": "de28474739274f4fac20dc1d3d5602cb63c62ddd04a33202cb5375985086e63d"
+      },
+      {
+        "path": "include/rhodes/control_value.hpp",
+        "size_bytes": 5479,
+        "sha256": "d7c282afdcffaef90f7872f97b37bfb34671448da64376d3439649c052d4d48d"
+      },
+      {
+        "path": "include/rhodes/editor_audition.hpp",
+        "size_bytes": 7536,
+        "sha256": "6c4ea15ddd2bb3c7498f848c5c123de8c69b28fe14aaa2aa694c5adcaf6442c9"
+      },
+      {
+        "path": "include/rhodes/event_processor.hpp",
+        "size_bytes": 7620,
+        "sha256": "cbfebb44d5d7eee06ab6952209a4683c7a7da58c04ea81f6583b98cfb981517d"
+      },
+      {
+        "path": "include/rhodes/fir_decimator.hpp",
+        "size_bytes": 2185,
+        "sha256": "e54faeb397bcbccb9ed9834cfc264d84550c4ef375d8e5273a720eb1f190071b"
+      },
+      {
+        "path": "include/rhodes/front_panel_effects.hpp",
+        "size_bytes": 10035,
+        "sha256": "e8998a71f848a14b617317f88447a8655dde60fefb7981762fb15ad0de3fa7d0"
+      },
+      {
+        "path": "include/rhodes/front_panel_state.hpp",
+        "size_bytes": 2299,
+        "sha256": "fe4181f15b328db42cec646a22de186636d0dfa27d4a384b016ad47e6d5a7a71"
+      },
+      {
+        "path": "include/rhodes/instrument_state.hpp",
+        "size_bytes": 8896,
+        "sha256": "1550dbbd83ea20838a6cac1579c716f7d01a94429450c19b62d18df14d102043"
+      },
+      {
+        "path": "include/rhodes/note_tracker.hpp",
+        "size_bytes": 5432,
+        "sha256": "76931b326daae3a112b56420f9be9ea5b03b1c30307f1dc68b6c13c710cd830f"
+      },
+      {
+        "path": "include/rhodes/plugin_state.hpp",
+        "size_bytes": 11445,
+        "sha256": "973576bb1db6fe6830b60193065a3acd4d0522f45eb0e33ca8a26524726dab15"
+      },
+      {
+        "path": "include/rhodes/quadrature_engine.hpp",
+        "size_bytes": 4801,
+        "sha256": "c625a82b61eb3e721061177654c12ffa6aac0049e026b9633ae53ea2abaa773d"
+      },
+      {
+        "path": "include/rhodes/quadrature_filter_coefficients.hpp",
+        "size_bytes": 16603,
+        "sha256": "3cca4ea6553ceb01810a6230f2144491364fa48af7d6cfbc43a8e3dcf5d08b51"
+      },
+      {
+        "path": "include/rhodes/quadrature_fir.hpp",
+        "size_bytes": 2707,
+        "sha256": "cf6c85e70036b3f1794ecf131a9db43bcb8da373e47c5335f56b1bb57559b45e"
+      },
+      {
+        "path": "include/rhodes/research_engine.hpp",
+        "size_bytes": 8348,
+        "sha256": "2a6ba0483a010d9b7a44517c5ed7c215f05d57ed6e96bd6609127322092929e4"
+      },
+      {
+        "path": "plugins/vst3/THIRD_PARTY_NOTICES.md",
+        "size_bytes": 8653,
+        "sha256": "f3ed30cd41b48ce88753de641057f51f51e78ea19b60a40e4398f29fe191f901"
+      },
+      {
+        "path": "plugins/vst3/controller.cpp",
+        "size_bytes": 25101,
+        "sha256": "2c77542e1aeb58bceaab8e7d6dd59250d17b5e4bc8f7d489b367ea5e805a0e36"
+      },
+      {
+        "path": "plugins/vst3/controller.hpp",
+        "size_bytes": 3901,
+        "sha256": "a0dcf316c8d6a013a7a8b6a75485b451e21b070e6b57f62ef52fdf605b252183"
+      },
+      {
+        "path": "plugins/vst3/factory.cpp",
+        "size_bytes": 1042,
+        "sha256": "88ae5d4868c6b543369feb3c909d86280c4324f251b7ecccad6aa7a4bc5b0356"
+      },
+      {
+        "path": "plugins/vst3/photo_editor.cpp",
+        "size_bytes": 43422,
+        "sha256": "caf54d88c871bab05ec572904ef4e3de7c985c0b713e65c398e0010786679fcf"
+      },
+      {
+        "path": "plugins/vst3/photo_editor.hpp",
+        "size_bytes": 383,
+        "sha256": "0c421cae0d330f22b00bab37bb17e73cddd948dbd56a0834c6cb086d6cec97db"
+      },
+      {
+        "path": "plugins/vst3/photo_geometry.hpp",
+        "size_bytes": 11936,
+        "sha256": "77fe4f4ac93ee0b212ef3f5399eb5cfa8884076d8eef51d2adf2123e6d85e0bd"
+      },
+      {
+        "path": "plugins/vst3/photo_key_highlight.hpp",
+        "size_bytes": 16080,
+        "sha256": "9302c59a677564253ea80fb92deeef811864def11a4fdd7e03b3a20c2477c58a"
+      },
+      {
+        "path": "plugins/vst3/photo_native_focus.cpp",
+        "size_bytes": 11355,
+        "sha256": "c24f8d70731a193b0b7bf833984c00df5a60375d2d306986f1440757af938c5f"
+      },
+      {
+        "path": "plugins/vst3/photo_native_focus.hpp",
+        "size_bytes": 1697,
+        "sha256": "9bf4553ec6a1418747d5379ba531bf15bbfb7e589f3923ff9c8131485704396a"
+      },
+      {
+        "path": "plugins/vst3/plugin_ids.hpp",
+        "size_bytes": 3577,
+        "sha256": "558491751250799eadce1eb95ad1cf59cde728c8bf9490a2962aafeaa8ca128d"
+      },
+      {
+        "path": "plugins/vst3/processor.cpp",
+        "size_bytes": 37967,
+        "sha256": "1ef121c4afb190c45fa1ff41a2127fb7487919dc69d8856c4a05e79844f760a9"
+      },
+      {
+        "path": "plugins/vst3/processor.hpp",
+        "size_bytes": 6905,
+        "sha256": "5206559cf6a05e6b53e8f6d043a4860b1c4afb995ca8253ed1f75762a5270574"
+      },
+      {
+        "path": "plugins/vst3/resources/Expat-LICENSE.txt",
+        "size_bytes": 1208,
+        "sha256": "f6eeb2310d0b00e5cecac39c73a0696a5bdbfb754b26325ed5a502fc1a6c338c"
+      },
+      {
+        "path": "plugins/vst3/resources/Info.plist.in",
+        "size_bytes": 1150,
+        "sha256": "49de2bac0025faf0f2d133e700920a7aa7719c698cc2f8fc15d3f1a353a4d375"
+      },
+      {
+        "path": "plugins/vst3/resources/rhodes-suitcase.png",
+        "size_bytes": 1434362,
+        "sha256": "84e2d48fc0311eb923083cc3e1f96dc5fa1b3f8a6e085daee7c973e54d754d26"
+      },
+      {
+        "path": "plugins/vst3/resources/rhodes-suitcase.uidesc",
+        "size_bytes": 651,
+        "sha256": "7554fecedf67cf744b3aa7f6cf12dc4f874d8b5e0b97ec66959ba2b42ea5825e"
+      },
+      {
+        "path": "plugins/vst3/state_stream.cpp",
+        "size_bytes": 5052,
+        "sha256": "30b057afe520c81bb87e0298b32835ea47957ff46b452cf417244dbb51b55051"
+      },
+      {
+        "path": "plugins/vst3/state_stream.hpp",
+        "size_bytes": 2227,
+        "sha256": "a0885ed2c7a381fac06a65e37c02fa115f5c29930a7881ffd5186297fb9d3b28"
+      },
+      {
+        "path": "presets/README.md",
+        "size_bytes": 3562,
+        "sha256": "79590e9d8ba7b4a034498687c406477d50f2cbd515ae8ab142f7bcbc9207e345"
+      },
+      {
+        "path": "presets/starter/Direct/01-Init.vstpreset",
+        "size_bytes": 457,
+        "sha256": "2b1e7f80c47a920cc4ab509d6839869a26598ff8b5d77169bd3fe9d07109d2b0"
+      },
+      {
+        "path": "presets/starter/Direct/02-Warm-Comp.vstpreset",
+        "size_bytes": 486,
+        "sha256": "39759dc2b8847821b290458dacdbc250ece4e5c6987e9aed1f5c5af3aad1a517"
+      },
+      {
+        "path": "presets/starter/Direct/03-Bright-Bell.vstpreset",
+        "size_bytes": 488,
+        "sha256": "f9e49cadc753f1f5b47a24a9a510eacdebebfa64112664bd002bd6dd5a0e6dd7"
+      },
+      {
+        "path": "presets/starter/Direct/04-Mellow.vstpreset",
+        "size_bytes": 483,
+        "sha256": "159293503b05eacfff69d2663897b7de7a6fb9cc48452681ed12ae7b5deb6c28"
+      },
+      {
+        "path": "presets/starter/Direct/05-Slow-Pan.vstpreset",
+        "size_bytes": 485,
+        "sha256": "40c9485c22422277f1daa43f1bd2f279752336c5ea2f75f51ebd2238423cfbc2"
+      },
+      {
+        "path": "presets/starter/Direct/06-Gentle-Pulse.vstpreset",
+        "size_bytes": 489,
+        "sha256": "331f168e9958456ff40f8a045fb1890f9d78d43db59602b7fd72769be6cad1e7"
+      },
+      {
+        "path": "presets/starter/Filtered/01-Init.vstpreset",
+        "size_bytes": 456,
+        "sha256": "4eab0488a26c37295bd6d563e764a4b238869d12b1d9d079235b53522960ec98"
+      },
+      {
+        "path": "presets/starter/Filtered/02-Warm-Comp.vstpreset",
+        "size_bytes": 485,
+        "sha256": "e5b0542b0ed0d1123c7713a6e45f68c4c1adb7e69bab1c8d176b378c889cbe7b"
+      },
+      {
+        "path": "presets/starter/Filtered/03-Bright-Bell.vstpreset",
+        "size_bytes": 487,
+        "sha256": "7795ebf9f84e179c4ffc618d6a8d54289a138c431d9d3aa3d8236a3895c0d996"
+      },
+      {
+        "path": "presets/starter/Filtered/04-Mellow.vstpreset",
+        "size_bytes": 482,
+        "sha256": "9bcf8efb094474dbdafe128a3185d77468ef7f20fddc6387a31ad15d8ed852c0"
+      },
+      {
+        "path": "presets/starter/Filtered/05-Slow-Pan.vstpreset",
+        "size_bytes": 484,
+        "sha256": "3053f79b6902716cb142e45222d246163af0d5045df7c15738f50eae8aff4e11"
+      },
+      {
+        "path": "presets/starter/Filtered/06-Gentle-Pulse.vstpreset",
+        "size_bytes": 488,
+        "sha256": "34069264e39ac857e88387ee8bc71bec8f295f55ac61d24f46936a8194c95b4b"
+      },
+      {
+        "path": "presets/starter/Quadrature/01-Init.vstpreset",
+        "size_bytes": 458,
+        "sha256": "15c8f736bf84e27dcd31232d270bdd012735826cd93a614fe657022775a5a272"
+      },
+      {
+        "path": "presets/starter/Quadrature/02-Warm-Comp.vstpreset",
+        "size_bytes": 487,
+        "sha256": "c2bf8522aca7b7d86080223fa4814986bea610dc8f01306b5fe523ab000d66fd"
+      },
+      {
+        "path": "presets/starter/Quadrature/03-Bright-Bell.vstpreset",
+        "size_bytes": 489,
+        "sha256": "a94638a8078a9357a6c6a4554fabc9f89681c08e66e90520b5a8e7b365659ecf"
+      },
+      {
+        "path": "presets/starter/Quadrature/04-Mellow.vstpreset",
+        "size_bytes": 484,
+        "sha256": "c08d13115772f9a41d2bd8cc85b0f1f4ba6fafb867ab9fa6cba7c23cfc51aae0"
+      },
+      {
+        "path": "presets/starter/Quadrature/05-Slow-Pan.vstpreset",
+        "size_bytes": 486,
+        "sha256": "352986a8aeeb611fc94aad4479a7560ddfdce22e812abaf73785bad8c00d43fe"
+      },
+      {
+        "path": "presets/starter/Quadrature/06-Gentle-Pulse.vstpreset",
+        "size_bytes": 490,
+        "sha256": "bb4e3cd79b484f2a345b934d08edd1b33234afd5ec03bdbff43e4db9bdf11ec7"
+      },
+      {
+        "path": "presets/starter/manifest.json",
+        "size_bytes": 14513,
+        "sha256": "fb423d7b10abfce8052d64f0b6dbedd1331b660fc7737466c7ee4b28f1223bbd"
+      },
+      {
+        "path": "src/contact_reference.cpp",
+        "size_bytes": 78110,
+        "sha256": "70dde1bfab9c2e35457da2ebf66ff4638cb6f56f1f19a84dbe55a1752d5166fd"
+      },
+      {
+        "path": "src/research_engine.cpp",
+        "size_bytes": 20795,
+        "sha256": "01c2a9f7f9f7cfa4f759be56770178f32a71a28667d4ac6ab390e03ff7a95814"
+      },
+      {
+        "path": "tests/cpp/audio_engine_test.cpp",
+        "size_bytes": 34806,
+        "sha256": "57f8f827e77dfe3a1c143d5e6990d0f7f10f001dbd2599f616a96ed4990f59ad"
+      },
+      {
+        "path": "tests/cpp/audio_fir_test.cpp",
+        "size_bytes": 11474,
+        "sha256": "9868a0439c57211bf384839e0d37ce528ddec611509266485b6f5ac8eec836be"
+      },
+      {
+        "path": "tests/cpp/audio_probe_cli.cmake",
+        "size_bytes": 8922,
+        "sha256": "792aec1ea75cfe3462f60ae015f916ae2d795b689ef6f39d8f796703146e48e6"
+      },
+      {
+        "path": "tests/cpp/benchmark_json.cmake",
+        "size_bytes": 6068,
+        "sha256": "6bfadcd834b377cc887d08a6b3fb9bfbe85d51821d29aeaf6904215bcafb7cea"
+      },
+      {
+        "path": "tests/cpp/contact_cli.cmake",
+        "size_bytes": 11039,
+        "sha256": "6017cc26ce81943c72d85c2203bc9d7f969238c508298a6f8b5ab0cc3201d5a6"
+      },
+      {
+        "path": "tests/cpp/contact_domain_test.cpp",
+        "size_bytes": 22888,
+        "sha256": "e0154c3d7a1e66431d5cb1db4b9430b4a2760f06bbf26fbae55a120558bf241a"
+      },
+      {
+        "path": "tests/cpp/contact_event_split_test.cpp",
+        "size_bytes": 5565,
+        "sha256": "4ee53462c8cf0041e48778ea2e6283d3216e0f9043dcdf2dacc1784cdcd53e4e"
+      },
+      {
+        "path": "tests/cpp/contact_grazing_anchor_test.cpp",
+        "size_bytes": 19474,
+        "sha256": "9d2e4d21e94beeaa7c52353826aeb8f319a75dbb64d75f9e8887cb130f7d68e5"
+      },
+      {
+        "path": "tests/cpp/contact_grazing_test.cpp",
+        "size_bytes": 11330,
+        "sha256": "520b8a77673959d26420df31c952492307d5ec670dca65785e7b2138ea7bbd24"
+      },
+      {
+        "path": "tests/cpp/contact_peak_cli.cmake",
+        "size_bytes": 8269,
+        "sha256": "84577b1c3166017cd65c247a6058eddb0911341c94cc4ef18f190bb4b1e58757"
+      },
+      {
+        "path": "tests/cpp/contact_peak_test.cpp",
+        "size_bytes": 24867,
+        "sha256": "e73e7f1634da92f607d74ad66443646d07c2fd5fd216ddce372ccbe95bbd9762"
+      },
+      {
+        "path": "tests/cpp/contact_reference_test.cpp",
+        "size_bytes": 41121,
+        "sha256": "e1d77debc7fc563b6c8b2425b25cd5fdc802ef065f4438d24612f1e43bf174b5"
+      },
+      {
+        "path": "tests/cpp/contact_split_peak_test.cpp",
+        "size_bytes": 18110,
+        "sha256": "bee22064db003fdcfc2445b47d33d7b2e5f30a9a622776caee32e1683db9ff96"
+      },
+      {
+        "path": "tests/cpp/control_fp_environment_test.cpp",
+        "size_bytes": 12938,
+        "sha256": "ce9dd0cdd386d9e5f84622c131202de4bf4ec8c9bd5d78ce85acb6a1683e8b3a"
+      },
+      {
+        "path": "tests/cpp/control_text_test.cpp",
+        "size_bytes": 27764,
+        "sha256": "4ba162092c6cb74a179d719238f6d34ebdd8782dcb8358b53c5c05bc8df33c08"
+      },
+      {
+        "path": "tests/cpp/control_value_test.cpp",
+        "size_bytes": 15530,
+        "sha256": "955f7218b087ccc4ad231443ee4f23970ccc596c2ea55f87d54ad9ce953adb72"
+      },
+      {
+        "path": "tests/cpp/diagnostic_stdout.cmake",
+        "size_bytes": 3314,
+        "sha256": "7f91f038da0d8f19e7623a94bdc47b473bc0fb8e0a87b43b0f9bab3611d07076"
+      },
+      {
+        "path": "tests/cpp/editor_audition_test.cpp",
+        "size_bytes": 18283,
+        "sha256": "ecf49a3c8c8f3ebe3c51ed47a5ac3642cb18949edf4e15d5b1de82a8116f851f"
+      },
+      {
+        "path": "tests/cpp/event_model_test.cpp",
+        "size_bytes": 17571,
+        "sha256": "f6ba26ff7f79a370d730abe4b98a819dcab7a46de7995352468027c8e5186ee2"
+      },
+      {
+        "path": "tests/cpp/event_processor_test.cpp",
+        "size_bytes": 20477,
+        "sha256": "f1d9383ad34843dabcca0c58edaecf7cba56b2e19e57b2e065e37c2b5f60793e"
+      },
+      {
+        "path": "tests/cpp/event_release_port_test.cpp",
+        "size_bytes": 20711,
+        "sha256": "47dd4222dfd00b8ecadbdf9689cfd9b600bc6ebb0730d77747b2694d73c48681"
+      },
+      {
+        "path": "tests/cpp/expect_cli_failure.cmake",
+        "size_bytes": 600,
+        "sha256": "9cf60b2d1888b8aa9bd11d28d375a721b228ab0e82debbab46e53fbb35500ce4"
+      },
+      {
+        "path": "tests/cpp/expression_state_test.cpp",
+        "size_bytes": 29828,
+        "sha256": "17f5166b7645ede2fdf31c7303a58506c899156425c8d9960071d0cf693d4564"
+      },
+      {
+        "path": "tests/cpp/filtered_render.cmake",
+        "size_bytes": 10694,
+        "sha256": "0e4d7cb3b4827cc659fbe51936b7a71e911fa6d9429d68b52dd9e09678588d7c"
+      },
+      {
+        "path": "tests/cpp/fractional_observation_test.cpp",
+        "size_bytes": 21683,
+        "sha256": "5ea8c5deab6dc8612d680413abd1f6765a463b420d34fa17f48540cd4e8dfa55"
+      },
+      {
+        "path": "tests/cpp/front_panel_effects_test.cpp",
+        "size_bytes": 21974,
+        "sha256": "1a794ec92336f6d35eb26bf4654dc43346c2c6a33abb1a14f4fe84c4cf65a641"
+      },
+      {
+        "path": "tests/cpp/instrument_model_state_test.cpp",
+        "size_bytes": 21832,
+        "sha256": "ab881e0590f3872505231215c95a21ba91de52b719276d93667e6e75122902e7"
+      },
+      {
+        "path": "tests/cpp/instrument_state_test.cpp",
+        "size_bytes": 7329,
+        "sha256": "be54581bb3efab5096bfada65e20eec230716f7c2ff110231157d569c080cecc"
+      },
+      {
+        "path": "tests/cpp/modal_transition_cache_test.cpp",
+        "size_bytes": 8416,
+        "sha256": "50cbca48f767189f17419424d13dcfedc810e998fa6ac436a7bbf7eb95a3fa21"
+      },
+      {
+        "path": "tests/cpp/note_model_test.cpp",
+        "size_bytes": 16985,
+        "sha256": "ce14509e1933ca22aed32b3dab23be11ec3466bf7b2e901f5d58b7d8595135fd"
+      },
+      {
+        "path": "tests/cpp/note_tracker_test.cpp",
+        "size_bytes": 13499,
+        "sha256": "96f00bf3fa5a1b54352fae347e8f6cbdfb7f543bed53c15a8885be4400f365e1"
+      },
+      {
+        "path": "tests/cpp/photo_geometry_test.cpp",
+        "size_bytes": 10887,
+        "sha256": "e1d92b3856111e6ebf0661ad442452162c7b3a1ec8cbf782ec8b32c248d003bd"
+      },
+      {
+        "path": "tests/cpp/photo_key_highlight_test.cpp",
+        "size_bytes": 24253,
+        "sha256": "50fc60fdf069b8ce0b7abacc137da1a39ffc1149bfcf7bebccde12d293fb5b96"
+      },
+      {
+        "path": "tests/cpp/photo_native_focus_test.cpp",
+        "size_bytes": 15701,
+        "sha256": "2509edc4b7e6201d31256cc6e08977b35d485e62d1709089c75161cf4b25f668"
+      },
+      {
+        "path": "tests/cpp/photo_view_interaction_test.cpp",
+        "size_bytes": 41560,
+        "sha256": "3dc50ab4f2d77b0eb0d2e9fb65e455a3a90a6c59081782853f1ae394116481cb"
+      },
+      {
+        "path": "tests/cpp/plugin_state_test.cpp",
+        "size_bytes": 21568,
+        "sha256": "bf75b09812d4b8d521444af5d614cd7cf1607bc1842eb85f3001015df11b7737"
+      },
+      {
+        "path": "tests/cpp/quadrature_cli.cmake",
+        "size_bytes": 15690,
+        "sha256": "21e4f9eb4025d672996b73715a6735b25c37917f48a13bad59a276325f499147"
+      },
+      {
+        "path": "tests/cpp/quadrature_engine_test.cpp",
+        "size_bytes": 33352,
+        "sha256": "481894129f3dd92ede0875d376c4034d38b3e347b44f82c6bb8ad205f0d37063"
+      },
+      {
+        "path": "tests/cpp/quadrature_fir_order_test.cpp",
+        "size_bytes": 12350,
+        "sha256": "381c77467b48baeef726d7739624161862a8b7af1d99830b93ad3b2dedc6ada5"
+      },
+      {
+        "path": "tests/cpp/quadrature_fir_test.cpp",
+        "size_bytes": 12882,
+        "sha256": "68ef7b4cee30bd8ba6f8e7aba1ab9ee5d5f67318f4e96b38be84e66517576a04"
+      },
+      {
+        "path": "tests/cpp/render_output.cmake",
+        "size_bytes": 5164,
+        "sha256": "ce1addaee80f5b9361fadd8074593e359a1bc4758dc762f8454e3cd808f3c386"
+      },
+      {
+        "path": "tests/cpp/research_engine_test.cpp",
+        "size_bytes": 11892,
+        "sha256": "cb8c580baea9bd516b8686bffb7fe5b9285f56ce001035c2979374d8a10a1b16"
+      },
+      {
+        "path": "tests/cpp/review_regression.cpp",
+        "size_bytes": 16240,
+        "sha256": "48f9ff033a8f2bff7f0bfd69d86a23493c685e86afa0eca95a770f879cc23b51"
+      },
+      {
+        "path": "tests/cpp/runtime_benchmark_json.cmake",
+        "size_bytes": 9381,
+        "sha256": "37773c8805f235c045e1aab8896765bb7ccf593c09be600e42bcd3e735eb21de"
+      },
+      {
+        "path": "tests/cpp/silent_observation_test.cpp",
+        "size_bytes": 31253,
+        "sha256": "6f9924cf19a18c458c2caaca5af93609e4319333cc421a3feff05e50870bfda1"
+      },
+      {
+        "path": "tests/cpp/state_concurrency_test.cpp",
+        "size_bytes": 7000,
+        "sha256": "53d36fc67e34c42296fbbfd70d134521225958ae57ce7cb6c3b2ca2362d571ca"
+      },
+      {
+        "path": "tests/cpp/state_fp_environment_test.cpp",
+        "size_bytes": 10050,
+        "sha256": "90e29f5903c3b67afd5f28f0b8958cf2c6bca04a3f2420655296b6fd7ab81a4d"
+      },
+      {
+        "path": "tests/cpp/state_property_test.cpp",
+        "size_bytes": 11347,
+        "sha256": "338ba2e214a99de3f9ad4533e8f191298f5facb06150b2eb8f00de9e514465b9"
+      },
+      {
+        "path": "tests/cpp/vst3_audition_ownership_test.cpp",
+        "size_bytes": 22282,
+        "sha256": "612d6a78768f7b6588d92dce529517bbf4e97c8c352c325b28cd43faae1399e0"
+      },
+      {
+        "path": "tests/cpp/vst3_audition_reentrancy_test.cpp",
+        "size_bytes": 31746,
+        "sha256": "f077ff7e992931275bc29c5f382b517ccc2242994f007c8ba2370981fa1626f7"
+      },
+      {
+        "path": "tests/cpp/vst3_automation_contract_test.cpp",
+        "size_bytes": 22231,
+        "sha256": "88856f8a1e4c40f292d1137e4b893e5226c40030c32854bcb0ae006c39bb17a7"
+      },
+      {
+        "path": "tests/cpp/vst3_benchmark_json.cmake",
+        "size_bytes": 16140,
+        "sha256": "ac87b93d9079242bc69b66f5305c640e5c3fae697d963ef0fc4dd1071b7509f7"
+      },
+      {
+        "path": "tests/cpp/vst3_buffer_contract_test.cpp",
+        "size_bytes": 31608,
+        "sha256": "1168b66102f7042450a1abe7c922154f1b06fe08a2571aa8865ad24a03e9b837"
+      },
+      {
+        "path": "tests/cpp/vst3_bundle_resources.cmake",
+        "size_bytes": 3585,
+        "sha256": "2e6d4b081460a2bc627bbc3c06877a507ddbe6b57721fe5e59b6e7728214d86c"
+      },
+      {
+        "path": "tests/cpp/vst3_channel_commands_test.cpp",
+        "size_bytes": 6181,
+        "sha256": "13ccb83eacadddaa9ecdcf7be773759d98a9df96d0077ad1ebeaa480928741fa"
+      },
+      {
+        "path": "tests/cpp/vst3_command_atomicity_test.cpp",
+        "size_bytes": 38778,
+        "sha256": "dca9df85a4d9693a411e21f2995df9fe0675250cfe02993deda568bcac755d4a"
+      },
+      {
+        "path": "tests/cpp/vst3_command_bounds_test.cpp",
+        "size_bytes": 15173,
+        "sha256": "23b4d6788f7ef8c5238d7db22e07f0b0b2bfaa82be609052168611b44e2dd419"
+      },
+      {
+        "path": "tests/cpp/vst3_command_partition_test.cpp",
+        "size_bytes": 31637,
+        "sha256": "1ec92429b2b854d80d0510c677f21bd3dc7f8af2e4018c75ea6e30a8402fa963"
+      },
+      {
+        "path": "tests/cpp/vst3_command_test_support.hpp",
+        "size_bytes": 2235,
+        "sha256": "4accf873c5f2a7bc89166c7236b545933aacbf364d558110ec8fabc83da38c88"
+      },
+      {
+        "path": "tests/cpp/vst3_control_text_test.cpp",
+        "size_bytes": 28265,
+        "sha256": "1db8f26f1992edded05501c54d64650ae5c4ac10a3a4233998a1caefb47f24e4"
+      },
+      {
+        "path": "tests/cpp/vst3_controller_revision_test.cpp",
+        "size_bytes": 13394,
+        "sha256": "4f723355c49e9632596c862bf0d7ad733c6ddccbb29079cdb771b3cc5c5b3009"
+      },
+      {
+        "path": "tests/cpp/vst3_dual_module_test.cpp",
+        "size_bytes": 14463,
+        "sha256": "534ff28d46f253b0191a9bc693d0b3acd8d6ba67b6cf3a4b10db217294bd879c"
+      },
+      {
+        "path": "tests/cpp/vst3_editor_audition_test.cpp",
+        "size_bytes": 25602,
+        "sha256": "a3b88a3acb7eac747389c7327cf9570fe01ce055ba429c1ce9cbcbc62f35ad29"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_audio_test.cpp",
+        "size_bytes": 37407,
+        "sha256": "a69eb13a7adb03c2d69783d936862563ae37ede806e30a8d6ce2f2a02c18ded5"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_bounds_test.cpp",
+        "size_bytes": 47632,
+        "sha256": "1bde5e9f63f04d3d93d0e291027b83cd490e4a9a5ad7859a61b49e31611e4584"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_concurrency_test.cpp",
+        "size_bytes": 40668,
+        "sha256": "d0a137a958eb257fb1530b8462d416b9e39deb87f33a7b289966985035a78585"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_control_test.cpp",
+        "size_bytes": 44993,
+        "sha256": "59042bfad8b059e51efe379e0022fec2e1fc9a2a7e32426c1e794d422522a229"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_fault_test.cpp",
+        "size_bytes": 49934,
+        "sha256": "04c33ef7899f00830c5e83f7f64ca22a9befc237ff3e11147ed2c55b42ce9f0a"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_stream_test.cpp",
+        "size_bytes": 26494,
+        "sha256": "1b16d2dbd38fc304dce94e2a5ea7c3c5daaae79b03323c36fdabdff901a078eb"
+      },
+      {
+        "path": "tests/cpp/vst3_expression_transaction_test.cpp",
+        "size_bytes": 44440,
+        "sha256": "d8461618405b90bbe0fcd83dffa58454cc8e59b44130f32d611fb08afdc0545f"
+      },
+      {
+        "path": "tests/cpp/vst3_filtered_test.cpp",
+        "size_bytes": 18689,
+        "sha256": "6445c2df88ff1ec21e546c414e9000d2650ee1c66df4ace44e4838519a9a0582"
+      },
+      {
+        "path": "tests/cpp/vst3_fp_environment_test.cpp",
+        "size_bytes": 18308,
+        "sha256": "05303cc961e4eef33adb2d846e5289922cd77ee5ab09d4f6f2e1f0ec74995136"
+      },
+      {
+        "path": "tests/cpp/vst3_host_test.cpp",
+        "size_bytes": 65000,
+        "sha256": "4979a886bad94bd1887162e1e9bec548fe2dd07d19652dd2152f259ab1ba0e5b"
+      },
+      {
+        "path": "tests/cpp/vst3_legacy_capture.cpp",
+        "size_bytes": 25736,
+        "sha256": "671b246932106e6041166c6aea3d9246d1865f8d8fb0c0ca3e91e084ce31ac4d"
+      },
+      {
+        "path": "tests/cpp/vst3_loaded_expression_test.cpp",
+        "size_bytes": 71010,
+        "sha256": "c31de34334de4ec33fb3a2680520e6950956344ebe17cc5bc82cb363ccd813c5"
+      },
+      {
+        "path": "tests/cpp/vst3_loaded_midi_test.cpp",
+        "size_bytes": 26328,
+        "sha256": "8982b810c807e3c3ed00e885f4400ce814fc7cac092b9588ea6dfb71a98ceac8"
+      },
+      {
+        "path": "tests/cpp/vst3_loaded_panel_audio_test.cpp",
+        "size_bytes": 25393,
+        "sha256": "a76cba87f5682a53a4aca46911fe2be2d8824171fee6bc3de45c25566a56fac1"
+      },
+      {
+        "path": "tests/cpp/vst3_mono_contract_test.cpp",
+        "size_bytes": 50866,
+        "sha256": "b8049e1730548eb2f2de34ce8c5e5b7a5df245925555af7b15bfdc701db356f7"
+      },
+      {
+        "path": "tests/cpp/vst3_note_model_test.cpp",
+        "size_bytes": 19434,
+        "sha256": "a408293c3f9f337e04b2f29f95cccfc0e0ff0514c02b3524c2cbcb84aa3d47ed"
+      },
+      {
+        "path": "tests/cpp/vst3_panel_control_test.cpp",
+        "size_bytes": 32000,
+        "sha256": "7f9ef2fdaf412153632cbc79ed9b43d15d87b2b587e7cc7a2e21858b11cef4b3"
+      },
+      {
+        "path": "tests/cpp/vst3_photo_editor_test.cpp",
+        "size_bytes": 30369,
+        "sha256": "4c2564d1606793371206889eea9e1c68f5b72a9599e05a6a9d52c6d8952bc9a8"
+      },
+      {
+        "path": "tests/cpp/vst3_photo_lifecycle_test.cpp",
+        "size_bytes": 37641,
+        "sha256": "b650178fa148db07faee9dfae14ac5e7fdb4215b9240d71c03a9c9011e883830"
+      },
+      {
+        "path": "tests/cpp/vst3_pressure_test.cpp",
+        "size_bytes": 21055,
+        "sha256": "e6d5f64946cf7f580427d5056e856ccaa6f2d700d9d4e5ff3a2d5281e849f4ba"
+      },
+      {
+        "path": "tests/cpp/vst3_quadrature_contract_test.cpp",
+        "size_bytes": 24838,
+        "sha256": "e6579e640768077e2de380d5daa9b415e99e17b8c9ca781cd5dce6a3b8ce3dd1"
+      },
+      {
+        "path": "tests/cpp/vst3_starter_presets_test.cpp",
+        "size_bytes": 25040,
+        "sha256": "f5e0c13bff2bd90ab05219f13502ef748dd85f801ba6b2f41626b7a5d9baf878"
+      },
+      {
+        "path": "tests/cpp/vst3_state_concurrency_test.cpp",
+        "size_bytes": 17346,
+        "sha256": "175141258725b48497a05e48e9386009143d81ca8460a9a4fa1801bd2a422f99"
+      },
+      {
+        "path": "tests/cpp/vst3_stream_contract_test.cpp",
+        "size_bytes": 23585,
+        "sha256": "33e51c2c0aa7df85e20bcded91d3d991ebf85c930eae7f2b9e5a13daaf528b2f"
+      },
+      {
+        "path": "tests/cpp/vst3_test_support.hpp",
+        "size_bytes": 16340,
+        "sha256": "184b4c3d9efaaaf84ab33818485279633bfd03b9aad8c42d18e0634e41254f4d"
+      },
+      {
+        "path": "tests/cpp/vst3_triple_module_test.cpp",
+        "size_bytes": 19958,
+        "sha256": "3b6627c8fe0fc25a02a0ab920c6ad61007bf2bc1912df261aefe4bac958ed60f"
+      },
+      {
+        "path": "tests/cpp/vstgui_x11_keyboard_test.cpp",
+        "size_bytes": 17743,
+        "sha256": "2cc4a6d861b9b8e7115f492345ab95587fec937be145475eca71626201102a2b"
+      },
+      {
+        "path": "tests/fixtures/control_text_vectors.hpp",
+        "size_bytes": 53534,
+        "sha256": "6dc6602e4831932dfa586accb1fe26c15d93a9128ab420d07989b18b015387d7"
+      },
+      {
+        "path": "tests/fixtures/control_text_vectors.json",
+        "size_bytes": 79330,
+        "sha256": "da183a9b183f10d86a258b5aeee1ce4daae0af03099bab7e87c5ec1fecdb75e0"
+      },
+      {
+        "path": "tests/python/test_aliasing_audit.py",
+        "size_bytes": 11749,
+        "sha256": "ccc42a5b5f11a8d4a5f9a451d76800a141e6ef53f74d560d80edd7b50544ff2c"
+      },
+      {
+        "path": "tests/python/test_audio_compatibility.py",
+        "size_bytes": 14395,
+        "sha256": "9241dd793bc340e42222bf66fb02ff2ffd84819d9386ab8ed76183e4e889e086"
+      },
+      {
+        "path": "tests/python/test_audio_compatibility_adversarial.py",
+        "size_bytes": 7863,
+        "sha256": "e958930693f060a42fd779481ee0b5e9916e878abd82d080487c103ee5e1eb0f"
+      },
+      {
+        "path": "tests/python/test_audio_filter_generation.py",
+        "size_bytes": 9821,
+        "sha256": "846fb70c0f1df30f45a20a889f18ff4ad4ff43b508d12c28af24f537157f1b33"
+      },
+      {
+        "path": "tests/python/test_build_prealpha.py",
+        "size_bytes": 27482,
+        "sha256": "67e42b84819ed8c05209f00bf62e501ba2b86a5a81eae931a00b107d37b0d1a2"
+      },
+      {
+        "path": "tests/python/test_callback_compare.py",
+        "size_bytes": 43989,
+        "sha256": "cd4b59805a90339ac6434781023dcd6a0035caf8148b8ab2e70b631ade13ab6b"
+      },
+      {
+        "path": "tests/python/test_campaign.py",
+        "size_bytes": 20941,
+        "sha256": "ec4f3b29a2137f9d6f3dc45d6c7546d762c44ad117f9388eb9bb260772fe8250"
+      },
+      {
+        "path": "tests/python/test_ci_diagnostics.py",
+        "size_bytes": 16491,
+        "sha256": "f2a1e1224f8951b99a2930d1870a6a8d5668a73200cf0ac5990ecbd30f938685"
+      },
+      {
+        "path": "tests/python/test_compare_vst3_legacy.py",
+        "size_bytes": 20690,
+        "sha256": "b064b26cf40620c231039f91f60690693c2ff695d786d8dc740cb7b141dd45ab"
+      },
+      {
+        "path": "tests/python/test_contact_auditor_actions.py",
+        "size_bytes": 16957,
+        "sha256": "63b2d19eda1acd413a6ebe3cf7bee74b08f5edfded98af3202a0214bc91d662f"
+      },
+      {
+        "path": "tests/python/test_contact_auditor_adversarial.py",
+        "size_bytes": 10157,
+        "sha256": "88eba5b557465807a130ebed41d1e25eb2e36fd3d0e26d22bf39de4af668f72e"
+      },
+      {
+        "path": "tests/python/test_contact_auditor_inputs.py",
+        "size_bytes": 10081,
+        "sha256": "502c584aab4a1ee5cc74b496177ae7440cc8e947ed2cdfb6184c7a7f181dde73"
+      },
+      {
+        "path": "tests/python/test_contact_auditor_validation.py",
+        "size_bytes": 13077,
+        "sha256": "af00906a893342ef92b3c7b974daffaec8b19a2376337d8ad1a4b3bc18c07945"
+      },
+      {
+        "path": "tests/python/test_contact_extension.py",
+        "size_bytes": 28162,
+        "sha256": "faf6614cdb81f0c5dcafc9675fe4f70d69ded8e01cd321ca9921d39297c3abdb"
+      },
+      {
+        "path": "tests/python/test_contact_extrema_driver.py",
+        "size_bytes": 44282,
+        "sha256": "273d43b5aed18556e4add5e4f358d78751ac10bb17af13e6754ac3b0024c7d73"
+      },
+      {
+        "path": "tests/python/test_contact_extrema_raw.py",
+        "size_bytes": 50254,
+        "sha256": "2ad079fe82a7fcd773efd946d150680bf79f2f58f798c044fb56ce791328faac"
+      },
+      {
+        "path": "tests/python/test_contact_extrema_reference.py",
+        "size_bytes": 36845,
+        "sha256": "48e319d7b5c5555aa3433648d19738ef011f1d03d882ca85a1f8e88f330d4c96"
+      },
+      {
+        "path": "tests/python/test_contact_matrix_self_check.py",
+        "size_bytes": 10206,
+        "sha256": "d12caf6371414caf7c324230acc064e776be0b7e0b02c76a6277bf501d346a12"
+      },
+      {
+        "path": "tests/python/test_contact_peak_backend_boundaries.py",
+        "size_bytes": 7170,
+        "sha256": "cee18099f3f26a9e71b293b59307bce64e17638e2b3c7a04a5ef69493a4df2e1"
+      },
+      {
+        "path": "tests/python/test_contact_peak_cli.py",
+        "size_bytes": 16508,
+        "sha256": "02cdf8a827c67962ea1b52307debe30ddee4e8e8082a487eb8a537c1d6865450"
+      },
+      {
+        "path": "tests/python/test_contact_peak_comparison.py",
+        "size_bytes": 20311,
+        "sha256": "9f24401f7b5dc4f115ec8ce6a62589c0811e33e9716a347c890561c92f38ef2e"
+      },
+      {
+        "path": "tests/python/test_contact_peak_oracles.py",
+        "size_bytes": 17429,
+        "sha256": "9de8d7907b7a68fccf77788d9f04c93d4059d343bb4e6b1bacdc1b26bc2be1e6"
+      },
+      {
+        "path": "tests/python/test_contact_peak_portability.py",
+        "size_bytes": 6311,
+        "sha256": "14004d860445a1a6075228f641d72fca16ff8b24c55bed9702a01bec21922388"
+      },
+      {
+        "path": "tests/python/test_contact_peak_retention_errors.py",
+        "size_bytes": 12917,
+        "sha256": "9e899b5a5d5c4d19dca7f99cb7a0dc99c3067b3620d3c7dd3c127b78954911e9"
+      },
+      {
+        "path": "tests/python/test_contact_peak_schema.py",
+        "size_bytes": 20981,
+        "sha256": "8556d104c5492257c2be33e022040c66429dd447b832ea116d51dd571ac2edec"
+      },
+      {
+        "path": "tests/python/test_contact_peak_sweep.py",
+        "size_bytes": 14342,
+        "sha256": "69bc0ade362497ec42ba9833cc64e772aa87fcd00a752f6fd1ca188fb379169d"
+      },
+      {
+        "path": "tests/python/test_contact_selection.py",
+        "size_bytes": 16248,
+        "sha256": "017d4975b07d92413e176d17090ecc1579b60110122765e13020d24314b1ae79"
+      },
+      {
+        "path": "tests/python/test_contact_self_check.py",
+        "size_bytes": 7263,
+        "sha256": "18156f9d52c5ee9170846acee22a85f35dbb5a46c99b4f8ec6d9950530db7989"
+      },
+      {
+        "path": "tests/python/test_contact_supported_schema.py",
+        "size_bytes": 28369,
+        "sha256": "b56db910038e67fad3d5f53d238e504d137e5b900363d1c2d524e0399bef7fe2"
+      },
+      {
+        "path": "tests/python/test_contact_sweep.py",
+        "size_bytes": 14190,
+        "sha256": "061ed6cdac46ecb8f93ad4b549a94fb0d3cc5d0634c199fc0ed3a06f5b8180d0"
+      },
+      {
+        "path": "tests/python/test_continuation_b.py",
+        "size_bytes": 15020,
+        "sha256": "5cec5be30b2fa4381ed1034103bb799bad2f9e11e2dfcc56c9904e0f3fe2dd2b"
+      },
+      {
+        "path": "tests/python/test_continuation_c.py",
+        "size_bytes": 11244,
+        "sha256": "18152f62afac92b370c50c2d6f4f479bf68fb3c81e4d8806be5a9df7b285657e"
+      },
+      {
+        "path": "tests/python/test_continuation_campaign.py",
+        "size_bytes": 14195,
+        "sha256": "abb56fa9d336d23c0658a21351ff6209d4822126d1e9e7a31014eed323e991b7"
+      },
+      {
+        "path": "tests/python/test_continuation_d.py",
+        "size_bytes": 13964,
+        "sha256": "daa7230782e3bbf55a9262e62a579760828897b779c81c8da739061b65bdfb46"
+      },
+      {
+        "path": "tests/python/test_data.py",
+        "size_bytes": 14550,
+        "sha256": "43469232f5c28949bad0677f646e9acab325ef7566e0d782d93d7fdd2b60de18"
+      },
+      {
+        "path": "tests/python/test_development_campaign.py",
+        "size_bytes": 8129,
+        "sha256": "75af182fa4ea4ca48d8a015e463b3013dd366cbc7957fd8bd2c0f8a81f2f52f4"
+      },
+      {
+        "path": "tests/python/test_development_waves.py",
+        "size_bytes": 15459,
+        "sha256": "762424831ef9072ec516cb59072338f7a0d0d1777c90002a359372bec5ecef6c"
+      },
+      {
+        "path": "tests/python/test_development_waves_adversarial.py",
+        "size_bytes": 5552,
+        "sha256": "d9ff42c46face731f8aa66f25e39f9e73155576610b7a6a1d3538b620f8d3a47"
+      },
+      {
+        "path": "tests/python/test_direct_alias_driver.py",
+        "size_bytes": 34775,
+        "sha256": "274531b01cddb40608dc22547397d55882c005d3cf2480e78c8630dd009df154"
+      },
+      {
+        "path": "tests/python/test_direct_alias_oracle.py",
+        "size_bytes": 28233,
+        "sha256": "aaa7fd6ba53a6bdec9615ff4dda9ad1102828889507147a8069176d58ff9e1d3"
+      },
+      {
+        "path": "tests/python/test_docs.py",
+        "size_bytes": 7005,
+        "sha256": "9ed1495d915726866e3efc9e35918a1824ba6ead01b81c38d8ad6e8621a781c7"
+      },
+      {
+        "path": "tests/python/test_evidence_binding.py",
+        "size_bytes": 15562,
+        "sha256": "cb396faab4504afcaec63d041222fe7eb6c92e0ea69c21307723cc1b974e94e0"
+      },
+      {
+        "path": "tests/python/test_filtered_audio_reference.py",
+        "size_bytes": 23108,
+        "sha256": "562d6b8860f286153addcb18cfc1f25ed2b467898ada1a2a64b354b899dd2ae5"
+      },
+      {
+        "path": "tests/python/test_filtered_decomposition_cli.py",
+        "size_bytes": 18911,
+        "sha256": "cce5895cd70f945b378c31de2d78f8a45a70465b9895c9db35662aac461716ce"
+      },
+      {
+        "path": "tests/python/test_filtered_error_bridge.py",
+        "size_bytes": 26498,
+        "sha256": "b763401994ee1b368e3b1c9a5bbc62c2be4f2d20b07b5df78bbe61eed1ab48fd"
+      },
+      {
+        "path": "tests/python/test_host_midi_archive.py",
+        "size_bytes": 24841,
+        "sha256": "0100e524c66dbbf4bfeec7abea1ed9c2b82926c2fb948b8572744da165563393"
+      },
+      {
+        "path": "tests/python/test_macos_bundle_metadata.py",
+        "size_bytes": 2899,
+        "sha256": "2f783a8b1c89c3d8086272603d021289850daa9c69a517eba3a4b66ac9b95732"
+      },
+      {
+        "path": "tests/python/test_metadata_boundaries.py",
+        "size_bytes": 17637,
+        "sha256": "9e682befcf5e650f073c68c6d35c99646c87cf3eb831f56aca70c003da03ddd3"
+      },
+      {
+        "path": "tests/python/test_pack_photo_evidence.py",
+        "size_bytes": 11481,
+        "sha256": "910f1cb2134bde8057b0b98455ea1155d7c7ae0422c86fd6d0ed48c0a951bc37"
+      },
+      {
+        "path": "tests/python/test_package_prealpha.py",
+        "size_bytes": 33753,
+        "sha256": "b2aec72bd6cea31a3bab66e5e1505e5fa6b12c9fa9bac6524d10ef253e2703df"
+      },
+      {
+        "path": "tests/python/test_payloads.py",
+        "size_bytes": 17657,
+        "sha256": "e1cd213e7461f77b974f13e2e5c86cf27aea5279d0f882a879c627c0e9606846"
+      },
+      {
+        "path": "tests/python/test_project.py",
+        "size_bytes": 17773,
+        "sha256": "b71b95da0531d388fc521e5090ce589b56e9bb29fdff134ec0c50ef311b7f3b8"
+      },
+      {
+        "path": "tests/python/test_quadrature_audio_validation.py",
+        "size_bytes": 23092,
+        "sha256": "b34d6271a252517803802c0920821ed64bb207f292e8b396ff272c330823ca78"
+      },
+      {
+        "path": "tests/python/test_quadrature_campaign.py",
+        "size_bytes": 13153,
+        "sha256": "9b56bc3cb0deda9fbe0739d238951d61d8249e08eccda80563a50d4a552f89d9"
+      },
+      {
+        "path": "tests/python/test_quadrature_filter_generation.py",
+        "size_bytes": 11413,
+        "sha256": "4f058e06a65a3f2084039a0087858e06141b81b21c78e014771e0cf08f5e51c4"
+      },
+      {
+        "path": "tests/python/test_revalidation.py",
+        "size_bytes": 13795,
+        "sha256": "9aab85dcc163f6140a918b6518739ec702bbc7aeebf1b7568cfd9a2c1b94d68c"
+      },
+      {
+        "path": "tests/python/test_schema_patterns.py",
+        "size_bytes": 1293,
+        "sha256": "059be3330b3e30121c2b16546124552d18297b9c0939c809fee3213efaaedc1d"
+      },
+      {
+        "path": "tests/python/test_starter_presets.py",
+        "size_bytes": 16011,
+        "sha256": "1441f3e38ef7c44c5671dd18644785b74f656b00ae6b95624f97179339d1da0c"
+      },
+      {
+        "path": "tests/python/test_state_review.py",
+        "size_bytes": 10918,
+        "sha256": "64be33a2874f966cf22b33fbb43dd32f567cb67d3866825ac6f9b5855f28f986"
+      },
+      {
+        "path": "tests/python/test_validate_photo_continuation.py",
+        "size_bytes": 13732,
+        "sha256": "2315cf4d3e99127327592a6dd62bd40f2075f57caa3c26247b9e53cdbc54e035"
+      },
+      {
+        "path": "tests/python/test_vst3_archive_adversarial.py",
+        "size_bytes": 5071,
+        "sha256": "a02a3863004da46d0f085c79c474b76d9ca77bcd6d0b243707382ece35bb6acc"
+      },
+      {
+        "path": "tests/python/test_vst3_matrix.py",
+        "size_bytes": 6380,
+        "sha256": "75000cbb7525aa98a7d3fe39917cddbffed03ac184009d5cd8c91d4401241534"
+      },
+      {
+        "path": "tests/python/test_vst3_matrix_archive.py",
+        "size_bytes": 12043,
+        "sha256": "1a08e72f575f16dc2f0c91aee6a63f14caa4a4eba52a75599984ae5f95c0d6db"
+      },
+      {
+        "path": "tests/python/test_vst3_matrix_failures.py",
+        "size_bytes": 12728,
+        "sha256": "d74bbfec1cd4b54fe66db0b42bd407669354c05dac5f0be68d340b94f024cfaa"
+      },
+      {
+        "path": "tools/audit_aliasing.py",
+        "size_bytes": 18076,
+        "sha256": "13645e0b335a1b9910a86839dcb4f1d0bda7748f4cf9e037686e707479410713"
+      },
+      {
+        "path": "tools/build_prealpha.py",
+        "size_bytes": 18898,
+        "sha256": "d9c997e8575bbfee84487fe6cb4573bcbe7583496c52206bd27c75ea15f317c6"
+      },
+      {
+        "path": "tools/campaign.py",
+        "size_bytes": 8695,
+        "sha256": "a4e43f5badf005f4feb9df9cc70290d2bac2fd7f96144814d7586d8e33a741f5"
+      },
+      {
+        "path": "tools/capture_ci_diagnostics.py",
+        "size_bytes": 21075,
+        "sha256": "6d802a59191f006a525b7223ee84fcedeb122b802e11528bce866beb233d9bee"
+      },
+      {
+        "path": "tools/check_docs.py",
+        "size_bytes": 9551,
+        "sha256": "aefc0b69c5458eede76cd7a3f48aee4123000ca7de7cc12f648393aa6c558f4a"
+      },
+      {
+        "path": "tools/compare_vst3_callbacks.py",
+        "size_bytes": 48866,
+        "sha256": "194bf1129661d13635fe0782036af879fda8b70f756373a1958fb2d9124fcf06"
+      },
+      {
+        "path": "tools/compare_vst3_legacy.py",
+        "size_bytes": 33798,
+        "sha256": "dde69e127376fd6c24d63fc9e260d036151d30eb8ad73a1bd29e5def09e307d5"
+      },
+      {
+        "path": "tools/contact_extrema_reference.py",
+        "size_bytes": 84957,
+        "sha256": "39bed1d73f4482455c9268846987aa91a4200188b0eb83ff0efbc5759a71263e"
+      },
+      {
+        "path": "tools/contact_peak_oracles.py",
+        "size_bytes": 28167,
+        "sha256": "e691093a11ef34ea68cbbe25614d42a2dbd4f4576535c2c35b289133e8fc2c50"
+      },
+      {
+        "path": "tools/contact_peak_schema.py",
+        "size_bytes": 17958,
+        "sha256": "af5cbf87d155ecb40c176b78a7527b2a7bd686c7fd515be621af93d910db86c4"
+      },
+      {
+        "path": "tools/contact_supported_schema.py",
+        "size_bytes": 12372,
+        "sha256": "42d821bf535d77e7fad29da48c25dc9ac1bf2cba2fb68e85efe92afa4a82c7c7"
+      },
+      {
+        "path": "tools/decompose_filtered_audio.py",
+        "size_bytes": 10903,
+        "sha256": "0af96d8c45820ba77e8ae8f6f43d88a5b164e41cf9ab8fedded18eeebed99bbf"
+      },
+      {
+        "path": "tools/development_campaign.py",
+        "size_bytes": 10326,
+        "sha256": "91f45690586ffcc1ee4a88e12bb63d5f12246f05295046855f59a43deec26e2a"
+      },
+      {
+        "path": "tools/direct_alias_oracle.py",
+        "size_bytes": 32151,
+        "sha256": "2bfed9f0c3e75fce9fed9a866756f9caa4d45728a7150912790b4caf2a71ff6c"
+      },
+      {
+        "path": "tools/filtered_error_bridge.py",
+        "size_bytes": 22752,
+        "sha256": "7589e3df56ff9f0b5dc6ae584301a2f4464ad09bbd1638fabbbf6738163f5b90"
+      },
+      {
+        "path": "tools/generate_audio_filter.py",
+        "size_bytes": 8050,
+        "sha256": "ab97a1cc51f75481efb7b3c76a28b07196a1935109a81ab5ff77040cd34bfcee"
+      },
+      {
+        "path": "tools/generate_control_text_vectors.py",
+        "size_bytes": 19512,
+        "sha256": "995a88055d3d22c5fc8923767e0ab9c9642b0eb98a2c07e3671e392825eca346"
+      },
+      {
+        "path": "tools/generate_quadrature_filter.py",
+        "size_bytes": 9578,
+        "sha256": "58c9f9148334c8c8111b7c9b07773597328d90a39e8ef2ddf595be8417e7fe24"
+      },
+      {
+        "path": "tools/generate_starter_presets.py",
+        "size_bytes": 11832,
+        "sha256": "2de6c8597f65ff21d349ceb3acb08aaf6e5f5e42b42053bbe0a93393d3c70ad6"
+      },
+      {
+        "path": "tools/pack_photo_evidence.py",
+        "size_bytes": 24571,
+        "sha256": "3dc350c91307378b8baa5fe19e6e6b49bb5b5f96be6483e03ab99c333f5b4f61"
+      },
+      {
+        "path": "tools/package_prealpha.py",
+        "size_bytes": 27828,
+        "sha256": "78bf4a210fa69997fad93251bff747476cf53220ff2ce91ebf0313aa1bd1ac05"
+      },
+      {
+        "path": "tools/project.py",
+        "size_bytes": 39837,
+        "sha256": "a2c55ccfaf1bbfab78fcafbc2ec0dcd17bc550f46c9b973022172856aa4a68a2"
+      },
+      {
+        "path": "tools/quadrature_campaign.py",
+        "size_bytes": 10661,
+        "sha256": "8441b7ad22f59737bb5c7e2d520fe078d22dba26dce8970251c9dfdeaa229863"
+      },
+      {
+        "path": "tools/run_contact_sweep.py",
+        "size_bytes": 20498,
+        "sha256": "81b45563f7409b4c6378a7867d7b8d33394676482c14e165f9919c1bc40e627a"
+      },
+      {
+        "path": "tools/run_vst3_matrix.py",
+        "size_bytes": 24180,
+        "sha256": "c91f2ec42bd2934120d63599b4d68c68295a99b2090f8bfc0b358ebe1e9c4159"
+      },
+      {
+        "path": "tools/run_xvfb_test.py",
+        "size_bytes": 6139,
+        "sha256": "653ae79a00c3455511b7c89c3396044e70ca5a6e341781bf2c1d5a82f9850c4e"
+      },
+      {
+        "path": "tools/validate_contact_extrema.py",
+        "size_bytes": 66769,
+        "sha256": "65e38326fd3f07566ca37d84513b34a0be24bf916f8d5f4ff541fb2225325dfe"
+      },
+      {
+        "path": "tools/validate_contact_peaks.py",
+        "size_bytes": 22027,
+        "sha256": "5bfc879d0a4a42d48667cc2370bafc85a2bd6c6b08c18071c1d60ab7b85be717"
+      },
+      {
+        "path": "tools/validate_contact_reference.py",
+        "size_bytes": 83997,
+        "sha256": "c910da5da6b6ad957b709a414cef39a08ed6e8b75c6e36c9d73ef535a064dcdc"
+      },
+      {
+        "path": "tools/validate_continuation_b.py",
+        "size_bytes": 12330,
+        "sha256": "927cb1c734241df826e6e60ad3aa16c8aa5a4c2c06e8270d79414e4b8ee0eac0"
+      },
+      {
+        "path": "tools/validate_continuation_c.py",
+        "size_bytes": 8058,
+        "sha256": "e56e59b601b05e98015541ba7e3c3b9df0d82ed3a9ba683c97beea1f959a23fb"
+      },
+      {
+        "path": "tools/validate_continuation_campaign.py",
+        "size_bytes": 6985,
+        "sha256": "18cca3768cf2afd8b821e8300bb70028b667783feb2c01f7c052c1d16a8e32df"
+      },
+      {
+        "path": "tools/validate_continuation_d.py",
+        "size_bytes": 1760,
+        "sha256": "a08e0f74cfc2e8fe123e1bcb34d85090fcef3d73e991f14a79224e0bee60276c"
+      },
+      {
+        "path": "tools/validate_data.py",
+        "size_bytes": 22377,
+        "sha256": "246f89257c3f201ba3b3d9cf0dce5962f46a56ffe4a2cf637d4a35440ed168f0"
+      },
+      {
+        "path": "tools/validate_development_waves.py",
+        "size_bytes": 12858,
+        "sha256": "5a93e12b045ddc7ee617de954f4a9cd8af625bca3bcc245e47d929bca4449e25"
+      },
+      {
+        "path": "tools/validate_direct_alias_toy.py",
+        "size_bytes": 57309,
+        "sha256": "02733c24673d70f80734959a2a2aa1f143c33187d409c2b44605dd4cda6de4b2"
+      },
+      {
+        "path": "tools/validate_filtered_audio.py",
+        "size_bytes": 38471,
+        "sha256": "0d6e5336cd571e873b22333e9ed8f98d70c4aa443831309c68ad1084171d3ca1"
+      },
+      {
+        "path": "tools/validate_photo_continuation.py",
+        "size_bytes": 7097,
+        "sha256": "729e9b2ec436e32c200142fe4fb5fa6431efb611480cfb6a50460774b6c8cce9"
+      },
+      {
+        "path": "tools/validate_quadrature_audio.py",
+        "size_bytes": 18822,
+        "sha256": "e205f68c0ce0afe145cc1e8af4ee44e0303c6e60998955508789ebafc0821be2"
+      },
+      {
+        "path": "tools/verify_audio_compatibility.py",
+        "size_bytes": 14157,
+        "sha256": "bf688ea37c6d49a3d388d47c8f47ad996bf60229fd56873ada1fba5a804dd1e4"
+      },
+      {
+        "path": "tools/verify_editor_assets.py",
+        "size_bytes": 6186,
+        "sha256": "2c38a1872d23cee3bafe799af616b1cef190704e85f43da6c8c8b76c8a5ae514"
+      },
+      {
+        "path": "tools/verify_host_midi_archive.py",
+        "size_bytes": 15120,
+        "sha256": "750abd3027fe5cfe0520d9c0140c4a35b184b7072fe9c17c4f8bda727528e5cd"
+      },
+      {
+        "path": "tools/verify_native_photo_editor.py",
+        "size_bytes": 31258,
+        "sha256": "ce0f2d5c3e74e34c478186bef80ee6879ab0a5328b45d682d9d34d45b6dfda47"
+      },
+      {
+        "path": "tools/verify_payloads.py",
+        "size_bytes": 13019,
+        "sha256": "21a925cbfacd496c690b4ab1988e6cc07e84c17b31ce6ad42290df5f062ba6f1"
+      },
+      {
+        "path": "tools/verify_photo_interactions.py",
+        "size_bytes": 23758,
+        "sha256": "ccfad904084c57a0870bd0c2ba10a1603421482547c2dee03f0c2a595cc7c3b5"
+      },
+      {
+        "path": "tools/verify_vst3_matrix_archive.py",
+        "size_bytes": 16935,
+        "sha256": "4fc824ebe5038fcda4170415b002dd844c53a0ea167705cdbee03a9f23a32162"
+      }
+    ],
+    "scope": "Current project build/test/helper and packaged input bytes; excludes the external SDK and Python caches. SDK pins/content are checked by CMake. This is local run evidence, not a release or DAW qualification."
+  }
+}

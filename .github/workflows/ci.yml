@@ -49,6 +49,10 @@ jobs:
           --label data -- python tools/validate_data.py
       - name: Verify reproducible starter presets
         run: python tools/generate_starter_presets.py --check
+      - name: Verify reproducible original MIDI demo
+        run: >-
+          python tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label prealpha-demo -- python tools/generate_prealpha_demo.py --check
       - name: Check documentation integrity
         run: >-
           python tools/capture_ci_diagnostics.py run --output-dir ci-evidence
@@ -61,6 +65,10 @@ jobs:
         run: >-
           python tools/capture_ci_diagnostics.py run --output-dir ci-evidence
           --label campaign-sync -- python tools/campaign.py sync --check
+      - name: Validate pre-alpha agent report integrity
+        run: >-
+          python tools/capture_ci_diagnostics.py run --output-dir ci-evidence
+          --label prealpha-campaign -- python tools/validate_prealpha_campaign.py
       - name: Validate development assignments and report hashes
         run: >-
           python tools/capture_ci_diagnostics.py run --output-dir ci-evidence

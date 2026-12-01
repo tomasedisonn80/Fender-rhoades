@@ -31,6 +31,12 @@ Studio generator. The helper retains build/test evidence and creates a new
 package only after the preceding checks pass. Its default package location is
 `build/prealpha-packages/`.
 
+Accept a local package only when the completed run's `summary.json` in the
+printed evidence directory has `"status": "passed"` and
+`"source_unchanged": true`. An archive can remain after failed or interrupted
+final source verification, when the helper returns nonzero and retains a failed
+summary; its existence alone is not a success verdict.
+
 GitHub downloads an outer ZIP containing an inner `.tar.gz` package. Extract
 both layers. A pre-alpha package contains these complete directories:
 
@@ -42,7 +48,7 @@ RhodesResearchQuadrature.vst3
 
 Keep their `Contents` and `Resources` intact. A single `.so`, `.dll` or inner
 module file is insufficient. Packages produced by the pre-alpha packer also
-include `QUICKSTART.md`, `RIGHTS.md`, `MANIFEST.json` and `presets/`; its sidecar
+include `QUICKSTART.md`, `RIGHTS.md`, `MANIFEST.json`, `presets/` and `demos/`; its sidecar
 manifest and archive SHA-256 identify the packaged files. A checksum confirms
 file identity, not DAW compatibility. Retain the source revision and the original
 package so you can reproduce or report a problem.
@@ -72,11 +78,14 @@ or rescan command. Insert an **instrument** on a MIDI/instrument track, not an
 audio effect. This project supplies VST3; it does not supply AU, AAX, VST2 or a
 standalone application. A host that accepts only another format cannot load it.
 
-The [1 December Linux runtime audit](https://github.com/tomasedisonn80/Fender-rhoades/blob/main/docs/agents/prealpha-20261201/018-linux-runtime-audit.md#dynamic-dependencies-and-abi-floor)
-records the locally inspected x86-64 build's unbundled system and GUI dependencies
-and requirements for `GLIBC_2.38`, `GLIBCXX_3.4.32` and `CXXABI_1.3.15`. The
-destination must supply compatible libraries. These are requirements of those
-inspected binaries, not a minimum-distribution certification or a promise about
+The [1 December local Linux runtime audit](https://github.com/tomasedisonn80/Fender-rhoades/blob/main/docs/agents/prealpha-20261201/018-linux-runtime-audit.md#dynamic-dependencies-and-abi-floor)
+records the inspected x86-64 build's unbundled system and GUI dependencies. A
+[separate Linux CI package inspection](https://github.com/tomasedisonn80/Fender-rhoades/blob/main/docs/agents/prealpha-20261201/051-linux-ci-abi-review.md#method-and-exact-findings)
+covers revision `36512d6` from run `46717637325`, attempt 1. Both inspections
+found maximum required ABI versions of `GLIBC_2.38`, `GLIBCXX_3.4.32` and
+`CXXABI_1.3.15`. The destination must supply compatible libraries. These findings
+apply only to the inspected binaries; the CI inspection did not test dependency
+resolution or a DAW, and neither report certifies a minimum distribution or
 every build.
 
 Unsigned macOS builds have no established signing/notarization or minimum-OS
@@ -103,6 +112,14 @@ not assume that copying the folder establishes compatibility.
 5. Lower Monitoring Gain if peaks approach clipping, especially with dense
    chords, hard strikes or boosted EQ. The engine emits floating-point audio
    without a musical output limiter; 16x is not a guaranteed headroom setting.
+
+For an audition without a MIDI keyboard, load the matching **Warm Comp** preset
+as described below, import `demos/prealpha-demo.mid` onto this instrument track,
+and press Play. The included original note-and-pedal clip lasts eight bars,
+or 16 seconds at 120 BPM; your host's tempo can change its duration. The packaged
+`demos/README.md` and
+[online demo guide](https://github.com/tomasedisonn80/Fender-rhoades/blob/main/demos/README.md)
+explain import, pedal routing and the file's verification limits.
 
 The other two instruments are **Rhodes Research Filtered** and **Rhodes Research
 Quadrature**. Both report **48 frames** of plug-in latency, equal to **1 ms at
@@ -194,10 +211,11 @@ current project.
 | Photo keys give no sound | Check the editor's connection feedback and try MIDI. The editor audition path requires host controller/processor messaging as well as active audio processing. |
 | No photo editor | An intentionally headless build offers generic controls only. In an editor build, check that the PNG and `.uidesc` resources remain in the bundle and that the host opens the custom view. |
 | Distortion or excessive level | Reduce Monitoring Gain and EQ boosts; inspect both track and master meters. There is no output limiter guaranteeing full-scale protection. |
-| Sound keeps ringing after note release | Check Sustain/CC64 and overlapping holders on other channels. CC123 preserves sustain and decay. For immediate audible silence, lower Expression or mute the track; those actions do not erase held notes. |
+| Sound keeps ringing after note release | Check Sustain/CC64 and overlapping holders on other channels. CC123 preserves sustain and decay. For immediate audible silence, set Expression to `0x` or mute the track; those actions do not erase held notes. |
+| Silence or stuck notes after dense MIDI/automation | Fixed input limits can reject a whole callback, including its note-offs, separately from CPU dropouts. Mute the track, stop or thin the offending input, then retry a short supported note or a preset for the loaded variant. A recall needs an accepted audio callback. Larger buffers do not raise input capacity and may collect more events per callback; see [bounded-input details](https://github.com/tomasedisonn80/Fender-rhoades/blob/main/docs/VST3.md#automation-and-bounded-input). |
 | Need to clear a stuck state | First silence the track, release input keys/pedal, then use the host's supported deactivate/reactivate or reload operation. A successful own-variant preset recall also resets dynamics. CC120 has no advertised mapping; Escape only cancels editor interaction. |
 | Stereo motion disappears in mono | Opposed stereo amplitude modulation folds to steady attenuation in mono by design. |
-| Dropouts or scan/load failure | Keep the exact source/package ID and error text. Try a larger host buffer for an audition; processing supports 32–192 kHz and no more than 8192 frames per callback. Device timing and named-host compatibility need their own observation. |
+| Dropouts or scan/load failure | Keep the exact source/package ID and error text. For suspected CPU/audio-device dropouts, try a larger host buffer; processing supports 32–192 kHz and no more than 8192 frames per callback. Device timing and named-host compatibility need their own observation. |
 
 ## What is and is not verified
 

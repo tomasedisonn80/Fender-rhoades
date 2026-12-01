@@ -42,7 +42,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 MAX_JOBS = 64
 SOURCE_FILES = ("CMakeLists.txt", "CMakePresets.json", "RIGHTS.md", "docs/PREALPHA.md")
-SOURCE_DIRECTORIES = ("cmake", "include", "src", "apps", "plugins/vst3", "tests", "tools", "presets")
+SOURCE_DIRECTORIES = ("cmake", "include", "src", "apps", "plugins/vst3", "tests", "tools", "presets", "demos")
 
 
 class BuildError(ValueError):
@@ -158,6 +158,7 @@ def make_plan(args: argparse.Namespace) -> dict:
                     "--parallel", str(args.jobs)]
     commands = [
         {"stage": "starter-presets", "argv": [sys.executable, str(source / "tools/generate_starter_presets.py"), "--check"]},
+        {"stage": "prealpha-demo", "argv": [sys.executable, str(source / "tools/generate_prealpha_demo.py"), "--check"]},
         {"stage": "configure", "argv": configure},
         # Omitting --target selects the generator's all/default target, which
         # builds the core tests as well as the ordinary plug-in targets.
@@ -305,11 +306,18 @@ def execute(plan: dict) -> int:
             summary.update(status="failed", failed_stage="source-consistency",
                            error="Source changed during packaging; retain this run for inspection and rebuild")
             exit_code = 1
-    except (BuildError, OSError) as exc:
-        summary["source_snapshot_error"] = str(exc)
+    except (BuildError, OSError, KeyboardInterrupt) as exc:
+        interrupted = isinstance(exc, KeyboardInterrupt)
+        error = ("Interrupted by the user during final source snapshot; source verification unavailable"
+                 if interrupted else str(exc))
+        summary["source_unchanged"] = None
+        summary["source_snapshot_error"] = error
         if exit_code == 0:
-            summary.update(status="failed", failed_stage="source-snapshot", error=str(exc))
+            summary.update(status="failed", failed_stage="source-snapshot", error=error)
             exit_code = 1
+        if interrupted:
+            # Keep any earlier stage failure while retaining the user's interrupt.
+            exit_code = 130
     summary["finished_utc"] = utc_now()
     write_json(evidence / "summary.json", summary)
     if exit_code:

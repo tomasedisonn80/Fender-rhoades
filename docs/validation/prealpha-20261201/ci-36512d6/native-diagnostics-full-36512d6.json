@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_commit": "36512d6e846c679173dc825648ae6a5ab729acb2",
+  "workflow_run": 46717637325,
+  "archive": "native-diagnostics-full-36512d6.tar.xz",
+  "archive_sha256": "c82c94e9df67db76b69f065c6fae3ef39c663d43b396398e8c055e33ca48e5e0",
+  "size_bytes": 1981416,
+  "scope": "All regular-file payload bytes from both independently downloaded native CI diagnostic ZIPs, recompressed without test reruns. Original ZIP metadata is not reproduced; original ZIP hashes and every payload hash are preserved.",
+  "inputs": [
+    {
+      "platform": "Linux",
+      "original_zip": "vst3-diagnostics-Linux-X64.zip",
+      "original_zip_sha256": "89362b0c29f0c9bd6111b2b852524e3112c9e34cf1cfab5ffe9982a17b4bba52",
+      "regular_files": 1051
+    },
+    {
+      "platform": "Windows",
+      "original_zip": "vst3-diagnostics-Windows-X64.zip",
+      "original_zip_sha256": "31ca65344388e5085ab7e3b10120ecc0a3e9dc727021070cad85ad340b8f25a8",
+      "regular_files": 992
+    }
+  ]
+}

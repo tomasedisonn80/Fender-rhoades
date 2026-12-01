@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "Actual Linux demo-integrated full helper run failed in one existing native editor reopening test. Packaging stage did not run. No failure is hidden by a retry.",
+  "run_id": "20261201T191300790033Z-cc10bb18",
+  "tests": 577,
+  "passed": 576,
+  "failed_tests": [
+    "vst3.photo_lifecycle.reopen_cycles"
+  ],
+  "failure_text": "native paint-observation surface was not unpainted",
+  "archive": "linux-demo-gate-failure-20261201.tar.gz",
+  "archive_sha256": "0397b75fe341fb9db032514bb6e9f472d48b7ca003c163e7db71d78f08a19874",
+  "starting_commit": "36512d6e846c679173dc825648ae6a5ab729acb2",
+  "source_scope": "Modified working tree identified by the archived before/after input manifests. Full Python aggregate ran concurrently."
+}
