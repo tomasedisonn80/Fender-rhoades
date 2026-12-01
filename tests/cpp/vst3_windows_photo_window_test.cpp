@@ -187,11 +187,11 @@ class HostFrame final : public sdk::IPlugFrame {
 public:
     HostFrame(HWND parent, sdk::IPlugView* view) : parent_(parent), view_(view) {}
 
-    sdk::tresult PLUGIN_API queryInterface(const sdk::TUID iid, void** object) override {
+    sdk::tresult PLUGIN_API queryInterface(const sdk::TUID requested_iid, void** object) override {
         if (object == nullptr) { return sdk::kInvalidArgument; }
         *object = nullptr;
-        if (sdk::FUnknownPrivate::iidEqual(iid, sdk::IPlugFrame::iid) ||
-            sdk::FUnknownPrivate::iidEqual(iid, sdk::FUnknown::iid)) {
+        if (sdk::FUnknownPrivate::iidEqual(requested_iid, sdk::IPlugFrame::iid) ||
+            sdk::FUnknownPrivate::iidEqual(requested_iid, sdk::FUnknown::iid)) {
             *object = static_cast<sdk::IPlugFrame*>(this);
             addRef();
             return sdk::kResultOk;

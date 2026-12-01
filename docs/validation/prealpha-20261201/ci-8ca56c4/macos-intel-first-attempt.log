@@ -1,0 +1,800 @@
+﻿2026-12-01T19:37:12.9700910Z Current runner version: '2.338.2'
+2026-12-01T19:37:12.9758640Z ##[group]Runner Image Provisioner
+2026-12-01T19:37:12.9761050Z Hosted Compute Agent
+2026-12-01T19:37:12.9762230Z Version: 20260819.586
+2026-12-01T19:37:12.9763540Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+2026-12-01T19:37:12.9764740Z Build Date: 2026-08-18T23:20:18Z
+2026-12-01T19:37:12.9765830Z Worker ID: {764a809b-75db-4ccf-b2bf-a43fb1b44269}
+2026-12-01T19:37:12.9766990Z Azure Region: westus
+2026-12-01T19:37:12.9767830Z ##[endgroup]
+2026-12-01T19:37:12.9770950Z ##[group]Operating System
+2026-12-01T19:37:12.9771830Z macOS
+2026-12-01T19:37:12.9772520Z 15.7.9
+2026-12-01T19:37:12.9773360Z 24G830
+2026-12-01T19:37:12.9774080Z ##[endgroup]
+2026-12-01T19:37:12.9777300Z ##[group]Runner Image
+2026-12-01T19:37:12.9778610Z Image: macos-15
+2026-12-01T19:37:12.9779750Z Version: 20260824.0482.1
+2026-12-01T19:37:12.9782980Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20260824.0482/images/macos/macos-15-Readme.md
+2026-12-01T19:37:12.9786860Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20260824.0482
+2026-12-01T19:37:12.9789460Z ##[endgroup]
+2026-12-01T19:37:12.9792120Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T19:37:12.9797400Z Contents: read
+2026-12-01T19:37:12.9798240Z Metadata: read
+2026-12-01T19:37:12.9799010Z ##[endgroup]
+2026-12-01T19:37:12.9802310Z Secret source: Actions
+2026-12-01T19:37:12.9803650Z Cache mode: write
+2026-12-01T19:37:12.9804640Z Prepare workflow directory
+2026-12-01T19:37:13.0862850Z Prepare all required actions
+2026-12-01T19:37:13.1241640Z Getting action download info
+2026-12-01T19:37:13.8319590Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-01T19:37:14.3850240Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T19:37:14.6846270Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-01T19:37:15.7496980Z Complete job name: macOS Intel / core and VST3 / macos-15-intel
+2026-12-01T19:37:15.9513520Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:15.9516840Z with:
+2026-12-01T19:37:15.9518090Z   path: source
+2026-12-01T19:37:15.9519360Z   persist-credentials: false
+2026-12-01T19:37:15.9520890Z   repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:15.9532530Z   token: ***
+2026-12-01T19:37:15.9533700Z   ssh-strict: true
+2026-12-01T19:37:15.9534800Z   ssh-user: git
+2026-12-01T19:37:15.9535930Z   clean: true
+2026-12-01T19:37:15.9537110Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:15.9538380Z   fetch-depth: 1
+2026-12-01T19:37:15.9539510Z   fetch-tags: false
+2026-12-01T19:37:15.9540790Z   show-progress: true
+2026-12-01T19:37:15.9542100Z   lfs: false
+2026-12-01T19:37:15.9543390Z   submodules: false
+2026-12-01T19:37:15.9544740Z   set-safe-directory: true
+2026-12-01T19:37:15.9547720Z env:
+2026-12-01T19:37:15.9549200Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:15.9550890Z ##[endgroup]
+2026-12-01T19:37:16.7525980Z Syncing repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:16.7575090Z ##[group]Getting Git version info
+2026-12-01T19:37:16.7621100Z Working directory is '/Users/runner/work/Fender-rhoades/Fender-rhoades/source'
+2026-12-01T19:37:16.7717300Z [command]/usr/local/bin/git version
+2026-12-01T19:37:16.7748110Z git version 2.55.0
+2026-12-01T19:37:16.7937970Z ##[endgroup]
+2026-12-01T19:37:16.8044350Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/f62d99c4-1606-4d7d-a320-046d48d7888b/.gitconfig'
+2026-12-01T19:37:16.8087150Z Temporarily overriding HOME='/Users/runner/work/_temp/f62d99c4-1606-4d7d-a320-046d48d7888b' before making global git config changes
+2026-12-01T19:37:16.8138990Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:16.8206790Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/Fender-rhoades/Fender-rhoades/source
+2026-12-01T19:37:16.8348770Z ##[group]Initializing the repository
+2026-12-01T19:37:16.8392110Z [command]/usr/local/bin/git init /Users/runner/work/Fender-rhoades/Fender-rhoades/source
+2026-12-01T19:37:16.8396270Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T19:37:16.8483540Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T19:37:16.8569870Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T19:37:16.8630010Z hint: call:
+2026-12-01T19:37:16.8697630Z hint:
+2026-12-01T19:37:16.8771850Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T19:37:16.8812360Z hint:
+2026-12-01T19:37:16.8850030Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T19:37:16.8911300Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T19:37:16.9011720Z hint:
+2026-12-01T19:37:16.9095720Z hint: 	git branch -m <name>
+2026-12-01T19:37:16.9163120Z hint:
+2026-12-01T19:37:16.9223700Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T19:37:16.9298210Z Initialized empty Git repository in /Users/runner/work/Fender-rhoades/Fender-rhoades/source/.git/
+2026-12-01T19:37:16.9435530Z [command]/usr/local/bin/git remote add origin https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:16.9628650Z ##[endgroup]
+2026-12-01T19:37:16.9701680Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:16.9704380Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-01T19:37:17.0253900Z ##[endgroup]
+2026-12-01T19:37:17.0378760Z ##[group]Setting up auth
+2026-12-01T19:37:17.0429090Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:17.0738670Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:37:17.0986490Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:17.1174150Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:37:17.1865500Z [command]/usr/local/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T19:37:17.2047790Z ##[endgroup]
+2026-12-01T19:37:17.2049490Z ##[group]Fetching the repository
+2026-12-01T19:37:17.2106590Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8ca56c496dbad166de5d988557baaf81004caf99:refs/remotes/origin/main
+2026-12-01T19:37:20.7780860Z From https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:20.7809400Z  * [new ref]         8ca56c496dbad166de5d988557baaf81004caf99 -> origin/main
+2026-12-01T19:37:20.7909070Z ##[endgroup]
+2026-12-01T19:37:20.7949550Z ##[group]Determining the checkout info
+2026-12-01T19:37:20.8034010Z ##[endgroup]
+2026-12-01T19:37:20.8093020Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-01T19:37:20.8155080Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:20.8232730Z ##[group]Checking out the ref
+2026-12-01T19:37:20.8270440Z [command]/usr/local/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-01T19:37:21.9117990Z Updating files:  62% (1172/1881)
+2026-12-01T19:37:21.9207030Z Updating files:  63% (1186/1881)
+2026-12-01T19:37:21.9325980Z Updating files:  64% (1204/1881)
+2026-12-01T19:37:21.9476860Z Updating files:  65% (1223/1881)
+2026-12-01T19:37:21.9578620Z Updating files:  66% (1242/1881)
+2026-12-01T19:37:22.1774310Z Updating files:  67% (1261/1881)
+2026-12-01T19:37:22.1821090Z Updating files:  68% (1280/1881)
+2026-12-01T19:37:22.1887250Z Updating files:  69% (1298/1881)
+2026-12-01T19:37:22.1970680Z Updating files:  70% (1317/1881)
+2026-12-01T19:37:22.2036980Z Updating files:  71% (1336/1881)
+2026-12-01T19:37:22.2113370Z Updating files:  72% (1355/1881)
+2026-12-01T19:37:22.2324840Z Updating files:  73% (1374/1881)
+2026-12-01T19:37:22.2443810Z Updating files:  74% (1392/1881)
+2026-12-01T19:37:22.2538180Z Updating files:  75% (1411/1881)
+2026-12-01T19:37:22.2583140Z Updating files:  76% (1430/1881)
+2026-12-01T19:37:22.2678140Z Updating files:  77% (1449/1881)
+2026-12-01T19:37:22.2770680Z Updating files:  78% (1468/1881)
+2026-12-01T19:37:22.3598210Z Updating files:  79% (1486/1881)
+2026-12-01T19:37:22.4758640Z Updating files:  80% (1505/1881)
+2026-12-01T19:37:22.6766900Z Updating files:  81% (1524/1881)
+2026-12-01T19:37:22.8103930Z Updating files:  82% (1543/1881)
+2026-12-01T19:37:22.9463670Z Updating files:  83% (1562/1881)
+2026-12-01T19:37:23.0722990Z Updating files:  83% (1564/1881)
+2026-12-01T19:37:23.1414890Z Updating files:  84% (1581/1881)
+2026-12-01T19:37:23.1488050Z Updating files:  85% (1599/1881)
+2026-12-01T19:37:23.1598560Z Updating files:  86% (1618/1881)
+2026-12-01T19:37:23.1854470Z Updating files:  87% (1637/1881)
+2026-12-01T19:37:23.2176130Z Updating files:  88% (1656/1881)
+2026-12-01T19:37:23.2372480Z Updating files:  89% (1675/1881)
+2026-12-01T19:37:23.2476230Z Updating files:  90% (1693/1881)
+2026-12-01T19:37:23.2514210Z Updating files:  91% (1712/1881)
+2026-12-01T19:37:23.2583230Z Updating files:  92% (1731/1881)
+2026-12-01T19:37:23.2624980Z Updating files:  93% (1750/1881)
+2026-12-01T19:37:23.2668050Z Updating files:  94% (1769/1881)
+2026-12-01T19:37:23.2700490Z Updating files:  95% (1787/1881)
+2026-12-01T19:37:23.2732720Z Updating files:  96% (1806/1881)
+2026-12-01T19:37:23.2761000Z Updating files:  97% (1825/1881)
+2026-12-01T19:37:23.2816990Z Updating files:  98% (1844/1881)
+2026-12-01T19:37:23.2943100Z Updating files:  99% (1863/1881)
+2026-12-01T19:37:23.2983580Z Updating files: 100% (1881/1881)
+2026-12-01T19:37:23.3019850Z Updating files: 100% (1881/1881), done.
+2026-12-01T19:37:23.3493650Z Switched to a new branch 'main'
+2026-12-01T19:37:23.3538660Z branch 'main' set up to track 'origin/main'.
+2026-12-01T19:37:23.3645550Z ##[endgroup]
+2026-12-01T19:37:23.3855290Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-01T19:37:23.3952180Z 8ca56c496dbad166de5d988557baaf81004caf99
+2026-12-01T19:37:23.4112210Z ##[group]Removing auth
+2026-12-01T19:37:23.4170110Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:23.4279440Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:37:23.6995230Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:23.7075000Z http.https://github.com/.extraheader
+2026-12-01T19:37:23.7240400Z [command]/usr/local/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:23.7407750Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:37:23.9679460Z ##[endgroup]
+2026-12-01T19:37:24.0173590Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-01T19:37:24.0174790Z with:
+2026-12-01T19:37:24.0175350Z   python-version: 3.11
+2026-12-01T19:37:24.0175980Z   check-latest: false
+2026-12-01T19:37:24.0184590Z   token: ***
+2026-12-01T19:37:24.0185230Z   update-environment: true
+2026-12-01T19:37:24.0185890Z   allow-prereleases: false
+2026-12-01T19:37:24.0186570Z   freethreaded: false
+2026-12-01T19:37:24.0187160Z env:
+2026-12-01T19:37:24.0187950Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:24.0190010Z ##[endgroup]
+2026-12-01T19:37:24.3463420Z ##[group]Installed versions
+2026-12-01T19:37:24.3554830Z (node:1966) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T19:37:24.3602700Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T19:37:24.4038080Z Successfully set up CPython (3.11.9)
+2026-12-01T19:37:24.4069940Z ##[endgroup]
+2026-12-01T19:37:24.4287450Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \
+2026-12-01T19:37:24.4289950Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \[0m
+2026-12-01T19:37:24.4291590Z [36;1m  --label xcode-version -- xcodebuild -version[0m
+2026-12-01T19:37:24.4293260Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \[0m
+2026-12-01T19:37:24.4295150Z [36;1m  --label xcode-compiler -- xcrun --sdk macosx clang++ --version[0m
+2026-12-01T19:37:24.4296940Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence \[0m
+2026-12-01T19:37:24.4298970Z [36;1m  --label xcode-sdk -- xcrun --sdk macosx --show-sdk-path[0m
+2026-12-01T19:37:24.4460230Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:24.4487110Z env:
+2026-12-01T19:37:24.4488180Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:24.4489880Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:24.4491490Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:24.4493040Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:24.4494430Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:24.4495840Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:24.4496960Z ##[endgroup]
+2026-12-01T19:37:31.8455490Z Xcode 26.3
+2026-12-01T19:37:31.8499500Z Build version 17C529
+2026-12-01T19:37:37.8332620Z Apple clang version 17.0.0 (clang-1700.6.4.2)
+2026-12-01T19:37:37.9232440Z Target: x86_64-apple-darwin24.6.0
+2026-12-01T19:37:37.9294940Z Thread model: posix
+2026-12-01T19:37:37.9342060Z InstalledDir: /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+2026-12-01T19:37:38.0274610Z /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk
+2026-12-01T19:37:38.0600950Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:38.0602400Z with:
+2026-12-01T19:37:38.0602950Z   repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:38.0603710Z   ref: 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:38.0604430Z   path: legacy-source
+2026-12-01T19:37:38.0604980Z   persist-credentials: false
+2026-12-01T19:37:38.0611500Z   token: ***
+2026-12-01T19:37:38.0612000Z   ssh-strict: true
+2026-12-01T19:37:38.0612530Z   ssh-user: git
+2026-12-01T19:37:38.0612990Z   clean: true
+2026-12-01T19:37:38.0613530Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:38.0614190Z   fetch-depth: 1
+2026-12-01T19:37:38.0614660Z   fetch-tags: false
+2026-12-01T19:37:38.0615190Z   show-progress: true
+2026-12-01T19:37:38.0615760Z   lfs: false
+2026-12-01T19:37:38.0616210Z   submodules: false
+2026-12-01T19:37:38.0616740Z   set-safe-directory: true
+2026-12-01T19:37:38.0617310Z env:
+2026-12-01T19:37:38.0618070Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:38.0620900Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:38.0623920Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:38.0625630Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:38.0627090Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:38.0628640Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:38.0629850Z ##[endgroup]
+2026-12-01T19:37:38.4139210Z Syncing repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:38.4149440Z ##[group]Getting Git version info
+2026-12-01T19:37:38.4177700Z Working directory is '/Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-source'
+2026-12-01T19:37:38.4217410Z [command]/usr/local/bin/git version
+2026-12-01T19:37:38.4247640Z git version 2.55.0
+2026-12-01T19:37:38.4406970Z ##[endgroup]
+2026-12-01T19:37:38.4620440Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ec2847fc-be98-4ca1-8790-c7e3237bd926/.gitconfig'
+2026-12-01T19:37:38.4725920Z Temporarily overriding HOME='/Users/runner/work/_temp/ec2847fc-be98-4ca1-8790-c7e3237bd926' before making global git config changes
+2026-12-01T19:37:38.4755990Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:38.4758850Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-source
+2026-12-01T19:37:38.4763210Z ##[group]Initializing the repository
+2026-12-01T19:37:38.4764870Z [command]/usr/local/bin/git init /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-source
+2026-12-01T19:37:38.4766930Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T19:37:38.4768620Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T19:37:38.4770250Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T19:37:38.4771550Z hint: call:
+2026-12-01T19:37:38.4772180Z hint:
+2026-12-01T19:37:38.4773020Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T19:37:38.4774050Z hint:
+2026-12-01T19:37:38.4775080Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T19:37:38.4776790Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T19:37:38.4778130Z hint:
+2026-12-01T19:37:38.4778820Z hint: 	git branch -m <name>
+2026-12-01T19:37:38.4779600Z hint:
+2026-12-01T19:37:38.4780680Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T19:37:38.4783000Z Initialized empty Git repository in /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-source/.git/
+2026-12-01T19:37:38.4786670Z [command]/usr/local/bin/git remote add origin https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:38.4789740Z ##[endgroup]
+2026-12-01T19:37:38.4792830Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:38.4794060Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-01T19:37:38.4796620Z ##[endgroup]
+2026-12-01T19:37:38.4797790Z ##[group]Setting up auth
+2026-12-01T19:37:38.4799160Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:38.4803520Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:37:38.7433470Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:38.7574470Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:37:39.0296350Z [command]/usr/local/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T19:37:39.0425200Z ##[endgroup]
+2026-12-01T19:37:39.0455060Z ##[group]Fetching the repository
+2026-12-01T19:37:39.0488770Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:40.1808710Z From https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:40.2450630Z  * branch            6c91dab00855b67a559e92edb79ae49e567be469 -> FETCH_HEAD
+2026-12-01T19:37:40.2598260Z ##[endgroup]
+2026-12-01T19:37:40.2639550Z ##[group]Determining the checkout info
+2026-12-01T19:37:40.2699340Z ##[endgroup]
+2026-12-01T19:37:40.2764460Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-01T19:37:40.2980790Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:40.3684750Z ##[group]Checking out the ref
+2026-12-01T19:37:40.3888420Z [command]/usr/local/bin/git checkout --progress --force 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:40.9048620Z HEAD is now at 6c91dab Complete the 100-agent host interoperability campaign
+2026-12-01T19:37:40.9183270Z ##[endgroup]
+2026-12-01T19:37:40.9319800Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-01T19:37:40.9434740Z 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:40.9528460Z ##[group]Removing auth
+2026-12-01T19:37:40.9619220Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:40.9757120Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:37:41.2479370Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:41.2487130Z http.https://github.com/.extraheader
+2026-12-01T19:37:41.2548240Z [command]/usr/local/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:41.2619240Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:37:41.5165090Z ##[endgroup]
+2026-12-01T19:37:41.5403750Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:41.5404950Z with:
+2026-12-01T19:37:41.5405440Z   repository: steinbergmedia/vst3sdk
+2026-12-01T19:37:41.5406190Z   ref: 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:41.5407060Z   path: vst3sdk
+2026-12-01T19:37:41.5407780Z   persist-credentials: false
+2026-12-01T19:37:41.5409050Z   submodules: false
+2026-12-01T19:37:41.5416670Z   token: ***
+2026-12-01T19:37:41.5417340Z   ssh-strict: true
+2026-12-01T19:37:41.5418010Z   ssh-user: git
+2026-12-01T19:37:41.5418680Z   clean: true
+2026-12-01T19:37:41.5419370Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:41.5420200Z   fetch-depth: 1
+2026-12-01T19:37:41.5420870Z   fetch-tags: false
+2026-12-01T19:37:41.5421570Z   show-progress: true
+2026-12-01T19:37:41.5422250Z   lfs: false
+2026-12-01T19:37:41.5422950Z   set-safe-directory: true
+2026-12-01T19:37:41.5423710Z env:
+2026-12-01T19:37:41.5424790Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:41.5426350Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:41.5428040Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:41.5430720Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:41.5432460Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:41.5433950Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:41.5435110Z ##[endgroup]
+2026-12-01T19:37:42.4410870Z Syncing repository: steinbergmedia/vst3sdk
+2026-12-01T19:37:42.4456110Z ##[group]Getting Git version info
+2026-12-01T19:37:42.4533960Z Working directory is '/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk'
+2026-12-01T19:37:42.4880300Z [command]/usr/local/bin/git version
+2026-12-01T19:37:42.5033330Z git version 2.55.0
+2026-12-01T19:37:42.5454030Z ##[endgroup]
+2026-12-01T19:37:42.5498970Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/31374dbc-ac21-49b4-a2b9-c63a542086d0/.gitconfig'
+2026-12-01T19:37:42.6503850Z Temporarily overriding HOME='/Users/runner/work/_temp/31374dbc-ac21-49b4-a2b9-c63a542086d0' before making global git config changes
+2026-12-01T19:37:42.7507430Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:42.7709310Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk
+2026-12-01T19:37:42.7944670Z ##[group]Initializing the repository
+2026-12-01T19:37:42.8103750Z [command]/usr/local/bin/git init /Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk
+2026-12-01T19:37:42.8189420Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T19:37:42.8285300Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T19:37:42.8307910Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T19:37:42.8335940Z hint: call:
+2026-12-01T19:37:42.8780760Z hint:
+2026-12-01T19:37:42.8816550Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T19:37:42.8820910Z hint:
+2026-12-01T19:37:42.8829820Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T19:37:42.8832780Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T19:37:42.8838980Z hint:
+2026-12-01T19:37:42.8844210Z hint: 	git branch -m <name>
+2026-12-01T19:37:42.8847610Z hint:
+2026-12-01T19:37:42.8855720Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T19:37:42.8860190Z Initialized empty Git repository in /Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/.git/
+2026-12-01T19:37:42.8869390Z [command]/usr/local/bin/git remote add origin https://github.com/steinbergmedia/vst3sdk
+2026-12-01T19:37:42.8878720Z ##[endgroup]
+2026-12-01T19:37:42.8881370Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:42.8885510Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-01T19:37:42.8891740Z ##[endgroup]
+2026-12-01T19:37:42.8894810Z ##[group]Setting up auth
+2026-12-01T19:37:42.8897980Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:42.8914640Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:37:42.8925840Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:42.8937470Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:37:42.8950260Z [command]/usr/local/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T19:37:42.8959770Z ##[endgroup]
+2026-12-01T19:37:42.8963770Z ##[group]Fetching the repository
+2026-12-01T19:37:42.8971710Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:43.3175980Z From https://github.com/steinbergmedia/vst3sdk
+2026-12-01T19:37:43.3177400Z  * branch            3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96 -> FETCH_HEAD
+2026-12-01T19:37:43.3189420Z ##[endgroup]
+2026-12-01T19:37:43.3190630Z ##[group]Determining the checkout info
+2026-12-01T19:37:43.3191940Z ##[endgroup]
+2026-12-01T19:37:43.3199690Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-01T19:37:43.3368950Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:43.3497170Z ##[group]Checking out the ref
+2026-12-01T19:37:43.3506510Z [command]/usr/local/bin/git checkout --progress --force 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:43.3734140Z HEAD is now at 3cdf9ca VST3 SDK 3.8.1
+2026-12-01T19:37:43.3755680Z ##[endgroup]
+2026-12-01T19:37:43.3936060Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-01T19:37:43.4073760Z 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:43.4091960Z ##[group]Removing auth
+2026-12-01T19:37:43.4098830Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:43.4224950Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:37:43.7438810Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:43.7440850Z http.https://github.com/.extraheader
+2026-12-01T19:37:43.8334250Z [command]/usr/local/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:43.8349140Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:37:43.9303250Z ##[endgroup]
+2026-12-01T19:37:43.9496810Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label sdk-initialize -- git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk vstgui4
+2026-12-01T19:37:43.9501160Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label sdk-initialize -- git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk vstgui4[0m
+2026-12-01T19:37:43.9627070Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:43.9628670Z env:
+2026-12-01T19:37:43.9629770Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:43.9631400Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:43.9632630Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:43.9633930Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:43.9635210Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:43.9636470Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:43.9637530Z ##[endgroup]
+2026-12-01T19:37:44.3800870Z Submodule 'base' (https://github.com/steinbergmedia/vst3_base) registered for path 'base'
+2026-12-01T19:37:44.3817460Z Submodule 'cmake' (https://github.com/steinbergmedia/vst3_cmake) registered for path 'cmake'
+2026-12-01T19:37:44.3835530Z Submodule 'pluginterfaces' (https://github.com/steinbergmedia/vst3_pluginterfaces) registered for path 'pluginterfaces'
+2026-12-01T19:37:44.3853890Z Submodule 'public.sdk' (https://github.com/steinbergmedia/vst3_public_sdk) registered for path 'public.sdk'
+2026-12-01T19:37:44.3872560Z Submodule 'vstgui4' (https://github.com/steinbergmedia/vstgui) registered for path 'vstgui4'
+2026-12-01T19:37:44.4188970Z Cloning into '/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/base'...
+2026-12-01T19:37:44.9655670Z Cloning into '/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/cmake'...
+2026-12-01T19:37:45.5650950Z Cloning into '/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/pluginterfaces'...
+2026-12-01T19:37:46.0566680Z Cloning into '/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk'...
+2026-12-01T19:37:47.6406530Z Cloning into '/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/vstgui4'...
+2026-12-01T19:37:48.8179240Z Submodule path 'base': checked out 'fcf9da0bd27a16f7f03773a3a39822f28f5c8477'
+2026-12-01T19:37:48.8896590Z Submodule path 'cmake': checked out '054c9143cbb8d47fc4694e473f2ee3b4d951a8f5'
+2026-12-01T19:37:48.9633590Z Submodule path 'pluginterfaces': checked out '4f547e8e102b47de4a8b8aaf343c73b700786372'
+2026-12-01T19:37:49.6055290Z Submodule path 'public.sdk': checked out '586dc5e6c8012c3e4b01c79389375cbe96bdb1da'
+2026-12-01T19:37:50.4564990Z From https://github.com/steinbergmedia/vstgui
+2026-12-01T19:37:50.4566470Z  * branch            5db272256172557818b6158cf0bb2c4410bddb25 -> FETCH_HEAD
+2026-12-01T19:37:51.0197730Z Submodule path 'vstgui4': checked out '5db272256172557818b6158cf0bb2c4410bddb25'
+2026-12-01T19:37:51.0453170Z ##[group]Run python source/tools/generate_starter_presets.py --check
+2026-12-01T19:37:51.0454800Z [36;1mpython source/tools/generate_starter_presets.py --check[0m
+2026-12-01T19:37:51.0563930Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:51.0564880Z env:
+2026-12-01T19:37:51.0565550Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:51.0566580Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.0567750Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:51.0568920Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.0569970Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.0571050Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.0571900Z ##[endgroup]
+2026-12-01T19:37:51.3557730Z Starter bank is current: 18 presets and manifest in /Users/runner/work/Fender-rhoades/Fender-rhoades/source/presets/starter
+2026-12-01T19:37:51.3759630Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label prealpha-demo -- python source/tools/generate_prealpha_demo.py --check
+2026-12-01T19:37:51.3763290Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label prealpha-demo -- python source/tools/generate_prealpha_demo.py --check[0m
+2026-12-01T19:37:51.3848480Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:51.3849270Z env:
+2026-12-01T19:37:51.3849980Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:51.3851110Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.3852330Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:51.3853840Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.3855110Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.3856390Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.3857270Z ##[endgroup]
+2026-12-01T19:37:51.5860830Z Pre-alpha MIDI is current: 8 bars / 16 seconds in /Users/runner/work/Fender-rhoades/Fender-rhoades/source/demos/prealpha-demo.mid
+2026-12-01T19:37:51.6151220Z ##[group]Run python source/tools/verify_editor_assets.py
+2026-12-01T19:37:51.6152210Z [36;1mpython source/tools/verify_editor_assets.py[0m
+2026-12-01T19:37:51.6218900Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:51.6219750Z env:
+2026-12-01T19:37:51.6220750Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:51.6221970Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.6223110Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:51.6224250Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.6225350Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.6226410Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.6227220Z ##[endgroup]
+2026-12-01T19:37:51.7207320Z PASS assets/reference/rhodes-suitcase-reference.webp: SHA-256, 257616 bytes, 1536 x 1152
+2026-12-01T19:37:51.7209160Z PASS plugins/vst3/resources/rhodes-suitcase.png: SHA-256, 1434362 bytes, 1536 x 1152
+2026-12-01T19:37:51.7416330Z ##[group]Run python source/tools/capture_ci_diagnostics.py metadata --phase before --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk
+2026-12-01T19:37:51.7421840Z [36;1mpython source/tools/capture_ci_diagnostics.py metadata --phase before --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk[0m
+2026-12-01T19:37:51.7510090Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:51.7510830Z env:
+2026-12-01T19:37:51.7511440Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:51.7512610Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.7513780Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:51.7515030Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.7516060Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.7517100Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:51.7517930Z ##[endgroup]
+2026-12-01T19:37:54.7934650Z Retained metadata: ci-evidence/metadata-before.json; valid=True
+2026-12-01T19:37:54.8177090Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-configure -- cmake -S legacy-source -B legacy-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=OFF -DRHODES_VST3_SDK_ROOT="/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk" -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -G "Unix Makefiles" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+2026-12-01T19:37:54.8188880Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-configure -- cmake -S legacy-source -B legacy-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=OFF -DRHODES_VST3_SDK_ROOT="/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk" -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -G "Unix Makefiles" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0[0m
+2026-12-01T19:37:54.8285780Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:54.8286660Z env:
+2026-12-01T19:37:54.8287350Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:37:54.8288460Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:54.8289670Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:37:54.8290900Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:54.8291980Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:54.8293070Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:37:54.8293990Z ##[endgroup]
+2026-12-01T19:37:59.7765670Z -- The CXX compiler identification is AppleClang 17.0.0.17000604
+2026-12-01T19:38:02.4237600Z -- Detecting CXX compiler ABI info
+2026-12-01T19:38:05.0029260Z -- Detecting CXX compiler ABI info - done
+2026-12-01T19:38:05.0475830Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-01T19:38:05.0477120Z -- Detecting CXX compile features
+2026-12-01T19:38:05.0542920Z -- Detecting CXX compile features - done
+2026-12-01T19:38:05.0945580Z -- Found Git: /usr/local/bin/git (found version "2.55.0")
+2026-12-01T19:38:05.2975680Z -- [SMTG] Check C++ compiler
+2026-12-01T19:38:05.6120800Z -- [SMTG] Building with Xcode version: 26.3
+2026-12-01T19:38:07.6161660Z -- The C compiler identification is AppleClang 17.0.0.17000604
+2026-12-01T19:38:07.6387990Z -- Detecting C compiler ABI info
+2026-12-01T19:38:08.2258620Z -- Detecting C compiler ABI info - done
+2026-12-01T19:38:08.2734040Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-01T19:38:08.2781620Z -- Detecting C compile features
+2026-12-01T19:38:08.2810070Z -- Detecting C compile features - done
+2026-12-01T19:38:08.2841950Z -- [SMTG] SMTG_AAX_SDK_PATH is not set. If you need it, please download the AAX SDK!
+2026-12-01T19:38:11.2655960Z -- Could NOT find LIBJACK (missing: LIBJACK_LIBRARIES LIBJACK_INCLUDE_DIR) 
+2026-12-01T19:38:11.2702530Z -- Performing Test SMTG_USE_STDATOMIC_H
+2026-12-01T19:38:11.8674490Z -- Performing Test SMTG_USE_STDATOMIC_H - Success
+2026-12-01T19:38:11.8828180Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3
+2026-12-01T19:38:11.8856340Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_filtered
+2026-12-01T19:38:11.8884170Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_quadrature
+2026-12-01T19:38:11.8923360Z -- Configuring done (16.9s)
+2026-12-01T19:38:12.2299410Z -- Generating done (0.3s)
+2026-12-01T19:38:12.2508310Z CMake Warning (unused-cli):
+2026-12-01T19:38:12.2510570Z   Manually-specified variables were not used by the project:
+2026-12-01T19:38:12.2511660Z 
+2026-12-01T19:38:12.2513570Z     RHODES_BUILD_VST3_EDITOR
+2026-12-01T19:38:12.2514610Z 
+2026-12-01T19:38:12.2515490Z 
+2026-12-01T19:38:12.2518610Z -- Build files have been written to: /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-build
+2026-12-01T19:38:12.2646940Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-build -- cmake --build legacy-build --config Release --target rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature --parallel 2
+2026-12-01T19:38:12.2651830Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-build -- cmake --build legacy-build --config Release --target rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature --parallel 2[0m
+2026-12-01T19:38:12.2768950Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:38:12.2769730Z env:
+2026-12-01T19:38:12.2770370Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:38:12.2771450Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:38:12.2772740Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:38:12.2778020Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:38:12.2779400Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:38:12.2780520Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:38:12.2781380Z ##[endgroup]
+2026-12-01T19:38:12.7038460Z [  2%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/conststringtable.cpp.o
+2026-12-01T19:38:12.7058360Z [  2%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/baseiids.cpp.o
+2026-12-01T19:38:13.4895800Z [  4%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fbuffer.cpp.o
+2026-12-01T19:38:15.5143450Z [  4%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fdebug.cpp.o
+2026-12-01T19:38:15.8693480Z [  6%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fdynlib.cpp.o
+2026-12-01T19:38:17.2244620Z [  8%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/coreiids.cpp.o
+2026-12-01T19:38:17.5526380Z [  8%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/funknown.cpp.o
+2026-12-01T19:38:18.9950820Z [ 11%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fobject.cpp.o
+2026-12-01T19:38:18.9998500Z [ 13%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/ustring.cpp.o
+2026-12-01T19:38:20.0089740Z [ 13%] Linking CXX static library ../lib/Release/libpluginterfaces.a
+2026-12-01T19:38:22.3993170Z [ 13%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fstreamer.cpp.o
+2026-12-01T19:38:24.8846110Z [ 15%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fstring.cpp.o
+2026-12-01T19:38:27.9414480Z [ 15%] Built target pluginterfaces
+2026-12-01T19:38:28.0397820Z [ 17%] Building CXX object CMakeFiles/rhodes_core.dir/src/research_engine.cpp.o
+2026-12-01T19:38:30.2582110Z [ 20%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/timer.cpp.o
+2026-12-01T19:38:31.3358880Z [ 22%] Linking CXX static library librhodes_core.a
+2026-12-01T19:38:31.5062410Z [ 22%] Built target rhodes_core
+2026-12-01T19:38:31.5530210Z [ 22%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/updatehandler.cpp.o
+2026-12-01T19:38:32.5452620Z [ 24%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/thread/source/fcondition.cpp.o
+2026-12-01T19:38:34.1771210Z [ 24%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/thread/source/flock.cpp.o
+2026-12-01T19:38:35.4832820Z [ 26%] Linking CXX static library ../lib/Release/libbase.a
+2026-12-01T19:38:35.7043580Z [ 26%] Built target base
+2026-12-01T19:38:35.8076520Z [ 28%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/commonstringconvert.cpp.o
+2026-12-01T19:38:35.8223020Z [ 28%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/commoniids.cpp.o
+2026-12-01T19:38:36.1119720Z [ 31%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/openurl.cpp.o
+2026-12-01T19:38:37.1441590Z [ 31%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_linux.cpp.o
+2026-12-01T19:38:38.1896130Z [ 33%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_win32.cpp.o
+2026-12-01T19:38:38.3970810Z [ 33%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_linux.cpp.o
+2026-12-01T19:38:39.2013400Z [ 35%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_win32.cpp.o
+2026-12-01T19:38:39.2837110Z [ 37%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/readfile.cpp.o
+2026-12-01T19:38:39.9248300Z [ 37%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/vst/vstpresetfile.cpp.o
+2026-12-01T19:38:41.5392690Z [ 40%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_mac.mm.o
+2026-12-01T19:38:41.7016170Z [ 42%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_mac.mm.o
+2026-12-01T19:38:46.0508460Z [ 42%] Linking CXX static library ../lib/Release/libsdk_common.a
+2026-12-01T19:38:46.1573620Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(systemclipboard_linux.cpp.o) has no symbols
+2026-12-01T19:38:46.1835320Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(systemclipboard_win32.cpp.o) has no symbols
+2026-12-01T19:38:46.1841490Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(threadchecker_linux.cpp.o) has no symbols
+2026-12-01T19:38:46.1847590Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(threadchecker_win32.cpp.o) has no symbols
+2026-12-01T19:38:46.2887880Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(systemclipboard_linux.cpp.o) has no symbols
+2026-12-01T19:38:46.3329470Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(systemclipboard_win32.cpp.o) has no symbols
+2026-12-01T19:38:46.3333240Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(threadchecker_linux.cpp.o) has no symbols
+2026-12-01T19:38:46.3372990Z /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: ../lib/Release/libsdk_common.a(threadchecker_win32.cpp.o) has no symbols
+2026-12-01T19:38:46.3411010Z [ 42%] Built target sdk_common
+2026-12-01T19:38:46.3441840Z [ 44%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/connectionproxy.cpp.o
+2026-12-01T19:38:46.3452330Z [ 46%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/common/pluginview.cpp.o
+2026-12-01T19:38:46.8472790Z [ 48%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/main/pluginfactory.cpp.o
+2026-12-01T19:38:47.3486720Z [ 51%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/eventlist.cpp.o
+2026-12-01T19:38:47.7660350Z [ 51%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/hostclasses.cpp.o
+2026-12-01T19:38:48.8357770Z [ 51%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/main/moduleinit.cpp.o
+2026-12-01T19:38:49.9613820Z [ 53%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/module.cpp.o
+2026-12-01T19:38:50.9680270Z [ 55%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/dataexchange.cpp.o
+2026-12-01T19:38:52.2867020Z [ 55%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/parameterchanges.cpp.o
+2026-12-01T19:38:53.2161660Z [ 55%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/stringconvert.cpp.o
+2026-12-01T19:38:54.2163510Z [ 57%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/pluginterfacesupport.cpp.o
+2026-12-01T19:38:55.0149740Z [ 60%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/systemtime.cpp.o
+2026-12-01T19:38:55.7049440Z [ 62%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/processdata.cpp.o
+2026-12-01T19:38:56.1270010Z [ 62%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/utility/stringconvert.cpp.o
+2026-12-01T19:38:57.1546240Z [ 64%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/testing.cpp.o
+2026-12-01T19:38:58.1229800Z [ 66%] Building CXX object vst3-sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/vstinitiids.cpp.o
+2026-12-01T19:38:58.5343270Z [ 68%] Linking CXX static library ../lib/Release/libsdk_hosting.a
+2026-12-01T19:38:58.7387740Z [ 68%] Built target sdk_hosting
+2026-12-01T19:38:58.7787510Z [ 68%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/vst2persistence.cpp.o
+2026-12-01T19:38:59.2782280Z [ 71%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstaudioeffect.cpp.o
+2026-12-01T19:39:00.5581970Z [ 73%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstbus.cpp.o
+2026-12-01T19:39:00.8879510Z [ 73%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstcomponent.cpp.o
+2026-12-01T19:39:01.9413150Z [ 75%] Building CXX object vst3-sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/source/main.cpp.o
+2026-12-01T19:39:02.2582470Z [ 77%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstcomponentbase.cpp.o
+2026-12-01T19:39:03.2216640Z [ 80%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vsteditcontroller.cpp.o
+2026-12-01T19:39:06.1934980Z [ 80%] Building CXX object vst3-sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/source/vst/moduleinfo/moduleinfocreator.cpp.o
+2026-12-01T19:39:06.8714700Z [ 80%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstinitiids.cpp.o
+2026-12-01T19:39:07.2945090Z [ 82%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstnoteexpressiontypes.cpp.o
+2026-12-01T19:39:09.3309710Z [ 82%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstparameters.cpp.o
+2026-12-01T19:39:10.2353090Z [ 84%] Building CXX object vst3-sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/source/vst/moduleinfo/moduleinfoparser.cpp.o
+2026-12-01T19:39:11.8558890Z [ 86%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstrepresentation.cpp.o
+2026-12-01T19:39:13.0656630Z [ 88%] Linking CXX static library ../lib/Release/libsdk.a
+2026-12-01T19:39:13.3200780Z [ 88%] Built target sdk
+2026-12-01T19:39:13.4205280Z [ 91%] Building CXX object vst3-sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/source/vst/hosting/module_mac.mm.o
+2026-12-01T19:39:18.8304920Z [ 91%] Linking CXX executable ../../../../../bin/Release/moduleinfotool
+2026-12-01T19:39:19.6439420Z [ 91%] Built target moduleinfotool
+2026-12-01T19:39:19.7878480Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3.dir/plugins/vst3/processor.cpp.o
+2026-12-01T19:39:19.7882430Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3.dir/plugins/vst3/controller.cpp.o
+2026-12-01T19:39:23.2541500Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3.dir/plugins/vst3/state_stream.cpp.o
+2026-12-01T19:39:23.5288420Z [ 97%] Building CXX object CMakeFiles/rhodes_vst3.dir/plugins/vst3/factory.cpp.o
+2026-12-01T19:39:25.8234010Z [ 97%] Building CXX object CMakeFiles/rhodes_vst3.dir/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/source/main/macmain.cpp.o
+2026-12-01T19:39:26.3588150Z Copying OS X content VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:26.4194330Z Copying OS X content VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:27.4720760Z [100%] Linking CXX CFBundle shared module VST3/Release/RhodesResearch.vst3/Contents/MacOS/RhodesResearch
+2026-12-01T19:39:27.7562630Z /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearch.vst3/Contents/Resources/moduleinfo.json: signed generic [moduleinfo-52977c24c8783e55e914dbe315d4d6db43ff06cd]
+2026-12-01T19:39:27.8071270Z [100%] Built target rhodes_vst3
+2026-12-01T19:39:28.0617360Z [  6%] Built target pluginterfaces
+2026-12-01T19:39:28.1796140Z [ 20%] Built target rhodes_core
+2026-12-01T19:39:28.1811960Z [ 27%] Built target base
+2026-12-01T19:39:28.4618580Z [ 43%] Built target sdk_common
+2026-12-01T19:39:28.7756280Z [ 59%] Built target sdk_hosting
+2026-12-01T19:39:28.9436950Z [ 86%] Built target sdk
+2026-12-01T19:39:29.0215480Z [ 93%] Built target moduleinfotool
+2026-12-01T19:39:29.2027910Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3_filtered.dir/plugins/vst3/controller.cpp.o
+2026-12-01T19:39:29.2401280Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3_filtered.dir/plugins/vst3/processor.cpp.o
+2026-12-01T19:39:32.6053320Z [ 97%] Building CXX object CMakeFiles/rhodes_vst3_filtered.dir/plugins/vst3/state_stream.cpp.o
+2026-12-01T19:39:32.7248630Z [ 97%] Building CXX object CMakeFiles/rhodes_vst3_filtered.dir/plugins/vst3/factory.cpp.o
+2026-12-01T19:39:34.4738010Z [100%] Building CXX object CMakeFiles/rhodes_vst3_filtered.dir/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/source/main/macmain.cpp.o
+2026-12-01T19:39:35.0828350Z Copying OS X content VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:35.1574960Z Copying OS X content VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:36.5891440Z [100%] Linking CXX CFBundle shared module VST3/Release/RhodesResearchFiltered.vst3/Contents/MacOS/RhodesResearchFiltered
+2026-12-01T19:39:36.8512720Z /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/moduleinfo.json: signed generic [moduleinfo-be7b5b68eec2e2ea3e45f7156ced973d1804ec75]
+2026-12-01T19:39:36.9706910Z [100%] Built target rhodes_vst3_filtered
+2026-12-01T19:39:37.1584000Z [  6%] Built target pluginterfaces
+2026-12-01T19:39:37.2391350Z [ 22%] Built target base
+2026-12-01T19:39:37.3416100Z [ 26%] Built target rhodes_core
+2026-12-01T19:39:37.4937870Z [ 42%] Built target sdk_common
+2026-12-01T19:39:37.6566340Z [ 57%] Built target sdk_hosting
+2026-12-01T19:39:37.7296170Z [ 84%] Built target sdk
+2026-12-01T19:39:37.8753760Z [ 91%] Built target moduleinfotool
+2026-12-01T19:39:37.9689240Z [ 93%] Building CXX object CMakeFiles/rhodes_vst3_quadrature.dir/plugins/vst3/processor.cpp.o
+2026-12-01T19:39:37.9801600Z [ 93%] Building CXX object CMakeFiles/rhodes_vst3_quadrature.dir/plugins/vst3/controller.cpp.o
+2026-12-01T19:39:41.5593340Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3_quadrature.dir/plugins/vst3/state_stream.cpp.o
+2026-12-01T19:39:41.7852640Z [ 95%] Building CXX object CMakeFiles/rhodes_vst3_quadrature.dir/plugins/vst3/factory.cpp.o
+2026-12-01T19:39:43.5072480Z [ 97%] Building CXX object CMakeFiles/rhodes_vst3_quadrature.dir/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/source/main/macmain.cpp.o
+2026-12-01T19:39:44.1658150Z Copying OS X content VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:44.2185400Z Copying OS X content VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:45.2384320Z [100%] Linking CXX CFBundle shared module VST3/Release/RhodesResearchQuadrature.vst3/Contents/MacOS/RhodesResearchQuadrature
+2026-12-01T19:39:45.4809780Z /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/moduleinfo.json: signed generic [moduleinfo-b97907a6793378ada852c17316f0e52c3f4ab7a5]
+2026-12-01T19:39:45.5701150Z [100%] Built target rhodes_vst3_quadrature
+2026-12-01T19:39:45.6011510Z ##[group]Run python source/tools/capture_ci_diagnostics.py baseline-manifest --source-root legacy-source --bundle-root legacy-build/VST3/Release --build-dir legacy-build --sdk-root vst3sdk --output-dir ci-evidence
+2026-12-01T19:39:45.6018600Z [36;1mpython source/tools/capture_ci_diagnostics.py baseline-manifest --source-root legacy-source --bundle-root legacy-build/VST3/Release --build-dir legacy-build --sdk-root vst3sdk --output-dir ci-evidence[0m
+2026-12-01T19:39:45.6139230Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:39:45.6140160Z env:
+2026-12-01T19:39:45.6140920Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:39:45.6141980Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:45.6143350Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:39:45.6144960Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:45.6146370Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:45.6147620Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:45.6148610Z ##[endgroup]
+2026-12-01T19:39:48.0376280Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label configure -- cmake -S source -B build/vst3 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=ON -DRHODES_VST3_SDK_ROOT="/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk" -DRHODES_VST3_LEGACY_BUNDLE_ROOT="/Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release" -DSMTG_ENABLE_VSTGUI_SUPPORT=ON -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -G "Unix Makefiles" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+2026-12-01T19:39:48.0393540Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label configure -- cmake -S source -B build/vst3 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=ON -DRHODES_VST3_SDK_ROOT="/Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk" -DRHODES_VST3_LEGACY_BUNDLE_ROOT="/Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release" -DSMTG_ENABLE_VSTGUI_SUPPORT=ON -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -G "Unix Makefiles" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0[0m
+2026-12-01T19:39:48.0520820Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:39:48.0521910Z env:
+2026-12-01T19:39:48.0523060Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:39:48.0524650Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:48.0526720Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:39:48.0529500Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:48.0531060Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:48.0532890Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:48.0534240Z ##[endgroup]
+2026-12-01T19:39:48.7048010Z -- The CXX compiler identification is AppleClang 17.0.0.17000604
+2026-12-01T19:39:48.8801690Z -- Detecting CXX compiler ABI info
+2026-12-01T19:39:49.6621000Z -- Detecting CXX compiler ABI info - done
+2026-12-01T19:39:49.7624370Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-01T19:39:49.7906790Z -- Detecting CXX compile features
+2026-12-01T19:39:49.7909210Z -- Detecting CXX compile features - done
+2026-12-01T19:39:49.8887890Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-01T19:39:50.4056170Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+2026-12-01T19:39:50.4071600Z -- Found Threads: TRUE
+2026-12-01T19:39:50.4339450Z -- Found Git: /usr/local/bin/git (found version "2.55.0")
+2026-12-01T19:39:50.6441720Z -- [SMTG] Check C++ compiler
+2026-12-01T19:39:50.9195410Z -- [SMTG] Building with Xcode version: 26.3
+2026-12-01T19:39:51.2145270Z -- The C compiler identification is AppleClang 17.0.0.17000604
+2026-12-01T19:39:51.2313820Z -- Detecting C compiler ABI info
+2026-12-01T19:39:51.6779770Z -- Detecting C compiler ABI info - done
+2026-12-01T19:39:51.7208940Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-01T19:39:51.7241540Z -- Detecting C compile features
+2026-12-01T19:39:51.7268760Z -- Detecting C compile features - done
+2026-12-01T19:39:51.7295200Z -- [SMTG] SMTG_VSTGUI_SOURCE_DIR is set to: /Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk/vstgui4
+2026-12-01T19:39:51.9986140Z -- The OBJCXX compiler identification is AppleClang 17.0.0.17000604
+2026-12-01T19:39:52.0209180Z -- Detecting OBJCXX compiler ABI info
+2026-12-01T19:39:52.6034940Z -- Detecting OBJCXX compiler ABI info - done
+2026-12-01T19:39:52.6536210Z -- Check for working OBJCXX compiler: /usr/bin/clang++ - skipped
+2026-12-01T19:39:53.0213720Z -- Found EXPAT: /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libexpat.tbd (found version "2.7.1")
+2026-12-01T19:39:53.0223870Z -- VSTGUI will use the Expat library at /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libexpat.tbd
+2026-12-01T19:39:53.0240840Z -- VSTGUI will use the Expat header found in /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include
+2026-12-01T19:39:53.0275400Z -- [SMTG] SMTG_AAX_SDK_PATH is not set. If you need it, please download the AAX SDK!
+2026-12-01T19:39:53.2295110Z -- Could NOT find LIBJACK (missing: LIBJACK_LIBRARIES LIBJACK_INCLUDE_DIR) 
+2026-12-01T19:39:53.2316160Z -- Performing Test SMTG_USE_STDATOMIC_H
+2026-12-01T19:39:53.7106310Z -- Performing Test SMTG_USE_STDATOMIC_H - Success
+2026-12-01T19:39:53.7250220Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3
+2026-12-01T19:39:53.7310950Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_filtered
+2026-12-01T19:39:53.7367980Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_quadrature
+2026-12-01T19:39:54.3169260Z -- Found Python3: /Users/runner/hostedtoolcache/Python/3.11.9/x64/bin/python3.11 (found version "3.11.9") found components: Interpreter
+2026-12-01T19:39:54.3203920Z -- Configuring done (6.1s)
+2026-12-01T19:39:55.5260800Z CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+2026-12-01T19:39:55.5262370Z Missing variable is:
+2026-12-01T19:39:55.5263090Z CMAKE_OBJCXX_COMPILE_OBJECT
+2026-12-01T19:39:55.6484560Z CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+2026-12-01T19:39:55.6486170Z Missing variable is:
+2026-12-01T19:39:55.6486930Z CMAKE_OBJCXX_COMPILE_OBJECT
+2026-12-01T19:39:55.6488330Z CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+2026-12-01T19:39:55.6490660Z Missing variable is:
+2026-12-01T19:39:55.6492020Z CMAKE_OBJCXX_COMPILE_OBJECT
+2026-12-01T19:39:55.8327680Z CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+2026-12-01T19:39:55.8329260Z Missing variable is:
+2026-12-01T19:39:55.8330050Z CMAKE_OBJCXX_COMPILE_OBJECT
+2026-12-01T19:39:55.8535110Z CMake Error: Error required internal CMake variable not set, cmake may not be built correctly.
+2026-12-01T19:39:55.8536860Z Missing variable is:
+2026-12-01T19:39:55.8537430Z CMAKE_OBJCXX_COMPILE_OBJECT
+2026-12-01T19:39:55.9759730Z -- Generating done (1.7s)
+2026-12-01T19:39:55.9761140Z CMake Generate step failed.  Build files cannot be regenerated correctly.
+2026-12-01T19:39:56.0046990Z ##[error]Process completed with exit code 1.
+2026-12-01T19:39:56.0190080Z ##[group]Run python source/tools/capture_ci_diagnostics.py metadata --phase after --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk --build-dir legacy-build --build-dir build/vst3 --bundle-root legacy-build/VST3/Release --bundle-root build/vst3/VST3/Release
+2026-12-01T19:39:56.0196710Z [36;1mpython source/tools/capture_ci_diagnostics.py metadata --phase after --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk --build-dir legacy-build --build-dir build/vst3 --bundle-root legacy-build/VST3/Release --bundle-root build/vst3/VST3/Release[0m
+2026-12-01T19:39:56.0266820Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:39:56.0267530Z env:
+2026-12-01T19:39:56.0268130Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:39:56.0269260Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:56.0270420Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:39:56.0271560Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:56.0272580Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:56.0273610Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:56.0274480Z   CI_JOB_STATUS: failure
+2026-12-01T19:39:56.0274980Z ##[endgroup]
+2026-12-01T19:39:58.3416280Z Expected one nonempty native module in /Users/runner/work/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3
+2026-12-01T19:39:58.3418690Z Retained metadata: ci-evidence/metadata-after.json; valid=False
+2026-12-01T19:39:58.3505140Z Expected one nonempty native module in /Users/runner/work/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3
+2026-12-01T19:39:58.3538810Z Expected one nonempty native module in /Users/runner/work/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3
+2026-12-01T19:39:58.3546100Z ##[error]Process completed with exit code 1.
+2026-12-01T19:39:58.3768900Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-01T19:39:58.3770300Z with:
+2026-12-01T19:39:58.3771670Z   name: vst3-diagnostics-macOS-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350976-1
+2026-12-01T19:39:58.3780080Z   path: ci-evidence/
+build/vst3/Testing/Temporary/
+build/vst3/legacy-comparison/
+build/vst3/CMakeCache.txt
+build/vst3/CMakeFiles/CMakeConfigureLog.yaml
+build/vst3/CMakeFiles/CMakeOutput.log
+build/vst3/CMakeFiles/CMakeError.log
+legacy-build/VST3/Release/manifest.json
+legacy-build/CMakeCache.txt
+legacy-build/CMakeFiles/CMakeConfigureLog.yaml
+legacy-build/CMakeFiles/CMakeOutput.log
+legacy-build/CMakeFiles/CMakeError.log
+
+2026-12-01T19:39:58.3786450Z   if-no-files-found: error
+2026-12-01T19:39:58.3787280Z   retention-days: 90
+2026-12-01T19:39:58.3788020Z   compression-level: 6
+2026-12-01T19:39:58.3788800Z   overwrite: false
+2026-12-01T19:39:58.3789540Z   include-hidden-files: false
+2026-12-01T19:39:58.3791190Z   archive: true
+2026-12-01T19:39:58.3791950Z env:
+2026-12-01T19:39:58.3792900Z   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+2026-12-01T19:39:58.3794410Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:58.3796000Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-12-01T19:39:58.3797700Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:58.3799810Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:58.3801950Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.11.9/x64
+2026-12-01T19:39:58.3803330Z ##[endgroup]
+2026-12-01T19:39:58.7012750Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T19:39:58.7034420Z The least common ancestor is /Users/runner/work/Fender-rhoades/Fender-rhoades. This will be the root directory of the artifact
+2026-12-01T19:39:58.7039620Z With the provided path, there will be 24 files uploaded
+2026-12-01T19:39:58.7044870Z Artifact name is valid!
+2026-12-01T19:39:58.7047330Z Root directory input is valid!
+2026-12-01T19:39:59.4069770Z Uploading artifact: vst3-diagnostics-macOS-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350976-1.zip
+2026-12-01T19:39:59.4071970Z Beginning upload of artifact content to blob storage
+2026-12-01T19:40:00.0620840Z Uploaded bytes 1046558
+2026-12-01T19:40:00.1367030Z Finished uploading artifact content to blob storage!
+2026-12-01T19:40:00.1392250Z SHA256 digest of uploaded artifact is 646f68cbab8e74b9d0b42e0b29460f4cdfaedb9fa78643dd0c890fbb84997b51
+2026-12-01T19:40:00.1417920Z Finalizing artifact upload
+2026-12-01T19:40:00.7216700Z Artifact vst3-diagnostics-macOS-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350976-1 successfully finalized. Artifact ID 15530363842
+2026-12-01T19:40:00.7252410Z Artifact vst3-diagnostics-macOS-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350976-1 has been successfully uploaded! Final size is 1046558 bytes. Artifact ID is 15530363842
+2026-12-01T19:40:00.7294130Z Artifact download URL: https://github.com/tomasedisonn80/Fender-rhoades/actions/runs/46728350976/artifacts/15530363842
+2026-12-01T19:40:00.7531280Z Post job cleanup.
+2026-12-01T19:40:01.0033990Z [command]/usr/local/bin/git version
+2026-12-01T19:40:01.0206310Z git version 2.55.0
+2026-12-01T19:40:01.0371220Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/f562fecf-b6e2-47c3-80bf-e63ecb499242/.gitconfig'
+2026-12-01T19:40:01.0425480Z Temporarily overriding HOME='/Users/runner/work/_temp/f562fecf-b6e2-47c3-80bf-e63ecb499242' before making global git config changes
+2026-12-01T19:40:01.0456120Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:40:01.0484480Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/Fender-rhoades/Fender-rhoades/vst3sdk
+2026-12-01T19:40:01.0571100Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:40:01.0711800Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:40:01.3487750Z Entering 'base'
+2026-12-01T19:40:01.3934350Z Entering 'cmake'
+2026-12-01T19:40:01.4535960Z Entering 'pluginterfaces'
+2026-12-01T19:40:01.5164030Z Entering 'public.sdk'
+2026-12-01T19:40:01.5787990Z Entering 'vstgui4'
+2026-12-01T19:40:01.6490420Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:40:01.6681340Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:40:01.9292230Z Entering 'base'
+2026-12-01T19:40:01.9933250Z Entering 'cmake'
+2026-12-01T19:40:02.0545480Z Entering 'pluginterfaces'
+2026-12-01T19:40:02.1150450Z Entering 'public.sdk'
+2026-12-01T19:40:02.1767760Z Entering 'vstgui4'
+2026-12-01T19:40:02.2855430Z Post job cleanup.
+2026-12-01T19:40:02.5798780Z [command]/usr/local/bin/git version
+2026-12-01T19:40:02.5887160Z git version 2.55.0
+2026-12-01T19:40:02.6102300Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a772a39a-8c34-405f-a65d-66db5708dd9b/.gitconfig'
+2026-12-01T19:40:02.6148470Z Temporarily overriding HOME='/Users/runner/work/_temp/a772a39a-8c34-405f-a65d-66db5708dd9b' before making global git config changes
+2026-12-01T19:40:02.6196070Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:40:02.6487070Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/Fender-rhoades/Fender-rhoades/legacy-source
+2026-12-01T19:40:02.6827450Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:40:02.7075810Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:40:02.9535050Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:40:02.9688190Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:40:03.3021660Z Post job cleanup.
+2026-12-01T19:40:03.5516210Z [command]/usr/local/bin/git version
+2026-12-01T19:40:03.5611140Z git version 2.55.0
+2026-12-01T19:40:03.5851160Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e8bc2afc-925f-4fe2-aee3-3dfa7ea99d85/.gitconfig'
+2026-12-01T19:40:03.5854510Z Temporarily overriding HOME='/Users/runner/work/_temp/e8bc2afc-925f-4fe2-aee3-3dfa7ea99d85' before making global git config changes
+2026-12-01T19:40:03.6084960Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:40:03.6098040Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/Fender-rhoades/Fender-rhoades/source
+2026-12-01T19:40:03.6186220Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:40:03.6247620Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T19:40:03.8916950Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:40:03.8984590Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T19:40:04.1840270Z Cleaning up orphan processes
+2026-12-01T19:40:05.2297640Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

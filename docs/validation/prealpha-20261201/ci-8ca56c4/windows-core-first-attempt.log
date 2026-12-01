@@ -1,0 +1,378 @@
+﻿2026-12-01T19:37:10.1306211Z Current runner version: '2.338.2'
+2026-12-01T19:37:10.1326212Z ##[group]Runner Image Provisioner
+2026-12-01T19:37:10.1326798Z Hosted Compute Agent
+2026-12-01T19:37:10.1327131Z Version: 20261111.635
+2026-12-01T19:37:10.1327533Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T19:37:10.1327967Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T19:37:10.1328367Z Worker ID: {1cf151e1-da1f-47fe-8bbd-e2bb50c20445}
+2026-12-01T19:37:10.1328796Z Region: centralus
+2026-12-01T19:37:10.1329120Z Cloud: Azure
+2026-12-01T19:37:10.1329443Z ##[endgroup]
+2026-12-01T19:37:10.1330228Z ##[group]Operating System
+2026-12-01T19:37:10.1330621Z Microsoft Windows Server 2025
+2026-12-01T19:37:10.1330993Z 10.0.26100
+2026-12-01T19:37:10.1331296Z Datacenter
+2026-12-01T19:37:10.1331634Z ##[endgroup]
+2026-12-01T19:37:10.1331951Z ##[group]Runner Image
+2026-12-01T19:37:10.1332312Z Image: windows-2025-vs2026
+2026-12-01T19:37:10.1333036Z Version: 20261123.321.1
+2026-12-01T19:37:10.1334056Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-01T19:37:10.1335004Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-01T19:37:10.1335560Z ##[endgroup]
+2026-12-01T19:37:10.1336222Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T19:37:10.1337512Z Contents: read
+2026-12-01T19:37:10.1337850Z Metadata: read
+2026-12-01T19:37:10.1338166Z ##[endgroup]
+2026-12-01T19:37:10.1339593Z Secret source: Actions
+2026-12-01T19:37:10.1340121Z Cache mode: write
+2026-12-01T19:37:10.1340517Z Prepare workflow directory
+2026-12-01T19:37:10.1626453Z Prepare all required actions
+2026-12-01T19:37:10.1694697Z Getting action download info
+2026-12-01T19:37:10.5472153Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-01T19:37:10.6439482Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T19:37:10.7818044Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-01T19:37:10.9961041Z Complete job name: C++20 / windows-latest
+2026-12-01T19:37:11.1013283Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:11.1014162Z with:
+2026-12-01T19:37:11.1014410Z   persist-credentials: false
+2026-12-01T19:37:11.1014712Z   repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:11.1017119Z   token: ***
+2026-12-01T19:37:11.1017343Z   ssh-strict: true
+2026-12-01T19:37:11.1017574Z   ssh-user: git
+2026-12-01T19:37:11.1017798Z   clean: true
+2026-12-01T19:37:11.1018034Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:11.1018316Z   fetch-depth: 1
+2026-12-01T19:37:11.1018552Z   fetch-tags: false
+2026-12-01T19:37:11.1018791Z   show-progress: true
+2026-12-01T19:37:11.1019030Z   lfs: false
+2026-12-01T19:37:11.1019272Z   submodules: false
+2026-12-01T19:37:11.1019509Z   set-safe-directory: true
+2026-12-01T19:37:11.1019857Z ##[endgroup]
+2026-12-01T19:37:11.2052708Z Syncing repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:11.2054364Z ##[group]Getting Git version info
+2026-12-01T19:37:11.2055326Z Working directory is 'D:\a\Fender-rhoades\Fender-rhoades'
+2026-12-01T19:37:11.2489309Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:37:11.5570011Z git version 2.56.1.windows.1
+2026-12-01T19:37:11.5600991Z ##[endgroup]
+2026-12-01T19:37:11.5616215Z Temporarily overriding HOME='D:\a\_temp\87113ae6-b323-41da-8d53-d6f3f18fc27d' before making global git config changes
+2026-12-01T19:37:11.5617589Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:11.5622927Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades
+2026-12-01T19:37:11.6145447Z Deleting the contents of 'D:\a\Fender-rhoades\Fender-rhoades'
+2026-12-01T19:37:11.6149702Z ##[group]Initializing the repository
+2026-12-01T19:37:11.6155656Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Fender-rhoades\Fender-rhoades
+2026-12-01T19:37:11.6756918Z Initialized empty Git repository in D:/a/Fender-rhoades/Fender-rhoades/.git/
+2026-12-01T19:37:11.6785374Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:11.7332599Z ##[endgroup]
+2026-12-01T19:37:11.7333233Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:11.7340649Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-01T19:37:11.7585418Z ##[endgroup]
+2026-12-01T19:37:11.7585998Z ##[group]Setting up auth
+2026-12-01T19:37:11.7593392Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:11.7823667Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:12.9868891Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:13.0138776Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:13.4430577Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-01T19:37:13.4702024Z ##[endgroup]
+2026-12-01T19:37:13.4702599Z ##[group]Fetching the repository
+2026-12-01T19:37:13.4710856Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8ca56c496dbad166de5d988557baaf81004caf99:refs/remotes/origin/main
+2026-12-01T19:37:15.6130083Z From https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:15.6130681Z  * [new ref]         8ca56c496dbad166de5d988557baaf81004caf99 -> origin/main
+2026-12-01T19:37:15.6161066Z ##[endgroup]
+2026-12-01T19:37:15.6163288Z ##[group]Determining the checkout info
+2026-12-01T19:37:15.6163905Z ##[endgroup]
+2026-12-01T19:37:15.6170454Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-01T19:37:15.6549884Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:15.6786323Z ##[group]Checking out the ref
+2026-12-01T19:37:15.6792541Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-01T19:37:16.2492606Z Switched to a new branch 'main'
+2026-12-01T19:37:16.2541928Z branch 'main' set up to track 'origin/main'.
+2026-12-01T19:37:16.2646549Z ##[endgroup]
+2026-12-01T19:37:16.2986463Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-01T19:37:16.3217959Z 8ca56c496dbad166de5d988557baaf81004caf99
+2026-12-01T19:37:16.3245702Z ##[group]Removing auth
+2026-12-01T19:37:16.3251517Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:16.3485270Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:16.7442589Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:16.7655721Z http.https://github.com/.extraheader
+2026-12-01T19:37:16.7681746Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:16.7918602Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:17.1391412Z ##[endgroup]
+2026-12-01T19:37:17.1697529Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-01T19:37:17.1697830Z with:
+2026-12-01T19:37:17.1697984Z   python-version: 3.11
+2026-12-01T19:37:17.1698125Z   check-latest: false
+2026-12-01T19:37:17.1699622Z   token: ***
+2026-12-01T19:37:17.1699751Z   update-environment: true
+2026-12-01T19:37:17.1699888Z   allow-prereleases: false
+2026-12-01T19:37:17.1700017Z   freethreaded: false
+2026-12-01T19:37:17.1700140Z ##[endgroup]
+2026-12-01T19:37:17.2821125Z ##[group]Installed versions
+2026-12-01T19:37:17.2977249Z (node:3108) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T19:37:17.2978738Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T19:37:17.2979144Z Successfully set up CPython (3.11.9)
+2026-12-01T19:37:17.2979502Z ##[endgroup]
+2026-12-01T19:37:17.3228127Z ##[group]Run python tools/capture_ci_diagnostics.py metadata --phase before --source-root . --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence
+2026-12-01T19:37:17.3229308Z [36;1mpython tools/capture_ci_diagnostics.py metadata --phase before --source-root . --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence[0m
+2026-12-01T19:37:17.3913434Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T19:37:17.3913665Z env:
+2026-12-01T19:37:17.3913851Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:17.3914117Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:17.3914369Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:17.3914612Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:17.3914857Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:17.3915062Z ##[endgroup]
+2026-12-01T19:37:20.3147486Z Retained metadata: ci-evidence\metadata-before.json; valid=True
+2026-12-01T19:37:20.4127803Z ##[group]Run python tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label configure -- cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+2026-12-01T19:37:20.4128396Z [36;1mpython tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label configure -- cmake -S . -B build -DCMAKE_BUILD_TYPE=Release[0m
+2026-12-01T19:37:20.4173931Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T19:37:20.4174129Z env:
+2026-12-01T19:37:20.4174304Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:20.4174557Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:20.4174806Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:20.4175048Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:20.4175266Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:20.4175444Z ##[endgroup]
+2026-12-01T19:37:29.7809705Z -- Building for: Visual Studio 18 2026
+2026-12-01T19:37:29.7810011Z -- The CXX compiler identification is MSVC 19.52.37029.0
+2026-12-01T19:37:29.9374094Z -- Detecting CXX compiler ABI info
+2026-12-01T19:37:30.7593449Z -- Detecting CXX compiler ABI info - done
+2026-12-01T19:37:30.7841291Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-01T19:37:30.7854156Z -- Detecting CXX compile features
+2026-12-01T19:37:30.7902370Z -- Detecting CXX compile features - done
+2026-12-01T19:37:30.9466131Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-01T19:37:31.7398036Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+2026-12-01T19:37:31.7398487Z -- Looking for pthread_create in pthreads
+2026-12-01T19:37:32.1408385Z -- Looking for pthread_create in pthreads - not found
+2026-12-01T19:37:32.1408647Z -- Looking for pthread_create in pthread
+2026-12-01T19:37:32.5228992Z -- Looking for pthread_create in pthread - not found
+2026-12-01T19:37:32.5321515Z -- Found Threads: TRUE
+2026-12-01T19:37:32.5366997Z -- Configuring done (11.9s)
+2026-12-01T19:37:32.7313143Z -- Generating done (0.2s)
+2026-12-01T19:37:32.7353120Z CMake Warning (unused-cli):
+2026-12-01T19:37:32.7353339Z   Manually-specified variables were not used by the project:
+2026-12-01T19:37:32.7353490Z 
+2026-12-01T19:37:32.7353546Z     CMAKE_BUILD_TYPE
+2026-12-01T19:37:32.7353618Z 
+2026-12-01T19:37:32.7353622Z 
+2026-12-01T19:37:32.7363316Z -- Build files have been written to: D:/a/Fender-rhoades/Fender-rhoades/build
+2026-12-01T19:37:32.8251713Z ##[group]Run python tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label build -- cmake --build build --config Release --parallel 2
+2026-12-01T19:37:32.8252322Z [36;1mpython tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label build -- cmake --build build --config Release --parallel 2[0m
+2026-12-01T19:37:32.8299375Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T19:37:32.8299574Z env:
+2026-12-01T19:37:32.8299731Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.8299976Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:32.8300217Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.8300436Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.8300653Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.8300824Z ##[endgroup]
+2026-12-01T19:37:33.1067576Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-01T19:37:33.1374697Z 
+2026-12-01T19:37:33.3404969Z   1>Checking Build System
+2026-12-01T19:37:33.5820384Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:33.7477356Z   research_engine.cpp
+2026-12-01T19:37:33.7702807Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:33.8361238Z   contact_reference.cpp
+2026-12-01T19:37:35.2510229Z   rhodes_core.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_core.lib
+2026-12-01T19:37:35.3046728Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.3527727Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.3574707Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.5186503Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.6478510Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.7350769Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.7476009Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.7858768Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.7868002Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.8403323Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.8404141Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.8990715Z   rhodes_contact.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact.lib
+2026-12-01T19:37:35.9331759Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:35.9733589Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:36.0150919Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:36.0733184Z   alias_primitive_probe.cpp
+2026-12-01T19:37:36.0785564Z   quadrature_fir_order_test.cpp
+2026-12-01T19:37:36.7686474Z   quadrature_fir_test.cpp
+2026-12-01T19:37:37.3068815Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:37.3692859Z   quadrature_engine_test.cpp
+2026-12-01T19:37:37.4971260Z   rhodes_alias_primitive_probe.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_alias_primitive_probe.exe
+2026-12-01T19:37:37.6114098Z   rhodes_quadrature_fir_order_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_quadrature_fir_order_tests.exe
+2026-12-01T19:37:37.6522113Z   plugin_state_test.cpp
+2026-12-01T19:37:38.0284835Z   photo_geometry_test.cpp
+2026-12-01T19:37:39.3969930Z   note_model_test.cpp
+2026-12-01T19:37:39.6864915Z   rhodes_photo_geometry_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_photo_geometry_tests.exe
+2026-12-01T19:37:39.7300691Z   front_panel_effects_test.cpp
+2026-12-01T19:37:39.8402306Z   rhodes_quadrature_engine_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_quadrature_engine_tests.exe
+2026-12-01T19:37:39.9754622Z   rhodes_plugin_state_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_plugin_state_tests.exe
+2026-12-01T19:37:40.0245470Z   expression_state_test.cpp
+2026-12-01T19:37:41.9582041Z   rhodes_note_model_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_note_model_tests.exe
+2026-12-01T19:37:41.9959740Z   event_release_port_test.cpp
+2026-12-01T19:37:42.0730055Z   rhodes_front_panel_effects_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_front_panel_effects_tests.exe
+2026-12-01T19:37:42.0796275Z   rhodes_quadrature_fir_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_quadrature_fir_tests.exe
+2026-12-01T19:37:42.1155723Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:42.1728052Z   photo_key_highlight_test.cpp
+2026-12-01T19:37:42.1751435Z   rhodes_expression_state_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_expression_state_tests.exe
+2026-12-01T19:37:42.2214440Z   editor_audition_test.cpp
+2026-12-01T19:37:43.8174672Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:43.8240394Z predefined C++ types (compiler internal)(426,1): fatal  error C1001: Internal compiler error. [D:\a\Fender-rhoades\Fender-rhoades\build\rhodes_photo_key_highlight_tests.vcxproj]
+2026-12-01T19:37:43.8241156Z   (compiler file 'msc1.cpp', line 1678)
+2026-12-01T19:37:43.8241439Z    To work around this problem, try simplifying or changing the program near the locations listed above.
+2026-12-01T19:37:43.8241802Z   If possible please provide a repro here: https://developercommunity.visualstudio.com
+2026-12-01T19:37:43.8242129Z   Please choose the Technical Support command on the Visual C++
+2026-12-01T19:37:43.8242531Z    Help menu, or open the Technical Support help file for more information
+2026-12-01T19:37:43.8245229Z   INTERNAL COMPILER ERROR in 'C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\CL.exe'
+2026-12-01T19:37:43.8245633Z       Please choose the Technical Support command on the Visual C++
+2026-12-01T19:37:43.8245904Z       Help menu, or open the Technical Support help file for more information
+2026-12-01T19:37:43.8452525Z   rhodes_event_release_port_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_event_release_port_tests.exe
+2026-12-01T19:37:43.8911582Z   note_tracker_test.cpp
+2026-12-01T19:37:43.9653431Z   rhodes_editor_audition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_editor_audition_tests.exe
+2026-12-01T19:37:44.0103342Z   control_text_test.cpp
+2026-12-01T19:37:44.7276632Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:44.8783565Z   instrument_model_state_test.cpp
+2026-12-01T19:37:45.1999655Z   rhodes_note_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_note_tests.exe
+2026-12-01T19:37:45.2591884Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:45.3306519Z   fractional_observation_test.cpp
+2026-12-01T19:37:45.6004561Z   rhodes_control_text_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_control_text_tests.exe
+2026-12-01T19:37:45.6351265Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:45.7043804Z   event_processor_test.cpp
+2026-12-01T19:37:46.1673424Z   rhodes_model_state_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_model_state_tests.exe
+2026-12-01T19:37:46.2106649Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:46.2816246Z   event_model_test.cpp
+2026-12-01T19:37:47.1256071Z   rhodes_fractional_observation_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_fractional_observation_tests.exe
+2026-12-01T19:37:47.1589439Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.1619896Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.2166350Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.2167278Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.2770955Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.2797885Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.3426515Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:47.4118687Z   contact_grazing_test.cpp
+2026-12-01T19:37:47.4160594Z   rhodes_event_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_event_tests.exe
+2026-12-01T19:37:47.4730919Z   contact_peak_test.cpp
+2026-12-01T19:37:48.7072744Z   rhodes_event_model_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_event_model_tests.exe
+2026-12-01T19:37:48.7223884Z   rhodes_contact_grazing_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_grazing_tests.exe
+2026-12-01T19:37:48.8308156Z   contact_reference.cpp
+2026-12-01T19:37:48.9603524Z   contact_event_split_test.cpp
+2026-12-01T19:37:49.0279666Z   rhodes_contact_peak_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_peak_tests.exe
+2026-12-01T19:37:49.0668533Z   contact_reference_test.cpp
+2026-12-01T19:37:50.4466698Z   rhodes_contact_event_split_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_event_split_tests.exe
+2026-12-01T19:37:50.5205755Z   contact_grazing_anchor_test.cpp
+2026-12-01T19:37:50.5998148Z   contact_split_peak_test.cpp
+2026-12-01T19:37:50.6473691Z   rhodes_contact_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_tests.exe
+2026-12-01T19:37:50.7720617Z   rhodes_contact_reference.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_reference.exe
+2026-12-01T19:37:50.8335826Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:50.8954353Z   runtime_benchmark.cpp
+2026-12-01T19:37:51.9681315Z   rhodes_contact_grazing_anchor_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_grazing_anchor_tests.exe
+2026-12-01T19:37:52.0060964Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:52.0669754Z   silent_observation_test.cpp
+2026-12-01T19:37:52.0907586Z   rhodes_contact_split_peak_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_split_peak_tests.exe
+2026-12-01T19:37:52.1330012Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:52.2016914Z   control_value_test.cpp
+2026-12-01T19:37:53.2369298Z   rhodes_control_value_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_control_value_tests.exe
+2026-12-01T19:37:53.3563346Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:53.4457516Z   rhodes_runtime_benchmark.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_runtime_benchmark.exe
+2026-12-01T19:37:53.4696164Z   control_fp_environment_test.cpp
+2026-12-01T19:37:53.5077732Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:53.5156160Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:53.5736461Z   state_concurrency_test.cpp
+2026-12-01T19:37:53.5759026Z   benchmark.cpp
+2026-12-01T19:37:55.0535823Z   rhodes_control_fp_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_control_fp_tests.exe
+2026-12-01T19:37:55.0922770Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:55.0984082Z   rhodes_silent_observation_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_silent_observation_tests.exe
+2026-12-01T19:37:55.1696277Z   audio_probe.cpp
+2026-12-01T19:37:55.2652401Z   rhodes_state_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_state_concurrency_tests.exe
+2026-12-01T19:37:55.3025352Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:55.3675272Z   audio_fir_test.cpp
+2026-12-01T19:37:56.0775502Z   rhodes_benchmark.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_benchmark.exe
+2026-12-01T19:37:56.1183125Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:56.1855350Z   audio_engine_test.cpp
+2026-12-01T19:37:56.9882392Z   rhodes_audio_fir_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_audio_fir_tests.exe
+2026-12-01T19:37:57.0520280Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:57.1128341Z   state_fp_environment_test.cpp
+2026-12-01T19:37:57.1337367Z   rhodes_audio_probe.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_audio_probe.exe
+2026-12-01T19:37:57.1877562Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:57.2505102Z   contact_domain_test.cpp
+2026-12-01T19:37:58.3202487Z   rhodes_audio_engine_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_audio_engine_tests.exe
+2026-12-01T19:37:58.4669293Z   audio_probe.cpp
+2026-12-01T19:37:58.7235002Z   rhodes_state_fp_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_state_fp_tests.exe
+2026-12-01T19:37:58.8065463Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:37:58.8961574Z   state_property_test.cpp
+2026-12-01T19:37:59.0363790Z   rhodes_contact_domain_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_contact_domain_tests.exe
+2026-12-01T19:37:59.0820198Z   review_regression.cpp
+2026-12-01T19:38:00.3755208Z   rhodes_review_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_review_tests.exe
+2026-12-01T19:38:00.3775065Z   rhodes_state_property_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_state_property_tests.exe
+2026-12-01T19:38:00.4296905Z   render.cpp
+2026-12-01T19:38:00.4333077Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:38:00.4951392Z   instrument_state_test.cpp
+2026-12-01T19:38:00.5917447Z   rhodes_quadrature_probe.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_quadrature_probe.exe
+2026-12-01T19:38:00.6625094Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:38:00.7334017Z   research_engine_test.cpp
+2026-12-01T19:38:01.7293339Z   rhodes_state_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_state_tests.exe
+2026-12-01T19:38:01.8295667Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/CMakeLists.txt
+2026-12-01T19:38:01.8875848Z   modal_transition_cache_test.cpp
+2026-12-01T19:38:01.9587903Z   rhodes_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_tests.exe
+2026-12-01T19:38:02.9286704Z   rhodes_transition_cache_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_transition_cache_tests.exe
+2026-12-01T19:38:12.6244646Z   rhodes_render.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\Release\rhodes_render.exe
+2026-12-01T19:38:12.7381628Z ##[error]Process completed with exit code 1.
+2026-12-01T19:38:12.7557326Z ##[group]Run python tools/capture_ci_diagnostics.py metadata --phase after --source-root . --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --build-dir build
+2026-12-01T19:38:12.7558124Z [36;1mpython tools/capture_ci_diagnostics.py metadata --phase after --source-root . --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --build-dir build[0m
+2026-12-01T19:38:12.7606723Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T19:38:12.7606934Z env:
+2026-12-01T19:38:12.7607115Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:12.7607363Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:38:12.7607610Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:12.7607831Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:12.7608086Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:12.7608347Z   CI_JOB_STATUS: failure
+2026-12-01T19:38:12.7608498Z ##[endgroup]
+2026-12-01T19:38:13.4415331Z Retained metadata: ci-evidence\metadata-after.json; valid=True
+2026-12-01T19:38:13.5457485Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-01T19:38:13.5457773Z with:
+2026-12-01T19:38:13.5458013Z   name: foundation-cpp-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350584-1
+2026-12-01T19:38:13.5458576Z   path: ci-evidence/
+build/Testing/Temporary/
+build/CMakeCache.txt
+build/CMakeFiles/CMakeConfigureLog.yaml
+build/CMakeFiles/CMakeOutput.log
+build/CMakeFiles/CMakeError.log
+
+2026-12-01T19:38:13.5459014Z   if-no-files-found: error
+2026-12-01T19:38:13.5459152Z   retention-days: 90
+2026-12-01T19:38:13.5459281Z   compression-level: 6
+2026-12-01T19:38:13.5459406Z   overwrite: false
+2026-12-01T19:38:13.5459532Z   include-hidden-files: false
+2026-12-01T19:38:13.5459666Z   archive: true
+2026-12-01T19:38:13.5459781Z env:
+2026-12-01T19:38:13.5459939Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:13.5460195Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:38:13.5460480Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:13.5460710Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:13.5460938Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:13.5461122Z ##[endgroup]
+2026-12-01T19:38:13.6701306Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T19:38:13.6706188Z The least common ancestor is D:\a\Fender-rhoades\Fender-rhoades. This will be the root directory of the artifact
+2026-12-01T19:38:13.6706696Z With the provided path, there will be 8 files uploaded
+2026-12-01T19:38:13.6707362Z Artifact name is valid!
+2026-12-01T19:38:13.6708605Z Root directory input is valid!
+2026-12-01T19:38:13.9445436Z Uploading artifact: foundation-cpp-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350584-1.zip
+2026-12-01T19:38:13.9470224Z Beginning upload of artifact content to blob storage
+2026-12-01T19:38:14.2710270Z Uploaded bytes 301174
+2026-12-01T19:38:14.3137642Z Finished uploading artifact content to blob storage!
+2026-12-01T19:38:14.3138159Z SHA256 digest of uploaded artifact is 05e4ee04409013908906b8585fec843ab35d0fa0e36dbff74f41a5a85b386168
+2026-12-01T19:38:14.3138770Z Finalizing artifact upload
+2026-12-01T19:38:14.7490443Z Artifact foundation-cpp-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350584-1 successfully finalized. Artifact ID 15532161803
+2026-12-01T19:38:14.7491488Z Artifact foundation-cpp-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350584-1 has been successfully uploaded! Final size is 301174 bytes. Artifact ID is 15532161803
+2026-12-01T19:38:14.7496936Z Artifact download URL: https://github.com/tomasedisonn80/Fender-rhoades/actions/runs/46728350584/artifacts/15532161803
+2026-12-01T19:38:14.7758890Z Post job cleanup.
+2026-12-01T19:38:14.8845545Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:38:14.9093994Z git version 2.56.1.windows.1
+2026-12-01T19:38:14.9140800Z Temporarily overriding HOME='D:\a\_temp\931663f7-8a79-43b5-9503-a2d07f192d3e' before making global git config changes
+2026-12-01T19:38:14.9148103Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:38:14.9148483Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades
+2026-12-01T19:38:14.9414294Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:38:14.9670104Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:38:15.3881511Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:38:15.4140875Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:38:15.8562393Z Cleaning up orphan processes
+2026-12-01T19:38:15.8746424Z Terminate orphan process: pid (9596) (vctip)
+2026-12-01T19:38:15.8775854Z Terminate orphan process: pid (2424) (MSBuild)
+2026-12-01T19:38:15.8817001Z Terminate orphan process: pid (5176) (conhost)
+2026-12-01T19:38:15.9152267Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

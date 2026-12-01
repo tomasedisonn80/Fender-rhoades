@@ -406,5 +406,10 @@ if(BUILD_TESTING)
 endif()
 
 if(RHODES_BUILD_VST3)
+    if(APPLE)
+        # SDK helper sources and our loaded-module support use Objective-C++ in
+        # this directory, so the language must be enabled above the SDK subtree.
+        enable_language(OBJCXX)
+    endif()
     include(cmake/Vst3.cmake)
 endif()

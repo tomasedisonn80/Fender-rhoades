@@ -1,0 +1,1648 @@
+﻿2026-12-01T19:37:10.1913123Z Current runner version: '2.338.2'
+2026-12-01T19:37:10.1933830Z ##[group]Runner Image Provisioner
+2026-12-01T19:37:10.1934348Z Hosted Compute Agent
+2026-12-01T19:37:10.1934647Z Version: 20261111.635
+2026-12-01T19:37:10.1935003Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T19:37:10.1935385Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T19:37:10.1935744Z Worker ID: {76f42974-05be-4d7d-afba-e352efba970f}
+2026-12-01T19:37:10.1936138Z Region: centralus
+2026-12-01T19:37:10.1936426Z Cloud: Azure
+2026-12-01T19:37:10.1936695Z ##[endgroup]
+2026-12-01T19:37:10.1937447Z ##[group]Operating System
+2026-12-01T19:37:10.1937771Z Microsoft Windows Server 2025
+2026-12-01T19:37:10.1938088Z 10.0.26100
+2026-12-01T19:37:10.1938385Z Datacenter
+2026-12-01T19:37:10.1938647Z ##[endgroup]
+2026-12-01T19:37:10.1938939Z ##[group]Runner Image
+2026-12-01T19:37:10.1939248Z Image: windows-2025-vs2026
+2026-12-01T19:37:10.1939589Z Version: 20261123.321.1
+2026-12-01T19:37:10.1940520Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-01T19:37:10.1941385Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-01T19:37:10.1941911Z ##[endgroup]
+2026-12-01T19:37:10.1942506Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T19:37:10.1943616Z Contents: read
+2026-12-01T19:37:10.1943916Z Metadata: read
+2026-12-01T19:37:10.1944205Z ##[endgroup]
+2026-12-01T19:37:10.1945597Z Secret source: Actions
+2026-12-01T19:37:10.1946088Z Cache mode: write
+2026-12-01T19:37:10.1946475Z Prepare workflow directory
+2026-12-01T19:37:10.2215281Z Prepare all required actions
+2026-12-01T19:37:10.2261395Z Getting action download info
+2026-12-01T19:37:10.6053909Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-01T19:37:10.6928822Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T19:37:10.8564427Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-01T19:37:11.1060814Z Complete job name: VST3 prototype / windows-latest
+2026-12-01T19:37:11.2202542Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:11.2203408Z with:
+2026-12-01T19:37:11.2203613Z   path: source
+2026-12-01T19:37:11.2203833Z   persist-credentials: false
+2026-12-01T19:37:11.2204102Z   repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:11.2206255Z   token: ***
+2026-12-01T19:37:11.2206462Z   ssh-strict: true
+2026-12-01T19:37:11.2206669Z   ssh-user: git
+2026-12-01T19:37:11.2206871Z   clean: true
+2026-12-01T19:37:11.2207088Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:11.2207345Z   fetch-depth: 1
+2026-12-01T19:37:11.2207553Z   fetch-tags: false
+2026-12-01T19:37:11.2207764Z   show-progress: true
+2026-12-01T19:37:11.2207997Z   lfs: false
+2026-12-01T19:37:11.2208189Z   submodules: false
+2026-12-01T19:37:11.2208405Z   set-safe-directory: true
+2026-12-01T19:37:11.2208733Z ##[endgroup]
+2026-12-01T19:37:11.3325867Z Syncing repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:11.3326981Z ##[group]Getting Git version info
+2026-12-01T19:37:11.3327351Z Working directory is 'D:\a\Fender-rhoades\Fender-rhoades\source'
+2026-12-01T19:37:11.3796535Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:37:11.7193155Z git version 2.56.1.windows.1
+2026-12-01T19:37:11.7231998Z ##[endgroup]
+2026-12-01T19:37:11.7248947Z Temporarily overriding HOME='D:\a\_temp\ae02ed63-117d-401f-b4ea-3ee7bc47a2a2' before making global git config changes
+2026-12-01T19:37:11.7250024Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:11.7256931Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades\source
+2026-12-01T19:37:11.7880881Z ##[group]Initializing the repository
+2026-12-01T19:37:11.7887807Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Fender-rhoades\Fender-rhoades\source
+2026-12-01T19:37:11.8668334Z Initialized empty Git repository in D:/a/Fender-rhoades/Fender-rhoades/source/.git/
+2026-12-01T19:37:11.8710881Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:11.9335030Z ##[endgroup]
+2026-12-01T19:37:11.9335944Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:11.9339626Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-01T19:37:11.9613503Z ##[endgroup]
+2026-12-01T19:37:11.9614345Z ##[group]Setting up auth
+2026-12-01T19:37:11.9615378Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:11.9878579Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:13.4178326Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:13.4473010Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:13.8551812Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-01T19:37:13.8840221Z ##[endgroup]
+2026-12-01T19:37:13.8840664Z ##[group]Fetching the repository
+2026-12-01T19:37:13.8849163Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8ca56c496dbad166de5d988557baaf81004caf99:refs/remotes/origin/main
+2026-12-01T19:37:16.3761250Z From https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:16.3762309Z  * [new ref]         8ca56c496dbad166de5d988557baaf81004caf99 -> origin/main
+2026-12-01T19:37:16.3795176Z ##[endgroup]
+2026-12-01T19:37:16.3797193Z ##[group]Determining the checkout info
+2026-12-01T19:37:16.3797524Z ##[endgroup]
+2026-12-01T19:37:16.3804751Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-01T19:37:16.4253354Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:16.4565850Z ##[group]Checking out the ref
+2026-12-01T19:37:16.4572871Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+2026-12-01T19:37:16.9616059Z Switched to a new branch 'main'
+2026-12-01T19:37:16.9709995Z branch 'main' set up to track 'origin/main'.
+2026-12-01T19:37:16.9828382Z ##[endgroup]
+2026-12-01T19:37:17.0216978Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-01T19:37:17.0463589Z 8ca56c496dbad166de5d988557baaf81004caf99
+2026-12-01T19:37:17.0503494Z ##[group]Removing auth
+2026-12-01T19:37:17.0512873Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:17.0793557Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:17.5497301Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:17.5778021Z http.https://github.com/.extraheader
+2026-12-01T19:37:17.5813368Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:17.6115915Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:18.0940020Z ##[endgroup]
+2026-12-01T19:37:18.1288221Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-01T19:37:18.1288491Z with:
+2026-12-01T19:37:18.1288605Z   python-version: 3.11
+2026-12-01T19:37:18.1288731Z   check-latest: false
+2026-12-01T19:37:18.1290155Z   token: ***
+2026-12-01T19:37:18.1290265Z   update-environment: true
+2026-12-01T19:37:18.1290392Z   allow-prereleases: false
+2026-12-01T19:37:18.1290517Z   freethreaded: false
+2026-12-01T19:37:18.1290630Z ##[endgroup]
+2026-12-01T19:37:18.2439826Z ##[group]Installed versions
+2026-12-01T19:37:18.2631664Z (node:1228) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T19:37:18.2632126Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T19:37:18.2633055Z Successfully set up CPython (3.11.9)
+2026-12-01T19:37:18.2633488Z ##[endgroup]
+2026-12-01T19:37:18.2886159Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:18.2886408Z with:
+2026-12-01T19:37:18.2886531Z   repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:18.2886693Z   ref: 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:18.2886843Z   path: legacy-source
+2026-12-01T19:37:18.2886959Z   persist-credentials: false
+2026-12-01T19:37:18.2888413Z   token: ***
+2026-12-01T19:37:18.2888513Z   ssh-strict: true
+2026-12-01T19:37:18.2888631Z   ssh-user: git
+2026-12-01T19:37:18.2888729Z   clean: true
+2026-12-01T19:37:18.2888876Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:18.2889007Z   fetch-depth: 1
+2026-12-01T19:37:18.2889112Z   fetch-tags: false
+2026-12-01T19:37:18.2889220Z   show-progress: true
+2026-12-01T19:37:18.2889327Z   lfs: false
+2026-12-01T19:37:18.2889437Z   submodules: false
+2026-12-01T19:37:18.2889545Z   set-safe-directory: true
+2026-12-01T19:37:18.2889680Z env:
+2026-12-01T19:37:18.2889842Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:18.2890115Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:18.2890352Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:18.2890561Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:18.2890765Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:18.2890934Z ##[endgroup]
+2026-12-01T19:37:18.3689917Z Syncing repository: tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:18.3693060Z ##[group]Getting Git version info
+2026-12-01T19:37:18.3693548Z Working directory is 'D:\a\Fender-rhoades\Fender-rhoades\legacy-source'
+2026-12-01T19:37:18.4079999Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:37:18.4330094Z git version 2.56.1.windows.1
+2026-12-01T19:37:18.4364073Z ##[endgroup]
+2026-12-01T19:37:18.4379725Z Temporarily overriding HOME='D:\a\_temp\6bf1be22-c646-4225-915a-4966d1600956' before making global git config changes
+2026-12-01T19:37:18.4380150Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:18.4387066Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades\legacy-source
+2026-12-01T19:37:18.4674348Z ##[group]Initializing the repository
+2026-12-01T19:37:18.4681966Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Fender-rhoades\Fender-rhoades\legacy-source
+2026-12-01T19:37:18.4973599Z Initialized empty Git repository in D:/a/Fender-rhoades/Fender-rhoades/legacy-source/.git/
+2026-12-01T19:37:18.5013001Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:18.5297517Z ##[endgroup]
+2026-12-01T19:37:18.5297800Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:18.5305443Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-01T19:37:18.5579338Z ##[endgroup]
+2026-12-01T19:37:18.5579607Z ##[group]Setting up auth
+2026-12-01T19:37:18.5589374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:18.5869604Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:19.0319277Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:19.0671607Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:19.5173591Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-01T19:37:19.5457206Z ##[endgroup]
+2026-12-01T19:37:19.5457510Z ##[group]Fetching the repository
+2026-12-01T19:37:19.5465250Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:20.3599294Z From https://github.com/tomasedisonn80/Fender-rhoades
+2026-12-01T19:37:20.3599695Z  * branch            6c91dab00855b67a559e92edb79ae49e567be469 -> FETCH_HEAD
+2026-12-01T19:37:20.3629450Z ##[endgroup]
+2026-12-01T19:37:20.3629685Z ##[group]Determining the checkout info
+2026-12-01T19:37:20.3631209Z ##[endgroup]
+2026-12-01T19:37:20.3645033Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-01T19:37:20.3945647Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:20.4217529Z ##[group]Checking out the ref
+2026-12-01T19:37:20.4225727Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:20.6806055Z Note: switching to '6c91dab00855b67a559e92edb79ae49e567be469'.
+2026-12-01T19:37:20.6806301Z 
+2026-12-01T19:37:20.6806430Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T19:37:20.6806687Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T19:37:20.6806934Z state without impacting any branches by switching back to a branch.
+2026-12-01T19:37:20.6807190Z 
+2026-12-01T19:37:20.6807289Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T19:37:20.6807590Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T19:37:20.6807731Z 
+2026-12-01T19:37:20.6807800Z   git switch -c <new-branch-name>
+2026-12-01T19:37:20.6807896Z 
+2026-12-01T19:37:20.6807958Z Or undo this operation with:
+2026-12-01T19:37:20.6808041Z 
+2026-12-01T19:37:20.6808130Z   git switch -
+2026-12-01T19:37:20.6808194Z 
+2026-12-01T19:37:20.6808317Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T19:37:20.6808486Z 
+2026-12-01T19:37:20.6808607Z HEAD is now at 6c91dab Complete the 100-agent host interoperability campaign
+2026-12-01T19:37:20.7172087Z ##[endgroup]
+2026-12-01T19:37:20.7179683Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-01T19:37:20.7437996Z 6c91dab00855b67a559e92edb79ae49e567be469
+2026-12-01T19:37:20.7476845Z ##[group]Removing auth
+2026-12-01T19:37:20.7484477Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:20.7768867Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:21.2605139Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:21.2853097Z http.https://github.com/.extraheader
+2026-12-01T19:37:21.2888269Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:21.3184371Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:21.8148210Z ##[endgroup]
+2026-12-01T19:37:21.8453086Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T19:37:21.8453333Z with:
+2026-12-01T19:37:21.8453457Z   repository: steinbergmedia/vst3sdk
+2026-12-01T19:37:21.8453619Z   ref: 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:21.8453784Z   path: vst3sdk
+2026-12-01T19:37:21.8453904Z   persist-credentials: false
+2026-12-01T19:37:21.8454034Z   submodules: false
+2026-12-01T19:37:21.8455420Z   token: ***
+2026-12-01T19:37:21.8455525Z   ssh-strict: true
+2026-12-01T19:37:21.8455635Z   ssh-user: git
+2026-12-01T19:37:21.8455736Z   clean: true
+2026-12-01T19:37:21.8455857Z   sparse-checkout-cone-mode: true
+2026-12-01T19:37:21.8455996Z   fetch-depth: 1
+2026-12-01T19:37:21.8456101Z   fetch-tags: false
+2026-12-01T19:37:21.8456216Z   show-progress: true
+2026-12-01T19:37:21.8456324Z   lfs: false
+2026-12-01T19:37:21.8456430Z   set-safe-directory: true
+2026-12-01T19:37:21.8456553Z env:
+2026-12-01T19:37:21.8456727Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:21.8456988Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:21.8457232Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:21.8457451Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:21.8457665Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:21.8457856Z ##[endgroup]
+2026-12-01T19:37:21.9276928Z Syncing repository: steinbergmedia/vst3sdk
+2026-12-01T19:37:21.9285548Z ##[group]Getting Git version info
+2026-12-01T19:37:21.9285967Z Working directory is 'D:\a\Fender-rhoades\Fender-rhoades\vst3sdk'
+2026-12-01T19:37:21.9664111Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:37:21.9919037Z git version 2.56.1.windows.1
+2026-12-01T19:37:21.9954268Z ##[endgroup]
+2026-12-01T19:37:21.9970303Z Temporarily overriding HOME='D:\a\_temp\dff1caee-cc71-43a7-924c-24b3fa07204c' before making global git config changes
+2026-12-01T19:37:21.9970700Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:37:21.9978011Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades\vst3sdk
+2026-12-01T19:37:22.0255524Z ##[group]Initializing the repository
+2026-12-01T19:37:22.0263382Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Fender-rhoades\Fender-rhoades\vst3sdk
+2026-12-01T19:37:22.0582744Z Initialized empty Git repository in D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/.git/
+2026-12-01T19:37:22.0628310Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/steinbergmedia/vst3sdk
+2026-12-01T19:37:22.0996538Z ##[endgroup]
+2026-12-01T19:37:22.0996914Z ##[group]Disabling automatic garbage collection
+2026-12-01T19:37:22.1004968Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-01T19:37:22.1312378Z ##[endgroup]
+2026-12-01T19:37:22.1312728Z ##[group]Setting up auth
+2026-12-01T19:37:22.1324846Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:22.1627011Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:22.6025293Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:22.6298236Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:23.0487353Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-01T19:37:23.0774973Z ##[endgroup]
+2026-12-01T19:37:23.0777032Z ##[group]Fetching the repository
+2026-12-01T19:37:23.0785132Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:23.5366262Z From https://github.com/steinbergmedia/vst3sdk
+2026-12-01T19:37:23.5366670Z  * branch            3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96 -> FETCH_HEAD
+2026-12-01T19:37:23.5390772Z ##[endgroup]
+2026-12-01T19:37:23.5391018Z ##[group]Determining the checkout info
+2026-12-01T19:37:23.5392766Z ##[endgroup]
+2026-12-01T19:37:23.5399850Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-01T19:37:23.5691093Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-01T19:37:23.5959646Z ##[group]Checking out the ref
+2026-12-01T19:37:23.5967209Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:23.6304751Z Note: switching to '3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96'.
+2026-12-01T19:37:23.6305001Z 
+2026-12-01T19:37:23.6305277Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T19:37:23.6305898Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T19:37:23.6306365Z state without impacting any branches by switching back to a branch.
+2026-12-01T19:37:23.6306691Z 
+2026-12-01T19:37:23.6306933Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T19:37:23.6307558Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T19:37:23.6307852Z 
+2026-12-01T19:37:23.6308155Z   git switch -c <new-branch-name>
+2026-12-01T19:37:23.6308510Z 
+2026-12-01T19:37:23.6308712Z Or undo this operation with:
+2026-12-01T19:37:23.6308961Z 
+2026-12-01T19:37:23.6309127Z   git switch -
+2026-12-01T19:37:23.6309317Z 
+2026-12-01T19:37:23.6309622Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T19:37:23.6309991Z 
+2026-12-01T19:37:23.6310837Z HEAD is now at 3cdf9ca VST3 SDK 3.8.1
+2026-12-01T19:37:23.6350981Z ##[endgroup]
+2026-12-01T19:37:23.6664025Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-01T19:37:23.6907145Z 3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96
+2026-12-01T19:37:23.6941395Z ##[group]Removing auth
+2026-12-01T19:37:23.6948026Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:37:23.7227832Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:37:24.1512176Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:37:24.1751502Z http.https://github.com/.extraheader
+2026-12-01T19:37:24.1785547Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T19:37:24.2053140Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:37:24.6317404Z ##[endgroup]
+2026-12-01T19:37:24.6549436Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label sdk-initialize -- git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk vstgui4
+2026-12-01T19:37:24.6550266Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label sdk-initialize -- git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk vstgui4[0m
+2026-12-01T19:37:24.6562650Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:24.6562859Z env:
+2026-12-01T19:37:24.6563008Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:24.6563240Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:24.6563469Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:24.6563678Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:24.6563951Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:24.6564261Z ##[endgroup]
+2026-12-01T19:37:26.9149820Z Submodule 'base' (https://github.com/steinbergmedia/vst3_base) registered for path 'base'
+2026-12-01T19:37:26.9160474Z Submodule 'cmake' (https://github.com/steinbergmedia/vst3_cmake) registered for path 'cmake'
+2026-12-01T19:37:26.9169781Z Submodule 'pluginterfaces' (https://github.com/steinbergmedia/vst3_pluginterfaces) registered for path 'pluginterfaces'
+2026-12-01T19:37:26.9179727Z Submodule 'public.sdk' (https://github.com/steinbergmedia/vst3_public_sdk) registered for path 'public.sdk'
+2026-12-01T19:37:26.9189302Z Submodule 'vstgui4' (https://github.com/steinbergmedia/vstgui) registered for path 'vstgui4'
+2026-12-01T19:37:26.9542145Z Cloning into 'D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/base'...
+2026-12-01T19:37:27.4251776Z Cloning into 'D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/cmake'...
+2026-12-01T19:37:27.9890980Z Cloning into 'D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/pluginterfaces'...
+2026-12-01T19:37:28.5058520Z Cloning into 'D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk'...
+2026-12-01T19:37:29.3977991Z Cloning into 'D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/vstgui4'...
+2026-12-01T19:37:30.2547916Z Submodule path 'base': checked out 'fcf9da0bd27a16f7f03773a3a39822f28f5c8477'
+2026-12-01T19:37:30.3200757Z Submodule path 'cmake': checked out '054c9143cbb8d47fc4694e473f2ee3b4d951a8f5'
+2026-12-01T19:37:30.3873938Z Submodule path 'pluginterfaces': checked out '4f547e8e102b47de4a8b8aaf343c73b700786372'
+2026-12-01T19:37:30.6336856Z Submodule path 'public.sdk': checked out '586dc5e6c8012c3e4b01c79389375cbe96bdb1da'
+2026-12-01T19:37:31.3198446Z From https://github.com/steinbergmedia/vstgui
+2026-12-01T19:37:31.3198765Z  * branch            5db272256172557818b6158cf0bb2c4410bddb25 -> FETCH_HEAD
+2026-12-01T19:37:31.5352808Z Submodule path 'vstgui4': checked out '5db272256172557818b6158cf0bb2c4410bddb25'
+2026-12-01T19:37:31.5705026Z ##[group]Run python source/tools/generate_starter_presets.py --check
+2026-12-01T19:37:31.5705331Z [36;1mpython source/tools/generate_starter_presets.py --check[0m
+2026-12-01T19:37:31.5713819Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:31.5714031Z env:
+2026-12-01T19:37:31.5714182Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:31.5714428Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:31.5714664Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:31.5714881Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:31.5715093Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:31.5715264Z ##[endgroup]
+2026-12-01T19:37:32.0041858Z Starter bank is current: 18 presets and manifest in D:\a\Fender-rhoades\Fender-rhoades\source\presets\starter
+2026-12-01T19:37:32.0411041Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label prealpha-demo -- python source/tools/generate_prealpha_demo.py --check
+2026-12-01T19:37:32.0412061Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label prealpha-demo -- python source/tools/generate_prealpha_demo.py --check[0m
+2026-12-01T19:37:32.0446064Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:32.0446535Z env:
+2026-12-01T19:37:32.0446702Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.0447616Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:32.0447939Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.0448207Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.0448433Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.0448643Z ##[endgroup]
+2026-12-01T19:37:32.1913332Z Pre-alpha MIDI is current: 8 bars / 16 seconds in D:\a\Fender-rhoades\Fender-rhoades\source\demos\prealpha-demo.mid
+2026-12-01T19:37:32.2431399Z ##[group]Run python source/tools/verify_editor_assets.py
+2026-12-01T19:37:32.2431676Z [36;1mpython source/tools/verify_editor_assets.py[0m
+2026-12-01T19:37:32.2441022Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:32.2441238Z env:
+2026-12-01T19:37:32.2441386Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.2441625Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:32.2441859Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.2442071Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.2442284Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.2442456Z ##[endgroup]
+2026-12-01T19:37:32.3546050Z PASS assets/reference/rhodes-suitcase-reference.webp: SHA-256, 257616 bytes, 1536 x 1152
+2026-12-01T19:37:32.3546538Z PASS plugins/vst3/resources/rhodes-suitcase.png: SHA-256, 1434362 bytes, 1536 x 1152
+2026-12-01T19:37:32.3784136Z ##[group]Run python source/tools/capture_ci_diagnostics.py metadata --phase before --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk
+2026-12-01T19:37:32.3785060Z [36;1mpython source/tools/capture_ci_diagnostics.py metadata --phase before --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk[0m
+2026-12-01T19:37:32.3794511Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:32.3794727Z env:
+2026-12-01T19:37:32.3794881Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.3795132Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:32.3795390Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.3795643Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.3795860Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:32.3796029Z ##[endgroup]
+2026-12-01T19:37:35.9535004Z Retained metadata: ci-evidence\metadata-before.json; valid=True
+2026-12-01T19:37:35.9768030Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-configure -- cmake -S legacy-source -B legacy-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=OFF -DRHODES_VST3_SDK_ROOT="D:\a\Fender-rhoades\Fender-rhoades/vst3sdk" -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -A x64
+2026-12-01T19:37:35.9769899Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-configure -- cmake -S legacy-source -B legacy-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=OFF -DRHODES_VST3_SDK_ROOT="D:\a\Fender-rhoades\Fender-rhoades/vst3sdk" -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -A x64[0m
+2026-12-01T19:37:35.9779700Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:35.9779918Z env:
+2026-12-01T19:37:35.9780066Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:35.9780309Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:35.9780549Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:35.9780766Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:35.9780983Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:35.9781164Z ##[endgroup]
+2026-12-01T19:37:48.3131007Z -- Building for: Visual Studio 18 2026
+2026-12-01T19:37:48.3131343Z -- The CXX compiler identification is MSVC 19.52.37029.0
+2026-12-01T19:37:48.4612226Z -- Detecting CXX compiler ABI info
+2026-12-01T19:37:49.4307506Z -- Detecting CXX compiler ABI info - done
+2026-12-01T19:37:49.4613350Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-01T19:37:49.4628042Z -- Detecting CXX compile features
+2026-12-01T19:37:49.4696225Z -- Detecting CXX compile features - done
+2026-12-01T19:37:49.5739680Z -- Found Git: C:/Program Files/Git/ucrt64/bin/git.exe (found version "2.56.1.windows.1")
+2026-12-01T19:37:50.7201083Z -- The C compiler identification is MSVC 19.52.37029.0
+2026-12-01T19:37:50.7466314Z -- Detecting C compiler ABI info
+2026-12-01T19:37:51.2734581Z -- Detecting C compiler ABI info - done
+2026-12-01T19:37:51.2863065Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-01T19:37:51.2866260Z -- Detecting C compile features
+2026-12-01T19:37:51.2870809Z -- Detecting C compile features - done
+2026-12-01T19:37:51.2999817Z -- [SMTG] SMTG_AAX_SDK_PATH is not set. If you need it, please download the AAX SDK!
+2026-12-01T19:37:51.9997933Z -- Could NOT find LIBJACK (missing: LIBJACK_LIBRARIES LIBJACK_INCLUDE_DIR) 
+2026-12-01T19:37:52.0078940Z -- Performing Test SMTG_USE_STDATOMIC_H
+2026-12-01T19:37:52.9319443Z -- Performing Test SMTG_USE_STDATOMIC_H - Failed
+2026-12-01T19:37:52.9429627Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3
+2026-12-01T19:37:52.9490800Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_filtered
+2026-12-01T19:37:52.9507021Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_quadrature
+2026-12-01T19:37:52.9524385Z -- Configuring done (16.9s)
+2026-12-01T19:37:53.0675103Z -- Generating done (0.1s)
+2026-12-01T19:37:53.0791370Z CMake Warning (unused-cli):
+2026-12-01T19:37:53.0791788Z   Manually-specified variables were not used by the project:
+2026-12-01T19:37:53.0792001Z 
+2026-12-01T19:37:53.0792054Z     RHODES_BUILD_VST3_EDITOR
+2026-12-01T19:37:53.0792141Z 
+2026-12-01T19:37:53.0792145Z 
+2026-12-01T19:37:53.0803856Z -- Build files have been written to: D:/a/Fender-rhoades/Fender-rhoades/legacy-build
+2026-12-01T19:37:53.1181927Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-build -- cmake --build legacy-build --config Release --target rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature --parallel 2
+2026-12-01T19:37:53.1182846Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label legacy-build -- cmake --build legacy-build --config Release --target rhodes_vst3 rhodes_vst3_filtered rhodes_vst3_quadrature --parallel 2[0m
+2026-12-01T19:37:53.1193639Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:37:53.1193868Z env:
+2026-12-01T19:37:53.1194028Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:53.1194282Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:37:53.1194530Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:53.1194789Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:53.1195011Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:37:53.1195186Z ##[endgroup]
+2026-12-01T19:37:53.2892284Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-01T19:37:53.3217655Z 
+2026-12-01T19:37:53.5488191Z   1>Checking Build System
+2026-12-01T19:37:53.7391398Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:37:53.9069836Z   baseiids.cpp
+2026-12-01T19:37:53.9083903Z   fbuffer.cpp
+2026-12-01T19:37:53.9131104Z   fdebug.cpp
+2026-12-01T19:37:53.9133259Z   fdynlib.cpp
+2026-12-01T19:37:53.9398246Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:37:54.0735438Z   conststringtable.cpp
+2026-12-01T19:37:54.0799168Z   coreiids.cpp
+2026-12-01T19:37:54.0823237Z   funknown.cpp
+2026-12-01T19:37:54.0833692Z   ustring.cpp
+2026-12-01T19:37:54.0991779Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/legacy-source/CMakeLists.txt
+2026-12-01T19:37:54.3682847Z   research_engine.cpp
+2026-12-01T19:37:54.7187086Z   fobject.cpp
+2026-12-01T19:37:55.4338696Z   fstreamer.cpp
+2026-12-01T19:37:55.7459018Z   fstring.cpp
+2026-12-01T19:37:55.8420446Z   timer.cpp
+2026-12-01T19:37:56.1086100Z   rhodes_core.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\Release\rhodes_core.lib
+2026-12-01T19:37:57.5979725Z   updatehandler.cpp
+2026-12-01T19:37:57.6336151Z   fcondition.cpp
+2026-12-01T19:37:57.7607254Z   flock.cpp
+2026-12-01T19:37:58.3312433Z   pluginterfaces.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\pluginterfaces.lib
+2026-12-01T19:37:58.7910757Z   base.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\base.lib
+2026-12-01T19:37:58.8295073Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:37:58.9125351Z   commoniids.cpp
+2026-12-01T19:37:58.9127320Z   commonstringconvert.cpp
+2026-12-01T19:37:58.9127833Z   openurl.cpp
+2026-12-01T19:37:58.9127996Z   systemclipboard_linux.cpp
+2026-12-01T19:37:59.0165293Z   systemclipboard_win32.cpp
+2026-12-01T19:37:59.2430044Z   threadchecker_linux.cpp
+2026-12-01T19:37:59.4290613Z   threadchecker_win32.cpp
+2026-12-01T19:37:59.4554067Z   readfile.cpp
+2026-12-01T19:37:59.7769840Z   vstpresetfile.cpp
+2026-12-01T19:38:00.3114768Z   sdk_common.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk_common.lib
+2026-12-01T19:38:00.3522088Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:00.3522682Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:00.9963841Z   pluginview.cpp
+2026-12-01T19:38:01.0316881Z   pluginfactory.cpp
+2026-12-01T19:38:01.0654234Z   moduleinit.cpp
+2026-12-01T19:38:01.0977159Z   connectionproxy.cpp
+2026-12-01T19:38:01.1293944Z   eventlist.cpp
+2026-12-01T19:38:01.1648873Z   hostclasses.cpp
+2026-12-01T19:38:01.2018889Z   dataexchange.cpp
+2026-12-01T19:38:01.2019283Z   module.cpp
+2026-12-01T19:38:01.3686298Z   stringconvert.cpp
+2026-12-01T19:38:01.3878445Z   parameterchanges.cpp
+2026-12-01T19:38:01.5261204Z   pluginterfacesupport.cpp
+2026-12-01T19:38:01.7516106Z   systemtime.cpp
+2026-12-01T19:38:02.0741137Z   processdata.cpp
+2026-12-01T19:38:02.1255564Z   testing.cpp
+2026-12-01T19:38:02.2366688Z   stringconvert.cpp
+2026-12-01T19:38:02.4293860Z   vstinitiids.cpp
+2026-12-01T19:38:02.7751905Z   vst2persistence.cpp
+2026-12-01T19:38:03.0499909Z   vstaudioeffect.cpp
+2026-12-01T19:38:03.4260185Z   vstbus.cpp
+2026-12-01T19:38:03.4893862Z   vstcomponent.cpp
+2026-12-01T19:38:03.9727794Z   vstcomponentbase.cpp
+2026-12-01T19:38:04.1455642Z   vsteditcontroller.cpp
+2026-12-01T19:38:04.2993068Z   vstinitiids.cpp
+2026-12-01T19:38:04.3901020Z   vstnoteexpressiontypes.cpp
+2026-12-01T19:38:04.4006841Z   sdk_hosting.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk_hosting.lib
+2026-12-01T19:38:04.4914240Z   vstparameters.cpp
+2026-12-01T19:38:04.6910980Z   vstrepresentation.cpp
+2026-12-01T19:38:05.5768622Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeLists.txt
+2026-12-01T19:38:05.6454217Z   main.cpp
+2026-12-01T19:38:05.6779389Z   moduleinfocreator.cpp
+2026-12-01T19:38:05.6905768Z   moduleinfoparser.cpp
+2026-12-01T19:38:05.6962420Z   module_win32.cpp
+2026-12-01T19:38:06.0167833Z   sdk.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk.lib
+2026-12-01T19:38:09.4806353Z   moduleinfotool.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\bin\Release\moduleinfotool.exe
+2026-12-01T19:38:09.5568616Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:38:09.5837742Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/legacy-build/rhodes-resources/rhodes_vst3/LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:38:09.5880787Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:38:09.6146417Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/legacy-build/rhodes-resources/rhodes_vst3/THIRD_PARTY_NOTICES.md to D:/a/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:38:09.6187454Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/legacy-source/CMakeLists.txt
+2026-12-01T19:38:09.6993854Z   processor.cpp
+2026-12-01T19:38:10.5219723Z   controller.cpp
+2026-12-01T19:38:11.0237258Z   state_stream.cpp
+2026-12-01T19:38:11.2525451Z   factory.cpp
+2026-12-01T19:38:11.9314729Z   dllmain.cpp
+2026-12-01T19:38:12.1510712Z   Generating Code...
+2026-12-01T19:38:12.7222534Z      Creating library D:/a/Fender-rhoades/Fender-rhoades/legacy-build/Release/RhodesResearch.lib and object D:/a/Fender-rhoades/Fender-rhoades/legacy-build/Release/RhodesResearch.exp
+2026-12-01T19:38:12.8168063Z   rhodes_vst3.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\VST3\Release\RhodesResearch.vst3\Contents\x86_64-win\RhodesResearch.vst3
+2026-12-01T19:38:12.8266250Z   [SMTG] Copy PlugIn.ico and desktop.ini and change their attributes.	
+2026-12-01T19:38:13.0545722Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-01T19:38:13.0783092Z 
+2026-12-01T19:38:13.3333384Z   pluginterfaces.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\pluginterfaces.lib
+2026-12-01T19:38:13.3942085Z   base.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\base.lib
+2026-12-01T19:38:13.4399281Z   rhodes_core.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\Release\rhodes_core.lib
+2026-12-01T19:38:13.4776264Z   sdk_common.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk_common.lib
+2026-12-01T19:38:13.5145066Z   sdk_hosting.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk_hosting.lib
+2026-12-01T19:38:13.5265169Z   sdk.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk.lib
+2026-12-01T19:38:13.5469199Z   moduleinfotool.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\bin\Release\moduleinfotool.exe
+2026-12-01T19:38:13.6514829Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:38:13.6760223Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/legacy-build/rhodes-resources/rhodes_vst3_filtered/LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:38:13.6796896Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:38:13.7044503Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/legacy-build/rhodes-resources/rhodes_vst3_filtered/THIRD_PARTY_NOTICES.md to D:/a/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:38:13.7082453Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/legacy-source/CMakeLists.txt
+2026-12-01T19:38:13.7892365Z   processor.cpp
+2026-12-01T19:38:14.6024297Z   controller.cpp
+2026-12-01T19:38:15.1132641Z   state_stream.cpp
+2026-12-01T19:38:15.3341526Z   factory.cpp
+2026-12-01T19:38:16.0472441Z   dllmain.cpp
+2026-12-01T19:38:16.2619832Z   Generating Code...
+2026-12-01T19:38:16.8480771Z      Creating library D:/a/Fender-rhoades/Fender-rhoades/legacy-build/Release/RhodesResearchFiltered.lib and object D:/a/Fender-rhoades/Fender-rhoades/legacy-build/Release/RhodesResearchFiltered.exp
+2026-12-01T19:38:16.9433774Z   rhodes_vst3_filtered.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\VST3\Release\RhodesResearchFiltered.vst3\Contents\x86_64-win\RhodesResearchFiltered.vst3
+2026-12-01T19:38:16.9504157Z   [SMTG] Copy PlugIn.ico and desktop.ini and change their attributes.	
+2026-12-01T19:38:17.1042082Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-01T19:38:17.1284032Z 
+2026-12-01T19:38:17.3764934Z   pluginterfaces.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\pluginterfaces.lib
+2026-12-01T19:38:17.4438658Z   base.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\base.lib
+2026-12-01T19:38:17.4791879Z   rhodes_core.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\Release\rhodes_core.lib
+2026-12-01T19:38:17.5156875Z   sdk_common.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk_common.lib
+2026-12-01T19:38:17.5501079Z   sdk_hosting.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk_hosting.lib
+2026-12-01T19:38:17.5641435Z   sdk.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\lib\Release\sdk.lib
+2026-12-01T19:38:17.5822797Z   moduleinfotool.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\bin\Release\moduleinfotool.exe
+2026-12-01T19:38:17.6865363Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:38:17.7126664Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/legacy-build/rhodes-resources/rhodes_vst3_quadrature/LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:38:17.7174590Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:38:17.7464694Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/legacy-build/rhodes-resources/rhodes_vst3_quadrature/THIRD_PARTY_NOTICES.md to D:/a/Fender-rhoades/Fender-rhoades/legacy-build/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:38:17.7510388Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/legacy-source/CMakeLists.txt
+2026-12-01T19:38:17.8383715Z   processor.cpp
+2026-12-01T19:38:18.7060620Z   controller.cpp
+2026-12-01T19:38:19.2493380Z   state_stream.cpp
+2026-12-01T19:38:19.4748191Z   factory.cpp
+2026-12-01T19:38:20.2317652Z   dllmain.cpp
+2026-12-01T19:38:20.4561781Z   Generating Code...
+2026-12-01T19:38:21.0371152Z      Creating library D:/a/Fender-rhoades/Fender-rhoades/legacy-build/Release/RhodesResearchQuadrature.lib and object D:/a/Fender-rhoades/Fender-rhoades/legacy-build/Release/RhodesResearchQuadrature.exp
+2026-12-01T19:38:21.1296613Z   rhodes_vst3_quadrature.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\legacy-build\VST3\Release\RhodesResearchQuadrature.vst3\Contents\x86_64-win\RhodesResearchQuadrature.vst3
+2026-12-01T19:38:21.1365971Z   [SMTG] Copy PlugIn.ico and desktop.ini and change their attributes.	
+2026-12-01T19:38:21.2712416Z ##[group]Run python source/tools/capture_ci_diagnostics.py baseline-manifest --source-root legacy-source --bundle-root legacy-build/VST3/Release --build-dir legacy-build --sdk-root vst3sdk --output-dir ci-evidence
+2026-12-01T19:38:21.2713443Z [36;1mpython source/tools/capture_ci_diagnostics.py baseline-manifest --source-root legacy-source --bundle-root legacy-build/VST3/Release --build-dir legacy-build --sdk-root vst3sdk --output-dir ci-evidence[0m
+2026-12-01T19:38:21.2722493Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:38:21.2722708Z env:
+2026-12-01T19:38:21.2722859Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:21.2723115Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:38:21.2723365Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:21.2723602Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:21.2723846Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:21.2724029Z ##[endgroup]
+2026-12-01T19:38:22.4907029Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label configure -- cmake -S source -B build/vst3 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=ON -DRHODES_VST3_SDK_ROOT="D:\a\Fender-rhoades\Fender-rhoades/vst3sdk" -DRHODES_VST3_LEGACY_BUNDLE_ROOT="D:\a\Fender-rhoades\Fender-rhoades/legacy-build/VST3/Release" -DSMTG_ENABLE_VSTGUI_SUPPORT=ON -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -A x64
+2026-12-01T19:38:22.4909487Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label configure -- cmake -S source -B build/vst3 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DRHODES_BUILD_VST3=ON -DRHODES_BUILD_VST3_EDITOR=ON -DRHODES_VST3_SDK_ROOT="D:\a\Fender-rhoades\Fender-rhoades/vst3sdk" -DRHODES_VST3_LEGACY_BUNDLE_ROOT="D:\a\Fender-rhoades\Fender-rhoades/legacy-build/VST3/Release" -DSMTG_ENABLE_VSTGUI_SUPPORT=ON -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF -DSMTG_CREATE_PLUGIN_LINK=OFF -A x64[0m
+2026-12-01T19:38:22.4919014Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:38:22.4919241Z env:
+2026-12-01T19:38:22.4919398Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:22.4919652Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:38:22.4919903Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:22.4920136Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:22.4920370Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:22.4920569Z ##[endgroup]
+2026-12-01T19:38:23.3761404Z -- Building for: Visual Studio 18 2026
+2026-12-01T19:38:23.3761674Z -- The CXX compiler identification is MSVC 19.52.37029.0
+2026-12-01T19:38:23.4212688Z -- Detecting CXX compiler ABI info
+2026-12-01T19:38:23.9585154Z -- Detecting CXX compiler ABI info - done
+2026-12-01T19:38:23.9714585Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-01T19:38:23.9717571Z -- Detecting CXX compile features
+2026-12-01T19:38:23.9723336Z -- Detecting CXX compile features - done
+2026-12-01T19:38:24.0611085Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-01T19:38:24.5596925Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+2026-12-01T19:38:24.5597373Z -- Looking for pthread_create in pthreads
+2026-12-01T19:38:25.0267661Z -- Looking for pthread_create in pthreads - not found
+2026-12-01T19:38:25.0267916Z -- Looking for pthread_create in pthread
+2026-12-01T19:38:25.4389947Z -- Looking for pthread_create in pthread - not found
+2026-12-01T19:38:25.4398457Z -- Found Threads: TRUE
+2026-12-01T19:38:25.4728117Z -- Found Git: C:/Program Files/Git/ucrt64/bin/git.exe (found version "2.56.1.windows.1")
+2026-12-01T19:38:26.2110829Z -- The C compiler identification is MSVC 19.52.37029.0
+2026-12-01T19:38:26.2192360Z -- Detecting C compiler ABI info
+2026-12-01T19:38:26.7417278Z -- Detecting C compiler ABI info - done
+2026-12-01T19:38:26.7581720Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-01T19:38:26.7585547Z -- Detecting C compile features
+2026-12-01T19:38:26.7590581Z -- Detecting C compile features - done
+2026-12-01T19:38:26.7620898Z -- [SMTG] SMTG_VSTGUI_SOURCE_DIR is set to: D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/vstgui4
+2026-12-01T19:38:27.3290192Z -- Could NOT find EXPAT (missing: EXPAT_LIBRARY EXPAT_INCLUDE_DIR) 
+2026-12-01T19:38:27.3290646Z -- VSTGUI will use the embedded Expat package!
+2026-12-01T19:38:27.3321479Z -- [SMTG] SMTG_AAX_SDK_PATH is not set. If you need it, please download the AAX SDK!
+2026-12-01T19:38:27.3648329Z -- Could NOT find LIBJACK (missing: LIBJACK_LIBRARIES LIBJACK_INCLUDE_DIR) 
+2026-12-01T19:38:27.3659255Z -- Performing Test SMTG_USE_STDATOMIC_H
+2026-12-01T19:38:27.7274445Z -- Performing Test SMTG_USE_STDATOMIC_H - Failed
+2026-12-01T19:38:27.7455647Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3
+2026-12-01T19:38:27.7510794Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_filtered
+2026-12-01T19:38:27.7564181Z -- [SMTG] Setup running moduleinfotool for rhodes_vst3_quadrature
+2026-12-01T19:38:28.0124861Z -- Found Python3: C:/hostedtoolcache/windows/Python/3.11.9/x64/python3.exe (found version "3.11.9") found components: Interpreter
+2026-12-01T19:38:28.0137591Z -- Configuring done (5.4s)
+2026-12-01T19:38:28.8378553Z -- Generating done (0.8s)
+2026-12-01T19:38:28.8386628Z -- Build files have been written to: D:/a/Fender-rhoades/Fender-rhoades/build/vst3
+2026-12-01T19:38:28.8910720Z ##[group]Run python source/tools/capture_ci_diagnostics.py verify-toolchains --baseline-build legacy-build --current-build build/vst3 --output-dir ci-evidence
+2026-12-01T19:38:28.8911450Z [36;1mpython source/tools/capture_ci_diagnostics.py verify-toolchains --baseline-build legacy-build --current-build build/vst3 --output-dir ci-evidence[0m
+2026-12-01T19:38:28.8920091Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:38:28.8920308Z env:
+2026-12-01T19:38:28.8920529Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.8920897Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:38:28.8921146Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.8921366Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.8921609Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.8921832Z ##[endgroup]
+2026-12-01T19:38:28.9977358Z ##[group]Run python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label build -- cmake --build build/vst3 --config Release --target rhodes_vst3_checks --parallel 2
+2026-12-01T19:38:28.9978168Z [36;1mpython source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence --label build -- cmake --build build/vst3 --config Release --target rhodes_vst3_checks --parallel 2[0m
+2026-12-01T19:38:28.9986951Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:38:28.9987177Z env:
+2026-12-01T19:38:28.9987335Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.9987587Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:38:28.9987834Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.9988060Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.9988465Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:38:28.9988643Z ##[endgroup]
+2026-12-01T19:38:29.1769084Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-01T19:38:29.2021896Z 
+2026-12-01T19:38:29.4380035Z   1>Checking Build System
+2026-12-01T19:38:29.5815487Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:29.5967781Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:29.8609080Z   conststringtable.cpp
+2026-12-01T19:38:29.8611272Z   coreiids.cpp
+2026-12-01T19:38:29.8660826Z   funknown.cpp
+2026-12-01T19:38:29.8678266Z   ustring.cpp
+2026-12-01T19:38:29.8700341Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:38:30.1897375Z   research_engine.cpp
+2026-12-01T19:38:30.2350751Z   baseiids.cpp
+2026-12-01T19:38:30.2661792Z   fbuffer.cpp
+2026-12-01T19:38:30.2948988Z   fdebug.cpp
+2026-12-01T19:38:30.3414925Z   fdynlib.cpp
+2026-12-01T19:38:30.3530118Z   pluginterfaces.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\pluginterfaces.lib
+2026-12-01T19:38:30.4073241Z   fobject.cpp
+2026-12-01T19:38:30.6221287Z   rhodes_core.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_core.lib
+2026-12-01T19:38:30.7716655Z   fstreamer.cpp
+2026-12-01T19:38:30.8021652Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/vstgui4/vstgui/lib/CMakeLists.txt
+2026-12-01T19:38:30.8167121Z   fstring.cpp
+2026-12-01T19:38:30.9402016Z   timer.cpp
+2026-12-01T19:38:31.0964029Z   updatehandler.cpp
+2026-12-01T19:38:31.1121968Z   fcondition.cpp
+2026-12-01T19:38:31.3520998Z   cmake_pch.cxx
+2026-12-01T19:38:31.5613714Z   flock.cpp
+2026-12-01T19:38:32.6952755Z   animations.cpp
+2026-12-01T19:38:32.7355261Z   animator.cpp
+2026-12-01T19:38:32.7451579Z   timingfunctions.cpp
+2026-12-01T19:38:32.7591055Z   cbitmap.cpp
+2026-12-01T19:38:32.8862799Z   base.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\base.lib
+2026-12-01T19:38:32.9246968Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:33.0056677Z   commoniids.cpp
+2026-12-01T19:38:33.0057666Z   commonstringconvert.cpp
+2026-12-01T19:38:33.0058174Z   openurl.cpp
+2026-12-01T19:38:33.0058838Z   systemclipboard_linux.cpp
+2026-12-01T19:38:34.1504820Z   systemclipboard_win32.cpp
+2026-12-01T19:38:34.3867055Z   threadchecker_linux.cpp
+2026-12-01T19:38:34.4272025Z   threadchecker_win32.cpp
+2026-12-01T19:38:34.4618548Z   readfile.cpp
+2026-12-01T19:38:34.5087442Z   vstpresetfile.cpp
+2026-12-01T19:38:34.5656890Z   cbitmapfilter.cpp
+2026-12-01T19:38:34.8065846Z   cclipboard.cpp
+2026-12-01T19:38:34.8847924Z   ccolor.cpp
+2026-12-01T19:38:35.0166000Z   cdatabrowser.cpp
+2026-12-01T19:38:35.2735153Z   cdrawcontext.cpp
+2026-12-01T19:38:35.7602043Z   cdrawmethods.cpp
+2026-12-01T19:38:35.8603518Z   cdropsource.cpp
+2026-12-01T19:38:36.0630648Z   cexternalview.cpp
+2026-12-01T19:38:36.0907686Z   cfileselector.cpp
+2026-12-01T19:38:36.1205852Z   cfont.cpp
+2026-12-01T19:38:36.1649229Z   cframe.cpp
+2026-12-01T19:38:36.2017863Z   sdk_common.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\sdk_common.lib
+2026-12-01T19:38:36.3255964Z   cgradient.cpp
+2026-12-01T19:38:36.5310466Z   cgradientview.cpp
+2026-12-01T19:38:36.6010445Z   cgraphicspath.cpp
+2026-12-01T19:38:36.6238001Z   clayeredviewcontainer.cpp
+2026-12-01T19:38:36.6419319Z   clinestyle.cpp
+2026-12-01T19:38:36.8663659Z   ctexteditor.cpp
+2026-12-01T19:38:36.8908580Z   coffscreencontext.cpp
+2026-12-01T19:38:36.9586245Z   cautoanimation.cpp
+2026-12-01T19:38:36.9906499Z   cbuttons.cpp
+2026-12-01T19:38:37.1039865Z   ccolorchooser.cpp
+2026-12-01T19:38:37.4788036Z   ccontrol.cpp
+2026-12-01T19:38:37.7584657Z D:\a\Fender-rhoades\Fender-rhoades\vst3sdk\vstgui4\vstgui\lib\ctexteditor.cpp(1967,18): warning C4267: '+=': conversion from 'size_t' to 'int', possible loss of data [D:\a\Fender-rhoades\Fender-rhoades\build\vst3\vst3-sdk\VSTGUI.build\vstgui\lib\vstgui.vcxproj]
+2026-12-01T19:38:37.8135755Z   (compiling source file '../../../vst3sdk/vstgui4/vstgui/lib/ctexteditor.cpp')
+2026-12-01T19:38:37.8794074Z   
+2026-12-01T19:38:37.9727109Z   cfontchooser.cpp
+2026-12-01T19:38:38.1015378Z   cknob.cpp
+2026-12-01T19:38:38.6223501Z   clistcontrol.cpp
+2026-12-01T19:38:38.9359695Z   cmoviebitmap.cpp
+2026-12-01T19:38:39.1499750Z   cmoviebutton.cpp
+2026-12-01T19:38:39.2232234Z   coptionmenu.cpp
+2026-12-01T19:38:39.2816553Z   cparamdisplay.cpp
+2026-12-01T19:38:39.3185144Z   cscrollbar.cpp
+2026-12-01T19:38:39.6648285Z   csearchtextedit.cpp
+2026-12-01T19:38:39.7362792Z   csegmentbutton.cpp
+2026-12-01T19:38:39.8914597Z   cslider.cpp
+2026-12-01T19:38:40.4940802Z   cspecialdigit.cpp
+2026-12-01T19:38:40.6288097Z   csplashscreen.cpp
+2026-12-01T19:38:40.6940121Z   cstringlist.cpp
+2026-12-01T19:38:40.8797775Z   cswitch.cpp
+2026-12-01T19:38:40.9604782Z   ctextedit.cpp
+2026-12-01T19:38:40.9963374Z   ctextlabel.cpp
+2026-12-01T19:38:41.1209872Z   cvumeter.cpp
+2026-12-01T19:38:41.2360826Z   cxypad.cpp
+2026-12-01T19:38:41.3518636Z   copenglview.cpp
+2026-12-01T19:38:41.5013884Z   cpoint.cpp
+2026-12-01T19:38:41.5052767Z   crect.cpp
+2026-12-01T19:38:41.5189821Z   crowcolumnview.cpp
+2026-12-01T19:38:41.5395598Z   cscrollview.cpp
+2026-12-01T19:38:41.5436269Z   cshadowviewcontainer.cpp
+2026-12-01T19:38:41.7758799Z   csplitview.cpp
+2026-12-01T19:38:41.8967682Z   cstring.cpp
+2026-12-01T19:38:42.4185491Z   ctabview.cpp
+2026-12-01T19:38:42.7692383Z   ctooltipsupport.cpp
+2026-12-01T19:38:42.7981891Z   cview.cpp
+2026-12-01T19:38:42.8340577Z   cviewcontainer.cpp
+2026-12-01T19:38:42.8925791Z   cvstguitimer.cpp
+2026-12-01T19:38:42.9260918Z   events.cpp
+2026-12-01T19:38:42.9929236Z   genericstringlistdatabrowsersource.cpp
+2026-12-01T19:38:42.9943507Z   pixelbuffer.cpp
+2026-12-01T19:38:43.1152289Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:44.3294006Z   platformfactory.cpp
+2026-12-01T19:38:44.3732604Z   connectionproxy.cpp
+2026-12-01T19:38:44.4693676Z   eventlist.cpp
+2026-12-01T19:38:44.5057016Z   hostclasses.cpp
+2026-12-01T19:38:44.5708414Z   module.cpp
+2026-12-01T19:38:44.6784927Z   parameterchanges.cpp
+2026-12-01T19:38:44.7501022Z   pluginterfacesupport.cpp
+2026-12-01T19:38:44.7922863Z   processdata.cpp
+2026-12-01T19:38:44.8502302Z   stringconvert.cpp
+2026-12-01T19:38:44.9157490Z   vstinitiids.cpp
+2026-12-01T19:38:44.9753094Z   fileresourceinputstream.cpp
+2026-12-01T19:38:45.0367707Z   genericoptionmenu.cpp
+2026-12-01T19:38:45.0963239Z   generictextedit.cpp
+2026-12-01T19:38:45.1590920Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:38:45.4459208Z   stringconvert.cpp
+2026-12-01T19:38:45.9484933Z   autosizeviewlayouter.cpp
+2026-12-01T19:38:46.1293694Z   gridlayouter.cpp
+2026-12-01T19:38:46.4309571Z   sdk_hosting.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\sdk_hosting.lib
+2026-12-01T19:38:46.4741995Z   tasks.cpp
+2026-12-01T19:38:46.4917611Z   vstguidebug.cpp
+2026-12-01T19:38:46.4971944Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeLists.txt
+2026-12-01T19:38:46.5179703Z   vstguiinit.cpp
+2026-12-01T19:38:46.5355749Z   d2dbitmap.cpp
+2026-12-01T19:38:46.5511693Z   d2dbitmapcache.cpp
+2026-12-01T19:38:46.5886909Z   main.cpp
+2026-12-01T19:38:48.7549116Z   moduleinfocreator.cpp
+2026-12-01T19:38:49.4876488Z   moduleinfoparser.cpp
+2026-12-01T19:38:49.5558588Z   module_win32.cpp
+2026-12-01T19:38:49.6249890Z   d2dfont.cpp
+2026-12-01T19:38:49.7354524Z   pluginview.cpp
+2026-12-01T19:38:49.8625424Z   pluginfactory.cpp
+2026-12-01T19:38:49.9526267Z   moduleinit.cpp
+2026-12-01T19:38:49.9975468Z   moduleinfotool.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\bin\Release\moduleinfotool.exe
+2026-12-01T19:38:50.1136993Z   dataexchange.cpp
+2026-12-01T19:38:50.1924371Z   stringconvert.cpp
+2026-12-01T19:38:50.3386331Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeLists.txt
+2026-12-01T19:38:50.6426457Z   systemtime.cpp
+2026-12-01T19:38:50.6870964Z   d2dgradient.cpp
+2026-12-01T19:38:50.9051105Z   d2dgraphicscontext.cpp
+2026-12-01T19:38:51.2211773Z   testing.cpp
+2026-12-01T19:38:51.3575022Z   d2dgraphicspath.cpp
+2026-12-01T19:38:51.4575014Z   win32taskexecutor.cpp
+2026-12-01T19:38:51.7489397Z   vst2persistence.cpp
+2026-12-01T19:38:51.9413382Z   win32datapackage.cpp
+2026-12-01T19:38:52.0844546Z   vstaudioeffect.cpp
+2026-12-01T19:38:52.4275497Z   vstbus.cpp
+2026-12-01T19:38:52.5573878Z   memorystream.cpp
+2026-12-01T19:38:52.6585963Z   win32directcomposition.cpp
+2026-12-01T19:38:52.8092321Z   moduleinit.cpp
+2026-12-01T19:38:52.9106014Z   moduleinfoparser.cpp
+2026-12-01T19:38:53.0169529Z   connectionproxytest.cpp
+2026-12-01T19:38:53.1440383Z   vstcomponent.cpp
+2026-12-01T19:38:53.2792526Z   eventlisttest.cpp
+2026-12-01T19:38:53.9415042Z   vstcomponentbase.cpp
+2026-12-01T19:38:54.1624864Z   win32dragging.cpp
+2026-12-01T19:38:54.2638479Z   vsteditcontroller.cpp
+2026-12-01T19:38:54.3778247Z   win32factory.cpp
+2026-12-01T19:38:54.6720486Z   hostclassestest.cpp
+2026-12-01T19:38:54.9153288Z   miditovsttest.cpp
+2026-12-01T19:38:55.1469113Z   vstinitiids.cpp
+2026-12-01T19:38:55.3396591Z   vstnoteexpressiontypes.cpp
+2026-12-01T19:38:55.6647954Z   vstparameters.cpp
+2026-12-01T19:38:55.8319143Z   parameterchangestest.cpp
+2026-12-01T19:38:56.5982526Z   vstrepresentation.cpp
+2026-12-01T19:38:57.0949994Z   pluginterfacesupporttest.cpp
+2026-12-01T19:38:57.2532988Z   processdatatest.cpp
+2026-12-01T19:38:57.4538755Z   win32frame.cpp
+2026-12-01T19:38:57.6173046Z   win32openglview.cpp
+2026-12-01T19:38:58.1437535Z   win32optionmenu.cpp
+2026-12-01T19:38:58.3664793Z   plugprovider.cpp
+2026-12-01T19:38:58.4636696Z   win32resourcestream.cpp
+2026-12-01T19:38:58.8785159Z   busactivation.cpp
+2026-12-01T19:38:58.9873951Z   win32support.cpp
+2026-12-01T19:38:59.5015888Z   win32textedit.cpp
+2026-12-01T19:38:59.6261100Z   win32viewlayer.cpp
+2026-12-01T19:38:59.8458091Z   busconsistency.cpp
+2026-12-01T19:38:59.9111465Z   businvalidindex.cpp
+2026-12-01T19:38:59.9830877Z   winfileselector.cpp
+2026-12-01T19:39:00.0278536Z   checkaudiobusarrangement.cpp
+2026-12-01T19:39:00.4420748Z   scanbusses.cpp
+2026-12-01T19:39:00.6526141Z   winstring.cpp
+2026-12-01T19:39:00.7458848Z   sidechainarrangement.cpp
+2026-12-01T19:39:01.0252885Z   editorclasses.cpp
+2026-12-01T19:39:01.2756049Z   midilearn.cpp
+2026-12-01T19:39:01.4108690Z   sdk.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\sdk.lib
+2026-12-01T19:39:01.6861870Z   midimapping.cpp
+2026-12-01T19:39:01.8152561Z   plugcompat.cpp
+2026-12-01T19:39:01.9097950Z   scanparameters.cpp
+2026-12-01T19:39:01.9475014Z   suspendresume.cpp
+2026-12-01T19:39:02.1532494Z   wintimer.cpp
+2026-12-01T19:39:02.4131064Z   terminit.cpp
+2026-12-01T19:39:02.4333629Z   keyswitch.cpp
+2026-12-01T19:39:02.7602766Z   noteexpression.cpp
+2026-12-01T19:39:03.0701835Z   automation.cpp
+2026-12-01T19:39:03.1105570Z   process.cpp
+2026-12-01T19:39:03.3427227Z   processcontextrequirements.cpp
+2026-12-01T19:39:03.4177617Z   processformat.cpp
+2026-12-01T19:39:03.5886758Z   processinputoverwriting.cpp
+2026-12-01T19:39:03.6749447Z   processtail.cpp
+2026-12-01T19:39:03.7354630Z   vstgui.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\vstgui.lib
+2026-12-01T19:39:03.9041905Z   processthreaded.cpp
+2026-12-01T19:39:03.9706661Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/vstgui4/vstgui/uidescription/CMakeLists.txt
+2026-12-01T19:39:04.0207208Z   silenceflags.cpp
+2026-12-01T19:39:04.0239599Z   silenceprocessing.cpp
+2026-12-01T19:39:04.2205827Z   speakerarrangement.cpp
+2026-12-01T19:39:04.4091073Z   variableblocksize.cpp
+2026-12-01T19:39:04.4371770Z   cmake_pch.cxx
+2026-12-01T19:39:04.4604941Z   bypasspersistence.cpp
+2026-12-01T19:39:04.5451261Z   invalidstatetransition.cpp
+2026-12-01T19:39:04.7898324Z   repeatidenticalstatetransition.cpp
+2026-12-01T19:39:04.9324748Z   validstatetransition.cpp
+2026-12-01T19:39:05.0065236Z   testbase.cpp
+2026-12-01T19:39:05.0366943Z   checkunitstructure.cpp
+2026-12-01T19:39:05.2154129Z   scanprograms.cpp
+2026-12-01T19:39:05.4637280Z   scanunits.cpp
+2026-12-01T19:39:05.5330611Z   vsttestsuite.cpp
+2026-12-01T19:39:05.5501175Z   testing.cpp
+2026-12-01T19:39:05.5806740Z   main.cpp
+2026-12-01T19:39:05.7190978Z   compresseduidescription.cpp
+2026-12-01T19:39:05.7584515Z   cstream.cpp
+2026-12-01T19:39:05.8347585Z   cstream_zlib.cpp
+2026-12-01T19:39:05.8716149Z   uiattributes.cpp
+2026-12-01T19:39:06.1617560Z   usediids.cpp
+2026-12-01T19:39:06.2670156Z   validator.cpp
+2026-12-01T19:39:06.3504359Z   module_win32.cpp
+2026-12-01T19:39:06.8511751Z   uicontentprovider.cpp
+2026-12-01T19:39:07.3220320Z   uidescription.cpp
+2026-12-01T19:39:07.6784536Z   uidescriptionaddonregistry.cpp
+2026-12-01T19:39:07.8615444Z   uiviewcreator.cpp
+2026-12-01T19:39:07.9641948Z   uiviewfactory.cpp
+2026-12-01T19:39:08.1029705Z   uiviewswitchcontainer.cpp
+2026-12-01T19:39:08.5998772Z   xmlparser.cpp
+2026-12-01T19:39:11.3569010Z   uidesclist.cpp
+2026-12-01T19:39:12.7946557Z   uijsonpersistence.cpp
+2026-12-01T19:39:12.8720315Z   uinode.cpp
+2026-12-01T19:39:12.9376599Z   uixmlpersistence.cpp
+2026-12-01T19:39:14.4597519Z   uiactions.cpp
+2026-12-01T19:39:14.5593694Z   uiattributescontroller.cpp
+2026-12-01T19:39:14.6748933Z   uibitmapscontroller.cpp
+2026-12-01T19:39:14.7859717Z   uicolor.cpp
+2026-12-01T19:39:14.8819849Z   uicolorchoosercontroller.cpp
+2026-12-01T19:39:14.9288090Z   validator.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\bin\Release\validator.exe
+2026-12-01T19:39:14.9866482Z   uicolorscontroller.cpp
+2026-12-01T19:39:15.0314810Z   uicolorslider.cpp
+2026-12-01T19:39:15.0601736Z   uicrosslines.cpp
+2026-12-01T19:39:15.0773067Z   uidialogcontroller.cpp
+2026-12-01T19:39:15.0947139Z   uieditcontroller.cpp
+2026-12-01T19:39:15.0966513Z   uieditmenucontroller.cpp
+2026-12-01T19:39:15.1081167Z   uieditview.cpp
+2026-12-01T19:39:15.1104919Z   uifocussettingscontroller.cpp
+2026-12-01T19:39:15.1211514Z   uifontscontroller.cpp
+2026-12-01T19:39:15.1355573Z   uigradientscontroller.cpp
+2026-12-01T19:39:15.1405466Z   uigridcontroller.cpp
+2026-12-01T19:39:15.1558934Z   uioverlayview.cpp
+2026-12-01T19:39:15.1566478Z   uiselection.cpp
+2026-12-01T19:39:15.1662695Z   uitagscontroller.cpp
+2026-12-01T19:39:15.1665720Z   uitemplatecontroller.cpp
+2026-12-01T19:39:15.1666223Z   uitemplatesettingscontroller.cpp
+2026-12-01T19:39:15.1666553Z   uiundomanager.cpp
+2026-12-01T19:39:15.1666832Z   uiviewcreatecontroller.cpp
+2026-12-01T19:39:15.1825794Z   animationsplashscreencreator.cpp
+2026-12-01T19:39:15.1830507Z   animknobcreator.cpp
+2026-12-01T19:39:15.1831566Z   autoanimationcreator.cpp
+2026-12-01T19:39:15.4651670Z   checkboxcreator.cpp
+2026-12-01T19:39:16.4389093Z   controlcreator.cpp
+2026-12-01T19:39:16.4516973Z   gradientviewcreator.cpp
+2026-12-01T19:39:16.4589418Z   kickbuttoncreator.cpp
+2026-12-01T19:39:16.7841225Z   knobcreator.cpp
+2026-12-01T19:39:17.7176081Z   layeredviewcontainercreator.cpp
+2026-12-01T19:39:17.7456701Z   moviebitmapcreator.cpp
+2026-12-01T19:39:17.9203732Z   moviebuttoncreator.cpp
+2026-12-01T19:39:18.2275780Z   multibitmapcontrolcreator.cpp
+2026-12-01T19:39:18.8436364Z   multilinetextlabelcreator.cpp
+2026-12-01T19:39:18.8629848Z   onoffbuttoncreator.cpp
+2026-12-01T19:39:19.0513886Z   optionmenucreator.cpp
+2026-12-01T19:39:19.4242079Z   paramdisplaycreator.cpp
+2026-12-01T19:39:20.0634039Z   rockerswitchcreator.cpp
+2026-12-01T19:39:20.0967631Z   rowcolumnviewcreator.cpp
+2026-12-01T19:39:20.3523233Z   scrollviewcreator.cpp
+2026-12-01T19:39:20.8355068Z   searchtexteditcreator.cpp
+2026-12-01T19:39:21.2621927Z   segmentbuttoncreator.cpp
+2026-12-01T19:39:21.4003736Z   shadowviewcontainercreator.cpp
+2026-12-01T19:39:21.5918390Z   sliderviewcreator.cpp
+2026-12-01T19:39:22.2031854Z   splitviewcreator.cpp
+2026-12-01T19:39:22.6760582Z   stringlistcontrolcreator.cpp
+2026-12-01T19:39:23.0313266Z   switchcreators.cpp
+2026-12-01T19:39:23.0892301Z   textbuttoncreator.cpp
+2026-12-01T19:39:23.5294205Z   texteditcreator.cpp
+2026-12-01T19:39:23.9723443Z   textlabelcreator.cpp
+2026-12-01T19:39:24.3067978Z   uiviewswitchcontainercreator.cpp
+2026-12-01T19:39:24.4891768Z   viewcontainercreator.cpp
+2026-12-01T19:39:24.8171664Z   viewcreator.cpp
+2026-12-01T19:39:25.3129487Z   vumetercreator.cpp
+2026-12-01T19:39:25.6684413Z   xypadcreator.cpp
+2026-12-01T19:39:26.8625592Z   vstgui_uidescription.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\vstgui_uidescription.lib
+2026-12-01T19:39:26.8941795Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/vst3sdk/CMakeLists.txt
+2026-12-01T19:39:26.9634049Z   vst3groupcontroller.cpp
+2026-12-01T19:39:26.9649572Z   vst3padcontroller.cpp
+2026-12-01T19:39:26.9653503Z   vst3editor.cpp
+2026-12-01T19:39:26.9654384Z   vstguieditor.cpp
+2026-12-01T19:39:27.5696024Z   vstgui_win32_bundle_support.cpp
+2026-12-01T19:39:29.2347017Z   vstgui_support.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\lib\Release\vstgui_support.lib
+2026-12-01T19:39:29.3095487Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:29.3332543Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:29.3366911Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:29.3712260Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/THIRD_PARTY_NOTICES.md to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:29.3810622Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.png
+2026-12-01T19:39:29.4124323Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/rhodes-suitcase.png to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.png
+2026-12-01T19:39:29.4255090Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.uidesc
+2026-12-01T19:39:29.4801119Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/rhodes-suitcase.uidesc to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/rhodes-suitcase.uidesc
+2026-12-01T19:39:29.4835223Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/Expat-LICENSE.txt
+2026-12-01T19:39:29.5068040Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/Expat-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/Expat-LICENSE.txt
+2026-12-01T19:39:29.5101444Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/VSTGUI-LICENSE.txt
+2026-12-01T19:39:29.5328210Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/VSTGUI-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/VSTGUI-LICENSE.txt
+2026-12-01T19:39:29.5363015Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/RapidJSON-LICENSE.txt
+2026-12-01T19:39:29.5587088Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/RapidJSON-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/RapidJSON-LICENSE.txt
+2026-12-01T19:39:29.5622138Z   Generating VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/miniz-LICENSE.txt
+2026-12-01T19:39:29.5839912Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_quadrature/miniz-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchQuadrature.vst3/Contents/Resources/miniz-LICENSE.txt
+2026-12-01T19:39:29.5871865Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:29.6684824Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:29.6911993Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:29.6945596Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:29.7161760Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/THIRD_PARTY_NOTICES.md to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:29.7195292Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.png
+2026-12-01T19:39:29.7426230Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/rhodes-suitcase.png to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.png
+2026-12-01T19:39:29.7458734Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.uidesc
+2026-12-01T19:39:29.7673758Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/rhodes-suitcase.uidesc to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/rhodes-suitcase.uidesc
+2026-12-01T19:39:29.7706940Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/Expat-LICENSE.txt
+2026-12-01T19:39:29.7932864Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/Expat-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/Expat-LICENSE.txt
+2026-12-01T19:39:29.7968767Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/VSTGUI-LICENSE.txt
+2026-12-01T19:39:29.8208294Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/VSTGUI-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/VSTGUI-LICENSE.txt
+2026-12-01T19:39:29.8241852Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/RapidJSON-LICENSE.txt
+2026-12-01T19:39:29.8468230Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/RapidJSON-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/RapidJSON-LICENSE.txt
+2026-12-01T19:39:29.8500236Z   Generating VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/miniz-LICENSE.txt
+2026-12-01T19:39:29.8717627Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3_filtered/miniz-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearchFiltered.vst3/Contents/Resources/miniz-LICENSE.txt
+2026-12-01T19:39:29.8750692Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:29.9511684Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:29.9753133Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/LICENSE.txt
+2026-12-01T19:39:29.9789569Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:30.0032394Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/THIRD_PARTY_NOTICES.md to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/THIRD_PARTY_NOTICES.md
+2026-12-01T19:39:30.0073441Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.png
+2026-12-01T19:39:30.0329112Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/rhodes-suitcase.png to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.png
+2026-12-01T19:39:30.0361559Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.uidesc
+2026-12-01T19:39:30.0584030Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/rhodes-suitcase.uidesc to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/rhodes-suitcase.uidesc
+2026-12-01T19:39:30.0616371Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/Expat-LICENSE.txt
+2026-12-01T19:39:30.0839193Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/Expat-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/Expat-LICENSE.txt
+2026-12-01T19:39:30.0870973Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/VSTGUI-LICENSE.txt
+2026-12-01T19:39:30.1089979Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/VSTGUI-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/VSTGUI-LICENSE.txt
+2026-12-01T19:39:30.1124980Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/RapidJSON-LICENSE.txt
+2026-12-01T19:39:30.1345230Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/RapidJSON-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/RapidJSON-LICENSE.txt
+2026-12-01T19:39:30.1377351Z   Generating VST3/Release/RhodesResearch.vst3/Contents/Resources/miniz-LICENSE.txt
+2026-12-01T19:39:30.1633756Z   [SMTG] Copied D:/a/Fender-rhoades/Fender-rhoades/build/vst3/rhodes-resources/rhodes_vst3/miniz-LICENSE.txt to D:/a/Fender-rhoades/Fender-rhoades/build/vst3/VST3/Release/RhodesResearch.vst3/Contents/Resources/miniz-LICENSE.txt
+2026-12-01T19:39:30.1666912Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:30.2333336Z   processor.cpp
+2026-12-01T19:39:30.2419128Z   processor.cpp
+2026-12-01T19:39:30.2523621Z   processor.cpp
+2026-12-01T19:39:32.4694032Z   controller.cpp
+2026-12-01T19:39:32.5219720Z   controller.cpp
+2026-12-01T19:39:32.5801431Z   controller.cpp
+2026-12-01T19:39:33.1875472Z   state_stream.cpp
+2026-12-01T19:39:33.2303862Z   state_stream.cpp
+2026-12-01T19:39:33.2780030Z   state_stream.cpp
+2026-12-01T19:39:33.5392029Z   factory.cpp
+2026-12-01T19:39:33.5840485Z   factory.cpp
+2026-12-01T19:39:33.5920777Z   factory.cpp
+2026-12-01T19:39:34.9158131Z   dllmain.cpp
+2026-12-01T19:39:35.0310277Z   dllmain.cpp
+2026-12-01T19:39:35.2333173Z   dllmain.cpp
+2026-12-01T19:39:35.2337417Z   photo_editor.cpp
+2026-12-01T19:39:35.2580218Z   photo_editor.cpp
+2026-12-01T19:39:35.5429524Z   photo_editor.cpp
+2026-12-01T19:39:37.5955340Z   photo_native_focus.cpp
+2026-12-01T19:39:37.6117177Z   Generating Code...
+2026-12-01T19:39:37.6222271Z   photo_native_focus.cpp
+2026-12-01T19:39:37.6350824Z   Generating Code...
+2026-12-01T19:39:39.4188689Z   photo_native_focus.cpp
+2026-12-01T19:39:39.4205888Z   Generating Code...
+2026-12-01T19:39:40.0881876Z      Creating library D:/a/Fender-rhoades/Fender-rhoades/build/vst3/Release/RhodesResearchFiltered.lib and object D:/a/Fender-rhoades/Fender-rhoades/build/vst3/Release/RhodesResearchFiltered.exp
+2026-12-01T19:39:40.3114453Z   rhodes_vst3_filtered.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\VST3\Release\RhodesResearchFiltered.vst3\Contents\x86_64-win\RhodesResearchFiltered.vst3
+2026-12-01T19:39:40.3197070Z   [SMTG] Copy PlugIn.ico and desktop.ini and change their attributes.	
+2026-12-01T19:39:40.7057907Z      Creating library D:/a/Fender-rhoades/Fender-rhoades/build/vst3/Release/RhodesResearch.lib and object D:/a/Fender-rhoades/Fender-rhoades/build/vst3/Release/RhodesResearch.exp
+2026-12-01T19:39:40.9262087Z   rhodes_vst3.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\VST3\Release\RhodesResearch.vst3\Contents\x86_64-win\RhodesResearch.vst3
+2026-12-01T19:39:40.9542243Z   [SMTG] Copy PlugIn.ico and desktop.ini and change their attributes.	
+2026-12-01T19:39:41.3698473Z      Creating library D:/a/Fender-rhoades/Fender-rhoades/build/vst3/Release/RhodesResearchQuadrature.lib and object D:/a/Fender-rhoades/Fender-rhoades/build/vst3/Release/RhodesResearchQuadrature.exp
+2026-12-01T19:39:42.0128342Z   rhodes_vst3_quadrature.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\VST3\Release\RhodesResearchQuadrature.vst3\Contents\x86_64-win\RhodesResearchQuadrature.vst3
+2026-12-01T19:39:42.0202319Z   [SMTG] Copy PlugIn.ico and desktop.ini and change their attributes.	
+2026-12-01T19:39:42.2152559Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:42.2208685Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:42.2779525Z   instrument_model_state_test.cpp
+2026-12-01T19:39:42.3050859Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:42.3346086Z   vst3_expression_stream_test.cpp
+2026-12-01T19:39:42.3764192Z   vst3_audition_ownership_test.cpp
+2026-12-01T19:39:43.0809300Z   state_stream.cpp
+2026-12-01T19:39:43.1401972Z   controller.cpp
+2026-12-01T19:39:43.1655510Z   state_stream.cpp
+2026-12-01T19:39:43.4089872Z   Generating Code...
+2026-12-01T19:39:43.5141634Z   Generating Code...
+2026-12-01T19:39:44.0625631Z   state_stream.cpp
+2026-12-01T19:39:44.1038392Z   rhodes_model_stream_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_model_stream_tests.exe
+2026-12-01T19:39:44.1687260Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:44.2520651Z   vst3_audition_reentrancy_test.cpp
+2026-12-01T19:39:44.3663943Z   rhodes_expression_stream_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_expression_stream_tests.exe
+2026-12-01T19:39:44.4126951Z   Generating Code...
+2026-12-01T19:39:44.4583051Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:44.6417982Z   vst3_automation_contract_test.cpp
+2026-12-01T19:39:45.0226774Z   rhodes_vst3_audition_ownership_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_audition_ownership_tests.exe
+2026-12-01T19:39:45.1013608Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:45.1689641Z   vst3_benchmark.cpp
+2026-12-01T19:39:45.4926765Z   controller.cpp
+2026-12-01T19:39:46.1021005Z   state_stream.cpp
+2026-12-01T19:39:46.3724343Z   Generating Code...
+2026-12-01T19:39:47.2964668Z   controller.cpp
+2026-12-01T19:39:47.8216493Z   rhodes_vst3_audition_reentrancy_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_audition_reentrancy_tests.exe
+2026-12-01T19:39:47.8343294Z   processor.cpp
+2026-12-01T19:39:47.8835913Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:47.9443189Z   vst3_buffer_contract_test.cpp
+2026-12-01T19:39:48.1587341Z   state_stream.cpp
+2026-12-01T19:39:48.4512642Z   processor.cpp
+2026-12-01T19:39:49.9445785Z   controller.cpp
+2026-12-01T19:39:50.1552560Z   state_stream.cpp
+2026-12-01T19:39:50.5156914Z   Generating Code...
+2026-12-01T19:39:50.8817580Z   state_stream.cpp
+2026-12-01T19:39:50.8842034Z   Generating Code...
+2026-12-01T19:39:51.4713693Z   rhodes_vst3_benchmark.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_benchmark.exe
+2026-12-01T19:39:51.5317358Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:51.5985460Z   vst3_channel_commands_test.cpp
+2026-12-01T19:39:51.7726370Z   processor.cpp
+2026-12-01T19:39:53.4043877Z   rhodes_vst3_automation_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_automation_tests.exe
+2026-12-01T19:39:53.4651893Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:53.5359379Z   vst3_command_atomicity_test.cpp
+2026-12-01T19:39:53.7489054Z   controller.cpp
+2026-12-01T19:39:54.5354490Z   state_stream.cpp
+2026-12-01T19:39:54.7281456Z   Generating Code...
+2026-12-01T19:39:54.9415011Z   processor.cpp
+2026-12-01T19:39:56.1171882Z   controller.cpp
+2026-12-01T19:39:56.2571719Z   rhodes_vst3_buffer_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_buffer_tests.exe
+2026-12-01T19:39:56.3317199Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:56.3991048Z   vst3_command_bounds_test.cpp
+2026-12-01T19:39:56.8072602Z   state_stream.cpp
+2026-12-01T19:39:57.1776382Z   processor.cpp
+2026-12-01T19:39:57.3605536Z   Generating Code...
+2026-12-01T19:39:58.4045360Z   controller.cpp
+2026-12-01T19:39:58.4545656Z   rhodes_vst3_channel_commands_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_channel_commands_tests.exe
+2026-12-01T19:39:58.5121907Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:39:58.5831961Z   vst3_command_partition_test.cpp
+2026-12-01T19:39:59.1636416Z   state_stream.cpp
+2026-12-01T19:39:59.5086968Z   processor.cpp
+2026-12-01T19:39:59.9568015Z   Generating Code...
+2026-12-01T19:40:01.1392211Z   controller.cpp
+2026-12-01T19:40:01.8812899Z   rhodes_vst3_command_atomicity_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_command_atomicity_tests.exe
+2026-12-01T19:40:01.9478407Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:02.0192854Z   vst3_control_text_test.cpp
+2026-12-01T19:40:02.0302682Z   Generating Code...
+2026-12-01T19:40:02.4283327Z   state_stream.cpp
+2026-12-01T19:40:03.3455498Z   processor.cpp
+2026-12-01T19:40:03.3573774Z   rhodes_vst3_command_bounds_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_command_bounds_tests.exe
+2026-12-01T19:40:03.4222252Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:03.4922923Z   vst3_controller_revision_test.cpp
+2026-12-01T19:40:04.0659366Z   controller.cpp
+2026-12-01T19:40:04.6979280Z   state_stream.cpp
+2026-12-01T19:40:05.0307849Z   Generating Code...
+2026-12-01T19:40:05.5975205Z   controller.cpp
+2026-12-01T19:40:05.7764451Z   rhodes_vst3_control_text_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_control_text_tests.exe
+2026-12-01T19:40:05.8681432Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:05.9537863Z   module_win32.cpp
+2026-12-01T19:40:05.9552877Z   memorystream.cpp
+2026-12-01T19:40:06.1912293Z   Generating Code...
+2026-12-01T19:40:06.5321802Z   state_stream.cpp
+2026-12-01T19:40:07.0814069Z   Generating Code...
+2026-12-01T19:40:08.0667840Z   rhodes_vst3_controller_revision_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_controller_revision_tests.exe
+2026-12-01T19:40:08.1164670Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:08.2138726Z   rhodes_vst3_command_partition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_command_partition_tests.exe
+2026-12-01T19:40:08.2424552Z   vst3_editor_audition_test.cpp
+2026-12-01T19:40:08.2719351Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:08.3308189Z   vst3_expression_audio_test.cpp
+2026-12-01T19:40:09.8657985Z   rhodes_vst3_loader_support.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_loader_support.lib
+2026-12-01T19:40:09.9438351Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:10.0051364Z   vst3_expression_bounds_test.cpp
+2026-12-01T19:40:10.2569752Z   controller.cpp
+2026-12-01T19:40:10.8879632Z   controller.cpp
+2026-12-01T19:40:10.9769089Z   state_stream.cpp
+2026-12-01T19:40:11.3046403Z   processor.cpp
+2026-12-01T19:40:11.6019162Z   state_stream.cpp
+2026-12-01T19:40:11.9854866Z   processor.cpp
+2026-12-01T19:40:12.4798847Z   controller.cpp
+2026-12-01T19:40:13.1537581Z   state_stream.cpp
+2026-12-01T19:40:13.4939882Z   processor.cpp
+2026-12-01T19:40:13.5673247Z   Generating Code...
+2026-12-01T19:40:14.8029477Z   rhodes_vst3_editor_audition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_editor_audition_tests.exe
+2026-12-01T19:40:14.8425563Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:14.9204003Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:14.9974801Z   vst3_expression_concurrency_test.cpp
+2026-12-01T19:40:15.1167983Z   Generating Code...
+2026-12-01T19:40:16.1321043Z   Generating Code...
+2026-12-01T19:40:17.9194855Z   rhodes_vst3_expression_bounds_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_expression_bounds_tests.exe
+2026-12-01T19:40:17.9793576Z   vst3_dual_module_test.cpp
+2026-12-01T19:40:18.9529369Z   rhodes_vst3_expression_audio_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_expression_audio_tests.exe
+2026-12-01T19:40:19.1855552Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:19.2642909Z   vst3_expression_control_test.cpp
+2026-12-01T19:40:19.5655992Z   rhodes_vst3_dual_module_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_dual_module_tests.exe
+2026-12-01T19:40:19.6381283Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:19.7599797Z   vst3_expression_transaction_test.cpp
+2026-12-01T19:40:19.8490982Z   controller.cpp
+2026-12-01T19:40:20.3239601Z   controller.cpp
+2026-12-01T19:40:20.6765421Z   state_stream.cpp
+2026-12-01T19:40:21.0509300Z   processor.cpp
+2026-12-01T19:40:21.0850021Z   state_stream.cpp
+2026-12-01T19:40:21.4609022Z   Generating Code...
+2026-12-01T19:40:22.4058595Z   rhodes_vst3_expression_control_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_expression_control_tests.exe
+2026-12-01T19:40:22.4396926Z   controller.cpp
+2026-12-01T19:40:23.1702056Z   state_stream.cpp
+2026-12-01T19:40:23.3123771Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:23.3853680Z   vst3_audition_ownership_test.cpp
+2026-12-01T19:40:23.5784053Z   processor.cpp
+2026-12-01T19:40:24.0006453Z   Generating Code...
+2026-12-01T19:40:24.2747537Z   controller.cpp
+2026-12-01T19:40:25.1775352Z   state_stream.cpp
+2026-12-01T19:40:25.5894607Z   Generating Code...
+2026-12-01T19:40:26.2241571Z   rhodes_vst3_filtered_audition_ownership_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_audition_ownership_tests.exe
+2026-12-01T19:40:26.2904719Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:26.3349362Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:26.3733047Z   vst3_automation_contract_test.cpp
+2026-12-01T19:40:26.4068571Z   vst3_benchmark.cpp
+2026-12-01T19:40:27.2388226Z   Generating Code...
+2026-12-01T19:40:29.4553908Z   processor.cpp
+2026-12-01T19:40:29.6180840Z   controller.cpp
+2026-12-01T19:40:29.7518102Z   rhodes_vst3_expression_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_expression_concurrency_tests.exe
+2026-12-01T19:40:29.9343378Z   rhodes_vst3_expression_transaction_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_expression_transaction_tests.exe
+2026-12-01T19:40:29.9998322Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:30.0728302Z   vst3_buffer_contract_test.cpp
+2026-12-01T19:40:30.4552067Z   state_stream.cpp
+2026-12-01T19:40:30.8497161Z   processor.cpp
+2026-12-01T19:40:32.0401677Z   state_stream.cpp
+2026-12-01T19:40:32.2954701Z   controller.cpp
+2026-12-01T19:40:32.3951877Z   Generating Code...
+2026-12-01T19:40:33.4494110Z   rhodes_vst3_filtered_benchmark.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_benchmark.exe
+2026-12-01T19:40:33.5218992Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:33.5939909Z   vst3_channel_commands_test.cpp
+2026-12-01T19:40:33.6342207Z   state_stream.cpp
+2026-12-01T19:40:33.9889719Z   Generating Code...
+2026-12-01T19:40:34.1002352Z   processor.cpp
+2026-12-01T19:40:35.8248034Z   controller.cpp
+2026-12-01T19:40:36.3054149Z   rhodes_vst3_filtered_automation_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_automation_tests.exe
+2026-12-01T19:40:36.3764878Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:36.4504226Z   vst3_command_atomicity_test.cpp
+2026-12-01T19:40:36.6036481Z   state_stream.cpp
+2026-12-01T19:40:36.9916059Z   processor.cpp
+2026-12-01T19:40:37.3127821Z   Generating Code...
+2026-12-01T19:40:39.0561317Z   rhodes_vst3_filtered_buffer_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_buffer_tests.exe
+2026-12-01T19:40:39.1256475Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:39.1954103Z   controller.cpp
+2026-12-01T19:40:39.1965886Z   vst3_command_bounds_test.cpp
+2026-12-01T19:40:40.0938110Z   Generating Code...
+2026-12-01T19:40:40.9613030Z   rhodes_vst3_filtered_channel_commands_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_channel_commands_tests.exe
+2026-12-01T19:40:41.0234230Z   state_stream.cpp
+2026-12-01T19:40:41.0325676Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:41.1092769Z   vst3_command_partition_test.cpp
+2026-12-01T19:40:41.5235686Z   controller.cpp
+2026-12-01T19:40:41.5412883Z   processor.cpp
+2026-12-01T19:40:42.3797975Z   state_stream.cpp
+2026-12-01T19:40:42.7559321Z   processor.cpp
+2026-12-01T19:40:43.4822301Z   controller.cpp
+2026-12-01T19:40:44.0713424Z   Generating Code...
+2026-12-01T19:40:44.4018795Z   state_stream.cpp
+2026-12-01T19:40:45.0811591Z   processor.cpp
+2026-12-01T19:40:45.6074189Z   Generating Code...
+2026-12-01T19:40:46.6185378Z   rhodes_vst3_filtered_command_bounds_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_command_bounds_tests.exe
+2026-12-01T19:40:46.6806179Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:46.7554160Z   vst3_control_text_test.cpp
+2026-12-01T19:40:46.9397051Z   rhodes_vst3_filtered_command_atomicity_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_command_atomicity_tests.exe
+2026-12-01T19:40:46.9979682Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:47.0987096Z   vst3_editor_audition_test.cpp
+2026-12-01T19:40:48.5728603Z   controller.cpp
+2026-12-01T19:40:48.6621928Z   Generating Code...
+2026-12-01T19:40:49.4257276Z   state_stream.cpp
+2026-12-01T19:40:49.4522185Z   controller.cpp
+2026-12-01T19:40:49.8792877Z   Generating Code...
+2026-12-01T19:40:50.6111392Z   rhodes_vst3_filtered_control_text_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_control_text_tests.exe
+2026-12-01T19:40:50.6724841Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:50.7454080Z   vst3_expression_audio_test.cpp
+2026-12-01T19:40:51.1083314Z   state_stream.cpp
+2026-12-01T19:40:51.1302032Z   rhodes_vst3_filtered_command_partition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_command_partition_tests.exe
+2026-12-01T19:40:51.1882037Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:51.2602452Z   vst3_expression_bounds_test.cpp
+2026-12-01T19:40:51.5011539Z   processor.cpp
+2026-12-01T19:40:52.8658320Z   controller.cpp
+2026-12-01T19:40:53.5962752Z   state_stream.cpp
+2026-12-01T19:40:53.9143817Z   Generating Code...
+2026-12-01T19:40:53.9599579Z   controller.cpp
+2026-12-01T19:40:53.9931208Z   processor.cpp
+2026-12-01T19:40:55.1939262Z   state_stream.cpp
+2026-12-01T19:40:55.5981333Z   rhodes_vst3_filtered_editor_audition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_editor_audition_tests.exe
+2026-12-01T19:40:55.6682210Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:55.6684586Z   processor.cpp
+2026-12-01T19:40:55.7429615Z   vst3_expression_concurrency_test.cpp
+2026-12-01T19:40:56.5543477Z   Generating Code...
+2026-12-01T19:40:58.3998167Z   controller.cpp
+2026-12-01T19:40:58.7117460Z   rhodes_vst3_filtered_expression_audio_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_expression_audio_tests.exe
+2026-12-01T19:40:58.7773606Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:40:58.8518920Z   vst3_expression_control_test.cpp
+2026-12-01T19:40:59.1284600Z   state_stream.cpp
+2026-12-01T19:40:59.4986566Z   processor.cpp
+2026-12-01T19:40:59.5231795Z   Generating Code...
+2026-12-01T19:41:00.0058278Z   controller.cpp
+2026-12-01T19:41:01.4610748Z   state_stream.cpp
+2026-12-01T19:41:01.9509389Z   Generating Code...
+2026-12-01T19:41:02.0072653Z   rhodes_vst3_filtered_expression_bounds_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_expression_bounds_tests.exe
+2026-12-01T19:41:02.1236903Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:02.4770420Z   Generating Code...
+2026-12-01T19:41:02.5309912Z   vst3_expression_transaction_test.cpp
+2026-12-01T19:41:03.9173276Z   rhodes_vst3_filtered_expression_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_expression_concurrency_tests.exe
+2026-12-01T19:41:04.1528357Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:04.2224592Z   vst3_fp_environment_test.cpp
+2026-12-01T19:41:04.4274955Z   rhodes_vst3_filtered_expression_control_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_expression_control_tests.exe
+2026-12-01T19:41:04.4990133Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:04.5670683Z   vst3_mono_contract_test.cpp
+2026-12-01T19:41:04.8330344Z   controller.cpp
+2026-12-01T19:41:05.5552573Z   state_stream.cpp
+2026-12-01T19:41:05.9303980Z   processor.cpp
+2026-12-01T19:41:06.2077325Z   controller.cpp
+2026-12-01T19:41:06.9377368Z   state_stream.cpp
+2026-12-01T19:41:07.2022760Z   controller.cpp
+2026-12-01T19:41:07.3291371Z   processor.cpp
+2026-12-01T19:41:07.9473237Z   state_stream.cpp
+2026-12-01T19:41:08.2405068Z   Generating Code...
+2026-12-01T19:41:08.5464308Z   processor.cpp
+2026-12-01T19:41:10.2875673Z   rhodes_vst3_filtered_expression_transaction_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_expression_transaction_tests.exe
+2026-12-01T19:41:10.3479096Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:10.4155196Z   vst3_note_model_test.cpp
+2026-12-01T19:41:11.0830451Z   Generating Code...
+2026-12-01T19:41:11.5047797Z   Generating Code...
+2026-12-01T19:41:13.1793487Z   rhodes_vst3_filtered_mono_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_mono_tests.exe
+2026-12-01T19:41:13.2400789Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:13.3406108Z   vst3_panel_control_test.cpp
+2026-12-01T19:41:13.9081934Z   rhodes_vst3_filtered_fp_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_fp_tests.exe
+2026-12-01T19:41:13.9651589Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:14.0442372Z   vst3_pressure_test.cpp
+2026-12-01T19:41:14.2407627Z   controller.cpp
+2026-12-01T19:41:14.9960072Z   state_stream.cpp
+2026-12-01T19:41:15.1462048Z   controller.cpp
+2026-12-01T19:41:15.2939004Z   processor.cpp
+2026-12-01T19:41:15.8667083Z   state_stream.cpp
+2026-12-01T19:41:15.9669536Z   controller.cpp
+2026-12-01T19:41:16.1870713Z   Generating Code...
+2026-12-01T19:41:16.9359898Z   rhodes_vst3_filtered_panel_control_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_panel_control_tests.exe
+2026-12-01T19:41:17.0626086Z   state_stream.cpp
+2026-12-01T19:41:17.3547579Z   processor.cpp
+2026-12-01T19:41:17.8644009Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:17.8678277Z   Generating Code...
+2026-12-01T19:41:17.9560665Z   vst3_host_test.cpp
+2026-12-01T19:41:20.1132124Z   rhodes_vst3_filtered_note_model_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_note_model_tests.exe
+2026-12-01T19:41:20.1723709Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:20.2165956Z   controller.cpp
+2026-12-01T19:41:20.2352083Z   vst3_state_concurrency_test.cpp
+2026-12-01T19:41:20.5123704Z   Generating Code...
+2026-12-01T19:41:21.0016789Z   state_stream.cpp
+2026-12-01T19:41:21.4120020Z   processor.cpp
+2026-12-01T19:41:22.2163472Z   rhodes_vst3_filtered_pressure_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_pressure_tests.exe
+2026-12-01T19:41:22.2825923Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:22.3427213Z   vst3_stream_contract_test.cpp
+2026-12-01T19:41:22.9681681Z   controller.cpp
+2026-12-01T19:41:23.7351323Z   state_stream.cpp
+2026-12-01T19:41:23.7437264Z   Generating Code...
+2026-12-01T19:41:24.1833954Z   controller.cpp
+2026-12-01T19:41:25.2428813Z   state_stream.cpp
+2026-12-01T19:41:25.2626296Z   processor.cpp
+2026-12-01T19:41:25.3645668Z   rhodes_vst3_filtered_regression_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_regression_tests.exe
+2026-12-01T19:41:25.4342074Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:25.5019049Z   vst3_filtered_test.cpp
+2026-12-01T19:41:25.6219799Z   processor.cpp
+2026-12-01T19:41:27.5945714Z   controller.cpp
+2026-12-01T19:41:27.6628922Z   Generating Code...
+2026-12-01T19:41:28.2717092Z   Generating Code...
+2026-12-01T19:41:29.1934205Z   rhodes_vst3_filtered_stream_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_stream_tests.exe
+2026-12-01T19:41:29.2696394Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:29.3705796Z   vst3_fp_environment_test.cpp
+2026-12-01T19:41:29.5536712Z   state_stream.cpp
+2026-12-01T19:41:30.0674980Z   rhodes_vst3_filtered_state_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_state_concurrency_tests.exe
+2026-12-01T19:41:30.0857485Z   processor.cpp
+2026-12-01T19:41:30.1198637Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:30.1900881Z   vst3_host_test.cpp
+2026-12-01T19:41:31.3905491Z   controller.cpp
+2026-12-01T19:41:32.1115935Z   state_stream.cpp
+2026-12-01T19:41:32.1329730Z   controller.cpp
+2026-12-01T19:41:32.3917338Z   Generating Code...
+2026-12-01T19:41:32.4710184Z   processor.cpp
+2026-12-01T19:41:33.2580527Z   state_stream.cpp
+2026-12-01T19:41:33.9310872Z   processor.cpp
+2026-12-01T19:41:34.4120428Z   rhodes_vst3_filtered_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_filtered_tests.exe
+2026-12-01T19:41:34.5005487Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:34.5689483Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:34.6458425Z   vst3_loaded_expression_test.cpp
+2026-12-01T19:41:35.0813987Z   Generating Code...
+2026-12-01T19:41:37.1561420Z   Generating Code...
+2026-12-01T19:41:40.7748753Z   vst3_legacy_capture.cpp
+2026-12-01T19:41:40.9452486Z   rhodes_vst3_legacy_capture.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_legacy_capture.exe
+2026-12-01T19:41:41.0157932Z   rhodes_vst3_host_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_host_tests.exe
+2026-12-01T19:41:41.0824080Z   rhodes_vst3_fp_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_fp_tests.exe
+2026-12-01T19:41:41.1471850Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:41.1603990Z   rhodes_vst3_loaded_expression_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_loaded_expression_tests.exe
+2026-12-01T19:41:41.2178043Z   vst3_loaded_midi_test.cpp
+2026-12-01T19:41:41.2373528Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:41.2471654Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:41.3131778Z   vst3_mono_contract_test.cpp
+2026-12-01T19:41:41.3132409Z   vst3_loaded_panel_audio_test.cpp
+2026-12-01T19:41:42.7762436Z   rhodes_vst3_loaded_midi_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_loaded_midi_tests.exe
+2026-12-01T19:41:43.0728374Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:43.2026927Z   vst3_note_model_test.cpp
+2026-12-01T19:41:43.6044892Z   rhodes_vst3_loaded_panel_audio_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_loaded_panel_audio_tests.exe
+2026-12-01T19:41:43.6753411Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:43.7528110Z   vst3_panel_control_test.cpp
+2026-12-01T19:41:44.0249915Z   controller.cpp
+2026-12-01T19:41:44.8359930Z   state_stream.cpp
+2026-12-01T19:41:45.0722958Z   controller.cpp
+2026-12-01T19:41:45.1756507Z   processor.cpp
+2026-12-01T19:41:45.7295877Z   controller.cpp
+2026-12-01T19:41:45.7697056Z   state_stream.cpp
+2026-12-01T19:41:46.1066600Z   processor.cpp
+2026-12-01T19:41:46.4646447Z   state_stream.cpp
+2026-12-01T19:41:46.8035227Z   Generating Code...
+2026-12-01T19:41:47.6438432Z   rhodes_vst3_panel_control_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_panel_control_tests.exe
+2026-12-01T19:41:47.7092462Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:47.7472391Z   Generating Code...
+2026-12-01T19:41:48.0149537Z   vst3_photo_editor_test.cpp
+2026-12-01T19:41:50.0711187Z   Generating Code...
+2026-12-01T19:41:50.1635465Z   rhodes_vst3_mono_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_mono_tests.exe
+2026-12-01T19:41:50.2414494Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:50.2982356Z   vst3_pressure_test.cpp
+2026-12-01T19:41:50.5188489Z   rhodes_vst3_photo_editor_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_photo_editor_tests.exe
+2026-12-01T19:41:50.6157160Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:50.8385475Z   vst3_audition_ownership_test.cpp
+2026-12-01T19:41:52.1133781Z   controller.cpp
+2026-12-01T19:41:52.1972813Z   rhodes_vst3_note_model_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_note_model_tests.exe
+2026-12-01T19:41:52.2742639Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:52.3409838Z   vst3_automation_contract_test.cpp
+2026-12-01T19:41:52.5301358Z   controller.cpp
+2026-12-01T19:41:52.9615507Z   state_stream.cpp
+2026-12-01T19:41:53.1830085Z   state_stream.cpp
+2026-12-01T19:41:53.3431826Z   Generating Code...
+2026-12-01T19:41:53.6524250Z   processor.cpp
+2026-12-01T19:41:54.3091543Z   rhodes_vst3_quadrature_audition_ownership_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_audition_ownership_tests.exe
+2026-12-01T19:41:54.3772377Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:54.4412589Z   vst3_benchmark.cpp
+2026-12-01T19:41:54.7332598Z   controller.cpp
+2026-12-01T19:41:55.4240620Z   state_stream.cpp
+2026-12-01T19:41:55.8203384Z   processor.cpp
+2026-12-01T19:41:56.1885297Z   Generating Code...
+2026-12-01T19:41:57.5373701Z   rhodes_vst3_pressure_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_pressure_tests.exe
+2026-12-01T19:41:57.6064576Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:41:57.6836720Z   vst3_buffer_contract_test.cpp
+2026-12-01T19:41:57.9843195Z   processor.cpp
+2026-12-01T19:41:58.4842398Z   Generating Code...
+2026-12-01T19:42:00.1715927Z   controller.cpp
+2026-12-01T19:42:00.3375817Z   rhodes_vst3_quadrature_automation_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_automation_tests.exe
+2026-12-01T19:42:00.3994352Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:00.4787122Z   vst3_channel_commands_test.cpp
+2026-12-01T19:42:00.8999689Z   state_stream.cpp
+2026-12-01T19:42:01.2944250Z   processor.cpp
+2026-12-01T19:42:01.7238246Z   state_stream.cpp
+2026-12-01T19:42:02.0875322Z   Generating Code...
+2026-12-01T19:42:02.6678371Z   controller.cpp
+2026-12-01T19:42:03.4484793Z   rhodes_vst3_quadrature_benchmark.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_benchmark.exe
+2026-12-01T19:42:03.5318705Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:03.6033146Z   vst3_command_atomicity_test.cpp
+2026-12-01T19:42:03.7002960Z   state_stream.cpp
+2026-12-01T19:42:03.8296762Z   Generating Code...
+2026-12-01T19:42:04.5179385Z   processor.cpp
+2026-12-01T19:42:05.1898108Z   rhodes_vst3_quadrature_buffer_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_buffer_tests.exe
+2026-12-01T19:42:05.2535112Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:05.3256319Z   vst3_command_bounds_test.cpp
+2026-12-01T19:42:05.8964855Z   controller.cpp
+2026-12-01T19:42:06.5890013Z   state_stream.cpp
+2026-12-01T19:42:06.9727096Z   processor.cpp
+2026-12-01T19:42:07.2803467Z   controller.cpp
+2026-12-01T19:42:07.3415311Z   Generating Code...
+2026-12-01T19:42:08.5838745Z   state_stream.cpp
+2026-12-01T19:42:08.7072661Z   rhodes_vst3_quadrature_channel_commands_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_channel_commands_tests.exe
+2026-12-01T19:42:08.7747325Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:08.8493216Z   vst3_command_partition_test.cpp
+2026-12-01T19:42:08.9524611Z   processor.cpp
+2026-12-01T19:42:09.6380930Z   Generating Code...
+2026-12-01T19:42:11.3502919Z   rhodes_vst3_quadrature_command_atomicity_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_command_atomicity_tests.exe
+2026-12-01T19:42:11.4153330Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:11.4887288Z   controller.cpp
+2026-12-01T19:42:11.4887787Z   vst3_quadrature_contract_test.cpp
+2026-12-01T19:42:12.2472809Z   state_stream.cpp
+2026-12-01T19:42:12.5586834Z   Generating Code...
+2026-12-01T19:42:12.6827630Z   processor.cpp
+2026-12-01T19:42:14.2372708Z   controller.cpp
+2026-12-01T19:42:14.3103353Z   rhodes_vst3_quadrature_command_bounds_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_command_bounds_tests.exe
+2026-12-01T19:42:14.3769002Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:14.4474294Z   vst3_control_text_test.cpp
+2026-12-01T19:42:15.0228661Z   state_stream.cpp
+2026-12-01T19:42:15.2153879Z   Generating Code...
+2026-12-01T19:42:15.9037069Z   processor.cpp
+2026-12-01T19:42:16.7315120Z   controller.cpp
+2026-12-01T19:42:16.8633869Z   rhodes_vst3_quadrature_command_partition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_command_partition_tests.exe
+2026-12-01T19:42:16.9235929Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:16.9932870Z   vst3_editor_audition_test.cpp
+2026-12-01T19:42:17.4674365Z   state_stream.cpp
+2026-12-01T19:42:17.8075609Z   Generating Code...
+2026-12-01T19:42:18.5748742Z   rhodes_vst3_quadrature_control_text_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_control_text_tests.exe
+2026-12-01T19:42:18.6493219Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:18.7147374Z   vst3_expression_audio_test.cpp
+2026-12-01T19:42:19.4062640Z   Generating Code...
+2026-12-01T19:42:19.4509666Z   controller.cpp
+2026-12-01T19:42:20.7110420Z   state_stream.cpp
+2026-12-01T19:42:21.1154612Z   rhodes_vst3_quadrature_contract_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_contract_tests.exe
+2026-12-01T19:42:21.1535359Z   controller.cpp
+2026-12-01T19:42:21.1839609Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:21.1941514Z   processor.cpp
+2026-12-01T19:42:21.2464585Z   vst3_expression_bounds_test.cpp
+2026-12-01T19:42:21.8628180Z   state_stream.cpp
+2026-12-01T19:42:22.1688287Z   processor.cpp
+2026-12-01T19:42:23.5798648Z   Generating Code...
+2026-12-01T19:42:24.3084115Z   controller.cpp
+2026-12-01T19:42:24.8346962Z   Generating Code...
+2026-12-01T19:42:26.2984071Z   rhodes_vst3_quadrature_editor_audition_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_editor_audition_tests.exe
+2026-12-01T19:42:26.3568353Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:26.3923950Z   rhodes_vst3_quadrature_expression_audio_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_expression_audio_tests.exe
+2026-12-01T19:42:26.4528693Z   vst3_expression_concurrency_test.cpp
+2026-12-01T19:42:26.4696525Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:26.5355174Z   state_stream.cpp
+2026-12-01T19:42:26.5369578Z   vst3_expression_control_test.cpp
+2026-12-01T19:42:26.9062121Z   processor.cpp
+2026-12-01T19:42:27.4133687Z   controller.cpp
+2026-12-01T19:42:28.1725411Z   state_stream.cpp
+2026-12-01T19:42:28.5397188Z   Generating Code...
+2026-12-01T19:42:29.1720132Z   controller.cpp
+2026-12-01T19:42:29.4417096Z   rhodes_vst3_quadrature_expression_control_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_expression_control_tests.exe
+2026-12-01T19:42:29.5110598Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:29.5829396Z   vst3_expression_transaction_test.cpp
+2026-12-01T19:42:29.6060412Z   Generating Code...
+2026-12-01T19:42:30.1487821Z   state_stream.cpp
+2026-12-01T19:42:30.8081388Z   processor.cpp
+2026-12-01T19:42:31.9545374Z   controller.cpp
+2026-12-01T19:42:32.0097010Z   rhodes_vst3_quadrature_expression_bounds_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_expression_bounds_tests.exe
+2026-12-01T19:42:32.0671080Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:32.1388731Z   vst3_fp_environment_test.cpp
+2026-12-01T19:42:32.6938876Z   state_stream.cpp
+2026-12-01T19:42:33.0373180Z   processor.cpp
+2026-12-01T19:42:33.6959983Z   Generating Code...
+2026-12-01T19:42:34.5857573Z   controller.cpp
+2026-12-01T19:42:35.6305568Z   Generating Code...
+2026-12-01T19:42:36.0073051Z   state_stream.cpp
+2026-12-01T19:42:36.0723023Z   rhodes_vst3_quadrature_expression_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_expression_concurrency_tests.exe
+2026-12-01T19:42:36.2467869Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:36.3207732Z   vst3_mono_contract_test.cpp
+2026-12-01T19:42:37.5293141Z   rhodes_vst3_quadrature_expression_transaction_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_expression_transaction_tests.exe
+2026-12-01T19:42:37.5557279Z   processor.cpp
+2026-12-01T19:42:37.5941728Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:37.6836730Z   vst3_note_model_test.cpp
+2026-12-01T19:42:39.2132552Z   controller.cpp
+2026-12-01T19:42:39.6214420Z   controller.cpp
+2026-12-01T19:42:39.8794449Z   Generating Code...
+2026-12-01T19:42:39.9594448Z   state_stream.cpp
+2026-12-01T19:42:40.3468184Z   processor.cpp
+2026-12-01T19:42:40.6682512Z   state_stream.cpp
+2026-12-01T19:42:41.2561471Z   processor.cpp
+2026-12-01T19:42:41.4366597Z   rhodes_vst3_quadrature_fp_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_fp_tests.exe
+2026-12-01T19:42:41.5111067Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:41.5815831Z   vst3_panel_control_test.cpp
+2026-12-01T19:42:42.8082692Z   Generating Code...
+2026-12-01T19:42:43.5370671Z   controller.cpp
+2026-12-01T19:42:44.7451004Z   state_stream.cpp
+2026-12-01T19:42:45.0067518Z   rhodes_vst3_quadrature_mono_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_mono_tests.exe
+2026-12-01T19:42:45.0162611Z   Generating Code...
+2026-12-01T19:42:45.2039836Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:45.2838678Z   vst3_pressure_test.cpp
+2026-12-01T19:42:45.6502335Z   Generating Code...
+2026-12-01T19:42:45.7879273Z   rhodes_vst3_quadrature_panel_control_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_panel_control_tests.exe
+2026-12-01T19:42:45.8677844Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:45.9375461Z   vst3_host_test.cpp
+2026-12-01T19:42:47.8716921Z   rhodes_vst3_quadrature_note_model_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_note_model_tests.exe
+2026-12-01T19:42:47.9311705Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:48.0039327Z   vst3_state_concurrency_test.cpp
+2026-12-01T19:42:48.2063168Z   controller.cpp
+2026-12-01T19:42:48.3960496Z   controller.cpp
+2026-12-01T19:42:48.9143785Z   state_stream.cpp
+2026-12-01T19:42:49.1858638Z   state_stream.cpp
+2026-12-01T19:42:49.2859140Z   processor.cpp
+2026-12-01T19:42:49.5246848Z   processor.cpp
+2026-12-01T19:42:49.9951241Z   controller.cpp
+2026-12-01T19:42:50.7505432Z   state_stream.cpp
+2026-12-01T19:42:51.1266169Z   processor.cpp
+2026-12-01T19:42:51.6255536Z   Generating Code...
+2026-12-01T19:42:52.2679039Z   Generating Code...
+2026-12-01T19:42:53.0480919Z   rhodes_vst3_quadrature_regression_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_regression_tests.exe
+2026-12-01T19:42:53.2094438Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:53.2798852Z   vst3_stream_contract_test.cpp
+2026-12-01T19:42:54.4544272Z   rhodes_vst3_quadrature_pressure_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_pressure_tests.exe
+2026-12-01T19:42:54.5094532Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:54.5826322Z   vst3_starter_presets_test.cpp
+2026-12-01T19:42:54.9142089Z   Generating Code...
+2026-12-01T19:42:55.3905211Z   controller.cpp
+2026-12-01T19:42:56.2702824Z   state_stream.cpp
+2026-12-01T19:42:56.6217903Z   rhodes_vst3_quadrature_state_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_state_concurrency_tests.exe
+2026-12-01T19:42:56.6332278Z   processor.cpp
+2026-12-01T19:42:56.6860731Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:56.7537436Z   vst3_state_concurrency_test.cpp
+2026-12-01T19:42:58.6857905Z   rhodes_vst3_starter_presets_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_starter_presets_tests.exe
+2026-12-01T19:42:58.7435154Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:42:58.8195858Z   vst3_stream_contract_test.cpp
+2026-12-01T19:42:59.0109183Z   controller.cpp
+2026-12-01T19:42:59.2396878Z   Generating Code...
+2026-12-01T19:42:59.9809699Z   state_stream.cpp
+2026-12-01T19:43:00.4563064Z   processor.cpp
+2026-12-01T19:43:00.5713529Z   rhodes_vst3_quadrature_stream_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_quadrature_stream_tests.exe
+2026-12-01T19:43:00.6392009Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:43:00.7196331Z   vst3_triple_module_test.cpp
+2026-12-01T19:43:01.4174935Z   controller.cpp
+2026-12-01T19:43:02.3037562Z   rhodes_vst3_triple_module_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_triple_module_tests.exe
+2026-12-01T19:43:02.3715816Z   Building Custom Rule D:/a/Fender-rhoades/Fender-rhoades/source/CMakeLists.txt
+2026-12-01T19:43:02.4455987Z   vst3_windows_photo_window_test.cpp
+2026-12-01T19:43:02.4583795Z   state_stream.cpp
+2026-12-01T19:43:02.8130392Z   Generating Code...
+2026-12-01T19:43:03.0438864Z   processor.cpp
+2026-12-01T19:43:04.0345856Z   rhodes_vst3_state_concurrency_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_state_concurrency_tests.exe
+2026-12-01T19:43:04.3913193Z D:\a\Fender-rhoades\Fender-rhoades\source\tests\cpp\vst3_windows_photo_window_test.cpp(190,60): error C2220: the following warning is treated as an error [D:\a\Fender-rhoades\Fender-rhoades\build\vst3\rhodes_vst3_windows_photo_window_tests.vcxproj]
+2026-12-01T19:43:04.3916308Z D:\a\Fender-rhoades\Fender-rhoades\source\tests\cpp\vst3_windows_photo_window_test.cpp(190,60): warning C4458: declaration of 'iid' hides class member [D:\a\Fender-rhoades\Fender-rhoades\build\vst3\rhodes_vst3_windows_photo_window_tests.vcxproj]
+2026-12-01T19:43:04.3924846Z       D:\a\Fender-rhoades\Fender-rhoades\vst3sdk\pluginterfaces\gui\iplugview.h(216,20):
+2026-12-01T19:43:04.3925528Z       see declaration of 'Steinberg::IPlugFrame::iid'
+2026-12-01T19:43:04.3925858Z   
+2026-12-01T19:43:05.4877092Z   Generating Code...
+2026-12-01T19:43:06.4422146Z   rhodes_vst3_stream_tests.vcxproj -> D:\a\Fender-rhoades\Fender-rhoades\build\vst3\Release\rhodes_vst3_stream_tests.exe
+2026-12-01T19:43:06.4909037Z ##[error]Process completed with exit code 1.
+2026-12-01T19:43:06.5042284Z ##[group]Run python source/tools/capture_ci_diagnostics.py metadata --phase after --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk --build-dir legacy-build --build-dir build/vst3 --bundle-root legacy-build/VST3/Release --bundle-root build/vst3/VST3/Release
+2026-12-01T19:43:06.5043837Z [36;1mpython source/tools/capture_ci_diagnostics.py metadata --phase after --source-root source --expected-sha 8ca56c496dbad166de5d988557baaf81004caf99 --output-dir ci-evidence --baseline-source legacy-source --sdk-root vst3sdk --build-dir legacy-build --build-dir build/vst3 --bundle-root legacy-build/VST3/Release --bundle-root build/vst3/VST3/Release[0m
+2026-12-01T19:43:06.5052302Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T19:43:06.5052518Z env:
+2026-12-01T19:43:06.5052677Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:06.5052929Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:43:06.5053165Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:06.5053374Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:06.5053609Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:06.5053786Z   CI_JOB_STATUS: failure
+2026-12-01T19:43:06.5053909Z ##[endgroup]
+2026-12-01T19:43:07.9611912Z Retained metadata: ci-evidence\metadata-after.json; valid=True
+2026-12-01T19:43:07.9852743Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-01T19:43:07.9853003Z with:
+2026-12-01T19:43:07.9853235Z   name: vst3-diagnostics-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350588-1
+2026-12-01T19:43:07.9854265Z   path: ci-evidence/
+build/vst3/Testing/Temporary/
+build/vst3/legacy-comparison/
+build/vst3/CMakeCache.txt
+build/vst3/CMakeFiles/CMakeConfigureLog.yaml
+build/vst3/CMakeFiles/CMakeOutput.log
+build/vst3/CMakeFiles/CMakeError.log
+legacy-build/VST3/Release/manifest.json
+legacy-build/CMakeCache.txt
+legacy-build/CMakeFiles/CMakeConfigureLog.yaml
+legacy-build/CMakeFiles/CMakeOutput.log
+legacy-build/CMakeFiles/CMakeError.log
+
+2026-12-01T19:43:07.9855116Z   if-no-files-found: error
+2026-12-01T19:43:07.9855245Z   retention-days: 90
+2026-12-01T19:43:07.9855365Z   compression-level: 6
+2026-12-01T19:43:07.9855487Z   overwrite: false
+2026-12-01T19:43:07.9855604Z   include-hidden-files: false
+2026-12-01T19:43:07.9855753Z   archive: true
+2026-12-01T19:43:07.9855859Z env:
+2026-12-01T19:43:07.9856008Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:07.9856252Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-01T19:43:07.9856488Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:07.9856722Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:07.9863875Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-01T19:43:07.9864055Z ##[endgroup]
+2026-12-01T19:43:08.1180253Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T19:43:08.1184487Z The least common ancestor is D:\a\Fender-rhoades\Fender-rhoades. This will be the root directory of the artifact
+2026-12-01T19:43:08.1184992Z With the provided path, there will be 21 files uploaded
+2026-12-01T19:43:08.1186699Z Artifact name is valid!
+2026-12-01T19:43:08.1187701Z Root directory input is valid!
+2026-12-01T19:43:08.3878879Z Uploading artifact: vst3-diagnostics-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350588-1.zip
+2026-12-01T19:43:08.3901467Z Beginning upload of artifact content to blob storage
+2026-12-01T19:43:08.9279670Z Uploaded bytes 1090781
+2026-12-01T19:43:08.9718897Z Finished uploading artifact content to blob storage!
+2026-12-01T19:43:08.9720935Z SHA256 digest of uploaded artifact is 9956937199e17fb3d50fa5a8200c00a986b00bcf08e93866026c252cdb81686f
+2026-12-01T19:43:08.9721410Z Finalizing artifact upload
+2026-12-01T19:43:09.4278867Z Artifact vst3-diagnostics-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350588-1 successfully finalized. Artifact ID 15533102738
+2026-12-01T19:43:09.4279533Z Artifact vst3-diagnostics-Windows-X64-8ca56c496dbad166de5d988557baaf81004caf99-46728350588-1 has been successfully uploaded! Final size is 1090781 bytes. Artifact ID is 15533102738
+2026-12-01T19:43:09.4286127Z Artifact download URL: https://github.com/tomasedisonn80/Fender-rhoades/actions/runs/46728350588/artifacts/15533102738
+2026-12-01T19:43:09.4562873Z Post job cleanup.
+2026-12-01T19:43:09.5636328Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:43:09.5879557Z git version 2.56.1.windows.1
+2026-12-01T19:43:09.5926356Z Temporarily overriding HOME='D:\a\_temp\3e0d7499-6344-4876-9625-5d5d10caf281' before making global git config changes
+2026-12-01T19:43:09.5926859Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:43:09.5933478Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades\vst3sdk
+2026-12-01T19:43:09.6194766Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:43:09.6454888Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:43:10.0551163Z Entering 'base'
+2026-12-01T19:43:10.1251244Z Entering 'cmake'
+2026-12-01T19:43:10.1824411Z Entering 'pluginterfaces'
+2026-12-01T19:43:10.2402847Z Entering 'public.sdk'
+2026-12-01T19:43:10.2939882Z Entering 'vstgui4'
+2026-12-01T19:43:10.3570764Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:43:10.3844848Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:43:10.7980063Z Entering 'base'
+2026-12-01T19:43:10.8555795Z Entering 'cmake'
+2026-12-01T19:43:10.9109778Z Entering 'pluginterfaces'
+2026-12-01T19:43:10.9657491Z Entering 'public.sdk'
+2026-12-01T19:43:11.0317691Z Entering 'vstgui4'
+2026-12-01T19:43:11.1178152Z Post job cleanup.
+2026-12-01T19:43:11.2254670Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:43:11.2494612Z git version 2.56.1.windows.1
+2026-12-01T19:43:11.2545782Z Temporarily overriding HOME='D:\a\_temp\22ebba92-1bc6-4c2c-8f40-a61582110053' before making global git config changes
+2026-12-01T19:43:11.2546180Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:43:11.2553749Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades\legacy-source
+2026-12-01T19:43:11.2828541Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:43:11.3104080Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:43:11.7149959Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:43:11.7458563Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:43:12.2142408Z Post job cleanup.
+2026-12-01T19:43:12.3226253Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T19:43:12.3482204Z git version 2.56.1.windows.1
+2026-12-01T19:43:12.3535414Z Temporarily overriding HOME='D:\a\_temp\9ce28701-dcfa-4bad-9695-e62b5cb6ed9a' before making global git config changes
+2026-12-01T19:43:12.3536043Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T19:43:12.3543266Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Fender-rhoades\Fender-rhoades\source
+2026-12-01T19:43:12.3819570Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T19:43:12.4081698Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T19:43:12.7964341Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T19:43:12.8222631Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T19:43:13.2488089Z Cleaning up orphan processes
+2026-12-01T19:43:13.2647162Z Terminate orphan process: pid (3204) (vctip)
+2026-12-01T19:43:13.2693254Z Terminate orphan process: pid (3592) (MSBuild)
+2026-12-01T19:43:13.2728118Z Terminate orphan process: pid (8916) (conhost)
+2026-12-01T19:43:13.2768293Z Terminate orphan process: pid (7416) (mspdbsrv)
+2026-12-01T19:43:13.2922319Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

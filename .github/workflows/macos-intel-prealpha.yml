@@ -109,7 +109,7 @@ jobs:
           python source/tools/capture_ci_diagnostics.py baseline-manifest
           --source-root legacy-source --bundle-root legacy-build/VST3/Release
           --build-dir legacy-build --sdk-root vst3sdk --output-dir ci-evidence
-      - name: Configure all three instruments with the native photo editor
+      - name: Configure native photo instruments and root Objective-C++ support
         run: >-
           python source/tools/capture_ci_diagnostics.py run --output-dir ci-evidence
           --label configure -- cmake -S source -B build/vst3
