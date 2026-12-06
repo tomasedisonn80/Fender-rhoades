@@ -1,0 +1,509 @@
+#include "mark_i_editor.hpp"
+#include "mark_i_controller.hpp"
+#include "mark_i_ids.hpp"
+#include "rhodes/mark_i_engine.hpp"
+#include "rhodes/mark_i_presets.hpp"
+
+#include "vstgui/lib/cdrawcontext.h"
+#include "vstgui/lib/cfont.h"
+#include "vstgui/lib/cframe.h"
+#include "vstgui/lib/cgraphicspath.h"
+#include "vstgui/lib/cview.h"
+#include "public.sdk/source/vst/vstguieditor.h"
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdio>
+#include <numbers>
+#include <string>
+
+namespace rhodes::mark_i_vst3 {
+namespace {
+
+using namespace VSTGUI;
+
+inline constexpr CCoord kEditorWidth = 1040.0;
+inline constexpr CCoord kEditorHeight = 560.0;
+
+[[nodiscard]] bool is_black_key(int midi) noexcept {
+    const int pc = midi % 12;
+    return pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
+}
+
+class MarkIPanelView final : public CView {
+public:
+    MarkIPanelView(const CRect& size, MarkIController* controller)
+        : CView(size), controller_(controller) {
+        layout_controls();
+    }
+
+    void draw(CDrawContext* ctx) override {
+        ctx->setDrawMode(kAntiAliasing | kNonIntegralMode);
+        const CRect r = getViewSize();
+
+        // 1. Vintage Black Tolex Body
+        ctx->setFillColor(CColor(18, 19, 22, 255));
+        ctx->drawRect(r, kDrawFilled);
+
+        // 2. Top Chrome & Brushed Aluminum Nameplate Header
+        const CRect header(0, 0, kEditorWidth, 68);
+        ctx->setFillColor(CColor(28, 30, 35, 255));
+        ctx->drawRect(header, kDrawFilled);
+        ctx->setFrameColor(CColor(185, 152, 92, 255));
+        ctx->setLineWidth(2.0);
+        ctx->drawLine(CPoint(0, 68), CPoint(kEditorWidth, 68));
+
+        // Brand title
+        draw_text(ctx, CRect(24, 10, 420, 40), "FENDER RHODES  MARK I", 20.0,
+                  CColor(242, 228, 196, 255), kLeftText, true);
+        draw_text(ctx, CRect(24, 40, 420, 60), "73-KEY PHYSICAL MODELING STAGE & SUITCASE", 10.5,
+                  CColor(168, 156, 134, 255), kLeftText, false);
+
+        // Preset selector bar
+        const CRect preset_box(470, 14, 900, 54);
+        ctx->setFillColor(CColor(15, 16, 19, 255));
+        ctx->drawRect(preset_box, kDrawFilled);
+        ctx->setFrameColor(CColor(92, 82, 64, 255));
+        ctx->setLineWidth(1.2);
+        ctx->drawRect(preset_box, kDrawStroked);
+
+        // Prev / Next preset buttons
+        draw_button(ctx, prev_preset_rect_, "<", false);
+        draw_button(ctx, next_preset_rect_, ">", false);
+
+        const std::size_t pidx = current_preset_index();
+        draw_text(ctx, CRect(512, 16, 858, 36), kMarkIPresets[pidx].name, 13.5,
+                  CColor(248, 224, 168, 255), kCenterText, true);
+        draw_text(ctx, CRect(512, 36, 858, 52), kMarkIPresets[pidx].category, 10.0,
+                  CColor(150, 145, 135, 255), kCenterText, false);
+
+        // Vibrato amber LED indicator
+        const bool vib_on = param_value(MarkIParamId::VibratoOn) >= 0.5;
+        ctx->setFillColor(vib_on ? CColor(255, 164, 42, 255) : CColor(65, 42, 24, 255));
+        ctx->drawEllipse(CRect(930, 24, 946, 40), kDrawFilled);
+        draw_text(ctx, CRect(952, 24, 1024, 42), "VIBRATO", 10.0,
+                  CColor(186, 174, 152, 255), kLeftText, true);
+
+        // 3. Section Panels (Voicing, Preamp/Cabinet, Suitcase Vibrato, Studio FX)
+        draw_section(ctx, CRect(16, 80, 512, 226), "VOICING & MECHANICS");
+        draw_section(ctx, CRect(524, 80, 1024, 226), "PREAMP & CABINET");
+        draw_section(ctx, CRect(16, 236, 364, 382), "SUITCASE VIBRATO");
+        draw_section(ctx, CRect(376, 236, 1024, 382), "STUDIO EFFECTS RACK");
+
+        // 4. Draw all knobs
+        for (const auto& k : knobs_) {
+            draw_knob(ctx, k);
+        }
+
+        // 5. Cabinet 3-way switch & Vibrato toggle
+        const int cab = static_cast<int>(std::lround(param_value(MarkIParamId::Cabinet) * 2.0));
+        draw_button(ctx, cab_rects_[0], "DI", cab == 0);
+        draw_button(ctx, cab_rects_[1], "SUITCASE", cab == 1);
+        draw_button(ctx, cab_rects_[2], "TWIN", cab == 2);
+        draw_button(ctx, vib_toggle_rect_, vib_on ? "VIB ON" : "VIB OFF", vib_on);
+
+        // 6. Walnut trim rail above keyboard
+        ctx->setFillColor(CColor(76, 44, 24, 255));
+        ctx->drawRect(CRect(0, 392, kEditorWidth, 406), kDrawFilled);
+        ctx->setFillColor(CColor(120, 24, 24, 255)); // Classic red keybed felt strip
+        ctx->drawRect(CRect(0, 406, kEditorWidth, 412), kDrawFilled);
+
+        // 7. Interactive 73-Key Keyboard (E1..E7)
+        draw_keyboard(ctx);
+
+        setDirty(false);
+    }
+
+    CMouseEventResult onMouseDown(CPoint& where, const CButtonState& buttons) override {
+        if (!buttons.isLeftButton() || controller_ == nullptr) {
+            return kMouseEventNotHandled;
+        }
+        // Preset navigation
+        if (prev_preset_rect_.pointInside(where)) {
+            const std::size_t cur = current_preset_index();
+            const std::size_t next = (cur == 0) ? (kMarkIPresetCount - 1) : (cur - 1);
+            controller_->select_preset(next);
+            invalid();
+            return kMouseEventHandled;
+        }
+        if (next_preset_rect_.pointInside(where)) {
+            const std::size_t cur = current_preset_index();
+            controller_->select_preset((cur + 1) % kMarkIPresetCount);
+            invalid();
+            return kMouseEventHandled;
+        }
+        // Cabinet buttons
+        for (int i = 0; i < 3; ++i) {
+            if (cab_rects_[static_cast<std::size_t>(i)].pointInside(where)) {
+                set_param_via_controller(MarkIParamId::Cabinet, static_cast<double>(i) * 0.5);
+                invalid();
+                return kMouseEventHandled;
+            }
+        }
+        // Vibrato toggle
+        if (vib_toggle_rect_.pointInside(where)) {
+            const bool cur = param_value(MarkIParamId::VibratoOn) >= 0.5;
+            set_param_via_controller(MarkIParamId::VibratoOn, cur ? 0.0 : 1.0);
+            invalid();
+            return kMouseEventHandled;
+        }
+        // Knobs
+        for (std::size_t i = 0; i < knobs_.size(); ++i) {
+            if (knobs_[i].hit_rect.pointInside(where)) {
+                dragging_knob_ = static_cast<int>(i);
+                drag_start_y_ = where.y;
+                drag_start_val_ = param_value(knobs_[i].param);
+                controller_->beginEdit(static_cast<Steinberg::Vst::ParamID>(knobs_[i].param));
+                return kMouseEventHandled;
+            }
+        }
+        // 73-Key Keyboard
+        if (where.y >= keyboard_rect_.top && where.y <= keyboard_rect_.bottom) {
+            const int note = hit_test_keyboard(where);
+            if (note >= kMarkIMinMidi && note <= kMarkIMaxMidi) {
+                const double vel = std::clamp(
+                    (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
+                trigger_ui_note(note, vel);
+                return kMouseEventHandled;
+            }
+        }
+        return kMouseEventNotHandled;
+    }
+
+    CMouseEventResult onMouseMoved(CPoint& where, const CButtonState& buttons) override {
+        if (!buttons.isLeftButton() || controller_ == nullptr) {
+            return kMouseEventNotHandled;
+        }
+        if (dragging_knob_ >= 0) {
+            const auto& k = knobs_[static_cast<std::size_t>(dragging_knob_)];
+            const double delta = (drag_start_y_ - where.y) / 140.0;
+            const double val = std::clamp(drag_start_val_ + delta, 0.0, 1.0);
+            const auto pid = static_cast<Steinberg::Vst::ParamID>(k.param);
+            controller_->setParamNormalized(pid, val);
+            controller_->performEdit(pid, val);
+            invalid();
+            return kMouseEventHandled;
+        }
+        if (held_ui_note_ >= 0 && where.y >= keyboard_rect_.top && where.y <= keyboard_rect_.bottom) {
+            const int note = hit_test_keyboard(where);
+            if (note >= kMarkIMinMidi && note <= kMarkIMaxMidi && note != held_ui_note_) {
+                const double vel = std::clamp(
+                    (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
+                trigger_ui_note(note, vel);
+            }
+            return kMouseEventHandled;
+        }
+        return kMouseEventNotHandled;
+    }
+
+    CMouseEventResult onMouseUp(CPoint& /*where*/, const CButtonState& /*buttons*/) override {
+        if (dragging_knob_ >= 0 && controller_ != nullptr) {
+            const auto pid = static_cast<Steinberg::Vst::ParamID>(
+                knobs_[static_cast<std::size_t>(dragging_knob_)].param);
+            controller_->endEdit(pid);
+            dragging_knob_ = -1;
+            return kMouseEventHandled;
+        }
+        if (held_ui_note_ >= 0 && controller_ != nullptr) {
+            controller_->send_audition_note(held_ui_note_, 0.0);
+            held_ui_note_ = -1;
+            invalid();
+            return kMouseEventHandled;
+        }
+        return kMouseEventNotHandled;
+    }
+
+    CMouseEventResult onMouseCancel() override {
+        if (dragging_knob_ >= 0 && controller_ != nullptr) {
+            const auto pid = static_cast<Steinberg::Vst::ParamID>(
+                knobs_[static_cast<std::size_t>(dragging_knob_)].param);
+            controller_->endEdit(pid);
+            dragging_knob_ = -1;
+        }
+        if (held_ui_note_ >= 0 && controller_ != nullptr) {
+            controller_->send_audition_note(held_ui_note_, 0.0);
+            held_ui_note_ = -1;
+            invalid();
+        }
+        return kMouseEventHandled;
+    }
+
+private:
+    struct KnobSpec {
+        MarkIParamId param;
+        const char* label;
+        CPoint center;
+        CRect hit_rect;
+    };
+
+    void layout_controls() {
+        prev_preset_rect_ = CRect(476, 19, 506, 49);
+        next_preset_rect_ = CRect(864, 19, 894, 49);
+
+        auto add_knob = [&](MarkIParamId p, const char* lbl, CCoord cx, CCoord cy) {
+            knobs_.push_back({p, lbl, CPoint(cx, cy), CRect(cx - 32, cy - 32, cx + 32, cy + 42)});
+        };
+
+        // Voicing & Mechanics (6 knobs)
+        add_knob(MarkIParamId::Volume,      "VOLUME", 62,  156);
+        add_knob(MarkIParamId::Bark,        "BARK",   142, 156);
+        add_knob(MarkIParamId::Bell,        "BELL",   222, 156);
+        add_knob(MarkIParamId::Hardness,    "HAMMER", 302, 156);
+        add_knob(MarkIParamId::DamperNoise, "MECH",   382, 156);
+        add_knob(MarkIParamId::Decay,       "DECAY",  462, 156);
+
+        // Preamp & Cabinet (3 knobs + 3-way switch)
+        add_knob(MarkIParamId::Bass,   "BASS",   574, 156);
+        add_knob(MarkIParamId::Treble, "TREBLE", 654, 156);
+        add_knob(MarkIParamId::Drive,  "DRIVE",  734, 156);
+        cab_rects_[0] = CRect(800, 128, 862, 166);
+        cab_rects_[1] = CRect(868, 128, 946, 166);
+        cab_rects_[2] = CRect(952, 128, 1010, 166);
+
+        // Suitcase Vibrato (toggle + 3 knobs)
+        vib_toggle_rect_ = CRect(30, 294, 104, 332);
+        add_knob(MarkIParamId::VibratoDepth,  "DEPTH",  156, 312);
+        add_knob(MarkIParamId::VibratoSpeed,  "SPEED",  236, 312);
+        add_knob(MarkIParamId::VibratoStereo, "STEREO", 316, 312);
+
+        // Studio FX Rack (7 knobs)
+        add_knob(MarkIParamId::ChorusMix,      "CHORUS",  426, 312);
+        add_knob(MarkIParamId::ChorusRate,     "CH.RATE", 510, 312);
+        add_knob(MarkIParamId::PhaserMix,      "PHASER",  594, 312);
+        add_knob(MarkIParamId::PhaserRate,     "PH.RATE", 678, 312);
+        add_knob(MarkIParamId::PhaserFeedback, "PH.FBK",  762, 312);
+        add_knob(MarkIParamId::ReverbMix,      "REVERB",  860, 312);
+        add_knob(MarkIParamId::ReverbDecay,    "RV.TIME", 950, 312);
+
+        keyboard_rect_ = CRect(12, 412, kEditorWidth - 12, kEditorHeight - 10);
+    }
+
+    [[nodiscard]] double param_value(MarkIParamId id) const {
+        if (controller_ == nullptr) { return kMarkIPresets[0].params.get_normalized(id); }
+        return controller_->getParamNormalized(static_cast<Steinberg::Vst::ParamID>(id));
+    }
+
+    [[nodiscard]] std::size_t current_preset_index() const {
+        if (controller_ == nullptr) { return 0; }
+        const double v = controller_->getParamNormalized(kParamPreset);
+        return std::min(static_cast<std::size_t>(std::lround(v * static_cast<double>(kMarkIPresetCount - 1))),
+                        kMarkIPresetCount - 1);
+    }
+
+    void set_param_via_controller(MarkIParamId id, double v) {
+        if (controller_ == nullptr) { return; }
+        const auto pid = static_cast<Steinberg::Vst::ParamID>(id);
+        controller_->beginEdit(pid);
+        controller_->setParamNormalized(pid, v);
+        controller_->performEdit(pid, v);
+        controller_->endEdit(pid);
+    }
+
+    void trigger_ui_note(int note, double velocity) {
+        if (held_ui_note_ >= 0 && held_ui_note_ != note) {
+            controller_->send_audition_note(held_ui_note_, 0.0);
+        }
+        held_ui_note_ = note;
+        controller_->send_audition_note(note, velocity);
+        invalid();
+    }
+
+    void draw_text(CDrawContext* ctx, const CRect& r, const char* text, CCoord size,
+                   CColor color, CHoriTxtAlign align, bool bold) const {
+        SharedPointer<CFontDesc> font = makeOwned<CFontDesc>("Sans", size, bold ? kBoldFace : kNormalFace);
+        ctx->setFont(font);
+        ctx->setFontColor(color);
+        ctx->drawString(text, r, align, true);
+    }
+
+    void draw_section(CDrawContext* ctx, const CRect& r, const char* title) const {
+        ctx->setFillColor(CColor(28, 30, 36, 255));
+        ctx->drawRect(r, kDrawFilled);
+        ctx->setFrameColor(CColor(68, 64, 58, 255));
+        ctx->setLineWidth(1.0);
+        ctx->drawRect(r, kDrawStroked);
+        draw_text(ctx, CRect(r.left + 12, r.top + 6, r.right - 12, r.top + 24), title, 10.5,
+                  CColor(204, 174, 114, 255), kLeftText, true);
+    }
+
+    void draw_button(CDrawContext* ctx, const CRect& r, const char* label, bool active) const {
+        ctx->setFillColor(active ? CColor(204, 142, 48, 255) : CColor(44, 46, 54, 255));
+        ctx->drawRect(r, kDrawFilled);
+        ctx->setFrameColor(active ? CColor(250, 212, 134, 255) : CColor(96, 94, 88, 255));
+        ctx->setLineWidth(1.0);
+        ctx->drawRect(r, kDrawStroked);
+        draw_text(ctx, r, label, 10.5,
+                  active ? CColor(18, 16, 14, 255) : CColor(220, 216, 206, 255),
+                  kCenterText, true);
+    }
+
+    void draw_knob(CDrawContext* ctx, const KnobSpec& k) const {
+        const double v = param_value(k.param);
+        const CCoord radius = 23.0;
+        const CRect circle(k.center.x - radius, k.center.y - radius,
+                           k.center.x + radius, k.center.y + radius);
+
+        // Outer skirted bezel
+        ctx->setFillColor(CColor(16, 17, 20, 255));
+        ctx->drawEllipse(circle, kDrawFilled);
+        ctx->setFrameColor(CColor(124, 118, 106, 255));
+        ctx->setLineWidth(1.5);
+        ctx->drawEllipse(circle, kDrawStroked);
+
+        // Silver cap
+        const CRect cap(k.center.x - 16.0, k.center.y - 16.0,
+                        k.center.x + 16.0, k.center.y + 16.0);
+        ctx->setFillColor(CColor(56, 58, 64, 255));
+        ctx->drawEllipse(cap, kDrawFilled);
+
+        // Pointer needle (-135 deg to +135 deg)
+        const double angle_rad = (-135.0 + 270.0 * v - 90.0) * (std::numbers::pi / 180.0);
+        const CPoint p0(k.center.x + std::cos(angle_rad) * 5.0,
+                        k.center.y + std::sin(angle_rad) * 5.0);
+        const CPoint p1(k.center.x + std::cos(angle_rad) * (radius - 3.0),
+                        k.center.y + std::sin(angle_rad) * (radius - 3.0));
+        ctx->setFrameColor(CColor(248, 186, 72, 255));
+        ctx->setLineWidth(2.6);
+        ctx->drawLine(p0, p1);
+
+        // Label & numeric readout
+        draw_text(ctx, CRect(k.center.x - 36, k.center.y + 26, k.center.x + 36, k.center.y + 42),
+                  k.label, 9.5, CColor(218, 212, 198, 255), kCenterText, true);
+
+        char val_buf[24]{};
+        if (k.param == MarkIParamId::Bass || k.param == MarkIParamId::Treble) {
+            std::snprintf(val_buf, sizeof(val_buf), "%+.0fdB", v * 24.0 - 12.0);
+        } else {
+            std::snprintf(val_buf, sizeof(val_buf), "%.0f%%", v * 100.0);
+        }
+        draw_text(ctx, CRect(k.center.x - 34, k.center.y - 40, k.center.x + 34, k.center.y - 25),
+                  val_buf, 9.0, CColor(170, 162, 146, 255), kCenterText, false);
+    }
+
+    void draw_keyboard(CDrawContext* ctx) const {
+        // 73 keys from E1 (28) to E7 (100) contain exactly 43 white keys
+        constexpr int kWhiteCount = 43;
+        const CCoord kw = keyboard_rect_.getWidth() / static_cast<CCoord>(kWhiteCount);
+        const CCoord kh = keyboard_rect_.getHeight();
+
+        // Draw white keys
+        int w_idx = 0;
+        for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
+            if (is_black_key(midi)) { continue; }
+            const CCoord x0 = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
+            const CRect kr(x0, keyboard_rect_.top, x0 + kw - 1.0, keyboard_rect_.bottom);
+            const bool active = (midi == held_ui_note_);
+            ctx->setFillColor(active ? CColor(246, 192, 92, 255) : CColor(244, 240, 228, 255));
+            ctx->drawRect(kr, kDrawFilled);
+            ctx->setFrameColor(CColor(50, 48, 44, 255));
+            ctx->setLineWidth(1.0);
+            ctx->drawRect(kr, kDrawStroked);
+            ++w_idx;
+        }
+
+        // Draw black keys
+        w_idx = 0;
+        const CCoord bw = kw * 0.64;
+        const CCoord bh = kh * 0.62;
+        for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
+            if (!is_black_key(midi)) {
+                ++w_idx;
+                continue;
+            }
+            const CCoord cx = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
+            const CRect kr(cx - bw * 0.5, keyboard_rect_.top, cx + bw * 0.5, keyboard_rect_.top + bh);
+            const bool active = (midi == held_ui_note_);
+            ctx->setFillColor(active ? CColor(222, 148, 48, 255) : CColor(26, 26, 30, 255));
+            ctx->drawRect(kr, kDrawFilled);
+            ctx->setFrameColor(CColor(12, 12, 14, 255));
+            ctx->drawRect(kr, kDrawStroked);
+        }
+    }
+
+    [[nodiscard]] int hit_test_keyboard(const CPoint& p) const {
+        constexpr int kWhiteCount = 43;
+        const CCoord kw = keyboard_rect_.getWidth() / static_cast<CCoord>(kWhiteCount);
+        const CCoord bw = kw * 0.64;
+        const CCoord bh = keyboard_rect_.getHeight() * 0.62;
+
+        // Check black keys first (on top)
+        if (p.y <= keyboard_rect_.top + bh) {
+            int w_idx = 0;
+            for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
+                if (!is_black_key(midi)) {
+                    ++w_idx;
+                    continue;
+                }
+                const CCoord cx = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
+                if (p.x >= cx - bw * 0.5 && p.x <= cx + bw * 0.5) {
+                    return midi;
+                }
+            }
+        }
+        // Check white keys
+        int w_idx = 0;
+        for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
+            if (is_black_key(midi)) { continue; }
+            const CCoord x0 = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
+            if (p.x >= x0 && p.x < x0 + kw) {
+                return midi;
+            }
+            ++w_idx;
+        }
+        return -1;
+    }
+
+    MarkIController* controller_ = nullptr;
+    std::vector<KnobSpec> knobs_{};
+    CRect prev_preset_rect_{};
+    CRect next_preset_rect_{};
+    std::array<CRect, 3> cab_rects_{};
+    CRect vib_toggle_rect_{};
+    CRect keyboard_rect_{};
+    int dragging_knob_ = -1;
+    CCoord drag_start_y_ = 0.0;
+    double drag_start_val_ = 0.0;
+    int held_ui_note_ = -1;
+};
+
+class MarkIEditor final : public Steinberg::Vst::VSTGUIEditor {
+public:
+    explicit MarkIEditor(MarkIController* ctrl)
+        : Steinberg::Vst::VSTGUIEditor(ctrl), mark_i_controller_(ctrl) {
+        setRect(Steinberg::ViewRect(0, 0,
+            static_cast<Steinberg::int32>(kEditorWidth),
+            static_cast<Steinberg::int32>(kEditorHeight)));
+    }
+
+    bool PLUGIN_API open(void* parent, const PlatformType& platformType) override {
+        const CRect frame_size(0, 0, kEditorWidth, kEditorHeight);
+        auto* new_frame = new CFrame(frame_size, this);
+        if (!new_frame->open(parent, platformType)) {
+            new_frame->forget();
+            return false;
+        }
+        auto* panel = new MarkIPanelView(frame_size, mark_i_controller_);
+        new_frame->addView(panel);
+        frame = new_frame;
+        return true;
+    }
+
+    void PLUGIN_API close() override {
+        if (frame != nullptr) {
+            frame->close();
+            frame = nullptr;
+        }
+    }
+
+private:
+    MarkIController* mark_i_controller_ = nullptr;
+};
+
+} // namespace
+
+Steinberg::IPlugView* create_mark_i_editor(MarkIController* controller) {
+    return new MarkIEditor(controller);
+}
+
+} // namespace rhodes::mark_i_vst3

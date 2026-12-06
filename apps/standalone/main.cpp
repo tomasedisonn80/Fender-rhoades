@@ -1,0 +1,767 @@
+#include "rhodes/mark_i_engine.hpp"
+#include "rhodes/mark_i_presets.hpp"
+#include "wav_writer.hpp"
+
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <iostream>
+#include <mutex>
+#include <numbers>
+#include <string>
+#include <string_view>
+#include <thread>
+#include <vector>
+
+#if defined(__linux__) && defined(RHODES_STANDALONE_ALSA)
+#include <alsa/asoundlib.h>
+#endif
+
+#if defined(__linux__) && defined(RHODES_STANDALONE_X11)
+#include <X11/Xlib.h>
+#include <X11/keysym.h>
+#include <cairo/cairo.h>
+#include <cairo/cairo-xlib.h>
+#endif
+
+#if defined(_WIN32)
+#define NOMINMAX
+#include <windows.h>
+#include <mmsystem.h>
+#endif
+
+#if defined(__APPLE__)
+#include <AudioToolbox/AudioToolbox.h>
+#endif
+
+namespace {
+
+using namespace rhodes;
+
+// Expressive neo-soul / jazz Fender Rhodes demonstration sequence (10.5 seconds)
+struct DemoEvent {
+    double time_sec;
+    int type; // 0 = note_on, 1 = note_off, 2 = sustain
+    int note;
+    double value;
+};
+
+std::vector<DemoEvent> build_demo_sequence() {
+    std::vector<DemoEvent> ev;
+    auto add_chord = [&](double t0, double dur, std::initializer_list<int> notes, double vel, double strum = 0.025) {
+        double dt = 0.0;
+        for (int n : notes) {
+            ev.push_back({t0 + dt, 0, n, vel});
+            ev.push_back({t0 + dur, 1, n, 0.0});
+            dt += strum;
+        }
+    };
+    // Bar 1: Soft warm Ebmaj9 -> gentle bell bloom
+    ev.push_back({0.0, 2, 0, 1.0});
+    add_chord(0.05, 1.9, {39, 51, 55, 58, 62, 65}, 0.42, 0.035);
+    // Bar 2: Cmin9 with expressive forte bark accent
+    ev.push_back({2.10, 2, 0, 0.0});
+    ev.push_back({2.18, 2, 0, 1.0});
+    add_chord(2.20, 1.8, {36, 48, 55, 58, 62, 63}, 0.88, 0.018);
+    // Melodic tine bell motif
+    ev.push_back({3.10, 0, 74, 0.72}); ev.push_back({3.45, 1, 74, 0.0});
+    ev.push_back({3.50, 0, 72, 0.68}); ev.push_back({3.85, 1, 72, 0.0});
+    ev.push_back({3.90, 0, 70, 0.82}); ev.push_back({4.25, 1, 70, 0.0});
+    // Bar 3: Fm11 lush neo-soul voicing
+    ev.push_back({4.35, 2, 0, 0.0});
+    ev.push_back({4.42, 2, 0, 1.0});
+    add_chord(4.45, 1.9, {41, 53, 56, 60, 63, 67}, 0.66, 0.028);
+    // Bar 4: Bb13b9 forte bark -> resolving to Ebmaj9
+    ev.push_back({6.45, 2, 0, 0.0});
+    ev.push_back({6.52, 2, 0, 1.0});
+    add_chord(6.55, 1.3, {34, 46, 56, 62, 64, 67}, 0.94, 0.015);
+    ev.push_back({7.95, 2, 0, 0.0});
+    ev.push_back({8.02, 2, 0, 1.0});
+    add_chord(8.05, 2.2, {39, 51, 55, 58, 62, 65, 74}, 0.54, 0.032);
+    ev.push_back({10.30, 2, 0, 0.0});
+
+    std::sort(ev.begin(), ev.end(), [](const DemoEvent& a, const DemoEvent& b) {
+        return a.time_sec < b.time_sec;
+    });
+    return ev;
+}
+
+bool render_demo_wav(const std::string& out_path, std::size_t preset_index) {
+    constexpr std::uint32_t kSr = 48000;
+    constexpr double kDurationSec = 11.0;
+    const std::size_t total_frames = static_cast<std::size_t>(kDurationSec * kSr);
+
+    MarkIEngine eng;
+    if (!eng.prepare(static_cast<double>(kSr))) { return false; }
+    eng.set_params(kMarkIPresets[std::min(preset_index, kMarkIPresetCount - 1)].params);
+
+    const auto events = build_demo_sequence();
+    std::size_t ev_idx = 0;
+
+    std::vector<float> left(total_frames);
+    std::vector<float> right(total_frames);
+
+    for (std::size_t i = 0; i < total_frames; ++i) {
+        const double t = static_cast<double>(i) / static_cast<double>(kSr);
+        while (ev_idx < events.size() && events[ev_idx].time_sec <= t) {
+            const auto& e = events[ev_idx++];
+            if (e.type == 0) { eng.note_on(e.note, e.value); }
+            else if (e.type == 1) { eng.note_off(e.note); }
+            else if (e.type == 2) { eng.set_sustain(e.value); }
+        }
+        const auto frame = eng.process_sample();
+        left[i] = static_cast<float>(frame.left);
+        right[i] = static_cast<float>(frame.right);
+    }
+
+    return rhodes::standalone::write_stereo_wav_16bit(out_path, left, right, kSr);
+}
+
+int run_headless_self_test() {
+    MarkIEngine eng;
+    if (!eng.prepare(48000.0)) {
+        std::cerr << "Failed to prepare MarkIEngine\n";
+        return 1;
+    }
+    for (std::size_t p = 0; p < kMarkIPresetCount; ++p) {
+        eng.reset();
+        eng.set_params(kMarkIPresets[p].params);
+        eng.note_on(48, 0.78);
+        eng.note_on(55, 0.72);
+        eng.note_on(62, 0.80);
+        double peak = 0.0;
+        for (int i = 0; i < 2048; ++i) {
+            const auto f = eng.process_sample();
+            if (!std::isfinite(f.left) || !std::isfinite(f.right)) {
+                std::cerr << "Non-finite output in preset " << p << "\n";
+                return 1;
+            }
+            peak = std::max(peak, std::max(std::abs(f.left), std::abs(f.right)));
+        }
+        if (peak < 0.01 || peak > 1.0) {
+            std::cerr << "Unexpected peak " << peak << " in preset " << p << "\n";
+            return 1;
+        }
+    }
+    std::cout << "Rhodes Mark I Standalone headless self-test PASSED ("
+              << kMarkIPresetCount << " presets verified).\n";
+    return 0;
+}
+
+// Thread-safe shared runtime state between GUI / MIDI / Audio threads
+struct StandaloneHost {
+    MarkIEngine engine{};
+    std::mutex mutex{};
+    std::atomic<bool> running{true};
+    std::atomic<float> peak_l{0.0F};
+    std::atomic<float> peak_r{0.0F};
+    std::atomic<float> vib_led{0.0F};
+    std::size_t preset_index = 0;
+    int octave_shift = 0;
+    bool sustain_down = false;
+    bool demo_playing = false;
+    double demo_time = 0.0;
+    std::size_t demo_ev_idx = 0;
+    std::vector<DemoEvent> demo_events = build_demo_sequence();
+
+    StandaloneHost() {
+        (void)engine.prepare(48000.0);
+        engine.set_params(kMarkIPresets[0].params);
+    }
+
+    void select_preset(std::size_t idx) {
+        std::lock_guard<std::mutex> lock(mutex);
+        preset_index = idx % kMarkIPresetCount;
+        engine.set_params(kMarkIPresets[preset_index].params);
+    }
+
+    void trigger_demo() {
+        std::lock_guard<std::mutex> lock(mutex);
+        engine.all_notes_off();
+        engine.set_sustain(0.0);
+        demo_playing = true;
+        demo_time = 0.0;
+        demo_ev_idx = 0;
+    }
+
+    void render_block(float* out_l, float* out_r, std::size_t frames, double sr) {
+        std::lock_guard<std::mutex> lock(mutex);
+        float pl = 0.0F;
+        float pr = 0.0F;
+        const double dt = 1.0 / sr;
+        for (std::size_t i = 0; i < frames; ++i) {
+            if (demo_playing) {
+                while (demo_ev_idx < demo_events.size() &&
+                       demo_events[demo_ev_idx].time_sec <= demo_time) {
+                    const auto& e = demo_events[demo_ev_idx++];
+                    if (e.type == 0) { engine.note_on(e.note, e.value); }
+                    else if (e.type == 1) { engine.note_off(e.note); }
+                    else if (e.type == 2) { engine.set_sustain(e.value); }
+                }
+                demo_time += dt;
+                if (demo_ev_idx >= demo_events.size() && demo_time > 11.2) {
+                    demo_playing = false;
+                }
+            }
+            const auto f = engine.process_sample();
+            out_l[i] = static_cast<float>(f.left);
+            out_r[i] = static_cast<float>(f.right);
+            pl = std::max(pl, std::abs(out_l[i]));
+            pr = std::max(pr, std::abs(out_r[i]));
+        }
+        peak_l.store(pl, std::memory_order_relaxed);
+        peak_r.store(pr, std::memory_order_relaxed);
+        vib_led.store(static_cast<float>(engine.vibrato_led_level()), std::memory_order_relaxed);
+    }
+};
+
+#if defined(__linux__) && defined(RHODES_STANDALONE_ALSA)
+void linux_audio_thread(StandaloneHost* host) {
+    constexpr unsigned int kSr = 48000;
+    constexpr snd_pcm_uframes_t kPeriod = 256;
+    snd_pcm_t* pcm = nullptr;
+    bool has_hw = (snd_pcm_open(&pcm, "default", SND_PCM_STREAM_PLAYBACK, 0) >= 0);
+    if (has_hw) {
+        if (snd_pcm_set_params(pcm, SND_PCM_FORMAT_S16_LE, SND_PCM_ACCESS_RW_INTERLEAVED,
+                               2, kSr, 1, 20000) < 0) {
+            snd_pcm_close(pcm);
+            pcm = nullptr;
+            has_hw = false;
+        }
+    }
+
+    std::array<float, kPeriod> buf_l{};
+    std::array<float, kPeriod> buf_r{};
+    std::array<std::int16_t, kPeriod * 2> interleaved{};
+
+    while (host->running.load(std::memory_order_relaxed)) {
+        host->render_block(buf_l.data(), buf_r.data(), kPeriod, static_cast<double>(kSr));
+        if (has_hw && pcm != nullptr) {
+            for (std::size_t i = 0; i < kPeriod; ++i) {
+                interleaved[i * 2] = static_cast<std::int16_t>(
+                    std::lround(std::clamp(buf_l[i], -1.0F, 1.0F) * 32767.0F));
+                interleaved[i * 2 + 1] = static_cast<std::int16_t>(
+                    std::lround(std::clamp(buf_r[i], -1.0F, 1.0F) * 32767.0F));
+            }
+            const snd_pcm_sframes_t written = snd_pcm_writei(pcm, interleaved.data(), kPeriod);
+            if (written < 0) {
+                snd_pcm_recover(pcm, static_cast<int>(written), 1);
+            }
+        } else {
+            std::this_thread::sleep_for(std::chrono::microseconds(5333));
+        }
+    }
+
+    if (pcm != nullptr) {
+        snd_pcm_drain(pcm);
+        snd_pcm_close(pcm);
+    }
+}
+
+void linux_midi_thread(StandaloneHost* host) {
+    snd_seq_t* seq = nullptr;
+    if (snd_seq_open(&seq, "default", SND_SEQ_OPEN_INPUT, SND_SEQ_NONBLOCK) < 0) {
+        return;
+    }
+    snd_seq_set_client_name(seq, "Rhodes Mark I Standalone");
+    const int port = snd_seq_create_simple_port(
+        seq, "MIDI In",
+        SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE,
+        SND_SEQ_PORT_TYPE_MIDI_GENERIC | SND_SEQ_PORT_TYPE_APPLICATION);
+    if (port < 0) {
+        snd_seq_close(seq);
+        return;
+    }
+
+    while (host->running.load(std::memory_order_relaxed)) {
+        snd_seq_event_t* ev = nullptr;
+        while (snd_seq_event_input(seq, &ev) >= 0 && ev != nullptr) {
+            std::lock_guard<std::mutex> lock(host->mutex);
+            if (ev->type == SND_SEQ_EVENT_NOTEON) {
+                host->engine.note_on(ev->data.note.note,
+                                     static_cast<double>(ev->data.note.velocity) / 127.0);
+            } else if (ev->type == SND_SEQ_EVENT_NOTEOFF) {
+                host->engine.note_off(ev->data.note.note);
+            } else if (ev->type == SND_SEQ_EVENT_CONTROLLER) {
+                const double val = static_cast<double>(ev->data.control.value) / 127.0;
+                if (ev->data.control.param == 64) { host->engine.set_sustain(val); }
+                else if (ev->data.control.param == 1) { host->engine.set_mod_wheel(val); }
+                else if (ev->data.control.param == 11) { host->engine.set_expression(val); }
+                else if (ev->data.control.param == 123) { host->engine.all_notes_off(); }
+            } else if (ev->type == SND_SEQ_EVENT_PITCHBEND) {
+                host->engine.set_pitch_bend(static_cast<double>(ev->data.control.value) / 8192.0);
+            }
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    }
+    snd_seq_close(seq);
+}
+#endif
+
+#if defined(__linux__) && defined(RHODES_STANDALONE_X11)
+struct Rect {
+    double x, y, w, h;
+    [[nodiscard]] bool contains(double px, double py) const noexcept {
+        return px >= x && px <= x + w && py >= y && py <= y + h;
+    }
+};
+
+bool is_black_key(int midi) noexcept {
+    const int pc = midi % 12;
+    return pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
+}
+
+int keysym_to_semitone(KeySym ks) noexcept {
+    switch (ks) {
+        case XK_z: return 0;  case XK_s: return 1;  case XK_x: return 2;  case XK_d: return 3;
+        case XK_c: return 4;  case XK_v: return 5;  case XK_g: return 6;  case XK_b: return 7;
+        case XK_h: return 8;  case XK_n: return 9;  case XK_j: return 10; case XK_m: return 11;
+        case XK_q: return 12; case XK_2: return 13; case XK_w: return 14; case XK_3: return 15;
+        case XK_e: return 16; case XK_r: return 17; case XK_5: return 18; case XK_t: return 19;
+        case XK_6: return 20; case XK_y: return 21; case XK_7: return 22; case XK_u: return 23;
+        case XK_i: return 24;
+        default: return -1;
+    }
+}
+
+int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
+    Display* dpy = XOpenDisplay(nullptr);
+    if (dpy == nullptr) {
+        std::cerr << "No X11 display available. Use --render-demo or --headless-test.\n";
+        return 1;
+    }
+
+    constexpr int kW = 1040;
+    constexpr int kH = 560;
+    const int screen = DefaultScreen(dpy);
+    Window win = XCreateSimpleWindow(
+        dpy, RootWindow(dpy, screen), 40, 40, kW, kH, 0,
+        BlackPixel(dpy, screen), BlackPixel(dpy, screen));
+    XStoreName(dpy, win, "Fender Rhodes Mark I — Standalone 73");
+    XSelectInput(dpy, win,
+        ExposureMask | ButtonPressMask | ButtonReleaseMask | PointerMotionMask |
+        KeyPressMask | KeyReleaseMask | StructureNotifyMask);
+
+    Atom wm_delete = XInternAtom(dpy, "WM_DELETE_WINDOW", False);
+    XSetWMProtocols(dpy, win, &wm_delete, 1);
+    XMapWindow(dpy, win);
+
+    cairo_surface_t* surface = cairo_xlib_surface_create(
+        dpy, win, DefaultVisual(dpy, screen), kW, kH);
+    cairo_t* cr = cairo_create(surface);
+
+    struct Knob { MarkIParamId param; const char* label; double cx, cy; Rect hit; };
+    std::vector<Knob> knobs;
+    auto add_knob = [&](MarkIParamId p, const char* lbl, double cx, double cy) {
+        knobs.push_back({p, lbl, cx, cy, {cx - 30, cy - 30, 60, 72}});
+    };
+    add_knob(MarkIParamId::Volume,      "VOLUME", 62,  156);
+    add_knob(MarkIParamId::Bark,        "BARK",   142, 156);
+    add_knob(MarkIParamId::Bell,        "BELL",   222, 156);
+    add_knob(MarkIParamId::Hardness,    "HAMMER", 302, 156);
+    add_knob(MarkIParamId::DamperNoise, "MECH",   382, 156);
+    add_knob(MarkIParamId::Decay,       "DECAY",  462, 156);
+    add_knob(MarkIParamId::Bass,        "BASS",   574, 156);
+    add_knob(MarkIParamId::Treble,      "TREBLE", 654, 156);
+    add_knob(MarkIParamId::Drive,       "DRIVE",  734, 156);
+    add_knob(MarkIParamId::VibratoDepth,  "DEPTH",  156, 312);
+    add_knob(MarkIParamId::VibratoSpeed,  "SPEED",  236, 312);
+    add_knob(MarkIParamId::VibratoStereo, "STEREO", 316, 312);
+    add_knob(MarkIParamId::ChorusMix,      "CHORUS",  426, 312);
+    add_knob(MarkIParamId::ChorusRate,     "CH.RATE", 510, 312);
+    add_knob(MarkIParamId::PhaserMix,      "PHASER",  594, 312);
+    add_knob(MarkIParamId::PhaserRate,     "PH.RATE", 678, 312);
+    add_knob(MarkIParamId::PhaserFeedback, "PH.FBK",  762, 312);
+    add_knob(MarkIParamId::ReverbMix,      "REVERB",  860, 312);
+    add_knob(MarkIParamId::ReverbDecay,    "RV.TIME", 950, 312);
+
+    const Rect prev_btn{456, 18, 30, 32};
+    const Rect next_btn{790, 18, 30, 32};
+    const Rect demo_btn{832, 18, 92, 32};
+    const std::array<Rect, 3> cab_btns{{{800, 128, 62, 38}, {868, 128, 78, 38}, {952, 128, 58, 38}}};
+    const Rect vib_btn{30, 294, 74, 38};
+    const Rect kb_rect{12, 412, kW - 24, kH - 422};
+
+    int dragging_knob = -1;
+    double drag_start_y = 0.0;
+    double drag_start_val = 0.0;
+    int mouse_note = -1;
+
+    auto hit_keyboard = [&](double px, double py) -> int {
+        constexpr int kWhites = 43;
+        const double kw = kb_rect.w / static_cast<double>(kWhites);
+        const double bw = kw * 0.64;
+        const double bh = kb_rect.h * 0.62;
+        if (py <= kb_rect.y + bh) {
+            int wi = 0;
+            for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
+                if (!is_black_key(m)) { ++wi; continue; }
+                const double cx = kb_rect.x + static_cast<double>(wi) * kw;
+                if (px >= cx - bw * 0.5 && px <= cx + bw * 0.5) { return m; }
+            }
+        }
+        int wi = 0;
+        for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
+            if (is_black_key(m)) { continue; }
+            const double x0 = kb_rect.x + static_cast<double>(wi) * kw;
+            if (px >= x0 && px < x0 + kw) { return m; }
+            ++wi;
+        }
+        return -1;
+    };
+
+    auto draw_text = [&](double x, double y, const char* txt, double sz,
+                         double r, double g, double b, bool bold = false) {
+        cairo_select_font_face(cr, "Sans", CAIRO_FONT_SLANT_NORMAL,
+                               bold ? CAIRO_FONT_WEIGHT_BOLD : CAIRO_FONT_WEIGHT_NORMAL);
+        cairo_set_font_size(cr, sz);
+        cairo_set_source_rgb(cr, r, g, b);
+        cairo_move_to(cr, x, y);
+        cairo_show_text(cr, txt);
+    };
+
+    auto draw_ui = [&]() {
+        MarkIParams params{};
+        std::size_t pidx = 0;
+        std::array<bool, kMarkIKeyCount> held{};
+        {
+            std::lock_guard<std::mutex> lock(host.mutex);
+            params = host.engine.params();
+            pidx = host.preset_index;
+            for (std::size_t i = 0; i < kMarkIKeyCount; ++i) {
+                held[i] = host.engine.is_key_held(kMarkIMinMidi + static_cast<int>(i));
+            }
+        }
+
+        // Background
+        cairo_set_source_rgb(cr, 0.07, 0.075, 0.088);
+        cairo_rectangle(cr, 0, 0, kW, kH);
+        cairo_fill(cr);
+
+        // Header
+        cairo_set_source_rgb(cr, 0.11, 0.12, 0.14);
+        cairo_rectangle(cr, 0, 0, kW, 68);
+        cairo_fill(cr);
+        cairo_set_source_rgb(cr, 0.72, 0.59, 0.36);
+        cairo_rectangle(cr, 0, 66, kW, 2);
+        cairo_fill(cr);
+
+        draw_text(22, 34, "FENDER RHODES  MARK I", 20.0, 0.95, 0.89, 0.76, true);
+        draw_text(22, 54, "STANDALONE 73  |  QWERTY: Z-M / Q-I  |  SPACE: SUSTAIN", 10.5, 0.65, 0.61, 0.53);
+
+        // Preset box
+        cairo_set_source_rgb(cr, 0.06, 0.065, 0.075);
+        cairo_rectangle(cr, 452, 14, 372, 40);
+        cairo_fill(cr);
+        auto draw_btn = [&](const Rect& r, const char* lbl, bool active) {
+            cairo_set_source_rgb(cr, active ? 0.80 : 0.17, active ? 0.56 : 0.18, active ? 0.19 : 0.21);
+            cairo_rectangle(cr, r.x, r.y, r.w, r.h);
+            cairo_fill(cr);
+            draw_text(r.x + 8, r.y + r.h * 0.64, lbl, 11.0,
+                      active ? 0.08 : 0.88, active ? 0.07 : 0.85, active ? 0.06 : 0.80, true);
+        };
+        draw_btn(prev_btn, "<", false);
+        draw_btn(next_btn, ">", false);
+        draw_btn(demo_btn, "PLAY DEMO", host.demo_playing);
+        draw_text(496, 33, kMarkIPresets[pidx].name, 13.0, 0.97, 0.88, 0.66, true);
+        draw_text(496, 48, kMarkIPresets[pidx].category, 10.0, 0.60, 0.58, 0.54);
+
+        // Stereo VU Meter + Vibrato LED
+        const float pl = std::min(1.0F, host.peak_l.load(std::memory_order_relaxed));
+        const float pr = std::min(1.0F, host.peak_r.load(std::memory_order_relaxed));
+        cairo_set_source_rgb(cr, 0.15, 0.16, 0.18);
+        cairo_rectangle(cr, 938, 22, 84, 8);
+        cairo_rectangle(cr, 938, 36, 84, 8);
+        cairo_fill(cr);
+        cairo_set_source_rgb(cr, 0.22, 0.82, 0.42);
+        cairo_rectangle(cr, 938, 22, 84.0 * pl, 8);
+        cairo_rectangle(cr, 938, 36, 84.0 * pr, 8);
+        cairo_fill(cr);
+
+        // Section panels
+        auto draw_panel = [&](double x, double y, double w, double h, const char* title) {
+            cairo_set_source_rgb(cr, 0.11, 0.12, 0.14);
+            cairo_rectangle(cr, x, y, w, h);
+            cairo_fill(cr);
+            cairo_set_source_rgb(cr, 0.27, 0.25, 0.23);
+            cairo_set_line_width(cr, 1.0);
+            cairo_rectangle(cr, x, y, w, h);
+            cairo_stroke(cr);
+            draw_text(x + 12, y + 18, title, 10.5, 0.80, 0.68, 0.45, true);
+        };
+        draw_panel(16, 80, 496, 146, "VOICING & MECHANICS");
+        draw_panel(524, 80, 500, 146, "PREAMP & CABINET");
+        draw_panel(16, 236, 348, 146, "SUITCASE VIBRATO");
+        draw_panel(376, 236, 648, 146, "STUDIO EFFECTS RACK");
+
+        // Knobs
+        for (const auto& k : knobs) {
+            const double v = params.get_normalized(k.param);
+            cairo_set_source_rgb(cr, 0.06, 0.065, 0.08);
+            cairo_arc(cr, k.cx, k.cy, 23.0, 0, 2.0 * std::numbers::pi);
+            cairo_fill(cr);
+            cairo_set_source_rgb(cr, 0.22, 0.23, 0.25);
+            cairo_arc(cr, k.cx, k.cy, 16.0, 0, 2.0 * std::numbers::pi);
+            cairo_fill(cr);
+
+            const double ang = (-135.0 + 270.0 * v - 90.0) * (std::numbers::pi / 180.0);
+            cairo_set_source_rgb(cr, 0.97, 0.73, 0.28);
+            cairo_set_line_width(cr, 2.6);
+            cairo_move_to(cr, k.cx + std::cos(ang) * 5.0, k.cy + std::sin(ang) * 5.0);
+            cairo_line_to(cr, k.cx + std::cos(ang) * 20.0, k.cy + std::sin(ang) * 20.0);
+            cairo_stroke(cr);
+
+            draw_text(k.cx - 24, k.cy + 36, k.label, 9.5, 0.85, 0.83, 0.78, true);
+        }
+
+        // Buttons
+        const int cab = static_cast<int>(params.cabinet);
+        draw_btn(cab_btns[0], "DI", cab == 0);
+        draw_btn(cab_btns[1], "SUITCASE", cab == 1);
+        draw_btn(cab_btns[2], "TWIN", cab == 2);
+        draw_btn(vib_btn, params.vibrato_on ? "VIB ON" : "VIB OFF", params.vibrato_on);
+
+        // Walnut rail + red felt
+        cairo_set_source_rgb(cr, 0.30, 0.17, 0.09);
+        cairo_rectangle(cr, 0, 392, kW, 14);
+        cairo_fill(cr);
+        cairo_set_source_rgb(cr, 0.47, 0.09, 0.09);
+        cairo_rectangle(cr, 0, 406, kW, 6);
+        cairo_fill(cr);
+
+        // 73-Key Keyboard
+        constexpr int kWhites = 43;
+        const double kw = kb_rect.w / static_cast<double>(kWhites);
+        const double bw = kw * 0.64;
+        const double bh = kb_rect.h * 0.62;
+        int wi = 0;
+        for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
+            if (is_black_key(m)) { continue; }
+            const double x0 = kb_rect.x + static_cast<double>(wi) * kw;
+            const bool active = held[static_cast<std::size_t>(m - kMarkIMinMidi)];
+            cairo_set_source_rgb(cr, active ? 0.96 : 0.95, active ? 0.75 : 0.94, active ? 0.36 : 0.89);
+            cairo_rectangle(cr, x0, kb_rect.y, kw - 1.0, kb_rect.h);
+            cairo_fill(cr);
+            ++wi;
+        }
+        wi = 0;
+        for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
+            if (!is_black_key(m)) { ++wi; continue; }
+            const double cx = kb_rect.x + static_cast<double>(wi) * kw;
+            const bool active = held[static_cast<std::size_t>(m - kMarkIMinMidi)];
+            cairo_set_source_rgb(cr, active ? 0.87 : 0.10, active ? 0.58 : 0.10, active ? 0.19 : 0.12);
+            cairo_rectangle(cr, cx - bw * 0.5, kb_rect.y, bw, bh);
+            cairo_fill(cr);
+        }
+        XFlush(dpy);
+    };
+
+    int frame_count = 0;
+    while (host.running.load(std::memory_order_relaxed)) {
+        while (XPending(dpy) > 0) {
+            XEvent ev{};
+            XNextEvent(dpy, &ev);
+            if (ev.type == ClientMessage &&
+                static_cast<Atom>(ev.xclient.data.l[0]) == wm_delete) {
+                host.running.store(false);
+            } else if (ev.type == ButtonPress && ev.xbutton.button == 1) {
+                const double px = ev.xbutton.x;
+                const double py = ev.xbutton.y;
+                if (prev_btn.contains(px, py)) {
+                    host.select_preset(host.preset_index == 0 ? kMarkIPresetCount - 1 : host.preset_index - 1);
+                } else if (next_btn.contains(px, py)) {
+                    host.select_preset((host.preset_index + 1) % kMarkIPresetCount);
+                } else if (demo_btn.contains(px, py)) {
+                    host.trigger_demo();
+                } else if (vib_btn.contains(px, py)) {
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    auto p = host.engine.params();
+                    p.vibrato_on = !p.vibrato_on;
+                    host.engine.set_params(p);
+                } else {
+                    bool hit_cab = false;
+                    for (int i = 0; i < 3; ++i) {
+                        if (cab_btns[static_cast<std::size_t>(i)].contains(px, py)) {
+                            std::lock_guard<std::mutex> lock(host.mutex);
+                            auto p = host.engine.params();
+                            p.cabinet = static_cast<CabinetMode>(i);
+                            host.engine.set_params(p);
+                            hit_cab = true;
+                        }
+                    }
+                    if (!hit_cab) {
+                        for (std::size_t i = 0; i < knobs.size(); ++i) {
+                            if (knobs[i].hit.contains(px, py)) {
+                                dragging_knob = static_cast<int>(i);
+                                drag_start_y = py;
+                                std::lock_guard<std::mutex> lock(host.mutex);
+                                drag_start_val = host.engine.params().get_normalized(knobs[i].param);
+                                break;
+                            }
+                        }
+                        if (dragging_knob < 0 && kb_rect.contains(px, py)) {
+                            const int n = hit_keyboard(px, py);
+                            if (n >= kMarkIMinMidi && n <= kMarkIMaxMidi) {
+                                mouse_note = n;
+                                const double vel = std::clamp((py - kb_rect.y) / kb_rect.h, 0.25, 1.0);
+                                std::lock_guard<std::mutex> lock(host.mutex);
+                                host.engine.note_on(n, vel);
+                            }
+                        }
+                    }
+                }
+            } else if (ev.type == MotionNotify && (ev.xmotion.state & Button1Mask)) {
+                if (dragging_knob >= 0) {
+                    const double val = std::clamp(drag_start_val + (drag_start_y - ev.xmotion.y) / 140.0, 0.0, 1.0);
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    host.engine.set_param(knobs[static_cast<std::size_t>(dragging_knob)].param, val);
+                }
+            } else if (ev.type == ButtonRelease && ev.xbutton.button == 1) {
+                dragging_knob = -1;
+                if (mouse_note >= 0) {
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    host.engine.note_off(mouse_note);
+                    mouse_note = -1;
+                }
+            } else if (ev.type == KeyPress) {
+                const KeySym ks = XLookupKeysym(&ev.xkey, 0);
+                if (ks == XK_Escape) { host.running.store(false); }
+                else if (ks == XK_space) {
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    host.engine.set_sustain(1.0);
+                } else if (ks == XK_Left) {
+                    host.select_preset(host.preset_index == 0 ? kMarkIPresetCount - 1 : host.preset_index - 1);
+                } else if (ks == XK_Right) {
+                    host.select_preset((host.preset_index + 1) % kMarkIPresetCount);
+                } else if (ks == XK_minus) {
+                    host.octave_shift = std::max(-2, host.octave_shift - 1);
+                } else if (ks == XK_equal) {
+                    host.octave_shift = std::min(2, host.octave_shift + 1);
+                } else {
+                    const int semi = keysym_to_semitone(ks);
+                    if (semi >= 0) {
+                        const int midi = 48 + host.octave_shift * 12 + semi;
+                        std::lock_guard<std::mutex> lock(host.mutex);
+                        host.engine.note_on(midi, 0.78);
+                    }
+                }
+            } else if (ev.type == KeyRelease) {
+                const KeySym ks = XLookupKeysym(&ev.xkey, 0);
+                if (ks == XK_space) {
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    host.engine.set_sustain(0.0);
+                } else {
+                    const int semi = keysym_to_semitone(ks);
+                    if (semi >= 0) {
+                        const int midi = 48 + host.octave_shift * 12 + semi;
+                        std::lock_guard<std::mutex> lock(host.mutex);
+                        host.engine.note_off(midi);
+                    }
+                }
+            }
+        }
+        draw_ui();
+        if (smoke_test_exit && ++frame_count >= 5) {
+            host.running.store(false);
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(30));
+    }
+
+    cairo_destroy(cr);
+    cairo_surface_destroy(surface);
+    XDestroyWindow(dpy, win);
+    XCloseDisplay(dpy);
+    return 0;
+}
+#endif
+
+void print_usage() {
+    std::cout
+        << "Fender Rhodes Mark I Standalone 73\n"
+        << "Usage:\n"
+        << "  rhodes_mark_i_standalone                       Launch interactive standalone instrument\n"
+        << "  rhodes_mark_i_standalone --list-presets        List all 16 factory presets\n"
+        << "  rhodes_mark_i_standalone --preset <0..15>      Select initial preset\n"
+        << "  rhodes_mark_i_standalone --render-demo <wav>   Render 11s stereo WAV showcase\n"
+        << "  rhodes_mark_i_standalone --headless-test       Run non-interactive verification\n"
+        << "  rhodes_mark_i_standalone --gui-smoke-test      Launch GUI for 5 frames and exit cleanly\n";
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    std::size_t preset_idx = 0;
+    std::string render_path;
+    bool smoke_test = false;
+
+    for (int i = 1; i < argc; ++i) {
+        const std::string_view arg(argv[i]);
+        if (arg == "--help" || arg == "-h") {
+            print_usage();
+            return 0;
+        }
+        if (arg == "--list-presets") {
+            for (std::size_t p = 0; p < kMarkIPresetCount; ++p) {
+                std::cout << p << ": " << kMarkIPresets[p].name
+                          << " [" << kMarkIPresets[p].category << "] - "
+                          << kMarkIPresets[p].description << "\n";
+            }
+            return 0;
+        }
+        if (arg == "--headless-test") {
+            return run_headless_self_test();
+        }
+        if (arg == "--gui-smoke-test") {
+            smoke_test = true;
+        } else if (arg == "--preset" && i + 1 < argc) {
+            const int parsed = std::atoi(argv[++i]);
+            preset_idx = static_cast<std::size_t>(std::clamp(parsed, 0, static_cast<int>(kMarkIPresetCount - 1)));
+        } else if (arg == "--render-demo" && i + 1 < argc) {
+            render_path = argv[++i];
+        } else {
+            std::cerr << "Unknown argument: " << arg << "\n";
+            print_usage();
+            return 1;
+        }
+    }
+
+    if (!render_path.empty()) {
+        if (!render_demo_wav(render_path, preset_idx)) {
+            std::cerr << "Failed to write WAV: " << render_path << "\n";
+            return 1;
+        }
+        std::cout << "Rendered '" << kMarkIPresets[preset_idx].name
+                  << "' demo to " << render_path << "\n";
+        return 0;
+    }
+
+    StandaloneHost host;
+    host.select_preset(preset_idx);
+
+#if defined(__linux__) && defined(RHODES_STANDALONE_ALSA)
+    std::thread audio_thr(linux_audio_thread, &host);
+    std::thread midi_thr(linux_midi_thread, &host);
+#endif
+
+    int rc = 0;
+#if defined(__linux__) && defined(RHODES_STANDALONE_X11)
+    rc = run_linux_x11_gui(host, smoke_test);
+#else
+    (void)smoke_test;
+    std::cout << "Fender Rhodes Mark I Standalone running (preset: "
+              << kMarkIPresets[preset_idx].name << ").\n"
+              << "Use --render-demo <file.wav> or --list-presets for CLI export.\n";
+    host.running.store(false);
+#endif
+
+    host.running.store(false);
+#if defined(__linux__) && defined(RHODES_STANDALONE_ALSA)
+    if (audio_thr.joinable()) { audio_thr.join(); }
+    if (midi_thr.joinable()) { midi_thr.join(); }
+#endif
+    return rc;
+}

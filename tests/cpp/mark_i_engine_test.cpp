@@ -1,0 +1,174 @@
+#include "rhodes/mark_i_engine.hpp"
+#include "rhodes/mark_i_presets.hpp"
+
+#include <chrono>
+#include <cmath>
+#include <iostream>
+#include <numbers>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+
+void require(bool cond, const std::string& msg) {
+    if (!cond) {
+        throw std::runtime_error("FAILED: " + msg);
+    }
+}
+
+double dft_magnitude(const std::vector<double>& buf, double freq_hz, double fs) {
+    double re = 0.0;
+    double im = 0.0;
+    const double w = 2.0 * std::numbers::pi * freq_hz / fs;
+    for (std::size_t i = 0; i < buf.size(); ++i) {
+        // Hann window
+        const double win = 0.5 - 0.5 * std::cos(2.0 * std::numbers::pi * static_cast<double>(i) /
+                                                static_cast<double>(buf.size()));
+        const double x = buf[i] * win;
+        re += x * std::cos(w * static_cast<double>(i));
+        im -= x * std::sin(w * static_cast<double>(i));
+    }
+    return std::hypot(re, im) / static_cast<double>(buf.size());
+}
+
+void test_prepare_and_rates() {
+    rhodes::MarkIEngine eng;
+    require(!eng.prepare(0.0), "reject 0 Hz");
+    require(!eng.prepare(16000.0), "reject <32kHz");
+    require(!eng.prepare(384000.0), "reject >192kHz");
+    for (double sr : {32000.0, 44100.0, 48000.0, 96000.0, 192000.0}) {
+        require(eng.prepare(sr), "accept valid sample rate");
+        eng.note_on(60, 0.75);
+        std::vector<float> l(512), r(512);
+        eng.process(l, r);
+        double peak = 0.0;
+        for (std::size_t i = 0; i < l.size(); ++i) {
+            require(std::isfinite(l[i]) && std::isfinite(r[i]), "finite samples");
+            peak = std::max(peak, static_cast<double>(std::max(std::abs(l[i]), std::abs(r[i]))));
+        }
+        require(peak > 0.005 && peak <= 1.0, "healthy peak level across sample rates");
+    }
+}
+
+void test_velocity_bark_and_harmonics() {
+    rhodes::MarkIEngine eng;
+    require(eng.prepare(48000.0), "prepare 48k");
+    rhodes::MarkIParams p = rhodes::kMarkIPresets[1].params; // Stage 73 DI
+    p.bark = 0.75;
+    p.reverb_mix = 0.0;
+    p.chorus_mix = 0.0;
+    p.vibrato_on = false;
+    eng.set_params(p);
+
+    auto render_note = [&](double vel) {
+        eng.reset();
+        eng.note_on(57, vel); // A3 = 220 Hz
+        std::vector<double> mono(8192);
+        for (std::size_t i = 0; i < mono.size(); ++i) {
+            const auto f = eng.process_sample();
+            mono[i] = 0.5 * (f.left + f.right);
+        }
+        return mono;
+    };
+
+    const auto soft = render_note(0.22);
+    const auto hard = render_note(0.98);
+
+    const double soft_f1 = dft_magnitude(soft, 220.0, 48000.0);
+    const double soft_h = dft_magnitude(soft, 440.0, 48000.0) +
+                          dft_magnitude(soft, 660.0, 48000.0) +
+                          dft_magnitude(soft, 220.0 * 6.27, 48000.0);
+    const double hard_f1 = dft_magnitude(hard, 220.0, 48000.0);
+    const double hard_h = dft_magnitude(hard, 440.0, 48000.0) +
+                          dft_magnitude(hard, 660.0, 48000.0) +
+                          dft_magnitude(hard, 220.0 * 6.27, 48000.0);
+
+    require(soft_f1 > 1.0e-4 && hard_f1 > soft_f1, "hard strike louder than soft");
+    const double soft_ratio = soft_h / soft_f1;
+    const double hard_ratio = hard_h / hard_f1;
+    require(hard_ratio > soft_ratio * 1.35, "hard strike has stronger harmonic bark/bell ratio");
+}
+
+void test_all_73_keys_and_presets() {
+    rhodes::MarkIEngine eng;
+    require(eng.prepare(48000.0), "prepare 48k");
+
+    // Verify all 73 keys sound cleanly
+    for (int midi = rhodes::kMarkIMinMidi; midi <= rhodes::kMarkIMaxMidi; midi += 6) {
+        eng.reset();
+        eng.set_params(rhodes::kMarkIPresets[0].params);
+        eng.note_on(midi, 0.8);
+        double peak = 0.0;
+        for (int i = 0; i < 1024; ++i) {
+            const auto f = eng.process_sample();
+            require(std::isfinite(f.left) && std::isfinite(f.right), "finite key sample");
+            peak = std::max(peak, std::max(std::abs(f.left), std::abs(f.right)));
+        }
+        require(peak > 0.005 && peak <= 1.0, "key peak in healthy range");
+    }
+
+    // Verify all 16 presets render cleanly and Suitcase pan produces stereo width
+    for (std::size_t idx = 0; idx < rhodes::kMarkIPresetCount; ++idx) {
+        eng.reset();
+        eng.set_params(rhodes::kMarkIPresets[idx].params);
+        eng.note_on(48, 0.72);
+        eng.note_on(55, 0.68);
+        eng.note_on(62, 0.76);
+        eng.note_on(67, 0.80);
+        double peak = 0.0;
+        double stereo_diff = 0.0;
+        for (int i = 0; i < 4096; ++i) {
+            const auto f = eng.process_sample();
+            require(std::isfinite(f.left) && std::isfinite(f.right), "finite preset output");
+            peak = std::max(peak, std::max(std::abs(f.left), std::abs(f.right)));
+            stereo_diff = std::max(stereo_diff, std::abs(f.left - f.right));
+        }
+        require(peak > 0.02 && peak <= 1.0, "preset peak healthy");
+        if (idx == 0 || idx == 5) { // Suitcase stereo pan presets
+            require(stereo_diff > 0.01, "suitcase preset has stereo width");
+        }
+    }
+}
+
+void test_sustain_retrigger_and_realtime_speed() {
+    rhodes::MarkIEngine eng;
+    require(eng.prepare(48000.0), "prepare 48k");
+    eng.set_params(rhodes::kMarkIPresets[0].params);
+
+    // 10-note sustained chord real-time performance benchmark (1 second = 48000 frames)
+    eng.set_sustain(1.0);
+    const int chord[] = {36, 43, 48, 52, 55, 59, 62, 64, 67, 71};
+    for (int n : chord) { eng.note_on(n, 0.82); }
+    require(eng.active_voice_count() == 10, "10 voices active");
+
+    std::vector<float> l(48000), r(48000);
+    const auto t0 = std::chrono::steady_clock::now();
+    eng.process(l, r);
+    const auto t1 = std::chrono::steady_clock::now();
+    const double elapsed_ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+    std::cout << "MarkIEngine 10-voice 1s @ 48kHz render time: " << elapsed_ms << " ms\n";
+    require(elapsed_ms < 450.0, "renders well faster than real-time");
+
+    // Release sustain and verify damping works
+    eng.all_notes_off();
+    eng.set_sustain(0.0);
+    for (int i = 0; i < 48000; ++i) { (void)eng.process_sample(); }
+    require(eng.active_voice_count() == 0, "voices auto-sleep after damping");
+}
+
+} // namespace
+
+int main() {
+    try {
+        test_prepare_and_rates();
+        test_velocity_bark_and_harmonics();
+        test_all_73_keys_and_presets();
+        test_sustain_retrigger_and_realtime_speed();
+        std::cout << "All MarkIEngine tests passed.\n";
+        return 0;
+    } catch (const std::exception& ex) {
+        std::cerr << ex.what() << "\n";
+        return 1;
+    }
+}

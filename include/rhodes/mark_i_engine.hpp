@@ -1,0 +1,121 @@
+#pragma once
+
+#include "rhodes/mark_i_effects.hpp"
+#include "rhodes/mark_i_params.hpp"
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <span>
+
+namespace rhodes {
+
+inline constexpr std::size_t kMarkIKeyCount = 73;
+inline constexpr int kMarkIMinMidi = 28; // E1
+inline constexpr int kMarkIMaxMidi = 100; // E7
+inline constexpr std::size_t kMarkIModesPerKey = 6;
+
+// Studio-grade, sample-free, zero-allocation physical model of a 73-key
+// Fender Rhodes Mark I (E1-E7) with:
+//   - 5 neoprene hammer-tip construction zones
+//   - 6 coupled tine/tonebar/mechanical modes per key
+//   - Finite-duration velocity-dependent Hertzian hammer excitation
+//   - 2x oversampled asymmetric magnetic pickup ("bark") + RLC coil resonance
+//   - Continuous felt damper & key-off mechanical thump
+//   - Full vintage Suitcase/Stage preamp, optical stereo vibrato, BBD chorus,
+//     4-stage optical phaser, 8-line FDN reverb, and cabinet voicing.
+class MarkIEngine {
+public:
+    MarkIEngine() noexcept;
+
+    [[nodiscard]] bool prepare(double sample_rate_hz) noexcept;
+    void reset() noexcept;
+
+    void set_params(const MarkIParams& params) noexcept { params_ = params; }
+    [[nodiscard]] const MarkIParams& params() const noexcept { return params_; }
+    void set_param(MarkIParamId id, double normalized) noexcept {
+        params_.set_normalized(id, normalized);
+    }
+
+    // MIDI note 28..100 (E1..E7), velocity 0..1 (0 = note_off).
+    void note_on(int midi_note, double velocity) noexcept;
+    void note_off(int midi_note) noexcept;
+    void set_sustain(double amount_0_to_1) noexcept;
+    void set_pitch_bend(double bipolar_minus1_to_1) noexcept;
+    void set_mod_wheel(double amount_0_to_1) noexcept;
+    void set_expression(double amount_0_to_1) noexcept;
+    void all_notes_off() noexcept;
+
+    // Render stereo frames (zero-allocation, real-time safe).
+    void process(std::span<float> out_left, std::span<float> out_right) noexcept;
+    void process_double(std::span<double> out_left, std::span<double> out_right) noexcept;
+    [[nodiscard]] MarkIStereoFrame process_sample() noexcept;
+
+    [[nodiscard]] double sample_rate_hz() const noexcept { return sample_rate_hz_; }
+    [[nodiscard]] bool is_key_held(int midi_note) const noexcept;
+    [[nodiscard]] std::size_t active_voice_count() const noexcept;
+    [[nodiscard]] double vibrato_led_level() const noexcept {
+        return effects_.vibrato_led_level();
+    }
+
+private:
+    struct ModeOsc {
+        // Complex phasor representation: re = displacement, im = quadrature velocity/omega
+        double re = 0.0;
+        double im = 0.0;
+        double cos_w = 1.0;
+        double sin_w = 0.0;
+        double omega = 0.0;
+        double decay_free = 0.9999;
+        double decay_damped = 0.995;
+        double pickup_weight = 1.0;
+        double active_gain = 1.0;
+        bool enabled = true;
+    };
+
+    struct KeyVoice {
+        std::array<ModeOsc, kMarkIModesPerKey> modes{};
+        double fundamental_hz = 440.0;
+        double pickup_offset_bias = 0.0;
+        double zone_hardness = 0.5;
+        double strike_phase = 0.0;
+        double strike_inc = 0.0;
+        double strike_amp = 0.0;
+        std::array<double, kMarkIModesPerKey> strike_weights{};
+        double release_thump_env = 0.0;
+        double release_thump_phase = 0.0;
+        double release_thump_inc = 0.0;
+        bool held = false;
+        bool active = false;
+    };
+
+    struct PickupRlc {
+        double b0 = 1.0, b1 = 0.0, b2 = 0.0, a1 = 0.0, a2 = 0.0;
+        double z1 = 0.0, z2 = 0.0;
+        void reset() noexcept { z1 = 0.0; z2 = 0.0; }
+        void configure(double fc, double q, double fs) noexcept;
+        [[nodiscard]] double process(double x) noexcept;
+    };
+
+    void configure_keys() noexcept;
+    void update_pitch_bend_ratios() noexcept;
+    [[nodiscard]] double evaluate_pickup_substep(KeyVoice& voice, double bend_scale,
+                                                 double sustain_blend, double decay_ctrl,
+                                                 double bark_ctrl, double bell_ctrl) noexcept;
+
+    std::array<KeyVoice, kMarkIKeyCount> keys_{};
+    PickupRlc pickup_rlc_{};
+    MarkIEffects effects_{};
+    MarkIParams params_{};
+
+    double sample_rate_hz_ = 48000.0;
+    double internal_rate_hz_ = 96000.0; // 2x oversampled pickup nonlinearity
+    double sustain_amount_ = 0.0;
+    double pitch_bend_ = 0.0;
+    double bend_ratio_ = 1.0;
+    double mod_wheel_ = 0.0;
+    double expression_ = 1.0;
+    double prev_pickup_substep_ = 0.0;
+};
+
+} // namespace rhodes

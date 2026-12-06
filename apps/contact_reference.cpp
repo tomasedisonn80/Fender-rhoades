@@ -2,7 +2,7 @@
 
 #include <algorithm>
 #include <array>
-#include <charconv>
+#include "rhodes/cli_parse.hpp"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -148,12 +148,7 @@ Fixture fixture(std::string name) {
 }
 
 double number(std::string_view text) {
-    double value = 0.0;
-    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), value);
-    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size() || !std::isfinite(value)) {
-        throw std::runtime_error("Expected a finite number");
-    }
-    return value;
+    return rhodes::cli::parse_number<double>(text, "Expected a finite number");
 }
 
 void usage() {

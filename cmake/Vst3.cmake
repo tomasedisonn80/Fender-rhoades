@@ -183,6 +183,42 @@ rhodes_add_plugin(rhodes_vst3 "RhodesResearch" FALSE "org.rhodesresearch.experim
 rhodes_add_plugin(rhodes_vst3_filtered "RhodesResearchFiltered" TRUE "org.rhodesresearch.filtered")
 rhodes_add_plugin(rhodes_vst3_quadrature "RhodesResearchQuadrature" FALSE "org.rhodesresearch.quadrature" TRUE)
 
+# Flagship Fender Rhodes Mark I VST3 Instrument
+block()
+    set(PROJECT_VERSION "1.0.0")
+    set(PROJECT_VERSION_MAJOR 1)
+    set(PROJECT_VERSION_MINOR 0)
+    set(PROJECT_VERSION_PATCH 0)
+    smtg_add_vst3plugin(rhodes_mark_i_vst3 PACKAGE_NAME "RhodesMarkI" SOURCES_LIST
+        "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_processor.cpp"
+        "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_controller.cpp"
+        "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_factory.cpp")
+    target_compile_features(rhodes_mark_i_vst3 PRIVATE cxx_std_20)
+    set_target_properties(rhodes_mark_i_vst3 PROPERTIES
+        CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+    target_include_directories(rhodes_mark_i_vst3 PRIVATE "${PROJECT_SOURCE_DIR}")
+    target_include_directories(rhodes_mark_i_vst3 SYSTEM PRIVATE "${RHODES_VST3_SDK_ROOT}")
+    target_link_libraries(rhodes_mark_i_vst3 PRIVATE rhodes_mark_i sdk)
+    if(RHODES_BUILD_VST3_EDITOR)
+        target_sources(rhodes_mark_i_vst3 PRIVATE
+            "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_editor.cpp")
+        target_compile_definitions(rhodes_mark_i_vst3 PRIVATE RHODES_HAS_PHOTO_EDITOR=1)
+        target_include_directories(rhodes_mark_i_vst3 SYSTEM PRIVATE "${RHODES_VST3_SDK_ROOT}/vstgui4")
+        target_link_libraries(rhodes_mark_i_vst3 PRIVATE vstgui_support)
+    endif()
+    rhodes_target_options(rhodes_mark_i_vst3)
+    if(SMTG_MAC)
+        smtg_target_set_bundle(rhodes_mark_i_vst3 BUNDLE_IDENTIFIER "org.rhodesresearch.marki"
+            COMPANY_NAME "Independent Rhodes Research")
+        set_target_properties(rhodes_mark_i_vst3 PROPERTIES
+            MACOSX_BUNDLE_INFO_PLIST "${PROJECT_SOURCE_DIR}/plugins/vst3/resources/Info.plist.in"
+            MACOSX_BUNDLE_BUNDLE_NAME "RhodesMarkI"
+            MACOSX_BUNDLE_GUI_IDENTIFIER "org.rhodesresearch.marki"
+            MACOSX_BUNDLE_BUNDLE_VERSION "1.0.0"
+            MACOSX_BUNDLE_SHORT_VERSION_STRING "1.0.0")
+    endif()
+endblock()
+
 add_executable(rhodes_vst3_benchmark
     "${PROJECT_SOURCE_DIR}/apps/vst3_benchmark.cpp"
     "${PROJECT_SOURCE_DIR}/plugins/vst3/processor.cpp"
@@ -222,6 +258,7 @@ if(BUILD_TESTING)
     # One explicit build target keeps CI and documented test builds complete.
     add_custom_target(rhodes_vst3_checks)
     add_dependencies(rhodes_vst3_checks rhodes_vst3 rhodes_vst3_benchmark
+        rhodes_mark_i_vst3
         rhodes_vst3_filtered rhodes_vst3_filtered_benchmark
         rhodes_vst3_quadrature rhodes_vst3_quadrature_benchmark)
     if(RHODES_BUILD_VST3_EDITOR AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
@@ -864,4 +901,13 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
         "-DEDITOR_RESOURCE_ROOT=${PROJECT_SOURCE_DIR}/plugins/vst3/resources"
         "-DVSTGUI_ROOT=${RHODES_VST3_SDK_ROOT}/vstgui4"
         -P "${PROJECT_SOURCE_DIR}/tests/cpp/vst3_bundle_resources.cmake")
+endif()
+
+if(BUILD_TESTING)
+
+    if(TARGET validator)
+        add_dependencies(rhodes_vst3_checks validator)
+        get_target_property(mark_i_bundle rhodes_mark_i_vst3 SMTG_PLUGIN_PACKAGE_PATH)
+        add_test(NAME vst3.validator_mark_i COMMAND validator "${mark_i_bundle}")
+    endif()
 endif()

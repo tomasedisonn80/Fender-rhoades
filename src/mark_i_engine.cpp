@@ -1,0 +1,425 @@
+#include "rhodes/mark_i_engine.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <numbers>
+
+namespace rhodes {
+namespace {
+
+inline constexpr double kTwoPi = 2.0 * std::numbers::pi;
+
+[[nodiscard]] inline double flush_denormal(double v) noexcept {
+    return std::abs(v) < 1.0e-22 ? 0.0 : v;
+}
+
+// Deterministic subtle per-key vintage hand-voicing variation in [-1, 1]
+[[nodiscard]] inline double key_hash(std::size_t key, std::uint32_t salt) noexcept {
+    std::uint32_t h = static_cast<std::uint32_t>(key * 2654435761U) ^ (salt * 2246822519U);
+    h ^= (h >> 13);
+    h *= 3266489917U;
+    h ^= (h >> 16);
+    return (static_cast<double>(h & 0xFFFFU) / 32767.5) - 1.0;
+}
+
+// 5 authentic Mark I neoprene hammer-tip zones (0 = softest bass 30A .. 4 = hardest treble 90A/wood)
+[[nodiscard]] inline double hammer_zone_hardness(std::size_t key) noexcept {
+    if (key <= 12) { return 0.18; } // E1..E2 (30A neoprene)
+    if (key <= 25) { return 0.36; } // F2..F3 (45A)
+    if (key <= 38) { return 0.56; } // F#3..F#4 (60A)
+    if (key <= 51) { return 0.76; } // G4..G5 (75A)
+    return 0.94;                    // G#5..E7 (90A / wood core)
+}
+
+} // namespace
+
+void MarkIEngine::PickupRlc::configure(double fc, double q, double fs) noexcept {
+    const double w0 = kTwoPi * std::clamp(fc, 200.0, 0.44 * fs) / fs;
+    const double alpha = std::sin(w0) / (2.0 * q);
+    const double cosw = std::cos(w0);
+    const double a0 = 1.0 + alpha;
+    b0 = ((1.0 - cosw) * 0.5) / a0;
+    b1 = (1.0 - cosw) / a0;
+    b2 = b0;
+    a1 = (-2.0 * cosw) / a0;
+    a2 = (1.0 - alpha) / a0;
+}
+
+double MarkIEngine::PickupRlc::process(double x) noexcept {
+    const double y = b0 * x + z1;
+    z1 = flush_denormal(b1 * x - a1 * y + z2);
+    z2 = flush_denormal(b2 * x - a2 * y);
+    return y;
+}
+
+MarkIEngine::MarkIEngine() noexcept {
+    (void)prepare(48000.0);
+}
+
+bool MarkIEngine::prepare(double sample_rate_hz) noexcept {
+    if (!std::isfinite(sample_rate_hz) || sample_rate_hz < 32000.0 || sample_rate_hz > 192000.0) {
+        return false;
+    }
+    sample_rate_hz_ = sample_rate_hz;
+    internal_rate_hz_ = sample_rate_hz * 2.0; // 2x oversampling for nonlinear pickup
+    effects_.prepare(sample_rate_hz_);
+    // Classic 73-pickup harp RLC resonance (~2.85 kHz gentle resonant peak)
+    pickup_rlc_.configure(2850.0, 1.12, sample_rate_hz_);
+    configure_keys();
+    reset();
+    return true;
+}
+
+void MarkIEngine::configure_keys() noexcept {
+    for (std::size_t k = 0; k < kMarkIKeyCount; ++k) {
+        auto& v = keys_[k];
+        const double midi = static_cast<double>(kMarkIMinMidi + static_cast<int>(k));
+        const double reg = static_cast<double>(k) / static_cast<double>(kMarkIKeyCount - 1); // 0..1
+
+        // Subtle electric-piano Railsback stretch + ±0.5 cent organic vintage tuning variance
+        const double stretch_cents = 1.6 * (reg - 0.45) * (reg - 0.45) * (reg < 0.45 ? -1.0 : 1.0);
+        const double organic_cents = 0.55 * key_hash(k, 1U);
+        const double freq = 440.0 * std::exp2((midi - 69.0 + (stretch_cents + organic_cents) / 100.0) / 12.0);
+        v.fundamental_hz = freq;
+        v.zone_hardness = hammer_zone_hardness(k);
+        v.pickup_offset_bias = 0.08 * key_hash(k, 2U);
+
+        // Mode frequency ratios:
+        //   0: Fundamental (1.0)
+        //   1: Tonebar sympathetic 2nd harmonic (~2.0018, subtle organic beating)
+        //   2: Clamped-free tine bell overtone (~6.27 in bass/mid, smoothly tapering in upper treble)
+        //   3: Secondary flexural partial (~2.96..3.45)
+        //   4: High crystalline attack partial (~11.8, fast decay)
+        //   5: Keybed/hammer mechanical thump (~145..185 Hz)
+        const double bell_ratio = 6.27 - 1.95 * reg * reg + 0.03 * key_hash(k, 3U);
+        const double sec_ratio = 2.98 + 0.42 * reg + 0.02 * key_hash(k, 4U);
+        const double hi_ratio = 11.80 - 3.60 * reg;
+
+        const std::array<double, kMarkIModesPerKey> mode_freqs{{
+            freq,
+            freq * (2.0015 + 0.0012 * key_hash(k, 5U)),
+            freq * bell_ratio,
+            freq * sec_ratio,
+            freq * hi_ratio,
+            142.0 + 42.0 * reg
+        }};
+
+        // Register-dependent free decay times (in seconds, T60-like -> tau = time / 6.9)
+        // Bass E1 sustains ~11s, Middle C4 ~5.5s, Top E7 ~1.5s
+        const double fund_tau = 2.20 * std::pow(0.16, reg) * (1.0 + 0.05 * key_hash(k, 6U));
+        const std::array<double, kMarkIModesPerKey> free_taus{{
+            fund_tau,
+            fund_tau * 0.62,
+            0.22 * std::pow(0.32, reg),   // Bell rings ~220ms in bass, ~70ms in treble
+            0.48 * std::pow(0.28, reg),   // Secondary overtone
+            0.055 * std::pow(0.45, reg),  // Fast crystalline transient
+            0.026                         // Hammer/keybed thump (~26ms)
+        }};
+
+        // Felt damper release decay times (faster in treble, slightly softer in deep bass)
+        const double damp_base = 0.058 * std::pow(0.28, reg);
+        const std::array<double, kMarkIModesPerKey> damped_taus{{
+            damp_base,
+            damp_base * 0.72,
+            damp_base * 0.45,
+            damp_base * 0.55,
+            0.015,
+            0.018
+        }};
+
+        const std::array<double, kMarkIModesPerKey> pickup_weights{{
+            1.00,
+            0.24 * (1.0 - 0.35 * reg),
+            0.34 * (0.75 + 0.50 * reg),
+            0.16,
+            0.14 * (1.0 - 0.30 * reg),
+            0.22
+        }};
+
+        const double max_safe_freq = 0.43 * internal_rate_hz_;
+        for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+            auto& osc = v.modes[m];
+            osc.re = 0.0;
+            osc.im = 0.0;
+            osc.enabled = (mode_freqs[m] > 18.0 && mode_freqs[m] < max_safe_freq);
+            const double f = osc.enabled ? mode_freqs[m] : 100.0;
+            osc.omega = kTwoPi * f;
+            const double w = osc.omega / internal_rate_hz_;
+            osc.cos_w = std::cos(w);
+            osc.sin_w = std::sin(w);
+            osc.decay_free = std::exp(-1.0 / (std::max(0.008, free_taus[m]) * internal_rate_hz_));
+            osc.decay_damped = std::exp(-1.0 / (std::max(0.004, damped_taus[m]) * internal_rate_hz_));
+            osc.pickup_weight = pickup_weights[m];
+            osc.active_gain = 1.0;
+        }
+    }
+}
+
+void MarkIEngine::reset() noexcept {
+    sustain_amount_ = 0.0;
+    pitch_bend_ = 0.0;
+    bend_ratio_ = 1.0;
+    mod_wheel_ = 0.0;
+    expression_ = 1.0;
+    prev_pickup_substep_ = 0.0;
+    pickup_rlc_.reset();
+    effects_.reset();
+    for (auto& v : keys_) {
+        v.held = false;
+        v.active = false;
+        v.strike_phase = 0.0;
+        v.strike_inc = 0.0;
+        v.strike_amp = 0.0;
+        v.release_thump_env = 0.0;
+        for (auto& m : v.modes) {
+            m.re = 0.0;
+            m.im = 0.0;
+        }
+    }
+}
+
+void MarkIEngine::note_on(int midi_note, double velocity) noexcept {
+    if (midi_note < kMarkIMinMidi || midi_note > kMarkIMaxMidi) { return; }
+    if (!std::isfinite(velocity) || velocity <= 0.0) {
+        note_off(midi_note);
+        return;
+    }
+    const double raw_vel = std::clamp(velocity, 0.001, 1.0);
+    // Apply user velocity curve (0 = soft/easy bark, 0.5 = natural, 1 = stiff)
+    const double curve_exp = std::pow(2.0, (params_.velocity_curve - 0.5) * 1.4);
+    const double vel = std::pow(raw_vel, curve_exp);
+
+    const auto k = static_cast<std::size_t>(midi_note - kMarkIMinMidi);
+    auto& v = keys_[k];
+    v.held = true;
+    v.active = true;
+
+    const double reg = static_cast<double>(k) / static_cast<double>(kMarkIKeyCount - 1);
+    const double eff_hardness = std::clamp(
+        0.55 * v.zone_hardness + 0.45 * params_.hardness, 0.05, 1.0);
+
+    // Finite-duration Hertzian contact time: 3.1ms (soft bass) down to 0.55ms (hard treble)
+    const double contact_ms = (2.9 - 1.75 * eff_hardness) * (1.25 - 0.65 * vel);
+    const double contact_samples = std::max(8.0, contact_ms * 0.001 * internal_rate_hz_);
+    v.strike_phase = 0.0;
+    v.strike_inc = std::numbers::pi / contact_samples;
+    v.strike_amp = (0.14 + 0.86 * vel) * (1.12 - 0.28 * reg);
+
+    // Velocity- and hardness-dependent modal excitation weights:
+    // Soft strikes favor the warm fundamental; hard strikes wake up bell & overtones!
+    const double bright = std::pow(vel, 1.45) * (0.45 + 0.95 * eff_hardness);
+    const double bell_scale = 0.15 + 1.55 * params_.bell;
+    v.strike_weights[0] = 1.00;                                         // Fundamental
+    v.strike_weights[1] = 0.28 + 0.42 * vel;                            // Tonebar 2nd
+    v.strike_weights[2] = (0.10 + 0.88 * bright) * bell_scale;          // Tine Bell!
+    v.strike_weights[3] = 0.08 + 0.52 * bright;                         // Flexural overtone
+    v.strike_weights[4] = (0.04 + 0.65 * vel * vel * eff_hardness) * bell_scale; // Crystalline ping
+    v.strike_weights[5] = (0.12 + 0.48 * vel) * (0.25 + 1.15 * params_.damper_noise); // Keybed thump
+}
+
+void MarkIEngine::note_off(int midi_note) noexcept {
+    if (midi_note < kMarkIMinMidi || midi_note > kMarkIMaxMidi) { return; }
+    const auto k = static_cast<std::size_t>(midi_note - kMarkIMinMidi);
+    auto& v = keys_[k];
+    if (!v.held) { return; }
+    v.held = false;
+
+    // Subtle mechanical felt damper release thump when sustain pedal is up
+    if (sustain_amount_ < 0.5 && params_.damper_noise > 1.0e-3 && v.active) {
+        const double live_amp = std::hypot(v.modes[0].re, v.modes[0].im);
+        const double thump = (0.012 + 0.065 * std::min(1.0, live_amp * 2.5)) * params_.damper_noise;
+        v.release_thump_env = std::max(v.release_thump_env, thump);
+        v.release_thump_phase = 0.0;
+        const double reg = static_cast<double>(k) / static_cast<double>(kMarkIKeyCount - 1);
+        v.release_thump_inc = kTwoPi * (92.0 + 48.0 * reg) / internal_rate_hz_;
+    }
+}
+
+void MarkIEngine::set_sustain(double amount_0_to_1) noexcept {
+    sustain_amount_ = std::isfinite(amount_0_to_1) ? std::clamp(amount_0_to_1, 0.0, 1.0) : 0.0;
+}
+
+void MarkIEngine::set_pitch_bend(double bipolar_minus1_to_1) noexcept {
+    pitch_bend_ = std::isfinite(bipolar_minus1_to_1) ? std::clamp(bipolar_minus1_to_1, -1.0, 1.0) : 0.0;
+    update_pitch_bend_ratios();
+}
+
+void MarkIEngine::update_pitch_bend_ratios() noexcept {
+    // Classic ±2 semitones pitch bend
+    bend_ratio_ = std::exp2((pitch_bend_ * 2.0) / 12.0);
+}
+
+void MarkIEngine::set_mod_wheel(double amount_0_to_1) noexcept {
+    mod_wheel_ = std::isfinite(amount_0_to_1) ? std::clamp(amount_0_to_1, 0.0, 1.0) : 0.0;
+}
+
+void MarkIEngine::set_expression(double amount_0_to_1) noexcept {
+    expression_ = std::isfinite(amount_0_to_1) ? std::clamp(amount_0_to_1, 0.0, 1.0) : 1.0;
+}
+
+void MarkIEngine::all_notes_off() noexcept {
+    for (auto& v : keys_) { v.held = false; }
+}
+
+bool MarkIEngine::is_key_held(int midi_note) const noexcept {
+    if (midi_note < kMarkIMinMidi || midi_note > kMarkIMaxMidi) { return false; }
+    return keys_[static_cast<std::size_t>(midi_note - kMarkIMinMidi)].held;
+}
+
+std::size_t MarkIEngine::active_voice_count() const noexcept {
+    std::size_t count = 0;
+    for (const auto& v : keys_) {
+        if (v.active) { ++count; }
+    }
+    return count;
+}
+
+double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
+                                            double sustain_blend, double decay_ctrl,
+                                            double bark_ctrl, double bell_ctrl) noexcept {
+    // 1. Finite-duration raised-cosine hammer force pulse
+    double hammer_force = 0.0;
+    if (v.strike_phase < std::numbers::pi && v.strike_inc > 0.0) {
+        const double s = std::sin(v.strike_phase);
+        hammer_force = v.strike_amp * s * s * v.strike_inc * 0.42;
+        v.strike_phase += v.strike_inc;
+    }
+
+    // Effective damping blend (0 = damped felt engaged, 1 = free vibrating tine)
+    const double free_blend = v.held ? 1.0 : sustain_blend;
+
+    // 2. Advance 6 coupled modal oscillators and sum local tine displacement & velocity
+    double disp = 0.0;
+    double vel = 0.0;
+    double energy_sq = 0.0;
+
+    // Scale free decay slightly with the Decay knob (0.55 = nominal)
+    const double decay_stretch = 0.45 + 1.35 * decay_ctrl;
+
+    for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+        auto& osc = v.modes[m];
+        if (!osc.enabled) { continue; }
+
+        // Inject smooth hammer force into velocity quadrature component
+        if (hammer_force > 0.0) {
+            osc.im += hammer_force * v.strike_weights[m];
+        }
+
+        // Compute effective per-substep decay factor
+        double r = osc.decay_damped + free_blend * (osc.decay_free - osc.decay_damped);
+        if (m <= 1 && free_blend > 0.1) {
+            // Apply decay control smoothly to sustained fundamental & tonebar modes
+            const double one_minus_r = 1.0 - r;
+            r = 1.0 - (one_minus_r / decay_stretch);
+        }
+
+        // Exact complex rotation (with optional pitch bend)
+        double c = osc.cos_w;
+        double s = osc.sin_w;
+        if (bend_scale != 1.0 && m < 5) {
+            const double w = (osc.omega * bend_scale) / internal_rate_hz_;
+            c = std::cos(w);
+            s = std::sin(w);
+        }
+
+        const double next_re = flush_denormal(r * (c * osc.re - s * osc.im));
+        const double next_im = flush_denormal(r * (s * osc.re + c * osc.im));
+        osc.re = next_re;
+        osc.im = next_im;
+
+        double w_pick = osc.pickup_weight;
+        if (m == 2 || m == 4) {
+            w_pick *= (0.40 + 1.20 * bell_ctrl);
+        }
+        disp += w_pick * next_re;
+        // Velocity term normalized so high overtones don't overpower fundamental by raw omega
+        const double norm_vel = next_im * (m == 0 ? 1.0 : (m == 1 ? 1.15 : 0.85));
+        vel += w_pick * norm_vel;
+        energy_sq += next_re * next_re + next_im * next_im;
+    }
+
+    // 3. Asymmetric Lorentzian Magnetic Pickup (iconic Rhodes "bark"!)
+    // Flux linkage: Phi(x) = 1 / (d^2 + (x - x_off)^2)
+    // Induced voltage: V ~ (x - x_off) * v / (d^2 + (x - x_off)^2)^2
+    // Closer pickup gap d and stronger excursion -> rich odd + even harmonic bark!
+    const double bark_drive = 0.55 + 2.35 * bark_ctrl;
+    const double x = disp * bark_drive;
+    const double x_off = 0.58 + 0.18 * bark_ctrl + v.pickup_offset_bias;
+    const double d_sq = 0.92 - 0.36 * bark_ctrl; // Closer gap at higher Bark
+    const double dx = x - x_off;
+    const double denom = d_sq + dx * dx;
+    const double inv_denom = 1.0 / denom;
+    // Normalize small-signal sensitivity at x = 0 so Bark changes harmonic grit, not raw volume
+    const double denom0 = d_sq + x_off * x_off;
+    const double norm_gain = (denom0 * denom0) / (std::abs(x_off) + 0.15);
+    const double pickup_v = -(dx * vel * (inv_denom * inv_denom)) * norm_gain * 0.24;
+
+    // 4. Mechanical felt damper release thump
+    double thump_v = 0.0;
+    if (v.release_thump_env > 1.0e-5) {
+        thump_v = v.release_thump_env * std::sin(v.release_thump_phase);
+        v.release_thump_phase += v.release_thump_inc;
+        v.release_thump_env *= 0.9965;
+    }
+
+    // Voice auto-sleep when truly silent and no active hammer/damper pulse
+    if (!v.held && energy_sq < 1.0e-11 && v.strike_phase >= std::numbers::pi &&
+        v.release_thump_env <= 1.0e-5) {
+        v.active = false;
+        for (auto& osc : v.modes) {
+            osc.re = 0.0;
+            osc.im = 0.0;
+        }
+    }
+
+    return pickup_v + thump_v;
+}
+
+MarkIStereoFrame MarkIEngine::process_sample() noexcept {
+    const double bark_ctrl = params_.bark;
+    const double bell_ctrl = params_.bell;
+    const double decay_ctrl = params_.decay;
+    const double sustain_blend = sustain_amount_;
+    const double bend_scale = bend_ratio_;
+
+    // 2x oversampled harp summation with gentle half-band averaging
+    double sub0 = 0.0;
+    double sub1 = 0.0;
+    for (auto& v : keys_) {
+        if (!v.active) { continue; }
+        sub0 += evaluate_pickup_substep(v, bend_scale, sustain_blend, decay_ctrl, bark_ctrl, bell_ctrl);
+        if (v.active) {
+            sub1 += evaluate_pickup_substep(v, bend_scale, sustain_blend, decay_ctrl, bark_ctrl, bell_ctrl);
+        }
+    }
+
+    // 3-tap half-band anti-aliasing decimation filter: 0.25*prev + 0.5*sub0 + 0.25*sub1
+    const double decimated = 0.25 * prev_pickup_substep_ + 0.50 * sub0 + 0.25 * sub1;
+    prev_pickup_substep_ = sub1;
+
+    // Pickup coil + 73-harp RLC resonant filter
+    const double harp_out = pickup_rlc_.process(decimated);
+
+    // Vintage preamp, tone stack, cabinet, stereo vibrato, BBD chorus, phaser, reverb, limiter
+    return effects_.process(harp_out, params_, mod_wheel_, expression_);
+}
+
+void MarkIEngine::process(std::span<float> out_left, std::span<float> out_right) noexcept {
+    const std::size_t n = std::min(out_left.size(), out_right.size());
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto frame = process_sample();
+        out_left[i] = static_cast<float>(frame.left);
+        out_right[i] = static_cast<float>(frame.right);
+    }
+}
+
+void MarkIEngine::process_double(std::span<double> out_left, std::span<double> out_right) noexcept {
+    const std::size_t n = std::min(out_left.size(), out_right.size());
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto frame = process_sample();
+        out_left[i] = frame.left;
+        out_right[i] = frame.right;
+    }
+}
+
+} // namespace rhodes

@@ -2,7 +2,7 @@
 
 #include <algorithm>
 #include <array>
-#include <charconv>
+#include "rhodes/cli_parse.hpp"
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -45,12 +45,7 @@ void usage() {
 
 template<typename T>
 T number(std::string_view text, std::string_view flag) {
-    T result{};
-    const auto parsed = std::from_chars(text.data(), text.data() + text.size(), result);
-    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size()) {
-        throw std::runtime_error("Invalid value for " + std::string(flag));
-    }
-    return result;
+    return rhodes::cli::parse_number<T>(text, "Invalid value for " + std::string(flag));
 }
 
 bool valid_utf8(std::string_view text) {

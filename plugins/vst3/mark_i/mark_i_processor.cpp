@@ -1,0 +1,296 @@
+#include "mark_i_processor.hpp"
+
+#include "base/source/fstreamer.h"
+#include "pluginterfaces/vst/ivstevents.h"
+#include "pluginterfaces/vst/ivstparameterchanges.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+
+namespace rhodes::mark_i_vst3 {
+
+using namespace Steinberg;
+using namespace Steinberg::Vst;
+
+MarkIProcessor::MarkIProcessor() {
+    setControllerClass(kMarkIControllerUID);
+    engine_.set_params(params_);
+}
+
+FUnknown* MarkIProcessor::createInstance(void*) {
+    return static_cast<IAudioProcessor*>(new MarkIProcessor());
+}
+
+tresult PLUGIN_API MarkIProcessor::initialize(FUnknown* context) {
+    const tresult res = AudioEffect::initialize(context);
+    if (res != kResultOk) { return res; }
+    addEventInput(STR16("Event In"), 1);
+    addAudioOutput(STR16("Stereo Out"), SpeakerArr::kStereo);
+    return kResultOk;
+}
+
+tresult PLUGIN_API MarkIProcessor::terminate() {
+    return AudioEffect::terminate();
+}
+
+tresult PLUGIN_API MarkIProcessor::setBusArrangements(
+    SpeakerArrangement* inputs, int32 numIns,
+    SpeakerArrangement* outputs, int32 numOuts) {
+    if (numIns != 0 || numOuts != 1 || outputs == nullptr) {
+        return kResultFalse;
+    }
+    if (outputs[0] == SpeakerArr::kStereo || outputs[0] == SpeakerArr::kMono) {
+        return AudioEffect::setBusArrangements(inputs, numIns, outputs, numOuts);
+    }
+    return kResultFalse;
+}
+
+tresult PLUGIN_API MarkIProcessor::canProcessSampleSize(int32 symbolicSampleSize) {
+    if (symbolicSampleSize == kSample32 || symbolicSampleSize == kSample64) {
+        return kResultTrue;
+    }
+    return kResultFalse;
+}
+
+tresult PLUGIN_API MarkIProcessor::setupProcessing(ProcessSetup& setup) {
+    const double sr = std::clamp(setup.sampleRate, 32000.0, 192000.0);
+    if (!engine_.prepare(sr)) { return kResultFalse; }
+    engine_.set_params(params_);
+    return AudioEffect::setupProcessing(setup);
+}
+
+tresult PLUGIN_API MarkIProcessor::setActive(TBool state) {
+    active_ = (state != 0);
+    if (!active_) {
+        engine_.reset();
+        engine_.set_params(params_);
+    }
+    return AudioEffect::setActive(state);
+}
+
+uint32 PLUGIN_API MarkIProcessor::getTailSamples() {
+    return static_cast<uint32>(engine_.sample_rate_hz() * 6.0);
+}
+
+uint32 PLUGIN_API MarkIProcessor::getLatencySamples() {
+    return 0;
+}
+
+void MarkIProcessor::apply_preset(std::size_t index) noexcept {
+    const std::size_t clamped = std::min(index, kMarkIPresetCount - 1);
+    current_preset_ = static_cast<std::uint32_t>(clamped);
+    params_ = kMarkIPresets[clamped].params;
+    engine_.set_params(params_);
+}
+
+void MarkIProcessor::apply_param(ParamID id, double value) noexcept {
+    if (!std::isfinite(value)) { return; }
+    const double v = std::clamp(value, 0.0, 1.0);
+    if (id < static_cast<ParamID>(kMarkIParamCount)) {
+        params_.set_normalized(static_cast<MarkIParamId>(id), v);
+        engine_.set_params(params_);
+        return;
+    }
+    switch (id) {
+        case kParamPreset: {
+            const auto idx = static_cast<std::size_t>(
+                std::lround(v * static_cast<double>(kMarkIPresetCount - 1)));
+            apply_preset(idx);
+            break;
+        }
+        case kParamSustain:
+            engine_.set_sustain(v);
+            break;
+        case kParamModWheel:
+            engine_.set_mod_wheel(v);
+            break;
+        case kParamExpression:
+            engine_.set_expression(v);
+            break;
+        case kParamPitchBend:
+            engine_.set_pitch_bend(v * 2.0 - 1.0);
+            break;
+        case kParamAllNotesOff:
+            if (v >= 0.5) { engine_.all_notes_off(); }
+            break;
+        default:
+            break;
+    }
+}
+
+void MarkIProcessor::drain_audition_queue() noexcept {
+    std::size_t r = audition_read_.load(std::memory_order_relaxed);
+    const std::size_t w = audition_write_.load(std::memory_order_acquire);
+    while (r != w) {
+        const auto cmd = audition_ring_[r];
+        if (cmd.velocity > 0.0F) {
+            engine_.note_on(cmd.note, static_cast<double>(cmd.velocity));
+        } else {
+            engine_.note_off(cmd.note);
+        }
+        r = (r + 1) & (kAuditionQueueSize - 1);
+    }
+    audition_read_.store(r, std::memory_order_release);
+}
+
+tresult PLUGIN_API MarkIProcessor::notify(IMessage* message) {
+    if (message == nullptr) { return kInvalidArgument; }
+    const char* id = message->getMessageID();
+    if (id != nullptr && std::strcmp(id, "AuditionNote") == 0) {
+        if (auto* attrs = message->getAttributes()) {
+            int64 note = 60;
+            double vel = 0.0;
+            if (attrs->getInt("note", note) == kResultOk &&
+                attrs->getFloat("velocity", vel) == kResultOk) {
+                const std::size_t w = audition_write_.load(std::memory_order_relaxed);
+                const std::size_t next_w = (w + 1) & (kAuditionQueueSize - 1);
+                if (next_w != audition_read_.load(std::memory_order_acquire)) {
+                    audition_ring_[w] = {static_cast<std::int32_t>(note), static_cast<float>(vel)};
+                    audition_write_.store(next_w, std::memory_order_release);
+                }
+            }
+        }
+        return kResultOk;
+    }
+    return AudioEffect::notify(message);
+}
+
+tresult PLUGIN_API MarkIProcessor::process(ProcessData& data) {
+    // 1. Apply parameter changes
+    if (data.inputParameterChanges != nullptr) {
+        const int32 num_params = data.inputParameterChanges->getParameterCount();
+        for (int32 i = 0; i < num_params; ++i) {
+            IParamValueQueue* queue = data.inputParameterChanges->getParameterData(i);
+            if (queue == nullptr) { continue; }
+            const int32 points = queue->getPointCount();
+            if (points <= 0) { continue; }
+            ParamValue value = 0.0;
+            int32 sample_offset = 0;
+            if (queue->getPoint(points - 1, sample_offset, value) == kResultTrue) {
+                apply_param(queue->getParameterId(), value);
+            }
+        }
+    }
+
+    // 2. Drain UI keyboard audition commands
+    drain_audition_queue();
+
+    // 3. Handle flush / zero-sample calls cleanly
+    if (data.numSamples <= 0 || data.numOutputs == 0 || data.outputs == nullptr) {
+        return kResultOk;
+    }
+
+    auto& out_bus = data.outputs[0];
+    const int32 num_channels = out_bus.numChannels;
+    if (num_channels <= 0) { return kResultOk; }
+
+    const bool is_64 = (data.symbolicSampleSize == kSample64);
+    if (is_64) {
+        if (out_bus.channelBuffers64 == nullptr || out_bus.channelBuffers64[0] == nullptr ||
+            (num_channels > 1 && out_bus.channelBuffers64[1] == nullptr)) {
+            return kResultOk;
+        }
+    } else {
+        if (out_bus.channelBuffers32 == nullptr || out_bus.channelBuffers32[0] == nullptr ||
+            (num_channels > 1 && out_bus.channelBuffers32[1] == nullptr)) {
+            return kResultOk;
+        }
+    }
+
+    // 4. Sample-accurate MIDI event dispatch + audio synthesis
+    IEventList* events = data.inputEvents;
+    const int32 event_count = events != nullptr ? events->getEventCount() : 0;
+    int32 event_idx = 0;
+    Event next_event{};
+    bool has_event = (event_idx < event_count && events->getEvent(event_idx, next_event) == kResultOk);
+
+    for (int32 s = 0; s < data.numSamples; ++s) {
+        while (has_event && next_event.sampleOffset <= s) {
+            if (next_event.type == Event::kNoteOnEvent) {
+                engine_.note_on(next_event.noteOn.pitch,
+                                static_cast<double>(next_event.noteOn.velocity));
+            } else if (next_event.type == Event::kNoteOffEvent) {
+                engine_.note_off(next_event.noteOff.pitch);
+            }
+            ++event_idx;
+            has_event = (event_idx < event_count &&
+                         events->getEvent(event_idx, next_event) == kResultOk);
+        }
+
+        const auto frame = engine_.process_sample();
+        if (is_64) {
+            if (num_channels == 1) {
+                out_bus.channelBuffers64[0][s] = 0.5 * (frame.left + frame.right);
+            } else {
+                out_bus.channelBuffers64[0][s] = frame.left;
+                out_bus.channelBuffers64[1][s] = frame.right;
+            }
+        } else {
+            if (num_channels == 1) {
+                out_bus.channelBuffers32[0][s] = static_cast<float>(0.5 * (frame.left + frame.right));
+            } else {
+                out_bus.channelBuffers32[0][s] = static_cast<float>(frame.left);
+                out_bus.channelBuffers32[1][s] = static_cast<float>(frame.right);
+            }
+        }
+    }
+
+    // Dispatch any trailing events at/beyond block end
+    while (has_event) {
+        if (next_event.type == Event::kNoteOnEvent) {
+            engine_.note_on(next_event.noteOn.pitch,
+                            static_cast<double>(next_event.noteOn.velocity));
+        } else if (next_event.type == Event::kNoteOffEvent) {
+            engine_.note_off(next_event.noteOff.pitch);
+        }
+        ++event_idx;
+        has_event = (event_idx < event_count &&
+                     events->getEvent(event_idx, next_event) == kResultOk);
+    }
+
+    out_bus.silenceFlags = 0;
+    return kResultOk;
+}
+
+tresult PLUGIN_API MarkIProcessor::setState(IBStream* state) {
+    if (state == nullptr) { return kInvalidArgument; }
+    IBStreamer streamer(state, kLittleEndian);
+    uint32 magic = 0;
+    uint32 version = 0;
+    uint32 preset = 0;
+    if (!streamer.readInt32u(magic) || !streamer.readInt32u(version) ||
+        magic != kStateMagic || version != kStateVersion) {
+        return kResultFalse;
+    }
+    if (!streamer.readInt32u(preset)) { return kResultFalse; }
+
+    MarkIParams loaded{};
+    for (std::size_t i = 0; i < kMarkIParamCount; ++i) {
+        double v = 0.0;
+        if (!streamer.readDouble(v) || !std::isfinite(v)) { return kResultFalse; }
+        loaded.set_normalized(static_cast<MarkIParamId>(i), v);
+    }
+    current_preset_ = std::min(preset, static_cast<uint32>(kMarkIPresetCount - 1));
+    params_ = loaded;
+    engine_.set_params(params_);
+    return kResultOk;
+}
+
+tresult PLUGIN_API MarkIProcessor::getState(IBStream* state) {
+    if (state == nullptr) { return kInvalidArgument; }
+    IBStreamer streamer(state, kLittleEndian);
+    if (!streamer.writeInt32u(kStateMagic) ||
+        !streamer.writeInt32u(kStateVersion) ||
+        !streamer.writeInt32u(current_preset_)) {
+        return kResultFalse;
+    }
+    for (std::size_t i = 0; i < kMarkIParamCount; ++i) {
+        if (!streamer.writeDouble(params_.get_normalized(static_cast<MarkIParamId>(i)))) {
+            return kResultFalse;
+        }
+    }
+    return kResultOk;
+}
+
+} // namespace rhodes::mark_i_vst3

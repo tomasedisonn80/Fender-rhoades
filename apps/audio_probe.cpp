@@ -9,7 +9,7 @@
 
 #include <algorithm>
 #include <array>
-#include <charconv>
+#include "rhodes/cli_parse.hpp"
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -55,12 +55,8 @@ struct Input {
 
 template<class Number>
 Number number(std::string_view token) {
-    Number value{};
-    const auto result = std::from_chars(token.data(), token.data() + token.size(), value);
-    if (token.empty() || result.ec != std::errc{} || result.ptr != token.data() + token.size()) {
-        throw std::runtime_error("Invalid numeric syntax or numeric overflow/underflow");
-    }
-    return value;
+    return rhodes::cli::parse_number<Number>(
+        token, "Invalid numeric syntax or numeric overflow/underflow");
 }
 
 bool space(char value) noexcept { return value == ' ' || value == '\t' || value == '\r'; }
