@@ -1181,3 +1181,10 @@ instrumented Debug run passed 11/12 and failed the engine's
 450 ms wall-time smoke threshold, with no sanitizer diagnostic in
 that run. The optimized sanitizer result does not qualify Debug
 timing, and this check did not load a VST3 or open the native GUI.
+
+The headless Linux VST3 built at `2508290` with the same optimized
+sanitizer configuration passed the SDK validator, sample automation,
+note/pedal ownership and loaded state recall (4/4). The executable
+hosts were linked to the sanitizer runtime so the instrumented module
+could be loaded. This check covers the headless SDK module and its
+processor path, not a sanitizer run of the native VSTGUI editor.
