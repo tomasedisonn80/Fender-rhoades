@@ -1008,3 +1008,20 @@ for live controls, and 231 to 291 µs for damper. This particular
 per-oscillator vector implementation was rejected. A future
 vector design would need to keep batches of independent modes or
 keys packed through enough work to justify rearranging the data.
+
+### Batched modal rotation
+
+The retained pickup optimization stores each voice's oscillator fields
+in contiguous arrays and rotates the independent modes before the
+ordered scalar pickup sum. GCC reported 16-byte vectorization of the
+rotation loop. No platform-specific intrinsics, approximation, or
+change to the reduction order were needed.
+
+Five alternating pinned pairs per workload at 96 kHz, 73 keys and
+64 frames gave median thread-CPU block times of 211.04 to 168.24 µs
+for moving, 221.11 to 176.66 µs for live controls, and 230.22 to
+183.95 µs for damper. Audio fingerprints matched within each workload.
+P99 and deadline misses were mixed, so the result establishes lower
+typical work, not a worst-case deadline guarantee. On the native
+Linux Release build, all 16 standalone preset demo WAVs matched
+byte for byte and all 597 configured CTest tests passed.

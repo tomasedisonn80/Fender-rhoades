@@ -143,18 +143,17 @@ void MarkIEngine::configure_keys() noexcept {
 
         const double max_safe_freq = 0.43 * internal_rate_hz_;
         for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
-            auto& osc = v.modes[m];
-            osc.re = 0.0;
-            osc.im = 0.0;
-            osc.enabled = (mode_freqs[m] > 18.0 && mode_freqs[m] < max_safe_freq);
-            const double f = osc.enabled ? mode_freqs[m] : 100.0;
-            osc.omega = kTwoPi * f;
-            const double w = osc.omega / internal_rate_hz_;
-            osc.cos_w = std::cos(w);
-            osc.sin_w = std::sin(w);
-            osc.decay_free = std::exp(-1.0 / (std::max(0.008, free_taus[m]) * internal_rate_hz_));
-            osc.decay_damped = std::exp(-1.0 / (std::max(0.004, damped_taus[m]) * internal_rate_hz_));
-            osc.pickup_weight = pickup_weights[m];
+            v.modes.re[m] = 0.0;
+            v.modes.im[m] = 0.0;
+            v.modes.enabled[m] = (mode_freqs[m] > 18.0 && mode_freqs[m] < max_safe_freq);
+            const double f = v.modes.enabled[m] ? mode_freqs[m] : 100.0;
+            v.modes.omega[m] = kTwoPi * f;
+            const double w = v.modes.omega[m] / internal_rate_hz_;
+            v.modes.cos_w[m] = std::cos(w);
+            v.modes.sin_w[m] = std::sin(w);
+            v.modes.decay_free[m] = std::exp(-1.0 / (std::max(0.008, free_taus[m]) * internal_rate_hz_));
+            v.modes.decay_damped[m] = std::exp(-1.0 / (std::max(0.004, damped_taus[m]) * internal_rate_hz_));
+            v.modes.pickup_weight[m] = pickup_weights[m];
 
         }
     }
@@ -176,10 +175,8 @@ void MarkIEngine::reset() noexcept {
         v.strike_inc = 0.0;
         v.strike_amp = 0.0;
         v.release_thump_env = 0.0;
-        for (auto& m : v.modes) {
-            m.re = 0.0;
-            m.im = 0.0;
-        }
+        v.modes.re.fill(0.0);
+        v.modes.im.fill(0.0);
     }
 }
 
@@ -234,7 +231,7 @@ void MarkIEngine::note_off(int midi_note) noexcept {
 
     // Subtle mechanical felt damper release thump when sustain pedal is up
     if (sustain_amount_ < 0.5 && params_.damper_noise > 1.0e-3 && v.active) {
-        const double live_amp = std::hypot(v.modes[0].re, v.modes[0].im);
+        const double live_amp = std::hypot(v.modes.re[0], v.modes.im[0]);
         const double thump = (0.012 + 0.065 * std::min(1.0, live_amp * 2.5)) * params_.damper_noise;
         v.release_thump_env = std::max(v.release_thump_env, thump);
         v.release_thump_sine = 0.0;
@@ -252,7 +249,7 @@ void MarkIEngine::set_sustain(double amount_0_to_1) noexcept {
     // This is a synthetic contact cue, scaled by closing travel and motion.
     for (auto& voice : keys_) {
         if (!voice.active || voice.held) { continue; }
-        const double motion = std::hypot(voice.modes[0].re, voice.modes[0].im);
+        const double motion = std::hypot(voice.modes.re[0], voice.modes.im[0]);
         const double pulse = 0.055 * std::min(1.0, motion * 4.0) * closing * params_.damper_noise;
         if (pulse <= 1.0e-5) { continue; }
         if (voice.release_thump_env <= 1.0e-5) {
@@ -303,31 +300,28 @@ void MarkIEngine::refresh_voice_coefficients(KeyVoice& v, double free_blend) noe
     // evaluation order so arbitrary automation produces the same samples.
     if (bend_ratio_ != v.rotation_bend_ratio) {
         for (std::size_t m = 0; m < kMarkIModesPerKey - 1; ++m) {
-            auto& osc = v.modes[m];
-            if (!osc.enabled) { continue; }
-            const double w = (osc.omega * bend_ratio_) / internal_rate_hz_;
-            osc.cos_w = std::cos(w);
-            osc.sin_w = std::sin(w);
+            if (!v.modes.enabled[m]) { continue; }
+            const double w = (v.modes.omega[m] * bend_ratio_) / internal_rate_hz_;
+            v.modes.cos_w[m] = std::cos(w);
+            v.modes.sin_w[m] = std::sin(w);
         }
         v.rotation_bend_ratio = bend_ratio_;
     }
     if (v.cached_decay != params_.decay || v.cached_free_blend != free_blend) {
         const double decay_stretch = 0.45 + 1.35 * params_.decay;
         for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
-            auto& osc = v.modes[m];
             const double free_decay = m <= 1
-                ? 1.0 - (1.0 - osc.decay_free) / decay_stretch
-                : osc.decay_free;
-            osc.decay_gain = osc.decay_damped + free_blend * (free_decay - osc.decay_damped);
+                ? 1.0 - (1.0 - v.modes.decay_free[m]) / decay_stretch
+                : v.modes.decay_free[m];
+            v.modes.decay_gain[m] = v.modes.decay_damped[m] + free_blend * (free_decay - v.modes.decay_damped[m]);
         }
         v.cached_decay = params_.decay;
         v.cached_free_blend = free_blend;
     }
     if (v.cached_bell != params_.bell) {
         for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
-            auto& osc = v.modes[m];
-            osc.scaled_pickup_weight = osc.pickup_weight;
-            if (m == 2 || m == 4) { osc.scaled_pickup_weight *= (0.40 + 1.20 * params_.bell); }
+            v.modes.scaled_pickup_weight[m] = v.modes.pickup_weight[m];
+            if (m == 2 || m == 4) { v.modes.scaled_pickup_weight[m] *= (0.40 + 1.20 * params_.bell); }
         }
         v.cached_bell = params_.bell;
     }
@@ -356,26 +350,24 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bark_drive, doub
     double disp = 0.0;
     double vel = 0.0;
     double energy_sq = 0.0;
-    for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
-        auto& osc = v.modes[m];
-        if (!osc.enabled) { continue; }
-
-        // Inject smooth hammer force into velocity quadrature component
-        if (hammer_force > 0.0) {
-            osc.im += hammer_force * v.strike_weights[m];
+    if (hammer_force > 0.0) {
+        for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+            if (v.modes.enabled[m]) { v.modes.im[m] += hammer_force * v.strike_weights[m]; }
         }
-
-        const double r = osc.decay_gain;
-        const double c = osc.cos_w;
-        const double s = osc.sin_w;
-        const double next_re = flush_denormal(r * (c * osc.re - s * osc.im));
-        const double next_im = flush_denormal(r * (s * osc.re + c * osc.im));
-        osc.re = next_re;
-        osc.im = next_im;
-
-        const double w_pick = osc.scaled_pickup_weight;
+    }
+    // Rotate contiguous lanes. Disabled modes stay zero, receive no
+    // hammer input, and are excluded from the ordered pickup reduction.
+    for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+        const double re = v.modes.re[m], im = v.modes.im[m];
+        const double r = v.modes.decay_gain[m], c = v.modes.cos_w[m], si = v.modes.sin_w[m];
+        v.modes.re[m] = flush_denormal(r * (c * re - si * im));
+        v.modes.im[m] = flush_denormal(r * (si * re + c * im));
+    }
+    for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+        if (!v.modes.enabled[m]) { continue; }
+        const double next_re = v.modes.re[m], next_im = v.modes.im[m];
+        const double w_pick = v.modes.scaled_pickup_weight[m];
         disp += w_pick * next_re;
-        // Velocity term normalized so high overtones don't overpower fundamental by raw omega
         const double norm_vel = next_im * (m == 0 ? 1.0 : (m == 1 ? 1.15 : 0.85));
         vel += w_pick * norm_vel;
         energy_sq += next_re * next_re + next_im * next_im;
@@ -405,10 +397,8 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bark_drive, doub
     if (!v.held && energy_sq < 1.0e-11 && v.strike_phase >= std::numbers::pi &&
         v.release_thump_env <= 1.0e-5) {
         v.active = false;
-        for (auto& osc : v.modes) {
-            osc.re = 0.0;
-            osc.im = 0.0;
-        }
+        v.modes.re.fill(0.0);
+        v.modes.im.fill(0.0);
     }
 
     return pickup_v + thump_v;

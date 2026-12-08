@@ -59,23 +59,24 @@ public:
     }
 
 private:
-    struct ModeOsc {
-        // Complex phasor representation: re = displacement, im = quadrature velocity/omega
-        double re = 0.0;
-        double im = 0.0;
-        double cos_w = 1.0;
-        double sin_w = 0.0;
-        double omega = 0.0;
-        double decay_free = 0.9999;
-        double decay_damped = 0.995;
-        double pickup_weight = 1.0;
-        double decay_gain = 1.0;
-        double scaled_pickup_weight = 1.0;
-        bool enabled = true;
+    // Contiguous fields let the compiler rotate independent modes in
+    // parallel. The pickup sum still reduces them in mode order.
+    struct ModeBank {
+        std::array<double, kMarkIModesPerKey> re{};
+        std::array<double, kMarkIModesPerKey> im{};
+        std::array<double, kMarkIModesPerKey> cos_w{};
+        std::array<double, kMarkIModesPerKey> sin_w{};
+        std::array<double, kMarkIModesPerKey> omega{};
+        std::array<double, kMarkIModesPerKey> decay_free{};
+        std::array<double, kMarkIModesPerKey> decay_damped{};
+        std::array<double, kMarkIModesPerKey> pickup_weight{};
+        std::array<double, kMarkIModesPerKey> decay_gain{};
+        std::array<double, kMarkIModesPerKey> scaled_pickup_weight{};
+        std::array<bool, kMarkIModesPerKey> enabled{};
     };
 
     struct KeyVoice {
-        std::array<ModeOsc, kMarkIModesPerKey> modes{};
+        ModeBank modes{};
         double fundamental_hz = 440.0;
         double rotation_bend_ratio = 1.0;
         double pickup_offset_bias = 0.0;
