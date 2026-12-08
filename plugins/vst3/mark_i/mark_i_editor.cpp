@@ -277,6 +277,7 @@ public:
             if (note >= kMarkIMinMidi && note <= kMarkIMaxMidi) {
                 const double vel = mark_i_mouse_velocity(
                     (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight());
+                const SharedPointer<MarkIPanelView> keep_alive{this};
                 audition_drag_.begin(note, vel, audition_note_callback());
                 return kMouseEventHandled;
             }
@@ -396,6 +397,7 @@ public:
             const int note = keyboard_rect_.pointInside(where) ? hit_test_keyboard(where) : -1;
             const double vel = mark_i_mouse_velocity(
                 (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight());
+            const SharedPointer<MarkIPanelView> keep_alive{this};
             audition_drag_.move(note, vel, audition_note_callback());
             return kMouseEventHandled;
         }
@@ -415,6 +417,7 @@ public:
             return kMouseEventHandled;
         }
         if (audition_drag_.active()) {
+            const SharedPointer<MarkIPanelView> keep_alive{this};
             audition_drag_.end(audition_note_callback());
             return kMouseEventHandled;
         }
@@ -422,6 +425,7 @@ public:
     }
 
     CMouseEventResult onMouseCancel() override {
+        const SharedPointer<MarkIPanelView> keep_alive{this};
         end_velocity_drag();
         if (dragging_knob_ >= 0 && controller_ != nullptr) {
             const auto pid = static_cast<Steinberg::Vst::ParamID>(

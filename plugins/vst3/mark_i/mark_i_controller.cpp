@@ -234,6 +234,7 @@ tresult PLUGIN_API MarkIController::getMidiControllerAssignment(
 }
 
 void MarkIController::send_audition_note(int midi_note, double velocity) {
+    const IPtr<MarkIController> keep_alive{this};
     if (auto* msg = allocateMessage()) {
         msg->setMessageID("AuditionNote");
         if (auto* attrs = msg->getAttributes()) {

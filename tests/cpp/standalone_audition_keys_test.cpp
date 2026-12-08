@@ -64,6 +64,25 @@ int main() {
         std::cerr << "Mouse drag did not release and restrike the right keys\n";
         return 1;
     }
+    events.clear();
+    drag.begin(60, 0.8, play);
+    drag.move(61, 0.8, [&](int note, double velocity) {
+        play(note, velocity);
+        if (velocity == 0.0) { drag.end(play); }
+    });
+    if (events != std::vector<int>{60, -60} || drag.active() || drag.note() != -1) {
+        std::cerr << "Synchronous cancellation repeated a release or struck a new key\n";
+        return 1;
+    }
+    events.clear();
+    drag.begin(62, 0.8, [&](int note, double velocity) {
+        play(note, velocity);
+        drag.end(play);
+    });
+    if (events != std::vector<int>{62, -62} || drag.active() || drag.note() != -1) {
+        std::cerr << "Cancellation during strike did not release the key\n";
+        return 1;
+    }
     rhodes::standalone::SustainSources sustain;
     sustain.set_midi(0, 0.65);
     sustain.set_midi(15, 0.45);
