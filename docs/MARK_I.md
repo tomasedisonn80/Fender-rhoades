@@ -59,10 +59,17 @@ preset browser and piano keys. The panel keeps its aspect ratio.
 
 Changing octaves affects new presses only. Held computer keys release their
 original notes, and losing window focus releases the on-screen audition inputs.
-- `Left` / `Right`: previous / next preset
-- Mouse: drag knobs vertically, click cabinet/vibrato switches, click or drag the 73-key keyboard (vertical position controls strike velocity)
+
+Use Left and Right to step through presets. Drag a knob vertically to adjust
+it, click cabinet or vibrato switches, or click the keyboard to audition notes.
+The vertical position on a key controls strike velocity.
 
 ### VST3 Plugin (`RhodesMarkI.vst3`)
+
+Click **Browse** in the editor to search the factory bank by name, style, or
+description. Click a result, or use Up/Down and Enter to load it. Escape
+closes the search without changing the preset. The standalone favorites
+list is not exposed in the plug-in.
 
 With the pinned Steinberg VST3 SDK (`3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96`):
 ```sh

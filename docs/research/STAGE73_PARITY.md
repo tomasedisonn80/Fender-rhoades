@@ -185,3 +185,11 @@ through X11, and observes teardown and reopen of the same public view.
 It also closes the reopened editor during a volume gesture and verifies
 balanced host edit callbacks and that no native registrations survive.
 This is a Linux editor-host regression, not a named-DAW or other-OS result.
+
+The native Mark I VST3 editor now shares the standalone factory search index.
+It uses its own in-host panel and sends preset selection through the
+controller's usual host edit callbacks. In the loaded X11 test, Enter on an
+empty query changed nothing, keyboard search loaded Dirty Twin, and clicking
+a filtered row loaded Gospel Warmth. Each load produced one preset edit plus
+22 balanced parameter edits. No new host parameters or state fields were
+added. Plug-in favorites remain out of scope for this checkpoint.

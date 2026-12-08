@@ -7,7 +7,7 @@
 #include <string_view>
 #include <vector>
 
-namespace rhodes::standalone {
+namespace rhodes::mark_i_ui {
 
 inline std::string lowercase_ascii(std::string_view text) {
     std::string result(text);
@@ -41,4 +41,4 @@ inline std::vector<std::size_t> matching_presets(std::string_view query) {
     return result;
 }
 
-} // namespace rhodes::standalone
+} // namespace rhodes::mark_i_ui

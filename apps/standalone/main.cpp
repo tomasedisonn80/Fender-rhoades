@@ -1,7 +1,7 @@
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "audition_keys.hpp"
-#include "preset_search.hpp"
+#include "rhodes/mark_i_preset_search.hpp"
 #include "wav_writer.hpp"
 
 #include <algorithm>
@@ -411,7 +411,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     std::size_t selected_row = 0;
 
     auto update_matches = [&]() {
-        matches = standalone::matching_presets(query);
+        matches = mark_i_ui::matching_presets(query);
         if (favorites_only) {
             std::erase_if(matches, [&](const std::size_t index) { return !favorites[index]; });
         }

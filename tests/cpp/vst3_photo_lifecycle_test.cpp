@@ -66,6 +66,10 @@ public:
     bool refuse_close_timer = false;
     unsigned refused = 0, close_ticks = 0, redraw_ticks = 0;
     unsigned begins = 0, performs = 0, ends = 0;
+    bool accept_mark_i_preset = false;
+    static constexpr vst::ParamID mark_i_preset_id = 100;
+    double last_mark_i_preset = -1.0;
+    unsigned mark_i_preset_edits = 0;
     std::vector<Stage> order;
 
     sdk::tresult PLUGIN_API queryInterface(const sdk::TUID iid, void** object) override {
@@ -113,15 +117,19 @@ public:
         return timers.size() < old ? sdk::kResultOk : sdk::kResultFalse;
     }
     sdk::tresult PLUGIN_API beginEdit(vst::ParamID id) override {
-        require(id == 0, "unexpected edited parameter");
+        require(accepts(id), "unexpected edited parameter");
         ++begins; return callback(Stage::begin);
     }
-    sdk::tresult PLUGIN_API performEdit(vst::ParamID id, vst::ParamValue) override {
-        require(id == 0, "unexpected performed parameter");
+    sdk::tresult PLUGIN_API performEdit(vst::ParamID id, vst::ParamValue value) override {
+        require(accepts(id), "unexpected performed parameter");
+        if (id == mark_i_preset_id) {
+            ++mark_i_preset_edits;
+            last_mark_i_preset = value;
+        }
         ++performs; return callback(Stage::perform);
     }
     sdk::tresult PLUGIN_API endEdit(vst::ParamID id) override {
-        require(id == 0, "unexpected ended parameter");
+        require(accepts(id), "unexpected ended parameter");
         ++ends; return callback(Stage::end);
     }
     sdk::tresult PLUGIN_API restartComponent(sdk::int32) override { return sdk::kResultOk; }
@@ -166,6 +174,9 @@ public:
     void reset_counts() { begins = performs = ends = 0; order.clear(); }
     sdk::uint32 reference_count() const { return references_; }
 private:
+    bool accepts(vst::ParamID id) const {
+        return id == 0 || (accept_mark_i_preset && (id < 22 || id == mark_i_preset_id));
+    }
     sdk::tresult callback(Stage stage) {
         order.push_back(stage);
         if (hook) { hook(stage); }
@@ -322,7 +333,8 @@ public:
         check(xcb_destroy_window_checked(connection_, parent_), "destroy parent after removal");
         parent_ = XCB_WINDOW_NONE;
     }
-    void button(bool down, std::uint8_t detail, bool sibling = false) {
+    void button(bool down, std::uint8_t detail, bool sibling = false,
+                std::int16_t x = -1, std::int16_t y = -1) {
         require(!sibling || sibling_, "sibling input without an editor");
         const auto window = sibling ? sibling_->child : child_;
         xcb_button_press_event_t event{};
@@ -332,12 +344,14 @@ public:
         timestamp_ += down ? 300 : 1;
         event.detail = detail; event.time = timestamp_;
         event.root = root_; event.event = window; event.same_screen = 1;
-        event.event_x = mark_i_ ? 62 : 213; event.event_y = mark_i_ ? 156 : 305;
+        event.event_x = x >= 0 ? x : (mark_i_ ? 62 : 213);
+        event.event_y = y >= 0 ? y : (mark_i_ ? 156 : 305);
         event.root_x = event.event_x; event.root_y = event.event_y;
         event.state = down ? 0 : XCB_BUTTON_MASK_1;
         send(event, down ? XCB_EVENT_MASK_BUTTON_PRESS : XCB_EVENT_MASK_BUTTON_RELEASE, window);
     }
-    void right_key() {
+    void right_key() { key(XK_Right); }
+    void key(xcb_keysym_t symbol) {
         const auto* setup = xcb_get_setup(connection_);
         const auto count = static_cast<std::uint8_t>(setup->max_keycode - setup->min_keycode + 1);
         const auto mapping = xowned(xcb_get_keyboard_mapping_reply(connection_,
@@ -346,11 +360,11 @@ public:
         const auto* symbols = xcb_get_keyboard_mapping_keysyms(mapping.get());
         xcb_keycode_t code = 0;
         for (unsigned offset = 0; offset < count; ++offset) {
-            if (symbols[offset * mapping->keysyms_per_keycode] == XK_Right) {
+            if (symbols[offset * mapping->keysyms_per_keycode] == symbol) {
                 code = static_cast<xcb_keycode_t>(setup->min_keycode + offset); break;
             }
         }
-        require(code != 0, "Right key missing");
+        require(code != 0, "fixture key missing");
         for (const bool down : {true, false}) {
             xcb_key_press_event_t event{};
             event.response_type = down ? XCB_KEY_PRESS : XCB_KEY_RELEASE;
@@ -543,11 +557,44 @@ void run(const char* bundle, std::string_view selector) {
     const std::vector<std::string_view> supported{"normal_close", "remove_begin", "remove_perform",
         "remove_end", "nested_pump", "timer_refused", "repeated_remove", "reopen",
         "parent_destroy_after_remove", "release_host_reference_after_remove", "focus_remove",
-        "reopen_cycles", "sibling_survives", "mark_i"};
+        "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse"};
     require(std::find(supported.begin(), supported.end(), selector) != supported.end(),
             "unknown lifecycle selector");
-    Fixture fixture{bundle, selector == "mark_i"};
+    Fixture fixture{bundle, selector == "mark_i" || selector == "mark_i_browse"};
     auto& host = fixture.host;
+    if (selector == "mark_i_browse") {
+        host.accept_mark_i_preset = true;
+        auto click = [&](std::int16_t x, std::int16_t y) {
+            fixture.button(true, 1, false, x, y);
+            fixture.button(false, 1, false, x, y);
+            host.pump();
+        };
+        click(402, 28);
+        for (const char c : std::string_view{"no preset zzz"}) { fixture.key(static_cast<xcb_keysym_t>(c)); }
+        fixture.key(XK_Return);
+        host.pump();
+        require(host.mark_i_preset_edits == 0, "empty search changed the preset");
+        fixture.key(XK_Escape);
+        host.pump();
+        click(402, 28);
+        for (const char c : std::string_view{"dirty twin"}) { fixture.key(static_cast<xcb_keysym_t>(c)); }
+        fixture.key(XK_Return);
+        host.until([&] { return host.mark_i_preset_edits == 1; }, "search did not load a preset");
+        require(host.last_mark_i_preset == 7.0 / 15.0, "search loaded the wrong factory preset");
+        require(host.begins == 23 && host.performs == 23 && host.ends == 23,
+                "factory load did not balance preset and parameter edits");
+        host.reset_counts();
+        click(402, 28);
+        for (const char c : std::string_view{"gospel warmth"}) { fixture.key(static_cast<xcb_keysym_t>(c)); }
+        host.pump();
+        click(350, 163);
+        host.until([&] { return host.mark_i_preset_edits == 2; }, "search row click did not load a preset");
+        require(host.last_mark_i_preset == 9.0 / 15.0, "search row click loaded the wrong preset");
+        require(host.begins == 23 && host.performs == 23 && host.ends == 23,
+                "mouse factory load did not balance edits");
+        fixture.finish();
+        return;
+    }
     if (selector == "mark_i") {
         for (int i = 0; i < 2; ++i) {
             fixture.button(true, 1);

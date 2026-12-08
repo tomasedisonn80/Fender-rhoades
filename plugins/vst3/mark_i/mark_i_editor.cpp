@@ -3,6 +3,7 @@
 #include "mark_i_ids.hpp"
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
+#include "rhodes/mark_i_preset_search.hpp"
 
 #include "vstgui/lib/cdrawcontext.h"
 #include "vstgui/lib/cfont.h"
@@ -19,6 +20,7 @@
 #include <numbers>
 #include <string>
 #include <utility>
+#include <vector>
 
 namespace rhodes::mark_i_vst3 {
 namespace {
@@ -73,6 +75,7 @@ public:
         // Prev / Next preset buttons
         draw_button(ctx, prev_preset_rect_, "<", false);
         draw_button(ctx, next_preset_rect_, ">", false);
+        draw_button(ctx, kBrowseButton, "BROWSE", browse_open_);
 
         const std::size_t pidx = current_preset_index();
         draw_text(ctx, CRect(512, 16, 858, 36), kMarkIPresets[pidx].name, 13.5,
@@ -121,6 +124,21 @@ public:
         if (!buttons.isLeftButton() || controller_ == nullptr) {
             return kMouseEventNotHandled;
         }
+        if (browse_open_) {
+            if (kCloseBrowser.pointInside(where) || !kBrowserPanel.pointInside(where)) {
+                close_browser();
+            } else if (where.x >= kBrowserRowsLeft && where.x < kBrowserRowsRight &&
+                       where.y >= kBrowserRowsTop &&
+                       where.y < kBrowserRowsTop + kBrowserRowHeight * static_cast<CCoord>(matches_.size())) {
+                load_row(static_cast<std::size_t>((where.y - kBrowserRowsTop) / kBrowserRowHeight));
+            } else if (auto* owner = getFrame()) { owner->setFocusView(this); }
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
+        if (kBrowseButton.pointInside(where)) {
+            open_browser();
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
+
         // Preset navigation
         if (prev_preset_rect_.pointInside(where)) {
             const std::size_t cur = current_preset_index();
@@ -171,6 +189,47 @@ public:
             }
         }
         return kMouseEventNotHandled;
+    }
+
+    void onKeyboardEvent(KeyboardEvent& event) override {
+        if (!browse_open_ || event.type != EventType::KeyDown ||
+            event.modifiers.has(ModifierKey::Control) || event.modifiers.has(ModifierKey::Alt) ||
+            event.modifiers.has(ModifierKey::Super)) { return; }
+
+        switch (event.virt) {
+            case VirtualKey::Escape:
+                event.consumed = true;
+                close_browser();
+                return;
+            case VirtualKey::Return:
+            case VirtualKey::Enter:
+                event.consumed = true;
+                load_row(selected_row_);
+                return;
+            case VirtualKey::Up:
+                if (selected_row_ > 0) { --selected_row_; }
+                break;
+            case VirtualKey::Down:
+                if (selected_row_ + 1 < matches_.size()) { ++selected_row_; }
+                break;
+            case VirtualKey::Back:
+                if (!query_.empty()) {
+                    query_.pop_back();
+                    update_matches();
+                }
+                break;
+            default: {
+                const auto character = event.virt == VirtualKey::Space ? U' ' : event.character;
+                if (character < U' ' || character > U'~') { return; }
+                if (query_.size() < 60) {
+                    query_.push_back(static_cast<char>(character));
+                    update_matches();
+                }
+                break;
+            }
+        }
+        event.consumed = true;
+        invalid();
     }
 
     CMouseEventResult onMouseMoved(CPoint& where, const CButtonState& buttons) override {
@@ -232,6 +291,84 @@ public:
     }
 
 private:
+    static inline const CRect kBrowseButton{358, 16, 453, 40};
+    static inline const CRect kBrowserPanel{203, 78, 837, 484};
+    static inline const CRect kCloseBrowser{749, 86, 825, 112};
+    static constexpr CCoord kBrowserRowsLeft = 217;
+    static constexpr CCoord kBrowserRowsRight = 823;
+    static constexpr CCoord kBrowserRowsTop = 154;
+    static constexpr CCoord kBrowserRowHeight = 18;
+
+    void update_matches() {
+        matches_ = mark_i_ui::matching_presets(query_);
+        selected_row_ = 0;
+    }
+
+    void open_browser() {
+        browse_open_ = true;
+        query_.clear();
+        update_matches();
+        const auto active = std::find(matches_.begin(), matches_.end(), current_preset_index());
+        if (active != matches_.end()) { selected_row_ = static_cast<std::size_t>(active - matches_.begin()); }
+        setWantsFocus(true);
+        if (auto* owner = getFrame()) { owner->setFocusView(this); }
+        invalid();
+    }
+
+    void close_browser() {
+        browse_open_ = false;
+        setWantsFocus(false);
+        if (auto* owner = getFrame(); owner && owner->getFocusView() == this) {
+            owner->setFocusView(nullptr);
+        }
+        invalid();
+    }
+
+    void load_row(std::size_t row) {
+        if (row >= matches_.size()) { return; }
+        const auto index = matches_[row];
+        close_browser();
+        controller_->select_preset(index);
+    }
+
+    void draw_browser(CDrawContext* ctx, std::size_t active) const {
+        const CColor title(242, 228, 196, 255);
+        const CColor muted(183, 180, 170, 255);
+        ctx->setFillColor(CColor(3, 4, 7, 190));
+        ctx->drawRect(CRect(0, 68, kEditorWidth, kEditorHeight), kDrawFilled);
+        ctx->setFillColor(CColor(36, 38, 46, 255));
+        ctx->drawRect(kBrowserPanel, kDrawFilled);
+        draw_text(ctx, CRect(217, 86, 555, 112), "FACTORY PRESETS", 14.0, title, kLeftText, true);
+        draw_button(ctx, kCloseBrowser, "CLOSE", false);
+        ctx->setFillColor(CColor(18, 20, 26, 255));
+        ctx->drawRect(CRect(217, 117, 823, 145), kDrawFilled);
+        const auto field = query_.empty() ? "Type a name, style, or sound keyword…" : query_;
+        draw_text(ctx, CRect(227, 117, 813, 145), field.c_str(), 13.0, title, kLeftText, false);
+
+        for (std::size_t row = 0; row < matches_.size(); ++row) {
+            const auto index = matches_[row];
+            const CCoord y = kBrowserRowsTop + static_cast<CCoord>(row) * kBrowserRowHeight;
+            const auto& preset = kMarkIPresets[index];
+            if (row == selected_row_) {
+                ctx->setFillColor(CColor(87, 66, 38, 255));
+                ctx->drawRect(CRect(kBrowserRowsLeft, y, kBrowserRowsRight, y + kBrowserRowHeight),
+                              kDrawFilled);
+            }
+            if (active == index) {
+                draw_text(ctx, CRect(225, y, 242, y + kBrowserRowHeight), "●", 10.0,
+                          CColor(246, 192, 87, 255), kLeftText, true);
+            }
+            draw_text(ctx, CRect(246, y, 611, y + kBrowserRowHeight), preset.name, 12.0, title, kLeftText, true);
+            draw_text(ctx, CRect(621, y, 815, y + kBrowserRowHeight), preset.category, 11.0, muted, kLeftText, false);
+        }
+        if (matches_.empty()) {
+            draw_text(ctx, CRect(226, 155, 815, 185), "No matching presets", 13.0, muted, kLeftText, false);
+        }
+        const auto footer = std::to_string(matches_.size()) + " of " + std::to_string(kMarkIPresetCount) +
+            "  |  Up/Down: select  ·  Enter: load  ·  Esc: close";
+        draw_text(ctx, CRect(217, 451, 823, 477), footer.c_str(), 11.0, muted, kLeftText, false);
+    }
+
     struct KnobSpec {
         MarkIParamId param;
         const char* label;
@@ -467,6 +604,10 @@ private:
     CCoord drag_start_y_ = 0.0;
     double drag_start_val_ = 0.0;
     int held_ui_note_ = -1;
+    bool browse_open_ = false;
+    std::string query_;
+    std::vector<std::size_t> matches_;
+    std::size_t selected_row_ = 0;
 };
 
 class MarkIEditor final : public VST3Editor, public VST3EditorDelegate {
