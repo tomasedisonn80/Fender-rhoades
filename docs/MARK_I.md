@@ -49,6 +49,10 @@ QWERTY controls in the Standalone GUI:
 - `Space`: sustain pedal
 - `F2` or **Browse**: search factory presets by name, style, or description.
   Use Up/Down and Enter, or click a result to load it. Escape closes the browser.
+  Click a row's star or press `F3` to toggle the selected favorite.
+  Click **Favorites** or press `F4` to filter the results.
+  Favorites stay on this machine in `$XDG_CONFIG_HOME/fender-rhoades/favorites-v1`
+  (default `~/.config/fender-rhoades/favorites-v1`).
 
 Changing octaves affects new presses only. Held computer keys release their
 original notes, and losing window focus releases the on-screen audition inputs.

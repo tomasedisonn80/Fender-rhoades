@@ -124,8 +124,7 @@ The native Linux standalone now searches its 16 original presets across
 name, category and description. Multiple keywords narrow the results.
 The panel supports keyboard selection and mouse load, shows the current
 preset, and reports an empty search without changing the active sound.
-This is the factory search slice of the browser workflow, not yet a saved
-favorites system or the VST3 preset browser.
+This is the factory search slice of the standalone browser workflow.
 
 On Xvfb, injected F2 and Browse-button actions opened the panel. Enter on an
 empty search left it open, Escape closed it without changing the active rig,
@@ -133,3 +132,12 @@ and searching for `dirty twin` and pressing Enter closed it and selected the
 Twin cabinet rather than the previous Suitcase setting. The search CTest
 covers case folding, multi-term name, category and description matches,
 stable preset indices and no results.
+
+The standalone browser also supports locally saved favorites, with a row
+star, keyboard toggle, and a favorites-only filter that combines with search.
+On Linux/Xvfb, holding the favorite shortcut saved only one toggle. After
+restarting with the same temporary XDG config directory, filtering and loading
+the saved result selected the expected Twin cabinet. Clicking its star removed
+it from the saved list. The Linux persistence test covers missing and malformed
+files, replacement, permissions and failed-save cleanup. Favorites are not
+synced between machines or exposed in the VST3 editor.

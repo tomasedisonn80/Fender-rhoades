@@ -24,6 +24,7 @@
 #endif
 
 #if defined(__linux__) && defined(RHODES_STANDALONE_X11)
+#include "preset_favorites.hpp"
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -388,6 +389,11 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect browse_btn{930, 18, 94, 32};
     const Rect browse_panel{203, 78, 634, 406};
     const Rect close_browser{749, 86, 76, 26};
+    const Rect filter_favorites{644, 86, 97, 26};
+    const auto favorites_file = standalone::favorites_path();
+    auto favorites = standalone::load_favorites(favorites_file);
+    bool favorites_only = false;
+    bool favorites_saved = true;
     constexpr double row_top = 154.0;
     constexpr double row_height = 18.0;
     bool browsing = false;
@@ -397,10 +403,24 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
 
     auto update_matches = [&]() {
         matches = standalone::matching_presets(query);
+        if (favorites_only) {
+            std::erase_if(matches, [&](const std::size_t index) { return !favorites[index]; });
+        }
         selected_row = 0;
+    };
+    auto toggle_favorite = [&](std::size_t row) {
+        if (row >= matches.size()) { return; }
+        favorites.flip(matches[row]);
+        favorites_saved = standalone::save_favorites(favorites_file, favorites);
+        if (favorites_only) {
+            const auto previous_row = selected_row;
+            update_matches();
+            if (!matches.empty()) { selected_row = std::min(previous_row, matches.size() - 1); }
+        }
     };
     auto open_browser = [&]() {
         browsing = true;
+        favorites_only = false;
         query.clear();
         update_matches();
         const auto active = std::find(matches.begin(), matches.end(), host.preset_index);
@@ -600,6 +620,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             cairo_fill(cr);
             draw_text(217, 104, "FACTORY PRESETS", 14.0, 0.95, 0.89, 0.76, true);
             draw_btn(close_browser, "CLOSE", false);
+            draw_btn(filter_favorites, "FAVORITES", favorites_only);
             cairo_set_source_rgb(cr, 0.07, 0.08, 0.1);
             cairo_rectangle(cr, 217, 117, 606, 28);
             cairo_fill(cr);
@@ -616,13 +637,18 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 const auto& preset = kMarkIPresets[index];
                 draw_text(226, y + 13, index == pidx ? "●" : " ", 10.0, 0.96, 0.72, 0.32);
                 draw_text(246, y + 13, preset.name, 12.0, 0.95, 0.92, 0.86, true);
-                draw_text(651, y + 13, preset.category, 11.0, 0.75, 0.74, 0.71);
+                draw_text(625, y + 13, preset.category, 11.0, 0.75, 0.74, 0.71);
+                draw_text(799, y + 13, favorites[index] ? "★" : "☆", 14.0,
+                          favorites[index] ? 0.98 : 0.65, 0.74, 0.43);
             }
             if (matches.empty()) {
-                draw_text(226, 180, "No matching presets", 13.0, 0.82, 0.78, 0.73);
+                draw_text(226, 180, favorites_only ? "No matching favorites" : "No matching presets",
+                          13.0, 0.82, 0.78, 0.73);
             }
-            const auto status = std::to_string(matches.size()) + " of " +
-                std::to_string(kMarkIPresetCount) + "  |  Up/Down: select  ·  Enter: load  ·  Esc: close";
+            const auto status = favorites_saved ?
+                std::to_string(matches.size()) + " of " + std::to_string(kMarkIPresetCount) +
+                  "  |  Enter: load  ·  F3: favorite  ·  F4: filter  ·  Esc: close" :
+                "Favorites could not be saved. Changes apply to this session only.";
             draw_text(217, 469, status.c_str(), 11.0, 0.75, 0.74, 0.71);
         }
         XFlush(dpy);
@@ -632,6 +658,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     (void)XkbSetDetectableAutoRepeat(dpy, True, &detectable_repeat);
     standalone::AuditionKeys audition_keys;
     bool space_sustain = false;
+    std::array<bool, 256> shortcut_down{};
     int frame_count = 0;
     while (host.running.load(std::memory_order_relaxed)) {
         while (XPending(dpy) > 0) {
@@ -646,9 +673,14 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 if (browsing) {
                     if (close_browser.contains(px, py) || !browse_panel.contains(px, py)) {
                         browsing = false;
+                    } else if (filter_favorites.contains(px, py)) {
+                        favorites_only = !favorites_only;
+                        update_matches();
                     } else if (px >= 217 && px < 823 && py >= row_top &&
                                py < row_top + row_height * static_cast<double>(matches.size())) {
-                        load_row(static_cast<std::size_t>((py - row_top) / row_height));
+                        const auto row = static_cast<std::size_t>((py - row_top) / row_height);
+                        if (px >= 792) { toggle_favorite(row); }
+                        else { load_row(row); }
                     }
                 } else if (browse_btn.contains(px, py)) {
                     open_browser();
@@ -716,14 +748,24 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 dragging_knob = -1;
                 if (space_sustain) { host.engine.set_sustain(0.0); }
                 space_sustain = false;
+                shortcut_down.fill(false);
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
+                if (ks == XK_F2 || (browsing && (ks == XK_F3 || ks == XK_F4))) {
+                    const auto code = ev.xkey.keycode;
+                    if (code >= shortcut_down.size() || shortcut_down[code]) { continue; }
+                    shortcut_down[code] = true;
+                }
                 if (ks == XK_F2) {
                     if (browsing) { browsing = false; }
                     else { open_browser(); }
                 } else if (browsing) {
                     if (ks == XK_Escape) { browsing = false; }
-                    else if (ks == XK_Up && selected_row > 0) { --selected_row; }
+                    else if (ks == XK_F3) { toggle_favorite(selected_row); }
+                    else if (ks == XK_F4) {
+                        favorites_only = !favorites_only;
+                        update_matches();
+                    } else if (ks == XK_Up && selected_row > 0) { --selected_row; }
                     else if (ks == XK_Down && selected_row + 1 < matches.size()) { ++selected_row; }
                     else if (ks == XK_Return || ks == XK_KP_Enter) { load_row(selected_row); }
                     else if (ks == XK_BackSpace && !query.empty()) {
@@ -773,6 +815,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 }
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
                 std::lock_guard<std::mutex> lock(host.mutex);
+                if (ev.xkey.keycode < shortcut_down.size()) { shortcut_down[ev.xkey.keycode] = false; }
                 audition_keys.release(ev.xkey.keycode, [&](int note) { host.engine.note_off(note); });
                 if (ks == XK_space && space_sustain) {
                     host.engine.set_sustain(0.0);
