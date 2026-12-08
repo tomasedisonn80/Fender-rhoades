@@ -1226,3 +1226,13 @@ stress and the single-attach velocity response control both
 passed with only the Fontconfig filter. Each reported the same
 83 filtered allocations (5,761 bytes), so no per-reopen growth
 was observed in that exit-time finding.
+
+The Linux Release build at `389ce09` passed all 23 targeted
+Mark I and research editor lifecycle cases with a writable,
+warmed `XDG_CACHE_HOME`. The Mark I native editor and reopen
+cases also passed five consecutive runs each in that environment.
+Without a writable Fontconfig cache in this workspace, the new
+reopen case still passed, but the existing native editor test
+intermittently timed out while checking the initial repaint.
+This establishes the cache-equipped baseline, not a clean
+uncached repaint result.
