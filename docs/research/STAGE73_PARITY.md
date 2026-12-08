@@ -381,10 +381,11 @@ demos and the baseline DI capture remained byte-identical after the change.
 
 On Linux, Ardour 8.12 scanned the native Mark I VST3 as one event input,
 no audio inputs, and stereo output. Its headless session runner instantiated
-the instrument on a MIDI track at 48 kHz. The test sent MIDI note 60 at
+the instrument on a MIDI track at 44.1, 48, and 96 kHz. The test sent MIDI note 60 at
 velocity 96 and measured both channels at the post-fader meter. After saving
 and reopening the session in a separate process, Ardour restored the changed
-instrument volume (0.430) and both channels sounded again. The test checks
+volume (0.430), Twin cabinet selection, and phaser mix (0.360). Both
+channels sounded again at each sample rate. The test checks
 for silence before MIDI to avoid accepting unrelated audio on the track.
 
 To reproduce, install the native VST3 in Ardour's search path and run both
@@ -393,8 +394,10 @@ nonexistent session directory for the create step.
 
 ```sh
 ardour_smoke_dir=$(mktemp -d)
-luasession tools/ardour_mark_i_smoke.lua create "$ardour_smoke_dir/session"
-luasession tools/ardour_mark_i_smoke.lua recall "$ardour_smoke_dir/session"
+for rate in 44100 48000 96000; do
+    luasession tools/ardour_mark_i_smoke.lua create "$ardour_smoke_dir/$rate" "$rate" || exit 1
+    luasession tools/ardour_mark_i_smoke.lua recall "$ardour_smoke_dir/$rate" "$rate" || exit 1
+done
 ```
 
 This exercises Ardour's real plug-in loading and state path via its dummy

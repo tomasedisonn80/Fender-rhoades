@@ -1,17 +1,23 @@
 -- Run each mode in a separate invocation of Ardour's luasession.
 local mode, directory = arg[1], arg[2]
+local rate = tonumber(arg[3] or "48000")
 assert((mode == "create" or mode == "recall") and directory,
-       "usage: luasession ardour_mark_i_smoke.lua create|recall SESSION_DIRECTORY")
+       "usage: luasession ardour_mark_i_smoke.lua create|recall SESSION_DIRECTORY [SAMPLE_RATE]")
+assert(rate and rate > 0 and rate % 1 == 0, "expected a positive integer sample rate")
 
 local snapshot = "MarkI"
 local track_name = "Mark I Smoke"
 local plugin_name = "Rhodes Mark I"
 local plugin_id = "52484D31734B45599A2B4C8D1973F001"
-local volume_index, saved_volume = 0, 0.43
+local controls = {
+    { index = 0, name = "Volume", value = 0.43 },
+    { index = 10, name = "Cabinet", value = 1.0 },
+    { index = 17, name = "Phaser Mix", value = 0.36 },
+}
 local session, track
 
 if mode == "create" then
-    session = assert(create_session(directory, snapshot, 48000))
+    session = assert(create_session(directory, snapshot, rate))
     local info = ARDOUR.LuaAPI.new_plugin_info(plugin_name, ARDOUR.PluginType.VST3)
     assert(not info:isnil() and info.unique_id == plugin_id, "Mark I VST3 not found")
     local input = ARDOUR.ChanCount(ARDOUR.DataType("midi"), 1)
@@ -24,17 +30,21 @@ else
     track = session:route_by_name(track_name)
 end
 
+assert(session:sample_rate() == rate, "unexpected session engine sample rate")
 assert(not track:isnil() and track:output():n_ports():n_audio() == 2,
        "expected a stereo instrument track")
 local processor = track:nth_plugin(0)
 assert(not processor:isnil() and processor:name() == plugin_name, "wrong instrument insert")
 
-if mode == "create" then
-    assert(ARDOUR.LuaAPI.set_processor_param(processor, volume_index, saved_volume),
-           "Ardour could not change instrument volume")
+for _, control in ipairs(controls) do
+    if mode == "create" then
+        assert(ARDOUR.LuaAPI.set_processor_param(processor, control.index, control.value),
+               "Ardour could not set " .. control.name)
+    end
+    local value = ARDOUR.LuaAPI.get_processor_param(processor, control.index)
+    assert(math.abs(value - control.value) < 1e-5,
+           string.format("unexpected %s %.5f (expected %.5f)", control.name, value, control.value))
 end
-local volume = ARDOUR.LuaAPI.get_processor_param(processor, volume_index)
-assert(math.abs(volume - saved_volume) < 1e-5, "unexpected instrument volume")
 
 local parser = ARDOUR.RawMidiParser()
 local function send_note(status, key, velocity)
@@ -67,4 +77,5 @@ assert(left > -50 and right > -50,
 if mode == "create" then
     assert(session:save_state("", false, false, false, false, false) == 0)
 end
-print(string.format("PASS %s volume %.3f stereo peaks %.2f %.2f dBFS", mode, volume, left, right))
+print(string.format("PASS %s at %d Hz, %d controls, stereo peaks %.2f %.2f dBFS",
+                    mode, rate, #controls, left, right))
