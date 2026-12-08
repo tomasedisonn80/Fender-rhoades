@@ -117,3 +117,19 @@ Xvfb. With an injected X11 press, octave change, and release, the original key
 highlight stayed active during the octave change and cleared on release. The
 CTest also covers overlapping keyboard mappings and release-all behavior.
 No physical ALSA device was connected during the test.
+
+### Standalone preset discovery
+
+The native Linux standalone now searches its 16 original presets across
+name, category and description. Multiple keywords narrow the results.
+The panel supports keyboard selection and mouse load, shows the current
+preset, and reports an empty search without changing the active sound.
+This is the factory search slice of the browser workflow, not yet a saved
+favorites system or the VST3 preset browser.
+
+On Xvfb, injected F2 and Browse-button actions opened the panel. Enter on an
+empty search left it open, Escape closed it without changing the active rig,
+and searching for `dirty twin` and pressing Enter closed it and selected the
+Twin cabinet rather than the previous Suitcase setting. The search CTest
+covers case folding, multi-term name, category and description matches,
+stable preset indices and no results.

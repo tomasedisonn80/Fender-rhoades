@@ -47,6 +47,8 @@ QWERTY controls in the Standalone GUI:
 - `Z–M` / `Q–I`: 2-octave playable keyboard
 - `-` / `=`: octave down / up
 - `Space`: sustain pedal
+- `F2` or **Browse**: search factory presets by name, style, or description.
+  Use Up/Down and Enter, or click a result to load it. Escape closes the browser.
 
 Changing octaves affects new presses only. Held computer keys release their
 original notes, and losing window focus releases the on-screen audition inputs.

@@ -1,6 +1,7 @@
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "audition_keys.hpp"
+#include "preset_search.hpp"
 #include "wav_writer.hpp"
 
 #include <algorithm>
@@ -25,6 +26,7 @@
 #if defined(__linux__) && defined(RHODES_STANDALONE_X11)
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
+#include <X11/Xutil.h>
 #include <X11/keysym.h>
 #include <cairo/cairo.h>
 #include <cairo/cairo-xlib.h>
@@ -383,6 +385,34 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect prev_btn{456, 18, 30, 32};
     const Rect next_btn{790, 18, 30, 32};
     const Rect demo_btn{832, 18, 92, 32};
+    const Rect browse_btn{930, 18, 94, 32};
+    const Rect browse_panel{203, 78, 634, 406};
+    const Rect close_browser{749, 86, 76, 26};
+    constexpr double row_top = 154.0;
+    constexpr double row_height = 18.0;
+    bool browsing = false;
+    std::string query;
+    std::vector<std::size_t> matches;
+    std::size_t selected_row = 0;
+
+    auto update_matches = [&]() {
+        matches = standalone::matching_presets(query);
+        selected_row = 0;
+    };
+    auto open_browser = [&]() {
+        browsing = true;
+        query.clear();
+        update_matches();
+        const auto active = std::find(matches.begin(), matches.end(), host.preset_index);
+        if (active != matches.end()) {
+            selected_row = static_cast<std::size_t>(active - matches.begin());
+        }
+    };
+    auto load_row = [&](std::size_t row) {
+        if (row >= matches.size()) { return; }
+        host.select_preset(matches[row]);
+        browsing = false;
+    };
     const std::array<Rect, 3> cab_btns{{{800, 128, 62, 38}, {868, 128, 78, 38}, {952, 128, 58, 38}}};
     const Rect vib_btn{30, 294, 74, 38};
     const Rect kb_rect{12, 412, kW - 24, kH - 422};
@@ -428,11 +458,13 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     auto draw_ui = [&]() {
         MarkIParams params{};
         std::size_t pidx = 0;
+        bool demo_playing = false;
         std::array<bool, kMarkIKeyCount> held{};
         {
             std::lock_guard<std::mutex> lock(host.mutex);
             params = host.engine.params();
             pidx = host.preset_index;
+            demo_playing = host.demo_playing;
             for (std::size_t i = 0; i < kMarkIKeyCount; ++i) {
                 held[i] = host.engine.is_key_held(kMarkIMinMidi + static_cast<int>(i));
             }
@@ -467,7 +499,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         };
         draw_btn(prev_btn, "<", false);
         draw_btn(next_btn, ">", false);
-        draw_btn(demo_btn, "PLAY DEMO", host.demo_playing);
+        draw_btn(demo_btn, "PLAY DEMO", demo_playing);
+        draw_btn(browse_btn, "BROWSE", browsing);
         draw_text(496, 33, kMarkIPresets[pidx].name, 13.0, 0.97, 0.88, 0.66, true);
         draw_text(496, 48, kMarkIPresets[pidx].category, 10.0, 0.60, 0.58, 0.54);
 
@@ -558,6 +591,40 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             cairo_rectangle(cr, cx - bw * 0.5, kb_rect.y, bw, bh);
             cairo_fill(cr);
         }
+        if (browsing) {
+            cairo_set_source_rgba(cr, 0.01, 0.01, 0.018, 0.75);
+            cairo_rectangle(cr, 0, 68, kW, kH - 68);
+            cairo_fill(cr);
+            cairo_set_source_rgb(cr, 0.14, 0.15, 0.18);
+            cairo_rectangle(cr, browse_panel.x, browse_panel.y, browse_panel.w, browse_panel.h);
+            cairo_fill(cr);
+            draw_text(217, 104, "FACTORY PRESETS", 14.0, 0.95, 0.89, 0.76, true);
+            draw_btn(close_browser, "CLOSE", false);
+            cairo_set_source_rgb(cr, 0.07, 0.08, 0.1);
+            cairo_rectangle(cr, 217, 117, 606, 28);
+            cairo_fill(cr);
+            draw_text(227, 136, query.empty() ? "Type a name, style, or sound keyword…" : query.c_str(),
+                      13.0, 0.89, 0.87, 0.81);
+            for (std::size_t row = 0; row < matches.size(); ++row) {
+                const auto index = matches[row];
+                const double y = row_top + static_cast<double>(row) * row_height;
+                if (row == selected_row) {
+                    cairo_set_source_rgb(cr, 0.34, 0.26, 0.15);
+                    cairo_rectangle(cr, 217, y, 606, row_height);
+                    cairo_fill(cr);
+                }
+                const auto& preset = kMarkIPresets[index];
+                draw_text(226, y + 13, index == pidx ? "●" : " ", 10.0, 0.96, 0.72, 0.32);
+                draw_text(246, y + 13, preset.name, 12.0, 0.95, 0.92, 0.86, true);
+                draw_text(651, y + 13, preset.category, 11.0, 0.75, 0.74, 0.71);
+            }
+            if (matches.empty()) {
+                draw_text(226, 180, "No matching presets", 13.0, 0.82, 0.78, 0.73);
+            }
+            const auto status = std::to_string(matches.size()) + " of " +
+                std::to_string(kMarkIPresetCount) + "  |  Up/Down: select  ·  Enter: load  ·  Esc: close";
+            draw_text(217, 469, status.c_str(), 11.0, 0.75, 0.74, 0.71);
+        }
         XFlush(dpy);
     };
 
@@ -576,7 +643,16 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             } else if (ev.type == ButtonPress && ev.xbutton.button == 1) {
                 const double px = ev.xbutton.x;
                 const double py = ev.xbutton.y;
-                if (prev_btn.contains(px, py)) {
+                if (browsing) {
+                    if (close_browser.contains(px, py) || !browse_panel.contains(px, py)) {
+                        browsing = false;
+                    } else if (px >= 217 && px < 823 && py >= row_top &&
+                               py < row_top + row_height * static_cast<double>(matches.size())) {
+                        load_row(static_cast<std::size_t>((py - row_top) / row_height));
+                    }
+                } else if (browse_btn.contains(px, py)) {
+                    open_browser();
+                } else if (prev_btn.contains(px, py)) {
                     host.select_preset(host.preset_index == 0 ? kMarkIPresetCount - 1 : host.preset_index - 1);
                 } else if (next_btn.contains(px, py)) {
                     host.select_preset((host.preset_index + 1) % kMarkIPresetCount);
@@ -642,7 +718,26 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 space_sustain = false;
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
-                if (ks == XK_Escape) { host.running.store(false); }
+                if (ks == XK_F2) {
+                    if (browsing) { browsing = false; }
+                    else { open_browser(); }
+                } else if (browsing) {
+                    if (ks == XK_Escape) { browsing = false; }
+                    else if (ks == XK_Up && selected_row > 0) { --selected_row; }
+                    else if (ks == XK_Down && selected_row + 1 < matches.size()) { ++selected_row; }
+                    else if (ks == XK_Return || ks == XK_KP_Enter) { load_row(selected_row); }
+                    else if (ks == XK_BackSpace && !query.empty()) {
+                        query.pop_back();
+                        update_matches();
+                    } else if (!(ev.xkey.state & (ControlMask | Mod1Mask))) {
+                        char chars[8]{};
+                        const int count = XLookupString(&ev.xkey, chars, sizeof(chars), nullptr, nullptr);
+                        if (count == 1 && chars[0] >= ' ' && chars[0] <= '~' && query.size() < 60) {
+                            query.push_back(chars[0]);
+                            update_matches();
+                        }
+                    }
+                } else if (ks == XK_Escape) { host.running.store(false); }
                 else if (ks == XK_space) {
                     std::lock_guard<std::mutex> lock(host.mutex);
                     if (!space_sustain) { host.engine.set_sustain(1.0); }
