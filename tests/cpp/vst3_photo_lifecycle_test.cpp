@@ -1032,6 +1032,22 @@ void run(const char* bundle, std::string_view selector) {
         wheel(5, true, 0.278);
         require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk, "restore test volume");
         host.reset_counts();
+        host.reject_mark_i_perform = true;
+        fixture.button(true, 1, false, 62, 156);
+        host.until([&] { return host.begins == 1; }, "rejected drag did not start");
+        fixture.drag_to(62, 142);
+        host.until([&] { return host.performs == 1; }, "rejected drag target not delivered");
+        require(mark_controller.getParamNormalized(0) == 0.26,
+                "refused drag overwrote the displayed volume");
+        host.reject_mark_i_perform = false;
+        fixture.drag_to(62, 128);
+        host.until([&] { return host.performs == 2; }, "drag did not recover after refusal");
+        require(std::abs(mark_controller.getParamNormalized(0) - 0.36) < 1e-12,
+                "drag did not resume from the last accepted volume");
+        fixture.button(false, 1, false, 62, 128);
+        host.until([&] { return host.ends == 1; }, "recovered drag did not end");
+        require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk, "restore test volume");
+        host.reset_counts();
         const auto reset_volume = [&] {
             fixture.button(true, 1, false, 62, 156, true);
             fixture.button(false, 1, false, 62, 156, true);

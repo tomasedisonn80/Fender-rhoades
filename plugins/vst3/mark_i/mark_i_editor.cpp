@@ -266,9 +266,18 @@ public:
                     reset_knob(knobs_[i].param);
                     return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
                 }
+                const SharedPointer<MarkIPanelView> keep_alive{this};
+                const Steinberg::IPtr<MarkIController> owner{controller_};
+                const auto pid = static_cast<Steinberg::Vst::ParamID>(knobs_[i].param);
+                if (owner->beginEdit(pid) != Steinberg::kResultOk) {
+                    return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+                }
+                if (!getFrame()) {
+                    (void)owner->endEdit(pid);
+                    return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+                }
                 dragging_knob_ = static_cast<int>(i);
-                knob_drag_.begin(where.y, param_value(knobs_[i].param), buttons.isShiftSet());
-                controller_->beginEdit(static_cast<Steinberg::Vst::ParamID>(knobs_[i].param));
+                knob_drag_.begin(where.y, owner->getParamNormalized(pid), buttons.isShiftSet());
                 return kMouseEventHandled;
             }
         }
@@ -400,11 +409,21 @@ public:
             return kMouseEventHandled;
         }
         if (dragging_knob_ >= 0) {
+            const SharedPointer<MarkIPanelView> keep_alive{this};
+            const Steinberg::IPtr<MarkIController> owner{controller_};
             const auto& k = knobs_[static_cast<std::size_t>(dragging_knob_)];
-            const double val = knob_drag_.move(where.y, buttons.isShiftSet());
             const auto pid = static_cast<Steinberg::Vst::ParamID>(k.param);
-            controller_->setParamNormalized(pid, val);
-            controller_->performEdit(pid, val);
+            const bool fine = buttons.isShiftSet();
+            const double target = knob_drag_.move(where.y, fine);
+            const double previous = owner->getParamNormalized(pid);
+            if (target != previous &&
+                (owner->setParamNormalized(pid, target) != Steinberg::kResultOk ||
+                 owner->performEdit(pid, target) != Steinberg::kResultOk)) {
+                if (owner->getParamNormalized(pid) == target) {
+                    (void)owner->setParamNormalized(pid, previous);
+                }
+                knob_drag_.begin(where.y, owner->getParamNormalized(pid), fine);
+            }
             invalid();
             return kMouseEventHandled;
         }
