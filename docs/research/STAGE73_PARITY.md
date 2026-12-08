@@ -846,3 +846,12 @@ DI candidate, the chord RMS was 0.126981 while held, 0.098014 after
 key-up under sustain, and 0.001615 after pedal-up. These characterize
 the candidate only. Eleven focused Python tests passed, including
 window boundaries and out-of-phase stereo power.
+
+Pass `--diagnostics` to either capture analysis or comparison to report
+the absolute PCM peak, count of frames touching either PCM rail,
+pre-roll peak before the first MIDI onset, and whether the entire file
+is digitally silent. Rail hits warrant checking export gain but are
+not proof of clipping or normalization. A nonzero pre-roll may be
+instrument noise and is not proof of misalignment. Neither tool
+modifies the audio. The Linux DI control showed a peak of 17862 counts,
+zero rail hits, and zero peak across the initial 24000 frames.

@@ -90,12 +90,15 @@ def main():
     parser.add_argument("candidate", type=Path)
     parser.add_argument("reference", type=Path)
     parser.add_argument("--performance", action="store_true", help="compare v1 retriggers and pedal chord")
+    parser.add_argument("--diagnostics", action="store_true", help="report PCM peaks and pre-roll for both exports")
     args = parser.parse_args()
     try:
         manifest_bytes = args.manifest.read_bytes()
         manifest = json.loads(manifest_bytes)
-        candidate = read_capture(args.candidate, manifest, spectrum=True, performance=args.performance)
-        reference = read_capture(args.reference, manifest, spectrum=True, performance=args.performance)
+        candidate = read_capture(args.candidate, manifest, spectrum=True, performance=args.performance,
+                                 diagnostics=args.diagnostics)
+        reference = read_capture(args.reference, manifest, spectrum=True, performance=args.performance,
+                                 diagnostics=args.diagnostics)
         report = {
             "version": 1,
             "scope": "Time-aligned single-note measurements. No alignment or parity verdict.",
@@ -105,6 +108,11 @@ def main():
             "spectrum_window_ms_after_note_on": candidate["spectrum_window_ms_after_note_on"],
             **compare_rows(candidate["notes"], reference["notes"]),
         }
+        if args.diagnostics:
+            report["export_diagnostics"] = {
+                "candidate": candidate["export_diagnostics"],
+                "reference": reference["export_diagnostics"],
+            }
         if args.performance:
             report["scope"] = "Time-aligned note and performance windows. No alignment or parity verdict."
             report["performance_windows"] = {

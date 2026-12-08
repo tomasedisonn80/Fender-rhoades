@@ -2,13 +2,14 @@
 
 import array
 import io
+import struct
 from pathlib import Path
 import sys
 import unittest
 import wave
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from mark_i_analyze import RATE, analyze
+from mark_i_analyze import RATE, analyze, export_diagnostics
 from mark_i_stimulus import FRAMES_PER_TICK, timeline
 
 
@@ -58,3 +59,18 @@ class MarkIAnalyzeTests(unittest.TestCase):
             manifest["note_windows"][0]["release"] = manifest["note_windows"][0]["onset"] + 100
             with self.assertRaisesRegex(ValueError, "crosses"):
                 analyze(manifest, reader)
+
+
+class MarkIExportDiagnosticsTests(unittest.TestCase):
+    def test_maximum_pcm_and_preroll_boundary(self):
+        data = io.BytesIO()
+        with wave.open(data, "wb") as writer:
+            writer.setparams((2, 2, RATE, 0, "NONE", "not compressed"))
+            writer.writeframes(struct.pack("<8h", 0, 0, 10, -20, 32767, -32768, 0, 32767))
+        data.seek(0)
+        with wave.open(data, "rb") as reader:
+            self.assertEqual(export_diagnostics(reader, 2), {
+                "peak_pcm": 32768, "full_scale_frames": 2,
+                "preroll_frames": 2, "preroll_peak_pcm": 20,
+                "all_digital_silence": False,
+            })

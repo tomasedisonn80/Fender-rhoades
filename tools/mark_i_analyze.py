@@ -82,14 +82,39 @@ def analyze(manifest, wav, spectrum=False):
     return rows
 
 
-def read_capture(path, manifest, spectrum=False, performance=False):
+def export_diagnostics(wav, first_onset):
+    """Report PCM observations without adjusting gain or inferring alignment."""
+    peak = preroll_peak = full_scale_frames = 0
+    for start in range(0, wav.getnframes(), RATE):
+        samples = read_pcm(wav, start, min(start + RATE, wav.getnframes()))
+        peak = max(peak, max(map(abs, samples)))
+        full_scale_frames += sum(
+            left in (-32768, 32767) or right in (-32768, 32767)
+            for left, right in zip(samples[::2], samples[1::2])
+        )
+        if start < first_onset:
+            prefix = samples[:2 * (first_onset - start)]
+            preroll_peak = max(preroll_peak, max(map(abs, prefix)))
+    return {
+        "peak_pcm": peak,
+        "full_scale_frames": full_scale_frames,
+        "preroll_frames": first_onset,
+        "preroll_peak_pcm": preroll_peak,
+        "all_digital_silence": peak == 0,
+    }
+
+
+def read_capture(path, manifest, spectrum=False, performance=False, diagnostics=False):
     with path.open("rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
         source.seek(0)
         with wave.open(source) as audio:
             rows = analyze(manifest, audio, spectrum)
             windows = measure_performance(manifest, audio, read_pcm) if performance else None
+            export = export_diagnostics(audio, rows[0]["onset"]) if diagnostics else None
     report = {"version": 1, "wav_sha256": digest, "notes": rows}
+    if export is not None:
+        report["export_diagnostics"] = export
     if windows is not None:
         report["performance_windows"] = windows
     if spectrum:
@@ -102,10 +127,11 @@ def main():
     parser.add_argument("wav", type=Path)
     parser.add_argument("--spectrum", action="store_true", help="measure held pitch and harmonics")
     parser.add_argument("--performance", action="store_true", help="measure v1 retriggers and pedal chord")
+    parser.add_argument("--diagnostics", action="store_true", help="report PCM peaks and pre-roll")
     args = parser.parse_args()
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        report = read_capture(args.wav, manifest, args.spectrum, args.performance)
+        report = read_capture(args.wav, manifest, args.spectrum, args.performance, args.diagnostics)
     except (OSError, ValueError, KeyError, TypeError, EOFError, wave.Error) as error:
         parser.exit(1, f"Capture analysis failed: {error}\n")
     print(json.dumps(report, indent=2, allow_nan=False))
