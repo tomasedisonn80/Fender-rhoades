@@ -81,6 +81,17 @@ def analyze(manifest, wav, spectrum=False):
     return rows
 
 
+def read_capture(path, manifest, spectrum=False):
+    with path.open("rb") as source:
+        digest = hashlib.file_digest(source, "sha256").hexdigest()
+        source.seek(0)
+        with wave.open(source) as audio:
+            rows = analyze(manifest, audio, spectrum)
+    report = {"version": 1, "wav_sha256": digest, "notes": rows}
+    if spectrum:
+        report["spectrum_window_ms_after_note_on"] = SPECTRUM_WINDOW_MS
+    return report
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
@@ -89,16 +100,9 @@ def main():
     args = parser.parse_args()
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        with args.wav.open("rb") as source:
-            digest = hashlib.file_digest(source, "sha256").hexdigest()
-            source.seek(0)
-            with wave.open(source) as audio:
-                rows = analyze(manifest, audio, args.spectrum)
+        report = read_capture(args.wav, manifest, args.spectrum)
     except (OSError, ValueError, KeyError, TypeError, EOFError, wave.Error) as error:
         parser.exit(1, f"Capture analysis failed: {error}\n")
-    report = {"version": 1, "wav_sha256": digest, "notes": rows}
-    if args.spectrum:
-        report["spectrum_window_ms_after_note_on"] = SPECTRUM_WINDOW_MS
     print(json.dumps(report, indent=2, allow_nan=False))
 
 

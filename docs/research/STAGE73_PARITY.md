@@ -298,3 +298,26 @@ The regression isolates the cue by changing the Mechanical control after
 key-up. It fails on the prior engine and verifies a smaller pulse for partial
 travel and lower Mechanical settings. The baseline DI capture with the
 Mechanical control off remained byte-identical.
+
+### Paired A/B report
+
+After exporting the same MIDI on a reference device or plug-in, compare the
+two unnormalized WAV files using the shared stimulus manifest:
+
+```sh
+python3 tools/mark_i_compare.py "$capture_dir/manifest.json" \
+  "$capture_dir/local-di.wav" /path/to/stage73-reference.wav > "$capture_dir/comparison.json"
+```
+
+Deltas are candidate minus reference. The report keeps raw attack-level
+differences and also removes a single median offset across all comparable
+notes to expose note-to-note and velocity differences. It does not apply
+separate per-note gains. It reports signed attack-peak timing, held decay,
+late release, pitch and harmonic deltas, with counts of missing measurements.
+It hashes both audio inputs and the manifest. No resampling, time shift,
+threshold for parity, or blind listening verdict is implied.
+
+A same-file control gave zero for every comparable metric. A digitally
+half-scaled copy of the local DI baseline recovered the expected −6.02 dB
+level offset, with only PCM-quantization residue after subtracting it.
+These are controls for the comparison method and not Stage-73 V results.
