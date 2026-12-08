@@ -90,6 +90,10 @@ elseif(APPLE)
     endif()
 endif()
 
+add_executable(rhodes_mark_i_capture apps/mark_i_capture.cpp)
+target_link_libraries(rhodes_mark_i_capture PRIVATE rhodes_mark_i)
+rhodes_target_options(rhodes_mark_i_capture)
+
 # Offline contact reference stays separate from the bounded audio core.
 add_library(rhodes_contact src/contact_reference.cpp)
 target_include_directories(rhodes_contact PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")

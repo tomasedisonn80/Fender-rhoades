@@ -29,3 +29,40 @@ Use original graphics, labels where appropriate, preset names and voicings. The 
 - Commit and push independently verified increments to main. Defer Windows and macOS workflow changes until the Linux acceptance pass. Verify artifacts and then update download links.
 
 Controlled Arturia renders, exact reference patch settings and interactive reference access are not yet available. A matched export from a licensed reference host is sufficient for the audio comparison. The product page is sufficient to begin feature mapping and baseline instrumentation, but not to claim 1:1 parity or physical accuracy against a particular vintage specimen.
+
+## Linux baseline stimulus v1
+
+Run from the repository root after building the Release preset. Use a new
+output directory. The generator writes one shared performance in two formats,
+a MIDI file for the DAW and a frame-indexed event list for the native probe.
+Record the reference at 120 BPM, 48 kHz, from project time zero, without
+normalization, trimming, or changing the MIDI velocity curve in the host.
+
+```sh
+capture_dir=$(mktemp -d)/stage73
+frames=$(python3 tools/mark_i_stimulus.py "$capture_dir")
+build/release/rhodes_mark_i_capture "$capture_dir/events.tsv" "$frames" "$capture_dir/local-di.wav"
+```
+
+The local probe uses default Mark I voicing with Direct DI, neutral EQ, and
+zeroed drive, damper noise, tremolo depth, chorus, phaser and reverb. It does
+not bypass the physical model, pickup, or normal output chain. This is one
+local configuration, not proof of matching any Stage or Suitcase specimen.
+
+The first Linux run (GCC 14.2, Release, engine from `cda38be`) produced
+2,088,000 frames of stereo 16-bit PCM at 48 kHz, with pre-quantization peak
+0.54512. Two renders were byte-identical. The first half-second was silent
+and all 18 note windows produced nonzero signal. An out-of-order event list
+was rejected without creating a WAV. The recorded SHA-256 values are for
+this run and are not portable floating-point golden values.
+
+| File | SHA-256 |
+| --- | --- |
+| stimulus.mid | cd12785951996ff34cacbcacd3daba8a4235de7978fd5ee4cb5567412d439 |
+| events.tsv | 694036e4528f06bd2e123ea57a9e15c4a6d6d5bb014a5b36add01b4900cf3273 |
+| local-di.wav | 203ee530df085c821a3f19201324a77df68bb228978eb557efae1b622c30c35d |
+
+At MIDI velocity 120, the peak absolute PCM value in the first 50 ms
+was 7618, 6083 and 2151 for MIDI notes 36, 60 and 84 respectively. The
+upper-register drop is a concrete comparison target, not by itself evidence of
+an error. Check it against controlled reference renders before revoicing it.
