@@ -58,6 +58,8 @@ private:
     std::array<AuditionCmd, kAuditionQueueSize> audition_ring_{};
     std::atomic<std::size_t> audition_write_{0};
     std::atomic<std::size_t> audition_read_{0};
+    static_assert(std::atomic<bool>::is_always_lock_free);
+    std::atomic<bool> audition_overflow_{false};
 };
 
 } // namespace rhodes::mark_i_vst3

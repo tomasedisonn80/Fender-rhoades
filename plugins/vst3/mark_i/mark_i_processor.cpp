@@ -131,6 +131,7 @@ void MarkIProcessor::apply_param(ParamID id, double value) noexcept {
 void MarkIProcessor::reset_note_ownership() noexcept {
     host_notes_.reset();
     audition_held_.fill(false);
+    audition_overflow_.store(false, std::memory_order_relaxed);
 }
 
 void MarkIProcessor::discard_audition_queue() noexcept {
@@ -161,6 +162,19 @@ void MarkIProcessor::dispatch_host_note(const Event& event) noexcept {
 }
 
 void MarkIProcessor::drain_audition_queue() noexcept {
+    if (audition_overflow_.exchange(false, std::memory_order_acq_rel)) {
+        // A dropped command could be a release. Discard the incomplete
+        // gesture and unwind only editor ownership, never host MIDI.
+        discard_audition_queue();
+        for (std::size_t key = 0; key < audition_held_.size(); ++key) {
+            if (!audition_held_[key]) { continue; }
+            audition_held_[key] = false;
+            if (host_notes_.held_count(key) == 0) {
+                engine_.note_off(kMarkIMinMidi + static_cast<int>(key));
+            }
+        }
+        return;
+    }
     std::size_t r = audition_read_.load(std::memory_order_relaxed);
     const std::size_t w = audition_write_.load(std::memory_order_acquire);
     while (r != w) {
@@ -194,6 +208,8 @@ tresult PLUGIN_API MarkIProcessor::notify(IMessage* message) {
                 if (next_w != audition_read_.load(std::memory_order_acquire)) {
                     audition_ring_[w] = {static_cast<std::int32_t>(note), static_cast<float>(vel)};
                     audition_write_.store(next_w, std::memory_order_release);
+                } else {
+                    audition_overflow_.store(true, std::memory_order_release);
                 }
             }
         }

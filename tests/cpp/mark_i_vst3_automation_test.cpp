@@ -194,7 +194,7 @@ void send_audition(MarkIProcessor& processor, int note, double velocity) {
             processor.notify(&message) == kResultOk, "queue editor audition note");
 }
 
-Render<double> render_overlap() {
+Render<double> render_overlap(bool overflow = false) {
     MarkIProcessor processor;
     ProcessSetup setup{kRealtime, kSample64, frames, 48000.0};
     require(processor.initialize(nullptr) == kResultOk && processor.setupProcessing(setup) == kResultOk &&
@@ -232,13 +232,19 @@ Render<double> render_overlap() {
         data.inputEvents = &events;
         require(processor.process(data) == kResultOk, "render owned-note block");
     };
+    const auto release_editor = [&](int pitch) {
+        if (overflow) {
+            for (int n = 0; n < 256; ++n) { send_audition(processor, 70, .9); }
+        }
+        send_audition(processor, pitch, 0.0);
+    };
     send_audition(processor, 60, .5);
     block(0, 92);
-    send_audition(processor, 60, 0.0);
+    release_editor(60);
     block(92, 300);
     send_audition(processor, 65, .51F);
     block(300, 390);
-    send_audition(processor, 65, 0.0);
+    release_editor(65);
     block(390, frames);
     require(processor.setActive(false) == kResultOk && processor.terminate() == kResultOk,
             "stop owned-note processing");
@@ -266,6 +272,8 @@ void check_note_ownership() {
         expected.right[frame] = sample.right;
     }
     require(render_overlap() == expected, "an older release damped a key still held by a different owner");
+    require(render_overlap(true) == expected,
+            "audition overflow changed host ownership, left a held key, or played discarded strikes");
 }
 
 } // namespace
