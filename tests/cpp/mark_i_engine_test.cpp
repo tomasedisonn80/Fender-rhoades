@@ -265,6 +265,45 @@ void test_pedal_lift_excites_released_dampers_only() {
             "depressing the pedal does not create damper contact");
 }
 
+void test_effect_mix_automation_crossfades() {
+    using Params = rhodes::MarkIParams;
+    for (const auto member : {&Params::chorus_mix, &Params::phaser_mix, &Params::reverb_mix}) {
+        auto moving = std::make_unique<rhodes::MarkIEffects>();
+        auto wet = std::make_unique<rhodes::MarkIEffects>();
+        auto dry = std::make_unique<rhodes::MarkIEffects>();
+        Params bypass;
+        bypass.drive = 0.0;
+        bypass.cabinet = rhodes::CabinetMode::DirectDI;
+        bypass.vibrato_on = false;
+        bypass.chorus_mix = bypass.phaser_mix = bypass.reverb_mix = 0.0;
+        auto enabled = bypass;
+        enabled.*member = 0.8;
+        double difference = 0.0;
+        double wet_difference = 0.0;
+        for (int frame = 0; frame < 33000; ++frame) {
+            const double phase = 2.0 * std::numbers::pi * static_cast<double>(frame) / 48000.0;
+            const double sample = 0.31 * std::sin(181.0 * phase) + 0.18 * std::sin(503.0 * phase);
+            const auto wet_sample = wet->process(sample, enabled, 0, 1);
+            const auto dry_sample = dry->process(sample, bypass, 0, 1);
+            const auto actual = moving->process(sample, frame < 20000 ? enabled : bypass, 0, 1);
+            if (frame < 20000) {
+                require(actual.left == wet_sample.left && actual.right == wet_sample.right,
+                        "constant effect mix remains identical");
+            } else if (frame < 20128) {
+                difference += std::abs(actual.left - wet_sample.left) +
+                              std::abs(actual.right - wet_sample.right);
+                wet_difference += std::abs(wet_sample.left - dry_sample.left) +
+                                  std::abs(wet_sample.right - dry_sample.right);
+            } else if (frame >= 32000) {
+                require(actual.left == dry_sample.left && actual.right == dry_sample.right,
+                        "settled zero mix is exact bypass");
+            }
+        }
+        require(wet_difference > 0.1, "bypass test has a measurable wet signal");
+        require(difference < 0.3 * wet_difference, "zero mix crossfades instead of cutting the wet signal");
+    }
+}
+
 void test_sustain_retrigger_and_realtime_speed() {
     rhodes::MarkIEngine eng;
     require(eng.prepare(48000.0), "prepare 48k");
@@ -302,6 +341,7 @@ int main() {
         test_pitch_bend_after_reset_and_reprepare();
         test_half_pedal_decay_is_continuous();
         test_pedal_lift_excites_released_dampers_only();
+        test_effect_mix_automation_crossfades();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";
         return 0;

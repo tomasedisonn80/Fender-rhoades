@@ -339,3 +339,18 @@ The updated VST3 rendering now matches the explicit physical timeline
 sample for sample across multiple host blocks. The fixture includes MIDI
 channels sharing a note ID, an unknown note-off, overlapping anonymous
 notes and releases shared with editor audition.
+
+### Chorus, phaser and reverb mix changes
+
+Changing a wet mix to zero used to cut the wet signal on the automation
+sample. The Mark I now slews those three mix targets with its existing
+12 ms control time constant. Once a mix settles at zero, its output is
+exact bypass. Initial preset values still start at their exact saved mixes.
+The arrangement, effect algorithms and preset state format are unchanged.
+
+A signal-chain regression distinguishes the transition from the prior
+abrupt cut. For each effect it checks measurable wet output, controlled
+deviation from the still-wet signal over the first 128 samples after bypass,
+and exact dry output once the transition settles. The fixed-setting demo WAVs
+for 1973 Mark I Suitcase, 70s Funk Phaser and Dyno-My-Piano 80s were
+byte-identical before and after on Linux.

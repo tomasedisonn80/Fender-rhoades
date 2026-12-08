@@ -98,6 +98,9 @@ public:
             sm_drive_ = target_drive;
             sm_vib_depth_ = target_vib_depth;
             sm_vol_ = target_vol;
+            sm_chorus_mix_ = p.chorus_mix;
+            sm_phaser_mix_ = p.phaser_mix;
+            sm_reverb_mix_ = p.reverb_mix;
             sm_initialized_ = true;
         } else {
             sm_bass_ += smooth_alpha_ * (target_bass - sm_bass_);
@@ -105,6 +108,9 @@ public:
             sm_drive_ += smooth_alpha_ * (target_drive - sm_drive_);
             sm_vib_depth_ += smooth_alpha_ * (target_vib_depth - sm_vib_depth_);
             sm_vol_ += smooth_alpha_ * (target_vol - sm_vol_);
+            sm_chorus_mix_ = smooth_mix(sm_chorus_mix_, p.chorus_mix);
+            sm_phaser_mix_ = smooth_mix(sm_phaser_mix_, p.phaser_mix);
+            sm_reverb_mix_ = smooth_mix(sm_reverb_mix_, p.reverb_mix);
         }
 
         // 1. Preamp / Asymmetric JFET-Tube Saturation
@@ -171,7 +177,7 @@ public:
         chorus_phase_ += ch_hz * inv_sr_;
         if (chorus_phase_ >= 1.0) { chorus_phase_ -= 1.0; }
 
-        if (p.chorus_mix > 1.0e-4) {
+        if (sm_chorus_mix_ > 1.0e-4) {
             const double lfo_l = std::sin(2.0 * std::numbers::pi * chorus_phase_);
             const double lfo_r = std::cos(2.0 * std::numbers::pi * chorus_phase_);
             const double delay_ms_l = 7.5 + 3.8 * lfo_l;
@@ -180,7 +186,7 @@ public:
             const double wet_r = read_delay_linear(chorus_buf_r_, delay_ms_r * 0.001 * sample_rate_);
             chorus_lp_l_ = flush_denormal(chorus_lp_l_ + chorus_lpf_a_ * (wet_l - chorus_lp_l_));
             chorus_lp_r_ = flush_denormal(chorus_lp_r_ + chorus_lpf_a_ * (wet_r - chorus_lp_r_));
-            const double mix = p.chorus_mix * 0.65;
+            const double mix = sm_chorus_mix_ * 0.65;
             left = left * (1.0 - 0.35 * mix) + chorus_lp_l_ * mix;
             right = right * (1.0 - 0.35 * mix) + chorus_lp_r_ * mix;
         }
@@ -191,7 +197,7 @@ public:
         phaser_phase_ += ph_hz * inv_sr_;
         if (phaser_phase_ >= 1.0) { phaser_phase_ -= 1.0; }
 
-        if (p.phaser_mix > 1.0e-4) {
+        if (sm_phaser_mix_ > 1.0e-4) {
             const double lfo_l = 0.5 + 0.5 * std::sin(2.0 * std::numbers::pi * phaser_phase_);
             const double lfo_r = 0.5 + 0.5 * std::sin(2.0 * std::numbers::pi * (phaser_phase_ + 0.25));
             const double fc_l = 240.0 * std::pow(14.0, lfo_l);
@@ -213,13 +219,13 @@ public:
             }
             phaser_fb_l_ = std::tanh(yl);
             phaser_fb_r_ = std::tanh(yr);
-            const double mix = p.phaser_mix * 0.55;
+            const double mix = sm_phaser_mix_ * 0.55;
             left = left * (1.0 - mix) + yl * mix;
             right = right * (1.0 - mix) + yr * mix;
         }
 
         // 7. Studio 8-Line Householder FDN Stereo Reverb
-        if (p.reverb_mix > 1.0e-4) {
+        if (sm_reverb_mix_ > 1.0e-4) {
             const double rt60 = 0.5 + 3.8 * p.reverb_decay;
             const double damp = 0.22 + 0.35 * (1.0 - p.reverb_decay);
             std::array<double, 8> outs{};
@@ -241,7 +247,7 @@ public:
             }
             const double rev_l = 0.36 * (outs[0] + outs[2] - outs[4] + outs[6]);
             const double rev_r = 0.36 * (outs[1] - outs[3] + outs[5] + outs[7]);
-            const double mix = p.reverb_mix * 0.70;
+            const double mix = sm_reverb_mix_ * 0.70;
             left = left * (1.0 - 0.30 * mix) + rev_l * mix;
             right = right * (1.0 - 0.30 * mix) + rev_r * mix;
         }
@@ -258,6 +264,13 @@ public:
     }
 
 private:
+    [[nodiscard]] double smooth_mix(double current, double target) const noexcept {
+        // Keep the preset's initial mix exact and avoid cutting the wet
+        // signal at the host point. Snap only once the residual is tiny.
+        const double difference = target - current;
+        return std::abs(difference) < 1e-9 ? target : current + smooth_alpha_ * difference;
+    }
+
     static constexpr std::size_t kChorusBufferSize = 8192; // Power of 2, >42ms even at 192kHz
     static constexpr std::size_t kMaxFdnDelay = 12288;     // Covers 2557 * 4 at 192kHz
 
@@ -394,6 +407,9 @@ private:
     double sm_drive_ = 0.25;
     double sm_vib_depth_ = 0.45;
     double sm_vol_ = 0.78;
+    double sm_chorus_mix_ = 0.0;
+    double sm_phaser_mix_ = 0.0;
+    double sm_reverb_mix_ = 0.0;
 };
 
 } // namespace rhodes
