@@ -1,0 +1,149 @@
+#include "plugins/vst3/mark_i/mark_i_processor.hpp"
+
+#include "public.sdk/source/vst/hosting/eventlist.h"
+#include "public.sdk/source/vst/hosting/parameterchanges.h"
+
+#include <array>
+#include <iostream>
+#include <stdexcept>
+#include <type_traits>
+
+namespace {
+
+using namespace Steinberg;
+using namespace Steinberg::Vst;
+using namespace rhodes::mark_i_vst3;
+
+constexpr int32 frames = 512;
+constexpr int32 mute_at = 140;
+constexpr int32 release_at = 192;
+constexpr int32 restore_at = 384;
+
+void require(bool condition, const char* message) {
+    if (!condition) { throw std::runtime_error(message); }
+}
+
+template <class Sample>
+struct Render {
+    std::array<Sample, frames> left{}, right{};
+    bool operator==(const Render&) const = default;
+};
+
+template <class Sample>
+Render<Sample> render(bool split) {
+    MarkIProcessor processor;
+    require(processor.initialize(nullptr) == kResultOk, "initialize processor");
+    constexpr auto sample_size = std::is_same_v<Sample, double> ? kSample64 : kSample32;
+    ProcessSetup setup{kRealtime, sample_size, frames, 48000.0};
+    require(processor.setupProcessing(setup) == kResultOk, "configure processor");
+    require(processor.setActive(true) == kResultOk, "activate processor");
+    ParameterChanges pending{1};
+    int32 flush_index = 0;
+    auto* initial_expression = pending.addParameterData(kParamExpression, flush_index);
+    require(initial_expression &&
+            initial_expression->addPoint(0, 0.7, flush_index) == kResultOk, "queue zero-frame flush");
+    ProcessData flush{};
+    flush.symbolicSampleSize = sample_size;
+    flush.inputParameterChanges = &pending;
+    require(processor.process(flush) == kResultOk, "apply zero-frame flush");
+    Render<Sample> result;
+    auto block = [&](int32 begin, int32 end) {
+        const auto includes = [&](int32 frame) { return begin <= frame && frame < end; };
+        ParameterChanges changes{2};
+        auto param = [&](ParamID id, int32 frame, double value) {
+            if (!includes(frame)) { return; }
+            int32 index = 0;
+            auto* queue = changes.addParameterData(id, index);
+            require(queue && queue->addPoint(frame - begin, value, index) == kResultOk,
+                    "add automation point");
+        };
+        param(kParamExpression, mute_at, 0.0);
+        param(kParamExpression, restore_at, 1.0);
+        param(kParamSustain, release_at, 0.25);
+        param(kParamSustain, restore_at, 0.0);
+        EventList events{2};
+        if (includes(0)) {
+            Event event{};
+            event.type = Event::kNoteOnEvent;
+            event.noteOn.pitch = 60;
+            event.noteOn.velocity = 0.8F;
+            require(events.addEvent(event) == kResultOk, "add note-on");
+        }
+        if (includes(release_at)) {
+            Event event{};
+            event.type = Event::kNoteOffEvent;
+            event.sampleOffset = release_at - begin;
+            event.noteOff.pitch = 60;
+            require(events.addEvent(event) == kResultOk, "add note-off");
+        }
+        std::array<Sample*, 2> channels{result.left.data() + begin, result.right.data() + begin};
+        AudioBusBuffers output{};
+        output.numChannels = 2;
+        if constexpr (std::is_same_v<Sample, double>) { output.channelBuffers64 = channels.data(); }
+        else { output.channelBuffers32 = channels.data(); }
+        ProcessData data{};
+        data.processMode = kRealtime;
+        data.symbolicSampleSize = sample_size;
+        data.numSamples = end - begin;
+        data.numOutputs = 1;
+        data.outputs = &output;
+        data.inputEvents = &events;
+        data.inputParameterChanges = &changes;
+        require(processor.process(data) == kResultOk, "render Mark I block");
+    };
+    if (split) {
+        block(0, mute_at);
+        block(mute_at, release_at);
+        block(release_at, restore_at);
+        block(restore_at, frames);
+    } else { block(0, frames); }
+    require(processor.setActive(false) == kResultOk, "deactivate processor");
+    require(processor.terminate() == kResultOk, "terminate processor");
+    return result;
+}
+
+template <class Sample>
+Render<Sample> render_engine() {
+    rhodes::MarkIEngine engine;
+    require(engine.prepare(48000.0), "prepare independent engine timeline");
+    engine.set_params(rhodes::kMarkIPresets[0].params);
+    engine.set_expression(0.7);
+    Render<Sample> result;
+    for (std::size_t frame = 0; frame < result.left.size(); ++frame) {
+        if (frame == 0) { engine.note_on(60, static_cast<double>(0.8F)); }
+        if (frame == mute_at) { engine.set_expression(0.0); }
+        if (frame == release_at) {
+            engine.set_sustain(0.25);
+            engine.note_off(60);
+        }
+        if (frame == restore_at) {
+            engine.set_expression(1.0);
+            engine.set_sustain(0.0);
+        }
+        const auto sample = engine.process_sample();
+        result.left[frame] = static_cast<Sample>(sample.left);
+        result.right[frame] = static_cast<Sample>(sample.right);
+    }
+    return result;
+}
+
+template <class Sample>
+void check_timing() {
+    const auto joined = render<Sample>(false);
+    const auto split = render<Sample>(true);
+    require(joined == split, "Mark I automation depends on host block boundaries");
+    require(joined == render_engine<Sample>(), "VST3 points do not arrive at their stated frames");
+}
+
+} // namespace
+
+int main() {
+    try {
+        check_timing<float>();
+        check_timing<double>();
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << error.what() << '\n';
+        return 1;
+    }
+}

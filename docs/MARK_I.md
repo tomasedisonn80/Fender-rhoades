@@ -76,3 +76,12 @@ cmake --build build-vst3 --target rhodes_mark_i_vst3 validator
 ## Calibration Scope
 
 The Mark I engine is a synthetic physical model designed for musical playability and studio production. It does not claim physical measurement calibration against a specific historical specimen; specimen-calibrated milestones remain tracked separately in `docs/PROJECT_STATE.md`.
+
+## VST3 automation timing
+
+Rhodes Mark I applies host automation points at their sample offsets, before
+note events with the same offset. Values are held between supplied points.
+The instrument's own smoothing still applies to controls such as volume and
+expression, so a target change is timed to the host point without forcing an
+instantaneous audio amplitude change. This contract is for Rhodes Mark I, not
+the separate Rhodes Research plug-ins' interpolation behavior.

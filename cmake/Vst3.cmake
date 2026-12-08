@@ -910,4 +910,14 @@ if(BUILD_TESTING)
         get_target_property(mark_i_bundle rhodes_mark_i_vst3 SMTG_PLUGIN_PACKAGE_PATH)
         add_test(NAME vst3.validator_mark_i COMMAND validator "${mark_i_bundle}")
     endif()
+
+    add_executable(rhodes_mark_i_vst3_automation_tests
+        "${PROJECT_SOURCE_DIR}/tests/cpp/mark_i_vst3_automation_test.cpp"
+        "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_processor.cpp")
+    target_include_directories(rhodes_mark_i_vst3_automation_tests PRIVATE "${PROJECT_SOURCE_DIR}")
+    target_include_directories(rhodes_mark_i_vst3_automation_tests SYSTEM PRIVATE "${RHODES_VST3_SDK_ROOT}")
+    target_link_libraries(rhodes_mark_i_vst3_automation_tests PRIVATE rhodes_mark_i sdk sdk_hosting)
+    rhodes_target_options(rhodes_mark_i_vst3_automation_tests)
+    add_dependencies(rhodes_vst3_checks rhodes_mark_i_vst3_automation_tests)
+    add_test(NAME vst3.mark_i_sample_automation COMMAND rhodes_mark_i_vst3_automation_tests)
 endif()

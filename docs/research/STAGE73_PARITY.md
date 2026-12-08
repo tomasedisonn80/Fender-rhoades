@@ -152,3 +152,22 @@ size, clicking and releasing a scaled piano key lit and cleared its highlight.
 At the larger size, a click in the space above the panel left the active rig
 unchanged. The geometry CTest covers both directions of letterboxing and
 round trips between logical and window coordinates.
+
+### Mark I plug-in automation timing
+
+The headless Linux VST3 build uses Steinberg SDK `3cdf9ca` with the
+repository's pinned core submodules. The Mark I processor previously took the
+last point from each automation queue at the beginning of the block. It now
+schedules supplied points at their offsets, before equal-offset note events,
+using a fixed-size queue cursor array. It holds values between points and
+retains existing instrument smoothing rather than adding a new interpolation
+model in this change.
+
+The host-style regression supplies staggered expression and half-pedal
+changes in one 512-frame block and again split at those change points. With
+the prior processor the renders differed. With the fix both schedules
+match the explicitly triggered engine timeline sample for sample, in
+32-bit and 64-bit stereo. The fixture also exercises a parameter-only
+zero-frame flush. Steinberg's validator passed on the built RhodesMarkI
+bundle in this Linux configuration. This checkpoint does not exercise the
+VSTGUI editor or a named DAW.
