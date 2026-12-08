@@ -998,3 +998,13 @@ for moving, 223.51 to 225.70 µs for live controls, and 231.35 to
 The layout was not retained. The measurement spread calls for
 paired results across multiple workloads before claiming better
 deadline headroom.
+
+An explicit x86 SSE2 prototype packed displacement and velocity
+into two lanes per oscillator and kept the scalar pickup reduction.
+At 96 kHz, 73 keys and 64 frames, five alternating pinned pairs
+per scenario had identical fingerprints. Median thread-CPU block
+time increased from about 222 to 292 µs for moving, 230 to 289 µs
+for live controls, and 231 to 291 µs for damper. This particular
+per-oscillator vector implementation was rejected. A future
+vector design would need to keep batches of independent modes or
+keys packed through enough work to justify rearranging the data.
