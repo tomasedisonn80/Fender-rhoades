@@ -205,8 +205,23 @@ block()
         target_compile_definitions(rhodes_mark_i_vst3 PRIVATE RHODES_HAS_PHOTO_EDITOR=1)
         target_include_directories(rhodes_mark_i_vst3 SYSTEM PRIVATE "${RHODES_VST3_SDK_ROOT}/vstgui4")
         target_link_libraries(rhodes_mark_i_vst3 PRIVATE vstgui_support)
+        set(mark_i_resources "${CMAKE_CURRENT_BINARY_DIR}/rhodes-resources/rhodes_mark_i_vst3")
+        file(MAKE_DIRECTORY "${mark_i_resources}")
+        configure_file("${RHODES_VST3_SDK_ROOT}/LICENSE.txt" "${mark_i_resources}/LICENSE.txt" COPYONLY)
+        configure_file("${RHODES_VST3_SDK_ROOT}/vstgui4/LICENSE" "${mark_i_resources}/VSTGUI-LICENSE.txt" COPYONLY)
+        configure_file("${RHODES_VST3_SDK_ROOT}/vstgui4/vstgui/thirdparty/rapidjson/license.txt"
+            "${mark_i_resources}/RapidJSON-LICENSE.txt" COPYONLY)
+        configure_file("${RHODES_VST3_SDK_ROOT}/vstgui4/vstgui/thirdparty/miniz/LICENSE"
+            "${mark_i_resources}/miniz-LICENSE.txt" COPYONLY)
+        configure_file("${PROJECT_SOURCE_DIR}/plugins/vst3/resources/Expat-LICENSE.txt"
+            "${mark_i_resources}/Expat-LICENSE.txt" COPYONLY)
+        configure_file("${PROJECT_SOURCE_DIR}/plugins/vst3/THIRD_PARTY_NOTICES.md"
+            "${mark_i_resources}/THIRD_PARTY_NOTICES.md" COPYONLY)
         smtg_target_add_plugin_resources(rhodes_mark_i_vst3 RESOURCES
-            "${PROJECT_SOURCE_DIR}/plugins/vst3/resources/rhodes-mark-i.uidesc")
+            "${PROJECT_SOURCE_DIR}/plugins/vst3/resources/rhodes-mark-i.uidesc"
+            "${mark_i_resources}/LICENSE.txt" "${mark_i_resources}/VSTGUI-LICENSE.txt"
+            "${mark_i_resources}/RapidJSON-LICENSE.txt" "${mark_i_resources}/miniz-LICENSE.txt"
+            "${mark_i_resources}/Expat-LICENSE.txt" "${mark_i_resources}/THIRD_PARTY_NOTICES.md")
     endif()
     rhodes_target_options(rhodes_mark_i_vst3)
     if(SMTG_MAC)

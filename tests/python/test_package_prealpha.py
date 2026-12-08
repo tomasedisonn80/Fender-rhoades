@@ -263,6 +263,31 @@ class PrealphaPackageTests(unittest.TestCase):
     def first_resources(self):
         return self.bundles / "RhodesResearch.vst3/Contents/Resources"
 
+    def test_mark_i_is_opt_in_and_requires_its_own_editor_resource(self):
+        modules = self.fixture_bundles()
+        stem = "RhodesMarkI"
+        bundle = self.bundles / (stem + ".vst3")
+        shutil.copytree(self.bundles / "RhodesResearch.vst3", bundle)
+        module = bundle / modules["RhodesResearch"].relative_to(self.bundles / "RhodesResearch.vst3")
+        module.rename(module.with_name(module.name.replace("RhodesResearch", stem)))
+        resources = bundle / "Contents/Resources"
+        (resources / "moduleinfo.json").write_text(json.dumps({"Classes": [
+            {"Name": "Rhodes Mark I", "CID": "52484D31734B45599A2B4C8D1973F001"},
+            {"Name": "Rhodes Mark I Controller", "CID": "52484D31734B45599A2B4C8D1973C001"},
+        ]}), encoding="utf-8")
+        default = json.loads(Path(self.package()["manifest"]).read_bytes())
+        self.assertEqual(len(default["modules"]), 3)
+        args = (self.bundles, self.output, self.source, FIXTURE_PLATFORM, "x86_64", "with-mark-i")
+        with self.assertRaisesRegex(packager.PackageError, "rhodes-mark-i.uidesc"):
+            packager.package(*args, include_mark_i=True)
+        ui = b"Mark I test editor resource"
+        self.write("plugins/vst3/resources/rhodes-mark-i.uidesc", ui)
+        (resources / "rhodes-mark-i.uidesc").write_bytes(ui)
+        packaged = packager.package(*args, include_mark_i=True)
+        manifest = json.loads(Path(packaged["manifest"]).read_bytes())
+        self.assertEqual(len(manifest["modules"]), 4)
+        self.assertEqual(manifest["modules"][-1]["bundle"], bundle.name)
+
     def test_archive_preserves_all_files_modes_and_records_source_without_execution_claim(self):
         modules = self.fixture_bundles()
         self.write("docs/PREALPHA.md", b"# Updated synthetic first-play instructions\n")

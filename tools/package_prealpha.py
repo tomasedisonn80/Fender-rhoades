@@ -44,6 +44,8 @@ from xml.parsers.expat import ExpatError
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLES = ("RhodesResearch", "RhodesResearchFiltered", "RhodesResearchQuadrature")
+MARK_I_BUNDLE = "RhodesMarkI"
+MARK_I_CLASSES = ("Rhodes Mark I", "Rhodes Mark I Controller")
 CLASS_NAMES = (
     ("Rhodes Research Prototype", "Rhodes Research Controller"),
     ("Rhodes Research Filtered", "Rhodes Filtered Controller"),
@@ -53,6 +55,8 @@ CLASS_NAMES = (
 # Validate each name/identifier pair; syntactically valid or swapped IDs are not
 # equivalent to the modules and model-specific starter presets promised here.
 CLASS_IDS = {
+    "Rhodes Mark I": "52484D31734B45599A2B4C8D1973F001",
+    "Rhodes Mark I Controller": "52484D31734B45599A2B4C8D1973C001",
     "Rhodes Research Prototype": "BDDA70F46F9244C1A5639EE371A0B804",
     "Rhodes Research Controller": "EA801E8B97864ED9B3A0E6572D81CE61",
     "Rhodes Research Filtered": "4C0E773A24FC4BE9B804BC71B8B98B33",
@@ -73,6 +77,10 @@ PROJECT_RESOURCES = {
     "THIRD_PARTY_NOTICES.md": "plugins/vst3/THIRD_PARTY_NOTICES.md",
     "rhodes-suitcase.png": "plugins/vst3/resources/rhodes-suitcase.png",
     "rhodes-suitcase.uidesc": "plugins/vst3/resources/rhodes-suitcase.uidesc",
+}
+MARK_I_RESOURCES = {
+    "THIRD_PARTY_NOTICES.md": PROJECT_RESOURCES["THIRD_PARTY_NOTICES.md"],
+    "rhodes-mark-i.uidesc": "plugins/vst3/resources/rhodes-mark-i.uidesc",
 }
 MAX_FILE_BYTES = 512 * 1024 * 1024
 MAX_PACKAGE_BYTES = 2 * 1024 * 1024 * 1024
@@ -239,7 +247,8 @@ def validate_bundle(bundle: Path, source: Path, target_platform: str, architectu
         regular_file(notice)
         require(digest(notice.read_bytes().replace(b"\r\n", b"\n")) == expected,
                 f"Pinned license notice mismatch: {notice}")
-    for name, relative in PROJECT_RESOURCES.items():
+    project_resources = MARK_I_RESOURCES if bundle.stem == MARK_I_BUNDLE else PROJECT_RESOURCES
+    for name, relative in project_resources.items():
         installed, original = resources / name, source / relative
         regular_file(installed)
         regular_file(original)
@@ -456,7 +465,7 @@ def verify_archive(path: Path, entries: list[dict], manifest: bytes) -> None:
 
 def package(bundle_root: Path, output_dir: Path, source_root: Path = ROOT,
             target_platform: str | None = None, architecture: str | None = None,
-            name: str | None = None) -> dict:
+            name: str | None = None, *, include_mark_i: bool = False) -> dict:
     target_platform = target_platform or platform.system()
     require(target_platform in ("Linux", "Windows", "Darwin"), "Unsupported platform")
     architecture = canonical_architecture(architecture or platform.machine())
@@ -475,7 +484,10 @@ def package(bundle_root: Path, output_dir: Path, source_root: Path = ROOT,
     require(all(not p.exists() and not p.is_symlink() for p in outputs.values()),
             "An output already exists; use a new --name or --output-dir")
     payloads, modules = [], []
-    for stem, class_names in zip(BUNDLES, CLASS_NAMES):
+    variants = list(zip(BUNDLES, CLASS_NAMES))
+    if include_mark_i:
+        variants.append((MARK_I_BUNDLE, MARK_I_CLASSES))
+    for stem, class_names in variants:
         bundle = bundles / f"{stem}.vst3"
         module = validate_bundle(bundle, source, target_platform, architecture, class_names)
         modules.append({"bundle": bundle.name, "module": f"{bundle.name}/{module}"})
@@ -547,10 +559,11 @@ def main(argv=None) -> int:
     parser.add_argument("--platform", choices=("Linux", "Windows", "Darwin"), default=platform.system())
     parser.add_argument("--architecture", default=platform.machine())
     parser.add_argument("--name", help="Simple output filename stem, without .tar.gz")
+    parser.add_argument("--include-mark-i", action="store_true", help="include the validated RhodesMarkI bundle")
     args = parser.parse_args(argv)
     try:
         result = package(args.bundle_root, args.output_dir, args.source_root,
-                         args.platform, args.architecture, args.name)
+                         args.platform, args.architecture, args.name, include_mark_i=args.include_mark_i)
     except (PackageError, OSError, tarfile.TarError, ValueError) as exc:
         print(f"Pre-alpha packaging failed: {exc}", file=sys.stderr)
         return 2

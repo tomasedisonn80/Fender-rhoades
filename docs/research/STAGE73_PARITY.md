@@ -883,3 +883,23 @@ The existing pre-alpha packager enumerates the three research bundles
 and does not include `RhodesMarkI.vst3`. Its download links are not
 Mark I delivery evidence. No cross-platform workflows, published
 downloads, or reference parity claims were changed.
+
+### Opt-in Linux package with RhodesMarkI
+
+With all four native editor bundles built, create a local development
+archive with the existing packager in opt-in mode:
+
+```sh
+python3 tools/package_prealpha.py --include-mark-i \
+  --bundle-root build/vst3-native/VST3/Release \
+  --output-dir build/mark-i-package --name rhodes-linux-mark-i
+```
+
+The default package remains unchanged. Mark I's processor/controller
+IDs, editor resource, pinned notices and native architecture are
+validated before archive publication. The local Linux archive passed
+the sidecar checksum check. The extracted Mark I bundle passed SDK
+metadata validation, host state recall, and the native preset browser
+test. All 45 packaging unit tests passed. These checks used the local
+Linux runtime libraries and do not qualify a different distribution
+or any macOS or Windows package.
