@@ -83,7 +83,9 @@ void MarkIEngine::configure_keys() noexcept {
         v.fundamental_hz = freq;
         v.rotation_bend_ratio = 1.0;
         v.cached_decay = v.cached_free_blend = v.cached_bell = v.cached_bark = -1.0;
-        v.release_thump_inc = kTwoPi * (92.0 + 48.0 * reg) / internal_rate_hz_;
+        const double release_step = kTwoPi * (92.0 + 48.0 * reg) / internal_rate_hz_;
+        v.release_step_sine = std::sin(release_step);
+        v.release_step_cosine = std::cos(release_step);
         v.zone_hardness = hammer_zone_hardness(k);
         v.pickup_offset_bias = 0.08 * key_hash(k, 2U);
 
@@ -235,7 +237,8 @@ void MarkIEngine::note_off(int midi_note) noexcept {
         const double live_amp = std::hypot(v.modes[0].re, v.modes[0].im);
         const double thump = (0.012 + 0.065 * std::min(1.0, live_amp * 2.5)) * params_.damper_noise;
         v.release_thump_env = std::max(v.release_thump_env, thump);
-        v.release_thump_phase = 0.0;
+        v.release_thump_sine = 0.0;
+        v.release_thump_cosine = 1.0;
     }
 }
 
@@ -252,7 +255,10 @@ void MarkIEngine::set_sustain(double amount_0_to_1) noexcept {
         const double motion = std::hypot(voice.modes[0].re, voice.modes[0].im);
         const double pulse = 0.055 * std::min(1.0, motion * 4.0) * closing * params_.damper_noise;
         if (pulse <= 1.0e-5) { continue; }
-        if (voice.release_thump_env <= 1.0e-5) { voice.release_thump_phase = 0.0; }
+        if (voice.release_thump_env <= 1.0e-5) {
+            voice.release_thump_sine = 0.0;
+            voice.release_thump_cosine = 1.0;
+        }
         voice.release_thump_env = std::max(voice.release_thump_env, pulse);
     }
 }
@@ -388,8 +394,10 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bark_drive, doub
     // 4. Mechanical felt damper release thump
     double thump_v = 0.0;
     if (v.release_thump_env > 1.0e-5) {
-        thump_v = v.release_thump_env * std::sin(v.release_thump_phase);
-        v.release_thump_phase += v.release_thump_inc;
+        const double s = v.release_thump_sine;
+        thump_v = v.release_thump_env * s;
+        v.release_thump_sine = s * v.release_step_cosine + v.release_thump_cosine * v.release_step_sine;
+        v.release_thump_cosine = v.release_thump_cosine * v.release_step_cosine - s * v.release_step_sine;
         v.release_thump_env *= 0.9965;
     }
 

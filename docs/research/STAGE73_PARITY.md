@@ -660,3 +660,25 @@ endpoints to the prior direct-sine engine within `1e-9`. All 217 standard
 Linux CTest checks passed.
 The 16-bit WAV demo exports for those three presets were byte-identical,
 and nine targeted Linux VST3 checks passed, including the SDK validator.
+
+### Rotating the damper contact cue
+
+The key-up and pedal-closing damper cue now advances a sine/cosine pair
+using coefficients prepared once at the engine sample rate. Envelope decay
+and phase-reset rules stay the same. The new `damper` benchmark sends
+individual note-offs with the pedal up, so it exercises the release cue
+rather than only clearing held flags.
+
+In the five paired 96 kHz, 73-voice runs, median thread CPU time for
+64-frame damper tails fell from 279.7 to 226.9 µs. At 128 frames it fell
+from 609.6 to 467.9 µs. The 128-frame p99 worsened despite fewer over-budget
+tail blocks, so the median improvement does not establish worst-case
+readiness. The [raw comparisons](../validation/mark-i-damper-rotation-linux-20261208.json)
+include both the pedal-up and live half-pedal cases.
+
+The largest absolute difference across 15 binary64 renders at 32–192 kHz
+was `4.096e-12` full scale. The comparison alternated individual key-up
+with the pedal up and pedal-held release, followed by two steps of pedal
+closing. The regression adds a pre-change direct-sine reference for key-up
+and stepped pedal release at 96 kHz.
+All 218 standard and nine targeted VST3 Linux checks passed.

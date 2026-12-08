@@ -76,10 +76,11 @@ int main(int argc, char** argv) {
     const unsigned voices = valid_count ? read_unsigned(argv[2], 73) : 0;
     const unsigned frames = valid_count ? read_unsigned(argv[3], 4096) : 0;
     const unsigned blocks = valid_count ? read_unsigned(argv[4], 100000) : 0;
-    const bool live_controls = scenario == "controls" || scenario == "controls_spread";
+    const bool damper = scenario == "damper";
+    const bool live_controls = scenario == "controls" || scenario == "controls_spread" || damper;
     if ((scenario != "center" && scenario != "held" && scenario != "moving" && !live_controls) ||
         voices == 0 || frames == 0 || blocks == 0 || rate < 32000) {
-        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving|controls|controls_spread VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
+        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving|controls|controls_spread|damper VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
         return 1;
     }
 
@@ -88,13 +89,16 @@ int main(int argc, char** argv) {
     engine->set_params(rhodes::kMarkIPresets[0].params);
     engine->set_sustain(0.66);
 
+    const auto note_at = [voices](unsigned v) {
+        const unsigned offset = voices == 1 ? 32 : v * 72 / (voices - 1);
+        return rhodes::kMarkIMinMidi + static_cast<int>(offset);
+    };
     const auto play = [&] {
         for (unsigned v = 0; v < voices; ++v) {
-            const unsigned offset = voices == 1 ? 32 : v * 72 / (voices - 1);
-            const double velocity = scenario == "controls_spread"
+            const double velocity = (scenario == "controls_spread" || damper)
                 ? 0.52 + 0.46 * v / std::max(1U, voices - 1)
                 : 0.65 + 0.06 * (v % 5);
-            engine->note_on(rhodes::kMarkIMinMidi + static_cast<int>(offset), velocity);
+            engine->note_on(note_at(v), velocity);
         }
     };
     std::vector<double> left(frames), right(frames), times;
@@ -138,8 +142,14 @@ int main(int argc, char** argv) {
             engine->set_param(rhodes::MarkIParamId::Decay, ramp);
             engine->set_param(rhodes::MarkIParamId::Bell, 1.0 - ramp);
             engine->set_param(rhodes::MarkIParamId::Bark, ramp);
-            engine->set_sustain(0.25 + 0.5 * ramp);
-            if (block % controls_cycle == controls_release) { engine->all_notes_off(); }
+            engine->set_sustain(damper ? 0.0 : 0.25 + 0.5 * ramp);
+            if (block % controls_cycle == controls_release) {
+                if (damper) {
+                    for (unsigned v = 0; v < voices; ++v) { engine->note_off(note_at(v)); }
+                } else {
+                    engine->all_notes_off();
+                }
+            }
         }
         engine->process_double(left, right);
         const auto after = std::chrono::steady_clock::now();

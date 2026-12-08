@@ -363,6 +363,36 @@ void test_effect_mix_automation_crossfades() {
     }
 }
 
+void test_damper_pulse_matches_direct_sine() {
+    constexpr std::array sample_frames{767U, 1007U, 1149U, 2601U};
+    constexpr std::array<rhodes::MarkIStereoFrame, 4> reference{{
+        {0.18551800374903199, 0.21769961132845045},
+        {-0.01310738476693606, -0.02218750287569048},
+        {-0.15879718718703997, -0.18207024690154136},
+        {-0.14766974405418043, -0.16348952055829422},
+    }};
+    rhodes::MarkIEngine engine;
+    require(engine.prepare(96000.0), "prepare damper pulse reference");
+    engine.set_params(rhodes::kMarkIPresets[0].params);
+    engine.note_on(48, 0.87);
+    engine.note_on(72, 0.69);
+    std::size_t probe = 0;
+    for (unsigned frame = 0; frame <= sample_frames.back(); ++frame) {
+        if (frame == 640) { engine.note_off(48); }
+        if (frame == 704) { engine.set_sustain(0.85); }
+        if (frame == 800) { engine.note_off(72); }
+        if (frame == 1000) { engine.set_sustain(0.3); }
+        if (frame == 1100) { engine.set_sustain(0.0); }
+        const auto output = engine.process_sample();
+        if (frame == sample_frames[probe]) {
+            require(std::abs(output.left - reference[probe].left) < 1e-9 &&
+                    std::abs(output.right - reference[probe].right) < 1e-9,
+                    "damper cue agrees with direct sine at key-up and pedal closing");
+            ++probe;
+        }
+    }
+}
+
 void test_hammer_pulse_matches_direct_sine() {
     // Pre-rotation direct-sine reference, sampled before/after retrigger
     // and damper release at the supported rate endpoints.
@@ -459,6 +489,7 @@ int main() {
         test_pedal_lift_excites_released_dampers_only();
         test_cabinet_transition_crossfades();
         test_effect_mix_automation_crossfades();
+        test_damper_pulse_matches_direct_sine();
         test_hammer_pulse_matches_direct_sine();
         test_held_key_remains_active_until_released();
         test_sustain_retrigger_and_realtime_speed();

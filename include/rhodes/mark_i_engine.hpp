@@ -95,8 +95,10 @@ private:
         double strike_amp = 0.0;
         std::array<double, kMarkIModesPerKey> strike_weights{};
         double release_thump_env = 0.0;
-        double release_thump_phase = 0.0;
-        double release_thump_inc = 0.0;
+        double release_thump_sine = 0.0;
+        double release_thump_cosine = 1.0;
+        double release_step_sine = 0.0;
+        double release_step_cosine = 1.0;
         bool held = false;
         bool active = false;
     };
