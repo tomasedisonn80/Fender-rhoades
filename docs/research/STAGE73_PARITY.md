@@ -201,3 +201,24 @@ selection at 780×420 and 1248×672, then returned the editor to 1040×560.
 It also checked incorrect aspect-ratio rejection, minimum/maximum constraints,
 and that host-driven resize did not request another host resize. These
 observations use standard display scaling, not a separate HiDPI qualification.
+
+### Held pitch and harmonic landmarks
+
+Add `--spectrum` to the capture analyzer to inspect the same 100–550 ms
+held window in each aligned render. It projects a periodic-Hann-windowed
+stereo signal onto candidate frequencies, averaging channel power so
+out-of-phase material does not disappear. The expected MIDI frequency
+centers a ±75-cent search. The report includes the local fundamental peak
+and harmonic projections 2–6 relative to that peak. A boundary candidate,
+weak fundamental, or partial below −80 dBFS is reported as null where
+applicable. This is a bounded pitch estimate and harmonic fingerprint,
+not a blind pitch tracker or a substitute for listening. It does not yet
+measure inharmonic bell partials or the first 100 ms of the strike.
+
+On the byte-identified Linux DI baseline, note 36's third harmonic rose
+from −31.91 dB relative to the fundamental at velocity 16 to −1.34 dB
+at velocity 120. At the louder strike it was −8.60 dB for note 60 and
+−32.01 dB for note 84. Estimated fundamentals in those six cases stayed
+within 0.6 cents of equal temperament. These are local observations only.
+The strong register and velocity contrast is useful to compare with the
+same dry Arturia patch and exact MIDI before changing pickup voicing.

@@ -10,7 +10,10 @@ from pathlib import Path
 import sys
 import wave
 
+from mark_i_spectrum import measure_spectrum
+
 RATE = 48_000
+SPECTRUM_WINDOW_MS = (100, 550)
 # Milliseconds, relative to the named MIDI event.
 WINDOWS = {
     "attack": ("onset", 0, 50),
@@ -36,7 +39,7 @@ def read_pcm(wav, start, end):
     return samples
 
 
-def analyze(manifest, wav):
+def analyze(manifest, wav, spectrum=False):
     if manifest["format_version"] != 1 or manifest["sample_rate"] != RATE:
         raise ValueError("Expected the Mark I v1 stimulus manifest at 48 kHz")
     if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) != (
@@ -67,6 +70,11 @@ def analyze(manifest, wav):
         row["late_release_relative_to_hold_db"] = db_ratio(
             row["release_late_rms"], row["held_late_rms"]
         )
+        if spectrum:
+            start, end = (note["onset"] + ms * (RATE // 1000) for ms in SPECTRUM_WINDOW_MS)
+            if end > note["release"]:
+                raise ValueError("spectral window crosses note release")
+            row["held_spectrum"] = measure_spectrum(read_pcm(wav, start, end), note["key"], RATE)
         rows.append(row)
     if len(rows) != 18 or len({(row["key"], row["velocity"]) for row in rows}) != 18:
         raise ValueError("Expected 18 distinct note windows")
@@ -77,6 +85,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("wav", type=Path)
+    parser.add_argument("--spectrum", action="store_true", help="measure held pitch and harmonics")
     args = parser.parse_args()
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -84,10 +93,13 @@ def main():
             digest = hashlib.file_digest(source, "sha256").hexdigest()
             source.seek(0)
             with wave.open(source) as audio:
-                rows = analyze(manifest, audio)
+                rows = analyze(manifest, audio, args.spectrum)
     except (OSError, ValueError, KeyError, TypeError, EOFError, wave.Error) as error:
         parser.exit(1, f"Capture analysis failed: {error}\n")
-    print(json.dumps({"version": 1, "wav_sha256": digest, "notes": rows}, indent=2, allow_nan=False))
+    report = {"version": 1, "wav_sha256": digest, "notes": rows}
+    if args.spectrum:
+        report["spectrum_window_ms_after_note_on"] = SPECTRUM_WINDOW_MS
+    print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
