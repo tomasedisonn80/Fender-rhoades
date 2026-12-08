@@ -914,3 +914,10 @@ library search. A rebuilt module had neither RPATH nor RUNPATH and
 passed its metadata check and all nine focused Linux VST3 tests
 with the workspace's runtime libraries available. This change does
 not alter the three research targets.
+
+Scroll vertically over a Mark I knob to adjust it by two percentage
+points per wheel notch, or hold Shift for a 0.2-point step. Both
+Linux editors use the same normalized steps. The native VST3 test
+checked coarse and fine wheel edits and balanced host gestures.
+In the standalone, the same two steps moved the default volume
+from 0.80 to 0.818, as read back from the saved user sound.

@@ -1,8 +1,14 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 
 namespace rhodes::mark_i_ui {
+
+[[nodiscard]] inline double knob_scroll(double current, double delta, bool fine) noexcept {
+    if (!std::isfinite(delta)) { return current; }
+    return std::clamp(current + delta * (fine ? 0.002 : 0.02), 0.0, 1.0);
+}
 
 class KnobDrag {
 public:

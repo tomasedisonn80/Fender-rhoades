@@ -879,6 +879,20 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     dragging_knob = -1; // The drag origin belongs to the old size.
                     touch_drag = false;
                 }
+            } else if (ev.type == ButtonPress &&
+                       (ev.xbutton.button == Button4 || ev.xbutton.button == Button5)) {
+                if (browsing || touch_open || dragging_knob >= 0 || audition_drag.active()) { continue; }
+                const auto point = panel_view.to_panel(ev.xbutton.x, ev.xbutton.y);
+                if (!panel_view.contains(point)) { continue; }
+                for (const auto& knob : knobs) {
+                    if (!knob.hit.contains(point.x, point.y)) { continue; }
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    const auto current = host.engine.params().get_normalized(knob.param);
+                    const auto delta = ev.xbutton.button == Button4 ? 1.0 : -1.0;
+                    host.engine.set_param(knob.param, rhodes::mark_i_ui::knob_scroll(
+                        current, delta, (ev.xbutton.state & ShiftMask) != 0));
+                    break;
+                }
             } else if (ev.type == ButtonPress && ev.xbutton.button == 1) {
                 const auto point = panel_view.to_panel(ev.xbutton.x, ev.xbutton.y);
                 if (!panel_view.contains(point)) { continue; }

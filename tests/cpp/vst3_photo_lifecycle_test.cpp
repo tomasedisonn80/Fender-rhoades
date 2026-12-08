@@ -471,7 +471,7 @@ public:
     }
     vst::IEditController& mark_i_controller() { return *controller_; }
     void button(bool down, std::uint8_t detail, bool sibling = false,
-                std::int16_t x = -1, std::int16_t y = -1, bool control = false) {
+                std::int16_t x = -1, std::int16_t y = -1, bool control = false, bool shift = false) {
         require(!sibling || sibling_, "sibling input without an editor");
         const auto window = sibling ? sibling_->child : child_;
         xcb_button_press_event_t event{};
@@ -484,7 +484,8 @@ public:
         event.event_x = x >= 0 ? x : (mark_i_ ? 62 : 213);
         event.event_y = y >= 0 ? y : (mark_i_ ? 156 : 305);
         event.root_x = event.event_x; event.root_y = event.event_y;
-        event.state = (down ? 0 : XCB_BUTTON_MASK_1) | (control ? XCB_MOD_MASK_CONTROL : 0);
+        event.state = (down ? 0 : XCB_BUTTON_MASK_1) | (control ? XCB_MOD_MASK_CONTROL : 0) |
+                      (shift ? XCB_MOD_MASK_SHIFT : 0);
         send(event, down ? XCB_EVENT_MASK_BUTTON_PRESS : XCB_EVENT_MASK_BUTTON_RELEASE, window);
     }
     void drag_to(std::int16_t x, std::int16_t y, bool fine = false) {
@@ -1019,6 +1020,18 @@ void run(const char* bundle, std::string_view selector) {
         auto& mark_controller = fixture.mark_i_controller();
         require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk &&
                 mark_controller.setParamNormalized(1, 0.83) == sdk::kResultOk, "set modified factory values");
+        const auto wheel = [&](std::uint8_t direction, bool fine, double expected) {
+            host.reset_counts();
+            fixture.button(true, direction, false, 62, 156, false, fine);
+            host.until([&] { return host.ends == 1; }, "wheel gesture did not close");
+            require(host.begins == 1 && host.performs == 1 && host.ends == 1 &&
+                    std::abs(mark_controller.getParamNormalized(0) - expected) < 1e-12,
+                    "wheel gesture did not update the knob by the expected step");
+        };
+        wheel(4, false, 0.28);
+        wheel(5, true, 0.278);
+        require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk, "restore test volume");
+        host.reset_counts();
         const auto reset_volume = [&] {
             fixture.button(true, 1, false, 62, 156, true);
             fixture.button(false, 1, false, 62, 156, true);

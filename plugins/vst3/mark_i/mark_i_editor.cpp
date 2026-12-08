@@ -286,6 +286,20 @@ public:
         return kMouseEventNotHandled;
     }
 
+    void onMouseWheelEvent(MouseWheelEvent& event) override {
+        if (!controller_ || browse_open_ || velocity_open_ || dragging_knob_ >= 0 ||
+            audition_drag_.active() || !std::isfinite(event.deltaY) || event.deltaY == 0.0) {
+            return;
+        }
+        for (const auto& knob : knobs_) {
+            if (!knob.hit_rect.pointInside(event.mousePosition)) { continue; }
+            event.consumed = true;
+            edit_knob_once(knob.param, mark_i_ui::knob_scroll(param_value(knob.param),
+                           event.deltaY, event.modifiers.has(ModifierKey::Shift)));
+            return;
+        }
+    }
+
     void onKeyboardEvent(KeyboardEvent& event) override {
         if ((!browse_open_ && !velocity_open_) || event.type != EventType::KeyDown ||
             event.modifiers.has(ModifierKey::Control) || event.modifiers.has(ModifierKey::Alt) ||
@@ -770,12 +784,14 @@ private:
     }
 
     void reset_knob(MarkIParamId id) {
+        edit_knob_once(id, kMarkIPresets[current_preset_index()].params.get_normalized(id));
+    }
+
+    void edit_knob_once(MarkIParamId id, double target) {
         const SharedPointer<MarkIPanelView> keep_alive{this};
         const Steinberg::IPtr<MarkIController> owner{controller_};
-        const auto& factory = kMarkIPresets[current_preset_index()].params;
         const auto parameter = static_cast<Steinberg::Vst::ParamID>(id);
         const double previous = owner->getParamNormalized(parameter);
-        const double target = factory.get_normalized(id);
         if (previous == target || owner->beginEdit(parameter) != Steinberg::kResultOk) { return; }
         if (owner->setParamNormalized(parameter, target) == Steinberg::kResultOk &&
             owner->performEdit(parameter, target) != Steinberg::kResultOk &&
