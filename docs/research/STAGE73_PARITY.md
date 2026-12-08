@@ -855,3 +855,15 @@ not proof of clipping or normalization. A nonzero pre-roll may be
 instrument noise and is not proof of misalignment. Neither tool
 modifies the audio. The Linux DI control showed a peak of 17862 counts,
 zero rail hits, and zero peak across the initial 24000 frames.
+
+### Reference-host availability
+
+Arturia's [product overview](https://www.arturia.com/products/software-instruments/stage-73-v/overview)
+lists Windows and macOS compatibility, and its
+[Stage-73 V demo page](https://www.arturia.com/demo/stage-73-v)
+states a 20-minute demo limit. No vendor-supported Linux instrument
+was identified. The reference workflow therefore calls for an
+authorized macOS or Windows host to supply the WAV and patch details.
+A reference-only render does not change the Linux-first requirement
+for testing or packaging this repository. Demo export capability and
+its equivalence to a licensed export have not been tested.
