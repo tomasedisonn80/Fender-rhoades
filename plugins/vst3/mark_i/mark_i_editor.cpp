@@ -178,6 +178,7 @@ public:
             } else if (auto* owner = getFrame()) { owner->setFocusView(this); }
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
         }
+        const SharedPointer<MarkIPanelView> mouse_keep_alive{this};
         if (!velocity_open_ && kBrowseButton.pointInside(where)) {
             open_browser();
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
@@ -187,8 +188,16 @@ public:
             if (kCloseVelocity.pointInside(where) || !kVelocityPanel.pointInside(where)) {
                 close_velocity();
             } else if (kVelocityGraph.pointInside(where)) {
+                const SharedPointer<MarkIPanelView> keep_alive{this};
+                const Steinberg::IPtr<MarkIController> owner{controller_};
+                if (owner->beginEdit(kVelocityParam) != Steinberg::kResultOk) {
+                    return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+                }
+                if (!getFrame()) {
+                    (void)owner->endEdit(kVelocityParam);
+                    return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+                }
                 dragging_velocity_ = true;
-                controller_->beginEdit(kVelocityParam);
                 set_velocity_from_y(where.y);
                 return kMouseEventHandled;
             } else {
@@ -303,7 +312,7 @@ public:
         for (const auto& knob : knobs_) {
             if (!knob.hit_rect.pointInside(event.mousePosition)) { continue; }
             event.consumed = true;
-            edit_knob_once(knob.param, mark_i_ui::knob_scroll(param_value(knob.param),
+            set_param_via_controller(knob.param, mark_i_ui::knob_scroll(param_value(knob.param),
                            event.deltaY, event.modifiers.has(ModifierKey::Shift)));
             return;
         }
@@ -315,6 +324,7 @@ public:
             event.modifiers.has(ModifierKey::Super)) { return; }
 
         if (velocity_open_) {
+            const SharedPointer<MarkIPanelView> keep_alive{this};
             if (event.virt == VirtualKey::Escape) {
                 event.consumed = true;
                 end_velocity_drag();
@@ -510,9 +520,15 @@ private:
     void set_velocity_from_y(CCoord y) {
         const double output = (kVelocityGraph.bottom - y) / kVelocityGraph.getHeight();
         const double curve = mark_i_velocity_curve_from_midpoint(output);
-        controller_->setParamNormalized(kVelocityParam, curve);
+        const SharedPointer<MarkIPanelView> keep_alive{this};
+        const Steinberg::IPtr<MarkIController> owner{controller_};
+        const double previous = owner->getParamNormalized(kVelocityParam);
+        if (owner->setParamNormalized(kVelocityParam, curve) == Steinberg::kResultOk &&
+            owner->performEdit(kVelocityParam, curve) != Steinberg::kResultOk &&
+            owner->getParamNormalized(kVelocityParam) == curve) {
+            (void)owner->setParamNormalized(kVelocityParam, previous);
+        }
         invalid();
-        controller_->performEdit(kVelocityParam, curve);
     }
 
     void draw_velocity_panel(CDrawContext* ctx) const {
@@ -803,10 +819,10 @@ private:
     }
 
     void reset_knob(MarkIParamId id) {
-        edit_knob_once(id, kMarkIPresets[current_preset_index()].params.get_normalized(id));
+        set_param_via_controller(id, kMarkIPresets[current_preset_index()].params.get_normalized(id));
     }
 
-    void edit_knob_once(MarkIParamId id, double target) {
+    void set_param_via_controller(MarkIParamId id, double target) {
         const SharedPointer<MarkIPanelView> keep_alive{this};
         const Steinberg::IPtr<MarkIController> owner{controller_};
         const auto parameter = static_cast<Steinberg::Vst::ParamID>(id);
@@ -819,15 +835,6 @@ private:
         }
         (void)owner->endEdit(parameter);
         invalid();
-    }
-
-    void set_param_via_controller(MarkIParamId id, double v) {
-        if (controller_ == nullptr) { return; }
-        const auto pid = static_cast<Steinberg::Vst::ParamID>(id);
-        controller_->beginEdit(pid);
-        controller_->setParamNormalized(pid, v);
-        controller_->performEdit(pid, v);
-        controller_->endEdit(pid);
     }
 
     void draw_text(CDrawContext* ctx, const CRect& r, const char* text, CCoord size,

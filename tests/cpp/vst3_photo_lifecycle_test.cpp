@@ -795,9 +795,26 @@ void run(const char* bundle, std::string_view selector) {
         fixture.key(XK_Home);
         host.until([&] { return host.mark_i_velocity_edits == 5; }, "natural keyboard edit missing");
         require(host.last_mark_i_velocity == 0.5, "Home should restore the natural curve");
+        require(host.begins == 4 && host.performs == 5 && host.ends == 4, "velocity edits not balanced");
+        auto& controller = fixture.mark_i_controller();
+        host.reset_counts();
+        host.reject_mark_i_perform = true;
+        click(725, 166);
+        require(host.ends == 1 && controller.getParamNormalized(6) == 0.5,
+                "refused touch preset changed velocity");
+        click(430, 250);
+        require(host.ends == 2 && controller.getParamNormalized(6) == 0.5,
+                "refused graph edit changed velocity");
         fixture.key(XK_Escape);
         fixture.await_pixel(210, 88, {36, 38, 46}, false);
-        require(host.begins == 4 && host.performs == 5 && host.ends == 4, "velocity edits not balanced");
+        require(controller.setParamNormalized(10, 0.5) == sdk::kResultOk, "set cabinet test baseline");
+        click(980, 147);
+        require(host.ends == 3 && controller.getParamNormalized(10) == 0.5,
+                "refused cabinet switch changed the displayed cabinet");
+        host.reject_mark_i_perform = false;
+        click(980, 147);
+        require(host.ends == 4 && controller.getParamNormalized(10) == 1.0,
+                "cabinet switch did not recover from refusal");
         fixture.finish();
         return;
     }
