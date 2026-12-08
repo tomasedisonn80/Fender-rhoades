@@ -257,7 +257,12 @@ public:
         }
     }
     ~Fixture() { cleanup(); }
-    void check_mark_i_keybed_audio() {
+    enum class AuditionEnd { mouse_up, close, held };
+    static constexpr sdk::int32 audition_block = 128;
+    using AuditionTail = std::array<std::array<float, 2 * audition_block>, 32>;
+
+    AuditionTail render_mark_i_keybed_audio(AuditionEnd end) {
+        AuditionTail tail{};
         sdk::IPtr<vst::IComponent> component;
         for (const auto& info : module_->getFactory().classInfos()) {
             if (info.category() == kVstAudioEffectClass) {
@@ -278,7 +283,7 @@ public:
             (void)component->terminate();
         };
         try {
-            constexpr sdk::int32 frames = 128;
+            constexpr auto frames = audition_block;
             vst::ProcessSetup setup{vst::kRealtime, vst::kSample32, frames, 48000.0};
             require(audio->setupProcessing(setup) == sdk::kResultOk, "prepare Mark I audition processor");
             active = component->setActive(true) == sdk::kResultOk;
@@ -288,9 +293,8 @@ public:
             require(processing || start == sdk::kNotImplemented, "start audition audio");
             connected = source->connect(destination) == sdk::kResultOk;
             require(connected, "connect editor messages to loaded processor");
-            const auto peak = [&] {
-                std::array<float, frames> left{}, right{};
-                std::array<float*, 2> channels{left.data(), right.data()};
+            const auto render_block = [&](std::array<float, 2 * frames>& samples) {
+                std::array<float*, 2> channels{samples.data(), samples.data() + frames};
                 vst::AudioBusBuffers output{};
                 output.numChannels = 2;
                 output.channelBuffers32 = channels.data();
@@ -310,17 +314,28 @@ public:
                 }
                 return result;
             };
-            require(peak() == 0.0F, "unexpected audio before native key press");
+            std::array<float, 2 * frames> scratch{};
+            require(render_block(scratch) == 0.0F, "unexpected audio before native key press");
             button(true, 1, false, 24, 510);
             await_pixel(24, 510, {246, 192, 92});
-            require(peak() > 1e-4F, "native key press did not reach the audio processor");
-            button(false, 1, false, 24, 510);
-            await_pixel(24, 510, {244, 240, 228});
+            require(render_block(scratch) > 1e-4F, "native key press did not reach the audio processor");
+            const auto release_mouse = [&] {
+                button(false, 1, false, 24, 510);
+                await_pixel(24, 510, {244, 240, 228});
+            };
+            if (end == AuditionEnd::mouse_up) { release_mouse(); }
+            if (end == AuditionEnd::close) {
+                require(view->removed() == sdk::kResultOk, "close editor during audible audition");
+                require_closed("audible audition left a native child");
+            }
+            for (auto& block : tail) { (void)render_block(block); }
+            if (end == AuditionEnd::held) { release_mouse(); }
         } catch (...) {
             cleanup_audio();
             throw;
         }
         cleanup_audio();
+        return tail;
     }
     void finish() {
         cleanup();
@@ -970,7 +985,12 @@ void run(const char* bundle, std::string_view selector) {
         return;
     }
     if (selector == "mark_i") {
-        fixture.check_mark_i_keybed_audio();
+        const auto released = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::mouse_up);
+        const auto held = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::held);
+        require(released != held, "mouse-up did not change the rendered tail");
+        const auto closed = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::close);
+        require(released == closed, "closing during audition did not render the mouse-up release");
+        fixture.attach();
         constexpr std::int16_t key_a = 24, key_b = 47, key_y = 510, outside_y = 408;
         fixture.button(true, 1, false, key_a, key_y);
         fixture.await_pixel(key_a, key_y, {246, 192, 92});
