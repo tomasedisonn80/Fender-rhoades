@@ -14,6 +14,15 @@ int main() {
         std::cerr << "Factory preset search lost ordering, identity, or keyword behavior\n";
         return 1;
     }
+    const auto& styles = rhodes::mark_i_ui::preset_styles();
+    if (styles.empty() || !styles.front().empty() || !std::is_sorted(styles.begin(), styles.end()) ||
+        std::adjacent_find(styles.begin(), styles.end()) != styles.end() ||
+        rhodes::mark_i_ui::matching_presets("", "Ballad") != std::vector<std::size_t>{3} ||
+        rhodes::mark_i_ui::matching_presets("warmth", "Soul / R&B") != std::vector<std::size_t>{9} ||
+        !rhodes::mark_i_ui::matching_presets("dirty twin", "Ballad").empty()) {
+        std::cerr << "Style filters lost exact categories or stopped composing with search\n";
+        return 1;
+    }
     const auto classic = rhodes::mark_i_ui::preset_rig_summary(rhodes::kMarkIPresets[0].params);
     const auto dry = rhodes::mark_i_ui::preset_rig_summary(rhodes::kMarkIPresets[1].params);
     const auto mono = rhodes::mark_i_ui::preset_rig_summary(rhodes::kMarkIPresets[13].params);

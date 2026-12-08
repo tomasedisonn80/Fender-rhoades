@@ -142,6 +142,19 @@ public:
         if (browse_open_) {
             if (kCloseBrowser.pointInside(where) || !kBrowserPanel.pointInside(where)) {
                 close_browser();
+            } else if (kStyleButton.pointInside(where)) {
+                style_open_ = !style_open_;
+                style_cursor_ = style_;
+                invalid();
+            } else if (style_open_) {
+                const auto count = static_cast<CCoord>(mark_i_ui::preset_styles().size());
+                if (where.x >= kStyleButton.left && where.x < kStyleButton.right &&
+                    where.y >= kStyleTop && where.y < kStyleTop + kStyleHeight * count) {
+                    apply_style(static_cast<std::size_t>((where.y - kStyleTop) / kStyleHeight));
+                } else {
+                    style_open_ = false;
+                    invalid();
+                }
             } else if (kFavoritesFilter.pointInside(where)) {
                 toggle_favorites_filter();
             } else if (where.x >= kBrowserRowsLeft && where.x < kBrowserRowsRight &&
@@ -265,6 +278,30 @@ public:
                 set_param_via_controller(MarkIParamId::VelocityCurve, std::clamp(value, 0.0, 1.0));
                 invalid();
             }
+            return;
+        }
+        if (event.virt == VirtualKey::F5) {
+            event.consumed = true;
+            if (!event.isRepeat) {
+                style_open_ = !style_open_;
+                style_cursor_ = style_;
+                invalid();
+            }
+            return;
+        }
+        if (style_open_) {
+            event.consumed = true;
+            switch (event.virt) {
+                case VirtualKey::Escape: style_open_ = false; break;
+                case VirtualKey::Up: if (style_cursor_ > 0) { --style_cursor_; } break;
+                case VirtualKey::Down:
+                    if (style_cursor_ + 1 < mark_i_ui::preset_styles().size()) { ++style_cursor_; }
+                    break;
+                case VirtualKey::Return:
+                case VirtualKey::Enter: apply_style(style_cursor_); return;
+                default: return;
+            }
+            invalid();
             return;
         }
         switch (event.virt) {
@@ -468,6 +505,9 @@ private:
     static inline const CRect kBrowserPanel{203, 78, 837, 533};
     static inline const CRect kCloseBrowser{749, 86, 825, 112};
     static inline const CRect kFavoritesFilter{644, 86, 741, 112};
+    static inline const CRect kStyleButton{493, 86, 638, 112};
+    static constexpr CCoord kStyleTop = 116;
+    static constexpr CCoord kStyleHeight = 20;
     static constexpr CCoord kFavoriteColumn = 792;
     static constexpr CCoord kBrowserRowsLeft = 217;
     static constexpr CCoord kBrowserRowsRight = 823;
@@ -475,7 +515,7 @@ private:
     static constexpr CCoord kBrowserRowHeight = 18;
 
     void update_matches() {
-        matches_ = mark_i_ui::matching_presets(query_);
+        matches_ = mark_i_ui::matching_presets(query_, mark_i_ui::preset_styles()[style_]);
         if (favorites_only_) {
             std::erase_if(matches_, [&](std::size_t index) { return !favorites_[index]; });
         }
@@ -484,6 +524,8 @@ private:
 
     void open_browser() {
         browse_open_ = true;
+        style_open_ = false;
+        style_ = 0;
         favorites_only_ = false;
 #if defined(__linux__)
         if (favorites_saved_) { favorites_ = mark_i_ui::load_favorites(mark_i_ui::favorites_path()); }
@@ -494,6 +536,13 @@ private:
         if (active != matches_.end()) { selected_row_ = static_cast<std::size_t>(active - matches_.begin()); }
         setWantsFocus(true);
         if (auto* owner = getFrame()) { owner->setFocusView(this); }
+        invalid();
+    }
+
+    void apply_style(std::size_t style) {
+        style_ = style;
+        style_open_ = false;
+        update_matches();
         invalid();
     }
 
@@ -547,6 +596,7 @@ private:
         draw_text(ctx, CRect(217, 86, 555, 112), "FACTORY PRESETS", 14.0, title, kLeftText, true);
         draw_button(ctx, kCloseBrowser, "CLOSE", false);
         draw_button(ctx, kFavoritesFilter, "FAVORITES", favorites_only_);
+        draw_button(ctx, kStyleButton, mark_i_ui::style_label(style_), style_open_ || style_ != 0);
         ctx->setFillColor(CColor(18, 20, 26, 255));
         ctx->drawRect(CRect(217, 117, 823, 145), kDrawFilled);
         const auto field = query_.empty() ? "Type a name, style, or sound keyword…" : query_;
@@ -588,9 +638,17 @@ private:
         }
         const auto footer = favorites_saved_
             ? std::to_string(matches_.size()) + " of " + std::to_string(kMarkIPresetCount) +
-                  "  |  Enter: load  ·  F3: favorite  ·  F4: filter  ·  Esc: close"
+                  "  |  Enter: load  ·  F3: favorite  ·  F4: favorites  ·  F5: style  ·  Esc: close"
             : "Favorites could not be saved. Changes apply to this editor only.";
         draw_text(ctx, CRect(217, 503, 823, 530), footer.c_str(), 11.0, muted, kLeftText, false);
+        if (style_open_) {
+            const auto count = mark_i_ui::preset_styles().size();
+            for (std::size_t i = 0; i < count; ++i) {
+                const CCoord y = kStyleTop + static_cast<CCoord>(i) * kStyleHeight;
+                draw_button(ctx, CRect(kStyleButton.left, y, kStyleButton.right, y + kStyleHeight),
+                            mark_i_ui::style_label(i), i == style_cursor_);
+            }
+        }
     }
 
     struct KnobSpec {
@@ -791,6 +849,8 @@ private:
     double drag_start_val_ = 0.0;
     rhodes::AuditionDrag audition_drag_;
     bool browse_open_ = false;
+    bool style_open_ = false;
+    std::size_t style_ = 0, style_cursor_ = 0;
     bool favorites_only_ = false;
     bool favorites_saved_ = true;
     mark_i_ui::Favorites favorites_{};

@@ -459,6 +459,11 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect browse_panel{203, 78, 634, 455};
     const Rect close_browser{749, 86, 76, 26};
     const Rect filter_favorites{644, 86, 97, 26};
+    const Rect style_button{493, 86, 145, 26};
+    constexpr double style_top = 116.0, style_height = 20.0;
+    const auto& styles = mark_i_ui::preset_styles();
+    std::size_t style = 0, style_cursor = 0;
+    bool style_open = false;
     const auto favorites_file = mark_i_ui::favorites_path();
     auto favorites = mark_i_ui::load_favorites(favorites_file);
     bool favorites_only = false;
@@ -471,7 +476,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     std::size_t selected_row = 0;
 
     auto update_matches = [&]() {
-        matches = mark_i_ui::matching_presets(query);
+        matches = mark_i_ui::matching_presets(query, styles[style]);
         if (favorites_only) {
             std::erase_if(matches, [&](const std::size_t index) { return !favorites[index]; });
         }
@@ -493,6 +498,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         touch_open = false;
         touch_drag = false;
         browsing = true;
+        style_open = false;
+        style = 0;
         if (favorites_saved) { favorites = mark_i_ui::load_favorites(favorites_file); }
         favorites_only = false;
         query.clear();
@@ -750,6 +757,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             draw_text(217, 104, "FACTORY PRESETS", 14.0, 0.95, 0.89, 0.76, true);
             draw_btn(close_browser, "CLOSE", false);
             draw_btn(filter_favorites, "FAVORITES", favorites_only);
+            draw_btn(style_button, mark_i_ui::style_label(style), style_open || style != 0);
             cairo_set_source_rgb(cr, 0.07, 0.08, 0.1);
             cairo_rectangle(cr, 217, 117, 606, 28);
             cairo_fill(cr);
@@ -785,9 +793,15 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             }
             const auto status = favorites_saved ?
                 std::to_string(matches.size()) + " of " + std::to_string(kMarkIPresetCount) +
-                  "  |  Enter: load  ·  F3: favorite  ·  F4: filter  ·  Esc: close" :
+                  "  |  Enter: load  ·  F3: favorite  ·  F4: favorites  ·  F5: style  ·  Esc: close" :
                 "Favorites could not be saved. Changes apply to this session only.";
             draw_text(217, 520, status.c_str(), 11.0, 0.75, 0.74, 0.71);
+            if (style_open) {
+                for (std::size_t i = 0; i < styles.size(); ++i) {
+                    draw_btn({style_button.x, style_top + style_height * static_cast<double>(i),
+                              style_button.w, style_height}, mark_i_ui::style_label(i), i == style_cursor);
+                }
+            }
         }
         cairo_restore(cr);
         XFlush(dpy);
@@ -823,6 +837,16 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 if (browsing) {
                     if (close_browser.contains(px, py) || !browse_panel.contains(px, py)) {
                         browsing = false;
+                    } else if (style_button.contains(px, py)) {
+                        style_open = !style_open;
+                        style_cursor = style;
+                    } else if (style_open) {
+                        if (px >= style_button.x && px < style_button.x + style_button.w && py >= style_top &&
+                            py < style_top + style_height * static_cast<double>(styles.size())) {
+                            style = static_cast<std::size_t>((py - style_top) / style_height);
+                            update_matches();
+                        }
+                        style_open = false;
                     } else if (filter_favorites.contains(px, py)) {
                         favorites_only = !favorites_only;
                         update_matches();
@@ -897,7 +921,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                         }
                     }
                 }
-            } else if (ev.type == MotionNotify && browsing && !(ev.xmotion.state & Button1Mask)) {
+            } else if (ev.type == MotionNotify && browsing && !style_open && !(ev.xmotion.state & Button1Mask)) {
                 const auto [x, y] = panel_view.to_panel(ev.xmotion.x, ev.xmotion.y);
                 if (x >= 217 && x < 823 && y >= row_top &&
                     y < row_top + row_height * static_cast<double>(matches.size())) {
@@ -936,7 +960,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 shortcut_down.fill(false);
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
-                if (ks == XK_F2 || (browsing && (ks == XK_F3 || ks == XK_F4))) {
+                if (ks == XK_F2 || (browsing && (ks == XK_F3 || ks == XK_F4 || ks == XK_F5))) {
                     const auto code = ev.xkey.keycode;
                     if (code >= shortcut_down.size() || shortcut_down[code]) { continue; }
                     shortcut_down[code] = true;
@@ -945,7 +969,19 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     if (browsing) { browsing = false; }
                     else { open_browser(); }
                 } else if (browsing) {
-                    if (ks == XK_Escape) { browsing = false; }
+                    if (ks == XK_F5) {
+                        style_open = !style_open;
+                        style_cursor = style;
+                    } else if (style_open) {
+                        if (ks == XK_Escape) { style_open = false; }
+                        else if (ks == XK_Up && style_cursor > 0) { --style_cursor; }
+                        else if (ks == XK_Down && style_cursor + 1 < styles.size()) { ++style_cursor; }
+                        else if (ks == XK_Return || ks == XK_KP_Enter) {
+                            style = style_cursor;
+                            style_open = false;
+                            update_matches();
+                        }
+                    } else if (ks == XK_Escape) { browsing = false; }
                     else if (ks == XK_F3) { toggle_favorite(selected_row); }
                     else if (ks == XK_F4) {
                         favorites_only = !favorites_only;

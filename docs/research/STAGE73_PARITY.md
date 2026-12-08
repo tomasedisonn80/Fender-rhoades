@@ -726,3 +726,13 @@ verified the preview card, keyboard navigation without a host edit, and
 the existing load/favorites workflow. The standalone X11 smoke verified
 pointer selection and explicit load. Five standalone and nine targeted
 VST3 checks passed.
+
+The browsers also offer a style menu that composes with text search and
+favorites. Click All styles or press F5 to open it. Choose a style with
+the mouse or arrow keys and Enter, then load a preset separately. The
+categories come from the factory bank, are sorted, and match exactly.
+A Linux VST3 host test verified that choosing Ballad leaves the host
+preset unchanged and that loading the filtered row selects factory
+slot 3. The standalone X11 test verified the same result using mouse
+selection for the filter. Five standalone and nine targeted VST3 checks
+passed.

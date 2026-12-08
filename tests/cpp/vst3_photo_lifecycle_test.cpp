@@ -815,6 +815,15 @@ void run(const char* bundle, std::string_view selector) {
         fixture.key(XK_Return);
         host.until([&] { return host.mark_i_preset_edits == 4; }, "saved favorite lost after reopening");
         require(host.last_mark_i_preset == 9.0 / 15.0, "reopened favorites list is wrong");
+        click(402, 28);
+        fixture.key(XK_F5);
+        fixture.key(XK_Down);
+        fixture.key(XK_Return);
+        host.pump();
+        require(host.mark_i_preset_edits == 4, "choosing a style loaded a preset");
+        fixture.key(XK_Return);
+        host.until([&] { return host.mark_i_preset_edits == 5; }, "style-filtered row did not load");
+        require(host.last_mark_i_preset == 3.0 / 15.0, "style filter did not select Ballad");
         fixture.finish();
         return;
     }

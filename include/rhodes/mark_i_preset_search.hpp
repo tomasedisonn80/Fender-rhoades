@@ -35,7 +35,27 @@ inline std::string lowercase_ascii(std::string_view text) {
     return result;
 }
 
-inline std::vector<std::size_t> matching_presets(std::string_view query) {
+inline const std::vector<std::string_view>& preset_styles() {
+    static const auto styles = [] {
+        std::vector<std::string_view> result{std::string_view{}};
+        for (const auto& preset : kMarkIPresets) {
+            const std::string_view style = preset.category;
+            if (std::find(result.begin(), result.end(), style) == result.end()) {
+                result.push_back(style);
+            }
+        }
+        std::sort(result.begin(), result.end());
+        return result;
+    }();
+    return styles;
+}
+
+inline const char* style_label(std::size_t index) {
+    const auto& styles = preset_styles();
+    return index == 0 || index >= styles.size() ? "All styles" : styles[index].data();
+}
+
+inline std::vector<std::size_t> matching_presets(std::string_view query, std::string_view style = {}) {
     std::vector<std::string> terms;
     constexpr std::string_view whitespace = " \t\r\n";
     while (true) {
@@ -50,6 +70,7 @@ inline std::vector<std::size_t> matching_presets(std::string_view query) {
     std::vector<std::size_t> result;
     for (std::size_t i = 0; i < kMarkIPresetCount; ++i) {
         const auto& preset = kMarkIPresets[i];
+        if (!style.empty() && style != preset.category) { continue; }
         const auto haystack = lowercase_ascii(std::string(preset.name) + "\n" +
                                               preset.category + "\n" + preset.description);
         if (std::all_of(terms.begin(), terms.end(), [&](const std::string& term) {
