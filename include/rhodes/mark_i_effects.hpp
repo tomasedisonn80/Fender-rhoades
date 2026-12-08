@@ -48,6 +48,8 @@ public:
                 std::clamp(scaled, 64, static_cast<int>(kMaxFdnDelay - 1)));
         }
 
+        fdn_decay_cached_ = false;
+
         // BBD chorus tone LPF (~6.2 kHz)
         chorus_lpf_a_ = 1.0 - std::exp(-2.0 * std::numbers::pi * 6200.0 * inv_sr_);
 
@@ -225,15 +227,24 @@ public:
 
         // 7. Studio 8-Line Householder FDN Stereo Reverb
         if (sm_reverb_mix_ > kMarkIEffectMixBypassThreshold) {
-            const double rt60 = 0.5 + 3.8 * p.reverb_decay;
-            const double damp = 0.22 + 0.35 * (1.0 - p.reverb_decay);
+            if (!fdn_decay_cached_ || fdn_decay_ != p.reverb_decay) {
+                const double rt60 = 0.5 + 3.8 * p.reverb_decay;
+                fdn_damping_ = 0.22 + 0.35 * (1.0 - p.reverb_decay);
+                for (std::size_t i = 0; i < fdn_gains_.size(); ++i) {
+                    const double g = std::pow(10.0, -3.0 * static_cast<double>(fdn_lengths_[i]) /
+                                                   (rt60 * sample_rate_));
+                    fdn_gains_[i] = std::clamp(g, 0.2, 0.96);
+                }
+                fdn_decay_ = p.reverb_decay;
+                fdn_decay_cached_ = true;
+            }
+            const double damp = fdn_damping_;
             std::array<double, 8> outs{};
             double sum = 0.0;
             for (std::size_t i = 0; i < 8; ++i) {
                 const double delayed = fdn_lines_[i][fdn_pos_[i]];
                 fdn_lp_[i] = flush_denormal(delayed * (1.0 - damp) + fdn_lp_[i] * damp);
-                const double g = std::pow(10.0, -3.0 * static_cast<double>(fdn_lengths_[i]) / (rt60 * sample_rate_));
-                outs[i] = fdn_lp_[i] * std::clamp(g, 0.2, 0.96);
+                outs[i] = fdn_lp_[i] * fdn_gains_[i];
                 sum += outs[i];
             }
             const double householder = 0.25 * sum; // 2/N for N=8
@@ -456,6 +467,10 @@ private:
     std::array<std::size_t, 8> fdn_lengths_{};
     std::array<std::size_t, 8> fdn_pos_{};
     std::array<double, 8> fdn_lp_{};
+    std::array<double, 8> fdn_gains_{};
+    double fdn_decay_ = 0.0;
+    double fdn_damping_ = 0.0;
+    bool fdn_decay_cached_ = false;
 
     bool sm_initialized_ = false;
     double sm_bass_ = 1.0;

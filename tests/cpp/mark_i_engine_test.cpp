@@ -363,6 +363,60 @@ void test_effect_mix_automation_crossfades() {
     }
 }
 
+void test_effect_delay_timing_across_rates() {
+    auto dry = std::make_unique<rhodes::MarkIEffects>();
+    auto wet = std::make_unique<rhodes::MarkIEffects>();
+    rhodes::MarkIParams dry_params{};
+    dry_params.cabinet = rhodes::CabinetMode::DirectDI;
+    dry_params.vibrato_on = false;
+    dry_params.chorus_mix = dry_params.phaser_mix = dry_params.reverb_mix = 0.0;
+    dry_params.chorus_rate = 0.0;
+    for (const double rate : {32000.0, 44100.0, 48000.0, 96000.0, 192000.0}) {
+        for (const bool chorus : {true, false}) {
+            dry->prepare(rate);
+            wet->prepare(rate);
+            auto wet_params = dry_params;
+            if (chorus) { wet_params.chorus_mix = 1.0; }
+            else {
+                wet_params.reverb_mix = 1.0;
+                wet_params.reverb_decay = 0.15;
+            }
+            const double dry_scale = chorus ? 1.0 - 0.35 * 0.65 : 1.0 - 0.30 * 0.70;
+            const long left_delay = std::lround(1087.0 * rate / 48000.0);
+            double dry_impulse = 0.0;
+            long first_l = -1, first_r = -1;
+            for (long i = 0; i < std::lround(0.03 * rate); ++i) {
+                const double input = i == 0 ? 0.08 : 0.0;
+                if (!chorus && i == left_delay / 2) { wet_params.reverb_decay = 0.85; }
+                const auto a = dry->process(input, dry_params, 0.0, 1.0);
+                const auto b = wet->process(input, wet_params, 0.0, 1.0);
+                if (i == 0) { dry_impulse = a.left; }
+                if (!chorus && i == left_delay) {
+                    const double decay = wet_params.reverb_decay;
+                    const double rt60 = 0.5 + 3.8 * decay;
+                    const double damp = 0.22 + 0.35 * (1.0 - decay);
+                    const double gain = std::clamp(std::pow(10.0, -3.0 * static_cast<double>(left_delay) /
+                                                                     (rt60 * rate)), 0.2, 0.96);
+                    const double expected = dry_impulse * 0.35 * (1.0 - damp) * gain * 0.36 * 0.70;
+                    require(std::abs(b.left - dry_scale * a.left - expected) < 1e-12,
+                            "first reverb echo uses the live decay update");
+                }
+                if (first_l < 0 && std::abs(b.left - dry_scale * a.left) > 1e-12) { first_l = i; }
+                if (first_r < 0 && std::abs(b.right - dry_scale * a.right) > 1e-12) { first_r = i; }
+            }
+            if (chorus) {
+                require(std::abs(static_cast<double>(first_l) / rate - 0.00753) < 0.00005 &&
+                        std::abs(static_cast<double>(first_r) / rate - 0.013) < 0.00005,
+                        "chorus first wet tap keeps its stereo timing");
+            } else {
+                require(first_l == left_delay &&
+                        first_r == std::lround(1283.0 * rate / 48000.0),
+                        "reverb first wet tap follows the rate-scaled stereo delays");
+            }
+        }
+    }
+}
+
 void test_damper_pulse_matches_direct_sine() {
     constexpr std::array sample_frames{767U, 1007U, 1149U, 2601U};
     constexpr std::array<rhodes::MarkIStereoFrame, 4> reference{{
@@ -489,6 +543,7 @@ int main() {
         test_pedal_lift_excites_released_dampers_only();
         test_cabinet_transition_crossfades();
         test_effect_mix_automation_crossfades();
+        test_effect_delay_timing_across_rates();
         test_damper_pulse_matches_direct_sine();
         test_hammer_pulse_matches_direct_sine();
         test_held_key_remains_active_until_released();

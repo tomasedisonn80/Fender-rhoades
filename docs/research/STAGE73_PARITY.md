@@ -682,3 +682,22 @@ with the pedal up and pedal-held release, followed by two steps of pedal
 closing. The regression adds a pre-change direct-sine reference for key-up
 and stepped pedal release at 96 kHz.
 All 218 standard and nine targeted VST3 Linux checks passed.
+
+### Effects timing and reverb feedback cache
+
+Impulse checks now verify the first stereo chorus and reverb taps at
+32, 44.1, 48, 96, and 192 kHz. The chorus remains near 7.53 and 13 ms.
+The reverb return starts at the rate-scaled 1,087th and 1,283rd samples
+of the 48 kHz design. The test changes reverb decay before the first
+return and checks its gain against the original FDN equation.
+
+The engine now caches the eight feedback gains until reverb decay or
+the sample rate changes. It retains the existing delay lengths, damping,
+and gain formula. In five pinned Linux pairs per case, a one-voice 48 kHz
+64-frame block fell from 20.0 to 14.0 µs median CPU time. The 12-voice
+128-frame case fell from 103.9 to 89.6 µs. The 73-voice 96 kHz case
+improved at the median but not at p99. All paired benchmark fingerprints
+matched. A separate 500,000-stereo-frame binary64 comparison with
+automated reverb decay and bypass was byte-identical across the five
+rates. See the [raw measurements](../validation/mark-i-fdn-gain-cache-linux-20261208.json).
+All 218 standard and nine targeted native VST3 checks passed on Linux.
