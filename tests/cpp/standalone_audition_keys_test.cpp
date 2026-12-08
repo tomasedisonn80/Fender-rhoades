@@ -1,5 +1,6 @@
 #include "../../apps/standalone/audition_keys.hpp"
 #include "../../apps/standalone/note_sources.hpp"
+#include "../../apps/standalone/output_meter.hpp"
 #include "rhodes/audition_drag.hpp"
 #include "rhodes/mark_i_keybed.hpp"
 #include "../../apps/standalone/sustain_sources.hpp"
@@ -104,4 +105,14 @@ int main() {
     if (!engine.is_key_held(60)) { return 1; }
     notes.update(engine, 0, 60, 0.0); // Zero-velocity MIDI note-on is a release.
     if (engine.is_key_held(60)) { return 1; }
+    using rhodes::standalone::follow_peak;
+    using rhodes::standalone::meter_fraction;
+    const auto one_block = follow_peak(1.0F, 0.0F, 0.5);
+    const auto two_blocks = follow_peak(follow_peak(1.0F, 0.0F, 0.25), 0.0F, 0.25);
+    if (follow_peak(0.0F, 0.8F, 0.01) != 0.8F || std::abs(one_block - two_blocks) > 1e-6F ||
+        std::abs(meter_fraction(one_block) - 0.8F) > 1e-6F ||
+        meter_fraction(0.0F) != 0.0F || meter_fraction(1.0F) != 1.0F) {
+        std::cerr << "Output meter attack, falloff, or scale is incorrect\n";
+        return 1;
+    }
 }

@@ -477,3 +477,11 @@ mix memory. The standalone and VST3 share the same toggle rule. A native
 X11 smoke test verified on/off paint for all three switches, including the
 initially dry phaser. The seven native Mark I tests and nine targeted VST3
 tests passed, including the VST3 wet level restore and rejected edit checks.
+
+The standalone stereo meters moved off the Browse button onto the rail.
+They display peaks on a −60 to 0 dBFS scale, with immediate attack and
+24 dB per second falloff so short notes remain visible between repaints.
+The regression checks the scale and falloff across block boundaries.
+A native X11 smoke test verified that both meters respond to a note,
+return to silence, and no longer cover the Browse control. All seven
+native Mark I checks passed.

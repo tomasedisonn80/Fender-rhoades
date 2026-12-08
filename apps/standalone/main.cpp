@@ -2,6 +2,7 @@
 #include "rhodes/mark_i_presets.hpp"
 #include "audition_keys.hpp"
 #include "note_sources.hpp"
+#include "output_meter.hpp"
 #include "rhodes/audition_drag.hpp"
 #include "rhodes/mark_i_keybed.hpp"
 #include "rhodes/mark_i_effect_switch.hpp"
@@ -250,8 +251,11 @@ struct StandaloneHost {
             pl = std::max(pl, std::abs(out_l[i]));
             pr = std::max(pr, std::abs(out_r[i]));
         }
-        peak_l.store(pl, std::memory_order_relaxed);
-        peak_r.store(pr, std::memory_order_relaxed);
+        const double duration = static_cast<double>(frames) * dt;
+        peak_l.store(standalone::follow_peak(peak_l.load(std::memory_order_relaxed), pl, duration),
+                     std::memory_order_relaxed);
+        peak_r.store(standalone::follow_peak(peak_r.load(std::memory_order_relaxed), pr, duration),
+                     std::memory_order_relaxed);
         vib_led.store(static_cast<float>(engine.vibrato_led_level()), std::memory_order_relaxed);
     }
 };
@@ -585,18 +589,6 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_text(496, 33, kMarkIPresets[pidx].name, 13.0, 0.97, 0.88, 0.66, true);
         draw_text(496, 48, kMarkIPresets[pidx].category, 10.0, 0.60, 0.58, 0.54);
 
-        // Stereo VU Meter + Vibrato LED
-        const float pl = std::min(1.0F, host.peak_l.load(std::memory_order_relaxed));
-        const float pr = std::min(1.0F, host.peak_r.load(std::memory_order_relaxed));
-        cairo_set_source_rgb(cr, 0.15, 0.16, 0.18);
-        cairo_rectangle(cr, 938, 22, 84, 8);
-        cairo_rectangle(cr, 938, 36, 84, 8);
-        cairo_fill(cr);
-        cairo_set_source_rgb(cr, 0.22, 0.82, 0.42);
-        cairo_rectangle(cr, 938, 22, 84.0 * pl, 8);
-        cairo_rectangle(cr, 938, 36, 84.0 * pr, 8);
-        cairo_fill(cr);
-
         // Section panels
         auto draw_panel = [&](double x, double y, double w, double h, const char* title) {
             cairo_set_source_rgb(cr, 0.11, 0.12, 0.14);
@@ -654,6 +646,20 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         cairo_set_source_rgb(cr, 0.47, 0.09, 0.09);
         cairo_rectangle(cr, 0, 406, kW, 6);
         cairo_fill(cr);
+
+        // Keep the output meters on the rail, away from the Browse button.
+        constexpr double meter_x = 883, meter_w = 137;
+        draw_text(823, 399, "OUTPUT", 9.0, 0.92, 0.84, 0.70, true);
+        const auto draw_meter = [&](double y, float peak) {
+            cairo_set_source_rgb(cr, 0.07, 0.08, 0.09);
+            cairo_rectangle(cr, meter_x, y, meter_w, 5);
+            cairo_fill(cr);
+            cairo_set_source_rgb(cr, 0.22, 0.82, 0.42);
+            cairo_rectangle(cr, meter_x, y, meter_w * standalone::meter_fraction(peak), 5);
+            cairo_fill(cr);
+        };
+        draw_meter(390, host.peak_l.load(std::memory_order_relaxed));
+        draw_meter(397, host.peak_r.load(std::memory_order_relaxed));
 
         // 73-Key Keyboard
         const double kw = kb_rect.w / static_cast<double>(kMarkIWhiteKeys);
