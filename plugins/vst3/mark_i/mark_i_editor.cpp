@@ -129,7 +129,12 @@ public:
         draw_button(ctx, kSaveUserButton, "SAVE USER", false);
         draw_button(ctx, kLoadUserButton, "LOAD USER", false);
         for (std::size_t i = 0; i < kUserSlots.size(); ++i) {
-            draw_button(ctx, kUserSlots[i], mark_i_ui::kUserSoundSlotNames[i], user_slot_ == i);
+            const auto& slot = kUserSlots[i];
+            draw_button(ctx, slot, mark_i_ui::kUserSoundSlotNames[i], user_slot_ == i);
+            if (occupied_slots_[i]) {
+                ctx->setFillColor(user_slot_ == i ? CColor(20, 22, 26, 255) : CColor(224, 224, 224, 255));
+                ctx->drawRect(CRect(slot.right - 6, slot.top + 4, slot.right - 3, slot.top + 7), kDrawFilled);
+            }
         }
         draw_text(ctx, CRect(329, 384, 456, 408), user_status_, 10.0,
                   CColor(224, 199, 158, 255), kLeftText, false);
@@ -240,6 +245,7 @@ public:
         for (std::size_t i = 0; i < kUserSlots.size(); ++i) {
             if (!kUserSlots[i].pointInside(where)) { continue; }
             user_slot_ = i;
+            occupied_slots_ = mark_i_ui::occupied_user_sound_slots();
             user_status_ = "";
             invalid();
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
@@ -680,6 +686,7 @@ private:
         {221, 385, 244, 406}, {248, 385, 271, 406}, {275, 385, 298, 406}, {302, 385, 325, 406}
     }};
     std::size_t user_slot_ = 0;
+    std::array<bool, kUserSlots.size()> occupied_slots_ = mark_i_ui::occupied_user_sound_slots();
     const char* user_status_ = "";
 
     void save_user_sound() {
@@ -690,9 +697,11 @@ private:
         }
         user_status_ = mark_i_ui::save_user_sound(mark_i_ui::user_sound_path(user_slot_), sound)
             ? "User sound saved" : "Save failed";
+        occupied_slots_ = mark_i_ui::occupied_user_sound_slots();
     }
 
     void load_user_sound() {
+        occupied_slots_ = mark_i_ui::occupied_user_sound_slots();
         const auto sound = mark_i_ui::load_user_sound(mark_i_ui::user_sound_path(user_slot_));
         if (!sound) { user_status_ = "No valid user sound"; return; }
         user_status_ = controller_->recall_user_sound(sound->factory_base, sound->params)

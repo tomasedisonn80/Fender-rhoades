@@ -74,6 +74,16 @@ inline std::filesystem::path user_sound_path(std::size_t slot = 0) {
     return directory / (std::string("user-sound-v1-slot-") + kUserSoundSlotNames[slot]);
 }
 
+inline auto occupied_user_sound_slots() {
+    std::array<bool, kUserSoundSlotNames.size()> occupied{};
+    for (std::size_t i = 0; i < occupied.size(); ++i) {
+        std::error_code error;
+        const auto path = user_sound_path(i);
+        occupied[i] = !path.empty() && std::filesystem::is_regular_file(path, error);
+    }
+    return occupied;
+}
+
 inline bool save_user_sound(const std::filesystem::path& file, const UserSound& sound) {
     const auto bytes = encode_user_sound(sound);
     return !bytes.empty() && save_user_config(file, bytes);

@@ -1117,3 +1117,10 @@ within 0.000001 of the slot file. An edit in Ardour changed volume
 from 82% to 84% and saved back to slot 2. The standalone then
 loaded that edited sound and saved it byte for byte into slot 3
 using the same isolated configuration directory.
+
+A small corner marker now identifies each slot with a saved file.
+Markers refresh on editor open, slot selection, save and load, not
+on the audio thread or during repaint. The marker indicates that a
+file exists, not that its contents are valid. The native VST3 test
+checks the empty, occupied-selected and occupied-unselected states.
+All 14 focused Linux checks passed.

@@ -467,9 +467,14 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const std::array<Rect, 4> user_slots{{{300, 387, 23, 19}, {327, 387, 23, 19},
                                           {354, 387, 23, 19}, {381, 387, 23, 19}}};
     std::size_t user_slot = 0;
+    auto occupied_slots = mark_i_ui::occupied_user_sound_slots();
     const auto select_user_slot = [&](double x, double y) {
         for (std::size_t i = 0; i < user_slots.size(); ++i) {
-            if (user_slots[i].contains(x, y)) { user_slot = i; return true; }
+            if (user_slots[i].contains(x, y)) {
+                user_slot = i;
+                occupied_slots = mark_i_ui::occupied_user_sound_slots();
+                return true;
+            }
         }
         return false;
     };
@@ -485,8 +490,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         } else {
             user_sound_status = "Save failed";
         }
+        occupied_slots = mark_i_ui::occupied_user_sound_slots();
     };
     const auto load_user = [&] {
+        occupied_slots = mark_i_ui::occupied_user_sound_slots();
         const auto snapshot = mark_i_ui::load_user_sound(mark_i_ui::user_sound_path(user_slot));
         if (!snapshot) {
             user_sound_status = "Empty or invalid";
@@ -742,7 +749,14 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_btn(save_user_button, "SAVE USER", false);
         draw_btn(load_user_button, "LOAD USER", user_sound_active);
         for (std::size_t i = 0; i < user_slots.size(); ++i) {
-            draw_btn(user_slots[i], mark_i_ui::kUserSoundSlotNames[i], user_slot == i);
+            const auto& slot = user_slots[i];
+            draw_btn(slot, mark_i_ui::kUserSoundSlotNames[i], user_slot == i);
+            if (occupied_slots[i]) {
+                const double light = user_slot == i ? 0.12 : 0.87;
+                cairo_set_source_rgb(cr, light, light, light);
+                cairo_rectangle(cr, slot.x + slot.w - 6, slot.y + 4, 3, 3);
+                cairo_fill(cr);
+            }
         }
         draw_text(409, 401, user_sound_status, 9.0, 0.92, 0.84, 0.70);
         draw_text(475, 402, "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0, 0.88, 0.78, 0.62);
