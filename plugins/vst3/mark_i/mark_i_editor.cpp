@@ -221,6 +221,7 @@ public:
 
         // Preset navigation
         if (prev_preset_rect_.pointInside(where)) {
+            const SharedPointer<MarkIPanelView> keep_alive{this};
             const std::size_t cur = current_preset_index();
             const std::size_t next = (cur == 0) ? (kMarkIPresetCount - 1) : (cur - 1);
             controller_->select_preset(next);
@@ -228,6 +229,7 @@ public:
             return kMouseEventHandled;
         }
         if (next_preset_rect_.pointInside(where)) {
+            const SharedPointer<MarkIPanelView> keep_alive{this};
             const std::size_t cur = current_preset_index();
             controller_->select_preset((cur + 1) % kMarkIPresetCount);
             invalid();
@@ -603,6 +605,7 @@ private:
 
     void toggle_favorite(std::size_t row) {
         if (row >= matches_.size()) { return; }
+        const SharedPointer<MarkIPanelView> keep_alive{this};
         const auto index = matches_[row];
 #if defined(__linux__)
         const auto file = mark_i_ui::favorites_path();

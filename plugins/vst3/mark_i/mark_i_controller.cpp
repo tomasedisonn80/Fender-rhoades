@@ -247,23 +247,7 @@ void MarkIController::send_audition_note(int midi_note, double velocity) {
 
 void MarkIController::select_preset(std::size_t preset_index) {
     const std::size_t idx = std::min(preset_index, kMarkIPresetCount - 1);
-    remembered_effect_mix_.fill(0.0);
-    remembered_mix_preset_ = idx;
-    const double norm_preset = static_cast<double>(idx) / static_cast<double>(kMarkIPresetCount - 1);
-    beginEdit(kParamPreset);
-    setParamNormalized(kParamPreset, norm_preset);
-    performEdit(kParamPreset, norm_preset);
-    endEdit(kParamPreset);
-
-    const auto& preset_params = kMarkIPresets[idx].params;
-    for (std::size_t i = 0; i < kMarkIParamCount; ++i) {
-        const auto pid = static_cast<ParamID>(i);
-        const double val = preset_params.get_normalized(static_cast<MarkIParamId>(i));
-        beginEdit(pid);
-        setParamNormalized(pid, val);
-        performEdit(pid, val);
-        endEdit(pid);
-    }
+    (void)recall_user_sound(idx, kMarkIPresets[idx].params);
 }
 
 bool MarkIController::recall_user_sound(std::size_t factory_base, const MarkIParams& params) {

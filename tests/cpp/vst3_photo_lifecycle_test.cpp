@@ -850,18 +850,19 @@ void run(const char* bundle, std::string_view selector) {
         auto& controller = fixture.mark_i_controller();
         const auto previous_preset = controller.getParamNormalized(Host::mark_i_preset_id);
         const auto previous_volume = controller.getParamNormalized(0);
+        const auto groups_before_user = host.group_ends;
         host.reset_counts();
         host.reject_mark_i_perform = true;
         click(160, 395);
-        host.until([&] { return host.group_ends == 1; }, "refused user recall did not close group");
+        host.until([&] { return host.group_ends == groups_before_user + 1; }, "refused user recall did not close group");
         require(host.begins == 23 && host.ends == 23 && host.performs == 1 &&
                 controller.getParamNormalized(Host::mark_i_preset_id) == previous_preset &&
                 controller.getParamNormalized(0) == previous_volume, "refused user recall changed the editor");
         host.reject_mark_i_perform = false;
         host.reset_counts();
         click(160, 395);
-        host.until([&] { return host.group_ends == 2; }, "user recall did not close group");
-        require(host.group_begins == 2 && host.begins == 23 && host.performs == 23 && host.ends == 23 &&
+        host.until([&] { return host.group_ends == groups_before_user + 2; }, "user recall did not close group");
+        require(host.group_begins == groups_before_user + 2 && host.begins == 23 && host.performs == 23 && host.ends == 23 &&
                 host.last_mark_i_preset == 7.0 / 15.0, "user recall did not publish the full grouped sound");
         for (vst::ParamID id = 0; id < 22; ++id) {
             const auto expected = id == 10 ? 0.5 : id == 11 ? 0.0 : 0.37;
@@ -873,7 +874,7 @@ void run(const char* bundle, std::string_view selector) {
         host.reset_counts();
         host.reject_mark_i_once = 2;
         click(160, 395);
-        host.until([&] { return host.group_ends == 3; }, "partial refusal did not close group");
+        host.until([&] { return host.group_ends == groups_before_user + 3; }, "partial refusal did not close group");
         require(host.begins == 23 && host.ends == 23 && host.performs == 27 &&
                 controller.getParamNormalized(0) == 0.41 && host.last_mark_i_parameter[0] == 0.41,
                 "partial refusal did not send the previous sound back to the host");
@@ -887,6 +888,17 @@ void run(const char* bundle, std::string_view selector) {
         require(static_cast<bool>(std::getline(saved_sound, line)) && std::stod(line) == 0.41,
                 "saved plug-in sound did not capture edited volume");
         require(host.begins == 0 && host.performs == 0 && host.ends == 0, "saving touched host parameters");
+        const auto groups_before_factory = host.group_ends;
+        host.reset_counts();
+        host.reject_mark_i_perform = true;
+        click(878, 34);
+        host.until([&] { return host.group_ends == groups_before_factory + 1; },
+                   "refused factory preset did not close group");
+        require(host.begins == 23 && host.ends == 23 && host.performs == 1 &&
+                controller.getParamNormalized(Host::mark_i_preset_id) == 7.0 / 15.0 &&
+                controller.getParamNormalized(0) == 0.41,
+                "refused factory preset changed the editor");
+        host.reject_mark_i_perform = false;
         fixture.finish();
         return;
     }

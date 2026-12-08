@@ -813,3 +813,11 @@ directory, reopening the session and editor reproduced the same base
 and visible overrides. This verifies Ardour session persistence
 independently of the slot file. It is not a hardware audio or reference
 listening comparison.
+
+Factory preset navigation and browser selection now use the same
+guarded host edit as user sounds. A rejected preset edit restores the
+prior controller values instead of showing a preset the host did not
+accept. The native browser regression checks a refused Next click
+after editing the current sound, including balanced host gestures and
+preserved factory base and volume. All nine targeted Linux VST3 checks
+passed, including the SDK validator and the loaded native editor.
