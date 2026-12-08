@@ -131,6 +131,44 @@ void test_all_73_keys_and_presets() {
     }
 }
 
+void test_half_pedal_decay_is_continuous() {
+    const auto tail_energy = [](double pedal, double decay) {
+        rhodes::MarkIEngine engine;
+        require(engine.prepare(48000.0), "prepare half pedal");
+        auto params = rhodes::kMarkIPresets[1].params;
+        params.damper_noise = 0.0;
+        params.vibrato_on = false;
+        params.chorus_mix = params.phaser_mix = params.reverb_mix = 0.0;
+        engine.set_params(params);
+        engine.note_on(60, 0.4);
+        for (int i = 0; i < 12000; ++i) { (void)engine.process_sample(); }
+        engine.set_param(rhodes::MarkIParamId::Decay, decay);
+        engine.set_sustain(pedal);
+        engine.note_off(60);
+        double energy = 0.0;
+        for (int i = 0; i < 7200; ++i) {
+            const auto frame = engine.process_sample();
+            if (i >= 4800) { energy += frame.left * frame.left + frame.right * frame.right; }
+        }
+        return energy;
+    };
+
+    for (double decay : {0.0, 1.0}) {
+        const double below = tail_energy(0.0999, decay);
+        const double above = tail_energy(0.1001, decay);
+        require(below > 1e-9 && above > 1e-9, "half-pedal tail is measurable");
+        require(std::abs(above - below) < 0.02 * below,
+                "small movement near 10% pedal does not jump in tail level");
+        require(tail_energy(0.0, decay) < tail_energy(0.5, decay) &&
+                tail_energy(0.5, decay) < tail_energy(1.0, decay),
+                "more pedal retains more energy");
+    }
+    require(tail_energy(0.0, 0.0) == tail_energy(0.0, 1.0),
+            "fully engaged damper does not depend on free decay setting");
+    require(tail_energy(1.0, 0.0) < tail_energy(1.0, 1.0),
+            "free decay setting remains effective with the pedal down");
+}
+
 void test_sustain_retrigger_and_realtime_speed() {
     rhodes::MarkIEngine eng;
     require(eng.prepare(48000.0), "prepare 48k");
@@ -164,6 +202,7 @@ int main() {
         test_prepare_and_rates();
         test_velocity_bark_and_harmonics();
         test_all_73_keys_and_presets();
+        test_half_pedal_decay_is_continuous();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";
         return 0;

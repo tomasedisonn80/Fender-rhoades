@@ -305,13 +305,12 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
             osc.im += hammer_force * v.strike_weights[m];
         }
 
-        // Compute effective per-substep decay factor
-        double r = osc.decay_damped + free_blend * (osc.decay_free - osc.decay_damped);
-        if (m <= 1 && free_blend > 0.1) {
-            // Apply decay control smoothly to sustained fundamental & tonebar modes
-            const double one_minus_r = 1.0 - r;
-            r = 1.0 - (one_minus_r / decay_stretch);
-        }
+        // Decay trims the undamped endpoint, not the felt damping itself.
+        // Blend the endpoints continuously so half-pedal has no switch point.
+        const double free_decay = m <= 1
+            ? 1.0 - (1.0 - osc.decay_free) / decay_stretch
+            : osc.decay_free;
+        const double r = osc.decay_damped + free_blend * (free_decay - osc.decay_damped);
 
         // Exact complex rotation (with optional pitch bend)
         double c = osc.cos_w;

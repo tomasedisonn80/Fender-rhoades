@@ -89,3 +89,17 @@ For the initial Linux capture, MIDI velocity 120 yielded these observations:
 | 36 | 15.667 | -1.781 | -21.598 |
 | 60 | 31.125 | -2.847 | -34.248 |
 | 84 | 6.271 | -7.015 | -51.579 |
+
+### Half-pedal continuity
+
+The original Mark I code switched on the Decay adjustment at 10% sustain,
+causing a discrete tail-level jump between pedal positions 0.0999 and 0.1001.
+The updated model applies the Decay adjustment to the freely vibrating endpoint
+and interpolates continuously from the fully damped endpoint. This corrects
+an internal playability issue without fitting the pedal curve to Arturia.
+
+A Linux regression reproduced the jump against the prior engine and passed
+against the new engine. At both extreme Decay settings it checks less than 2%
+change across that small pedal move and increasing tail energy at 0%, 50%,
+and 100% pedal. The original baseline MIDI uses binary sustain only and its
+render remained byte-identical after the change.
