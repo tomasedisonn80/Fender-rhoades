@@ -1033,3 +1033,14 @@ with 73 keys and 64-frame blocks at 32, 44.1, 48, 96 and 192 kHz,
 comparing fingerprints over each complete measured run after
 warmup. This verifies same-machine sample equivalence without
 auto-vectorization, not a separate compiler or architecture.
+
+An extended damper repeat at 96 kHz and 64 frames alternated four
+8,192-block pairs on each of two logical CPUs. All sixteen runs
+had the same audio fingerprint. The median of the thread-CPU
+block medians fell from 231.63 to 185.44 µs on CPU 2 and from
+229.54 to 182.97 µs on CPU 3. Against the 666.67 µs deadline,
+thread-CPU misses fell from 1,784 to 827 on CPU 2 but rose from
+222 to 236 on CPU 3, out of 32,736 measured blocks for each build
+on each CPU. The repeat confirms the typical cost reduction but
+does not isolate or eliminate long outliers. Logical CPU affinity
+does not isolate the underlying cloud hardware from other load.
