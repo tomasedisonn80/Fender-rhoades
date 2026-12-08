@@ -132,6 +132,22 @@ void test_all_73_keys_and_presets() {
     }
 }
 
+void test_velocity_graph_matches_strike_response() {
+    for (const double value : {0.0, 0.25, 0.5, 0.75, 1.0}) {
+        const double response = rhodes::mark_i_velocity_response(0.5, value);
+        require(std::abs(rhodes::mark_i_velocity_curve_from_midpoint(response) - value) < 1e-12,
+                "graph midpoint inverts the engine strike response");
+        require(rhodes::mark_i_velocity_response(0.0, value) == 0.0 &&
+                rhodes::mark_i_velocity_response(1.0, value) == 1.0,
+                "velocity curve keeps zero and full-scale endpoints");
+    }
+    require(rhodes::mark_i_velocity_response(0.5, 0.0) > 0.5 &&
+            rhodes::mark_i_velocity_response(0.5, 0.5) == 0.5 &&
+            rhodes::mark_i_velocity_response(0.5, 1.0) < 0.5, "soft and firm curve direction");
+    require(rhodes::mark_i_velocity_curve_from_midpoint(0.0) == 1.0 &&
+            rhodes::mark_i_velocity_curve_from_midpoint(1.0) == 0.0, "graph clips above and below curve range");
+}
+
 void test_pitch_bend_after_reset_and_reprepare() {
     auto engine = std::make_unique<rhodes::MarkIEngine>();
     const auto render_note = [](rhodes::MarkIEngine& instrument, double bend) {
@@ -232,6 +248,7 @@ int main() {
         test_prepare_and_rates();
         test_velocity_bark_and_harmonics();
         test_all_73_keys_and_presets();
+        test_velocity_graph_matches_strike_response();
         test_pitch_bend_after_reset_and_reprepare();
         test_half_pedal_decay_is_continuous();
         test_sustain_retrigger_and_realtime_speed();

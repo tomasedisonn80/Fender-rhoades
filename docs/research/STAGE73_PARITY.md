@@ -250,3 +250,19 @@ standard DI WAV remained byte-identical. The [raw paired results](../validation/
 include each run's maximum and exceeded block budget count. These are
 observed cloud timings, not a hard real-time guarantee or a claim about
 per-sample wheel automation.
+
+### VST3 velocity response graph
+
+The Mark I editor exposes its existing velocity-shape parameter in a graph
+whose forward mapping is shared with the engine. The graph's midpoint is
+draggable between the existing Soft Touch and Firm Touch limits. Natural is
+linear. This is one adjustable exponent, not a free-form multi-point curve.
+It changes internal strike strength, not the incoming MIDI event or a
+measured hammer velocity.
+
+The loaded Linux test verifies graph paint and midpoint coloring, a dragged
+adjustment, keyboard steps, and balanced edits of the existing parameter.
+The standard DI WAV stayed byte-identical when no curve edit was made.
+This work also connected the preset overlay to the editor's draw path.
+The loaded preset-browser regression now proves that the panel is painted
+and cleared, in addition to testing its preset edits through the host.

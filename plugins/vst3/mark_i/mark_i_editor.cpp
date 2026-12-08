@@ -78,6 +78,7 @@ public:
         draw_button(ctx, prev_preset_rect_, "<", false);
         draw_button(ctx, next_preset_rect_, ">", false);
         draw_button(ctx, kBrowseButton, "BROWSE", browse_open_);
+        draw_button(ctx, kVelocityButton, "VELOCITY", velocity_open_);
 
         const std::size_t pidx = current_preset_index();
         draw_text(ctx, CRect(512, 16, 858, 36), kMarkIPresets[pidx].name, 13.5,
@@ -118,6 +119,8 @@ public:
 
         // 7. Interactive 73-Key Keyboard (E1..E7)
         draw_keyboard(ctx);
+        if (browse_open_) { draw_browser(ctx, pidx); }
+        if (velocity_open_) { draw_velocity_panel(ctx); }
 
         setDirty(false);
     }
@@ -136,8 +139,32 @@ public:
             } else if (auto* owner = getFrame()) { owner->setFocusView(this); }
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
         }
-        if (kBrowseButton.pointInside(where)) {
+        if (!velocity_open_ && kBrowseButton.pointInside(where)) {
             open_browser();
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
+
+        if (velocity_open_ && where.y < keyboard_rect_.top) {
+            if (kCloseVelocity.pointInside(where) || !kVelocityPanel.pointInside(where)) {
+                close_velocity();
+            } else if (kVelocityGraph.pointInside(where)) {
+                dragging_velocity_ = true;
+                controller_->beginEdit(kVelocityParam);
+                set_velocity_from_y(where.y);
+                return kMouseEventHandled;
+            } else {
+                for (std::size_t i = 0; i < kVelocityOptions.size(); ++i) {
+                    if (kVelocityOptions[i].pointInside(where)) {
+                        set_param_via_controller(MarkIParamId::VelocityCurve, static_cast<double>(i) * 0.5);
+                        invalid();
+                        break;
+                    }
+                }
+            }
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
+        if (kVelocityButton.pointInside(where)) {
+            open_velocity();
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
         }
 
@@ -194,10 +221,30 @@ public:
     }
 
     void onKeyboardEvent(KeyboardEvent& event) override {
-        if (!browse_open_ || event.type != EventType::KeyDown ||
+        if ((!browse_open_ && !velocity_open_) || event.type != EventType::KeyDown ||
             event.modifiers.has(ModifierKey::Control) || event.modifiers.has(ModifierKey::Alt) ||
             event.modifiers.has(ModifierKey::Super)) { return; }
 
+        if (velocity_open_) {
+            if (event.virt == VirtualKey::Escape) {
+                event.consumed = true;
+                end_velocity_drag();
+                close_velocity();
+            } else {
+                auto value = param_value(MarkIParamId::VelocityCurve);
+                switch (event.virt) {
+                    case VirtualKey::Up: value -= 0.02; break;
+                    case VirtualKey::Down: value += 0.02; break;
+                    case VirtualKey::Home: value = 0.5; break;
+                    default: return;
+                }
+                if (dragging_velocity_) { return; }
+                event.consumed = true;
+                set_param_via_controller(MarkIParamId::VelocityCurve, std::clamp(value, 0.0, 1.0));
+                invalid();
+            }
+            return;
+        }
         switch (event.virt) {
             case VirtualKey::Escape:
                 event.consumed = true;
@@ -238,6 +285,10 @@ public:
         if (!buttons.isLeftButton() || controller_ == nullptr) {
             return kMouseEventNotHandled;
         }
+        if (dragging_velocity_) {
+            set_velocity_from_y(where.y);
+            return kMouseEventHandled;
+        }
         if (dragging_knob_ >= 0) {
             const auto& k = knobs_[static_cast<std::size_t>(dragging_knob_)];
             const double delta = (drag_start_y_ - where.y) / 140.0;
@@ -261,6 +312,10 @@ public:
     }
 
     CMouseEventResult onMouseUp(CPoint& /*where*/, const CButtonState& /*buttons*/) override {
+        if (dragging_velocity_) {
+            end_velocity_drag();
+            return kMouseEventHandled;
+        }
         if (dragging_knob_ >= 0 && controller_ != nullptr) {
             const auto pid = static_cast<Steinberg::Vst::ParamID>(
                 knobs_[static_cast<std::size_t>(dragging_knob_)].param);
@@ -278,6 +333,7 @@ public:
     }
 
     CMouseEventResult onMouseCancel() override {
+        end_velocity_drag();
         if (dragging_knob_ >= 0 && controller_ != nullptr) {
             const auto pid = static_cast<Steinberg::Vst::ParamID>(
                 knobs_[static_cast<std::size_t>(dragging_knob_)].param);
@@ -293,6 +349,96 @@ public:
     }
 
 private:
+    static inline const CRect kVelocityButton{358, 42, 453, 62};
+    static inline const CRect kVelocityPanel{203, 78, 837, 400};
+    static inline const CRect kCloseVelocity{749, 86, 825, 112};
+    static inline const CRect kVelocityGraph{260, 135, 600, 330};
+    static inline const std::array<CRect, 3> kVelocityOptions{{
+        {647, 151, 806, 181}, {647, 193, 806, 223}, {647, 235, 806, 265}
+    }};
+    static constexpr auto kVelocityParam = static_cast<Steinberg::Vst::ParamID>(MarkIParamId::VelocityCurve);
+
+    void open_velocity() {
+        velocity_open_ = true;
+        setWantsFocus(true);
+        if (auto* owner = getFrame()) { owner->setFocusView(this); }
+        invalid();
+    }
+
+    void close_velocity() {
+        velocity_open_ = false;
+        setWantsFocus(false);
+        if (auto* owner = getFrame(); owner && owner->getFocusView() == this) {
+            owner->setFocusView(nullptr);
+        }
+        invalid();
+    }
+
+    void end_velocity_drag() {
+        if (!std::exchange(dragging_velocity_, false) || controller_ == nullptr) { return; }
+        controller_->endEdit(kVelocityParam);
+    }
+
+    void set_velocity_from_y(CCoord y) {
+        const double output = (kVelocityGraph.bottom - y) / kVelocityGraph.getHeight();
+        const double curve = mark_i_velocity_curve_from_midpoint(output);
+        controller_->setParamNormalized(kVelocityParam, curve);
+        invalid();
+        controller_->performEdit(kVelocityParam, curve);
+    }
+
+    void draw_velocity_panel(CDrawContext* ctx) const {
+        const CColor light(242, 228, 196, 255), muted(183, 180, 170, 255), amber(247, 185, 81, 255);
+        ctx->setFillColor(CColor(3, 4, 7, 190));
+        ctx->drawRect(CRect(0, 68, kEditorWidth, 410), kDrawFilled);
+        ctx->setFillColor(CColor(36, 38, 46, 255));
+        ctx->drawRect(kVelocityPanel, kDrawFilled);
+        draw_text(ctx, CRect(217, 86, 640, 112), "VELOCITY RESPONSE", 14.0, light, kLeftText, true);
+        draw_button(ctx, kCloseVelocity, "CLOSE", false);
+
+        const auto graph = kVelocityGraph;
+        const auto point = [&](double input, double output) {
+            return CPoint(graph.left + graph.getWidth() * input, graph.bottom - graph.getHeight() * output);
+        };
+        ctx->setFillColor(CColor(16, 19, 25, 255));
+        ctx->drawRect(graph, kDrawFilled);
+        ctx->setFrameColor(CColor(58, 60, 68, 255));
+        ctx->setLineWidth(1);
+        for (double grid : {0.0, 0.25, 0.5, 0.75, 1.0}) {
+            ctx->drawLine(point(grid, 0), point(grid, 1));
+            ctx->drawLine(point(0, grid), point(1, grid));
+        }
+        ctx->drawLine(point(0, 0), point(1, 1));
+        const double curve = param_value(MarkIParamId::VelocityCurve);
+        ctx->setFrameColor(amber);
+        ctx->setLineWidth(2.4);
+        CPoint previous = point(0, 0);
+        for (int i = 1; i <= 48; ++i) {
+            const double input = i / 48.0;
+            const auto next = point(input, mark_i_velocity_response(input, curve));
+            ctx->drawLine(previous, next);
+            previous = next;
+        }
+        const double midpoint = mark_i_velocity_response(0.5, curve);
+        const auto handle = point(0.5, midpoint);
+        ctx->setFillColor(amber);
+        ctx->drawEllipse(CRect(handle.x - 5, handle.y - 5, handle.x + 5, handle.y + 5), kDrawFilled);
+        draw_text(ctx, CRect(260, 115, 600, 134), "Strike strength", 11.0, muted, kLeftText, false);
+        draw_text(ctx, CRect(260, 332, 600, 354), "Incoming MIDI velocity", 11.0, muted, kCenterText, false);
+
+        constexpr std::array<const char*, 3> labels{"SOFT TOUCH", "NATURAL", "FIRM TOUCH"};
+        for (std::size_t i = 0; i < labels.size(); ++i) {
+            draw_button(ctx, kVelocityOptions[i], labels[i],
+                        std::abs(curve - static_cast<double>(i) * 0.5) < 0.005);
+        }
+        char readout[64]{};
+        std::snprintf(readout, sizeof(readout), "Midpoint: %.0f%%", midpoint * 100.0);
+        draw_text(ctx, CRect(647, 277, 806, 304), readout, 12.0, light, kCenterText, true);
+        draw_text(ctx, CRect(217, 365, 823, 390),
+                  "Drag the curve midpoint  ·  Up/Down: adjust  ·  Home: natural  ·  Esc: close",
+                  11.0, muted, kLeftText, false);
+    }
+
     static inline const CRect kBrowseButton{358, 16, 453, 40};
     static inline const CRect kBrowserPanel{203, 78, 837, 484};
     static inline const CRect kCloseBrowser{749, 86, 825, 112};
@@ -607,6 +753,8 @@ private:
     double drag_start_val_ = 0.0;
     int held_ui_note_ = -1;
     bool browse_open_ = false;
+    bool velocity_open_ = false;
+    bool dragging_velocity_ = false;
     std::string query_;
     std::vector<std::size_t> matches_;
     std::size_t selected_row_ = 0;

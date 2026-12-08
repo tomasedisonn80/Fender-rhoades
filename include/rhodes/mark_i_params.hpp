@@ -76,6 +76,20 @@ inline constexpr std::array<MarkIParamInfo, kMarkIParamCount> kMarkIParamTable{{
     {MarkIParamId::ReverbDecay,    "Reverb Decay",    "RvTime", "s",   0.50, 0},
 }};
 
+// The graph and audio engine share the normalized strike response. The engine
+// handles note-off and clamps positive MIDI velocity before calling this.
+[[nodiscard]] inline double mark_i_velocity_response(double velocity, double curve) noexcept {
+    return std::pow(velocity, std::pow(2.0, (curve - 0.5) * 1.4));
+}
+
+// Inverse at MIDI velocity 0.5, used by the velocity graph's midpoint handle.
+[[nodiscard]] inline double mark_i_velocity_curve_from_midpoint(double response) noexcept {
+    if (!std::isfinite(response)) { return 0.5; }
+    const double bounded = std::clamp(response, mark_i_velocity_response(0.5, 1.0),
+                                      mark_i_velocity_response(0.5, 0.0));
+    return std::clamp(0.5 + std::log2(-std::log2(bounded)) / 1.4, 0.0, 1.0);
+}
+
 struct MarkIParams {
     double volume = 0.78;
     double bark = 0.55;

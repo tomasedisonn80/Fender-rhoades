@@ -73,6 +73,13 @@ list is not exposed in the plug-in. In a host that supports drag-resizing plug-i
 the Mark I editor preserves its 13:7 proportions and scales its hit targets with the panel.
 The logical size range is 780×420 to 1560×840.
 
+Click **Velocity** to see incoming MIDI velocity mapped to internal strike
+strength. Drag the graph's midpoint up for an easier touch or down for a
+firmer touch, or choose **Soft Touch**, **Natural**, or **Firm Touch**.
+Up and Down adjust the setting and Home restores Natural. You can audition
+the on-screen piano while the graph is open. The graph edits the existing
+automatable Velocity Curve parameter and does not change the preset format.
+
 With the pinned Steinberg VST3 SDK (`3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96`):
 ```sh
 cmake -G Ninja -S . -B build-vst3 -DCMAKE_BUILD_TYPE=Release \

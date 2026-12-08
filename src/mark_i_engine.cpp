@@ -187,8 +187,7 @@ void MarkIEngine::note_on(int midi_note, double velocity) noexcept {
     }
     const double raw_vel = std::clamp(velocity, 0.001, 1.0);
     // Apply user velocity curve (0 = soft/easy bark, 0.5 = natural, 1 = stiff)
-    const double curve_exp = std::pow(2.0, (params_.velocity_curve - 0.5) * 1.4);
-    const double vel = std::pow(raw_vel, curve_exp);
+    const double vel = mark_i_velocity_response(raw_vel, params_.velocity_curve);
 
     const auto k = static_cast<std::size_t>(midi_note - kMarkIMinMidi);
     auto& v = keys_[k];

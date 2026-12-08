@@ -70,6 +70,8 @@ public:
     static constexpr vst::ParamID mark_i_preset_id = 100;
     double last_mark_i_preset = -1.0;
     unsigned mark_i_preset_edits = 0;
+    double last_mark_i_velocity = -1.0;
+    unsigned mark_i_velocity_edits = 0;
     std::vector<Stage> order;
 
     sdk::tresult PLUGIN_API queryInterface(const sdk::TUID iid, void** object) override {
@@ -126,6 +128,9 @@ public:
         if (id == mark_i_preset_id) {
             ++mark_i_preset_edits;
             last_mark_i_preset = value;
+        } else if (id == 6) {
+            ++mark_i_velocity_edits;
+            last_mark_i_velocity = value;
         }
         ++performs; return callback(Stage::perform);
     }
@@ -271,6 +276,17 @@ public:
     void attach() {
         attach_editor(view.get(), parent_, child_);
     }
+    void await_pixel(std::int16_t x, std::int16_t y, std::array<unsigned, 3> rgb, bool matches = true) {
+        host.until([&] {
+            const auto pixels = xowned(xcb_get_image_reply(connection_,
+                xcb_get_image(connection_, XCB_IMAGE_FORMAT_Z_PIXMAP, child_, x, y, 1, 1, 0xffffffffU), nullptr));
+            if (!pixels || xcb_get_image_data_length(pixels.get()) != 4) { return false; }
+            const auto* raw = xcb_get_image_data(pixels.get());
+            const bool lsb = xcb_get_setup(connection_)->image_byte_order == XCB_IMAGE_ORDER_LSB_FIRST;
+            const std::array<unsigned, 3> observed{raw[lsb ? 2 : 1], raw[lsb ? 1 : 2], raw[lsb ? 0 : 3]};
+            return (observed == rgb) == matches;
+        }, matches ? "expected native overlay pixel was not painted" : "native overlay pixel did not clear");
+    }
     void resize_mark_i(std::uint16_t width, std::uint16_t height) {
         require(mark_i_, "unexpected resize in photo fixture");
         std::array<std::uint32_t, 2> dimensions{width, height};
@@ -366,6 +382,18 @@ public:
         event.root_x = event.event_x; event.root_y = event.event_y;
         event.state = down ? 0 : XCB_BUTTON_MASK_1;
         send(event, down ? XCB_EVENT_MASK_BUTTON_PRESS : XCB_EVENT_MASK_BUTTON_RELEASE, window);
+    }
+    void drag_to(std::int16_t x, std::int16_t y) {
+        xcb_motion_notify_event_t event{};
+        event.response_type = XCB_MOTION_NOTIFY;
+        event.time = ++timestamp_;
+        event.root = root_;
+        event.event = child_;
+        event.event_x = event.root_x = x;
+        event.event_y = event.root_y = y;
+        event.same_screen = 1;
+        event.state = XCB_BUTTON_MASK_1;
+        send(event, XCB_EVENT_MASK_POINTER_MOTION, child_);
     }
     void right_key() { key(XK_Right); }
     void key(xcb_keysym_t symbol) {
@@ -581,11 +609,48 @@ void run(const char* bundle, std::string_view selector) {
     const std::vector<std::string_view> supported{"normal_close", "remove_begin", "remove_perform",
         "remove_end", "nested_pump", "timer_refused", "repeated_remove", "reopen",
         "parent_destroy_after_remove", "release_host_reference_after_remove", "focus_remove",
-        "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse", "mark_i_resize"};
+        "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse", "mark_i_resize",
+        "mark_i_velocity"};
     require(std::find(supported.begin(), supported.end(), selector) != supported.end(),
             "unknown lifecycle selector");
     Fixture fixture{bundle, selector.starts_with("mark_i")};
     auto& host = fixture.host;
+    if (selector == "mark_i_velocity") {
+        host.accept_mark_i_preset = true;
+        const auto click = [&](std::int16_t x, std::int16_t y) {
+            fixture.button(true, 1, false, x, y);
+            fixture.button(false, 1, false, x, y);
+            host.pump();
+        };
+        click(402, 52);
+        fixture.await_pixel(210, 88, {36, 38, 46});
+        click(725, 166);
+        host.until([&] { return host.mark_i_velocity_edits == 1; }, "soft touch edit missing");
+        require(host.last_mark_i_velocity == 0.0, "soft touch should set curve to zero");
+        fixture.await_pixel(430, 203, {247, 185, 81});
+        fixture.button(true, 1, false, 430, 250);
+        host.until([&] { return host.mark_i_velocity_edits == 2; }, "graph press edit missing");
+        require(host.last_mark_i_velocity > 0.7 && host.last_mark_i_velocity < 0.85,
+                "graph press should move curve toward firm");
+        fixture.drag_to(430, 233);
+        host.until([&] { return host.mark_i_velocity_edits == 3; }, "graph drag edit missing");
+        require(host.last_mark_i_velocity > 0.49 && host.last_mark_i_velocity < 0.52,
+                "graph drag should bring curve near natural");
+        fixture.button(false, 1, false, 430, 233);
+        host.until([&] { return host.ends == 2; }, "graph drag did not end");
+        fixture.key(XK_Down);
+        host.until([&] { return host.mark_i_velocity_edits == 4; }, "keyboard curve edit missing");
+        require(host.last_mark_i_velocity > 0.52 && host.last_mark_i_velocity < 0.54,
+                "Down should move the curve toward firm");
+        fixture.key(XK_Home);
+        host.until([&] { return host.mark_i_velocity_edits == 5; }, "natural keyboard edit missing");
+        require(host.last_mark_i_velocity == 0.5, "Home should restore the natural curve");
+        fixture.key(XK_Escape);
+        fixture.await_pixel(210, 88, {36, 38, 46}, false);
+        require(host.begins == 4 && host.performs == 5 && host.ends == 4, "velocity edits not balanced");
+        fixture.finish();
+        return;
+    }
     if (selector == "mark_i_resize") {
         require(fixture.view->canResize() == sdk::kResultTrue, "Mark I does not advertise resize");
         require(fixture.view->checkSizeConstraint(nullptr) == sdk::kInvalidArgument,
@@ -631,6 +696,7 @@ void run(const char* bundle, std::string_view selector) {
             host.pump();
         };
         click(402, 28);
+        fixture.await_pixel(210, 88, {36, 38, 46});
         for (const char c : std::string_view{"no preset zzz"}) { fixture.key(static_cast<xcb_keysym_t>(c)); }
         fixture.key(XK_Return);
         host.pump();
@@ -642,6 +708,7 @@ void run(const char* bundle, std::string_view selector) {
         fixture.key(XK_Return);
         host.until([&] { return host.mark_i_preset_edits == 1; }, "search did not load a preset");
         require(host.last_mark_i_preset == 7.0 / 15.0, "search loaded the wrong factory preset");
+        fixture.await_pixel(210, 88, {36, 38, 46}, false);
         require(host.begins == 23 && host.performs == 23 && host.ends == 23,
                 "factory load did not balance preset and parameter edits");
         host.reset_counts();
