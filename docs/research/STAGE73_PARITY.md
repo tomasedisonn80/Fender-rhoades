@@ -801,3 +801,15 @@ file, all parameter values, group balancing, refusal before any
 accepted edit, compensation after partial refusal, and a saved file
 that includes an edited knob. All nine targeted VST3 checks passed.
 The test uses a controlled SDK host, not every named DAW.
+
+Ardour 8.12 on Debian Linux also passed a graphical session-recall
+check at 48 kHz with the None (Dummy) backend. In a fresh Ardour profile,
+Load User in the native VST3 editor showed Dirty Twin Amp with the
+fixture's overrides (including 37% volume, 63% bark, Suitcase cabinet,
+and vibrato off). Ardour's saved session contained the factory base
+and all 22 normalized overrides, each within 0.000001 of the fixture.
+After quitting Ardour and moving the shared user slot out of its config
+directory, reopening the session and editor reproduced the same base
+and visible overrides. This verifies Ardour session persistence
+independently of the slot file. It is not a hardware audio or reference
+listening comparison.
