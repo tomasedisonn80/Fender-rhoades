@@ -54,6 +54,9 @@ QWERTY controls in the Standalone GUI:
   Favorites stay on this machine in `$XDG_CONFIG_HOME/fender-rhoades/favorites-v1`
   (default `~/.config/fender-rhoades/favorites-v1`).
 
+Resize the Linux standalone window to scale the whole panel, including the
+preset browser and piano keys. The panel keeps its aspect ratio.
+
 Changing octaves affects new presses only. Held computer keys release their
 original notes, and losing window focus releases the on-screen audition inputs.
 - `Left` / `Right`: previous / next preset

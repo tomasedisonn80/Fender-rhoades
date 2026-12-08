@@ -24,6 +24,7 @@
 #endif
 
 #if defined(__linux__) && defined(RHODES_STANDALONE_X11)
+#include "panel_view.hpp"
 #include "preset_favorites.hpp"
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
@@ -339,8 +340,11 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         return 1;
     }
 
-    constexpr int kW = 1040;
-    constexpr int kH = 560;
+    constexpr int kW = standalone::panel_width;
+    constexpr int kH = standalone::panel_height;
+    int window_width = kW;
+    int window_height = kH;
+    auto panel_view = standalone::PanelView::fit(window_width, window_height);
     const int screen = DefaultScreen(dpy);
     Window win = XCreateSimpleWindow(
         dpy, RootWindow(dpy, screen), 40, 40, kW, kH, 0,
@@ -352,6 +356,11 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
 
     Atom wm_delete = XInternAtom(dpy, "WM_DELETE_WINDOW", False);
     XSetWMProtocols(dpy, win, &wm_delete, 1);
+    XSizeHints size_hints{};
+    size_hints.flags = PMinSize;
+    size_hints.min_width = 780;
+    size_hints.min_height = 420;
+    XSetWMNormalHints(dpy, win, &size_hints);
     XMapWindow(dpy, win);
 
     cairo_surface_t* surface = cairo_xlib_surface_create(
@@ -489,6 +498,14 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 held[i] = host.engine.is_key_held(kMarkIMinMidi + static_cast<int>(i));
             }
         }
+
+        cairo_set_source_rgb(cr, 0.035, 0.038, 0.049);
+        cairo_paint(cr);
+        cairo_save(cr);
+        cairo_translate(cr, panel_view.left, panel_view.top);
+        cairo_scale(cr, panel_view.scale, panel_view.scale);
+        cairo_rectangle(cr, 0, 0, kW, kH);
+        cairo_clip(cr);
 
         // Background
         cairo_set_source_rgb(cr, 0.07, 0.075, 0.088);
@@ -651,6 +668,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 "Favorites could not be saved. Changes apply to this session only.";
             draw_text(217, 469, status.c_str(), 11.0, 0.75, 0.74, 0.71);
         }
+        cairo_restore(cr);
         XFlush(dpy);
     };
 
@@ -667,9 +685,20 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             if (ev.type == ClientMessage &&
                 static_cast<Atom>(ev.xclient.data.l[0]) == wm_delete) {
                 host.running.store(false);
+            } else if (ev.type == ConfigureNotify) {
+                const auto width = ev.xconfigure.width;
+                const auto height = ev.xconfigure.height;
+                if (width != window_width || height != window_height) {
+                    window_width = width;
+                    window_height = height;
+                    cairo_xlib_surface_set_size(surface, width, height);
+                    panel_view = standalone::PanelView::fit(width, height);
+                    dragging_knob = -1; // The drag origin belongs to the old size.
+                }
             } else if (ev.type == ButtonPress && ev.xbutton.button == 1) {
-                const double px = ev.xbutton.x;
-                const double py = ev.xbutton.y;
+                const auto point = panel_view.to_panel(ev.xbutton.x, ev.xbutton.y);
+                if (!panel_view.contains(point)) { continue; }
+                const auto [px, py] = point;
                 if (browsing) {
                     if (close_browser.contains(px, py) || !browse_panel.contains(px, py)) {
                         browsing = false;
@@ -729,7 +758,9 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 }
             } else if (ev.type == MotionNotify && (ev.xmotion.state & Button1Mask)) {
                 if (dragging_knob >= 0) {
-                    const double val = std::clamp(drag_start_val + (drag_start_y - ev.xmotion.y) / 140.0, 0.0, 1.0);
+                    const auto point = panel_view.to_panel(ev.xmotion.x, ev.xmotion.y);
+                    const double val = std::clamp(drag_start_val + (drag_start_y - point.y) / 140.0,
+                                                  0.0, 1.0);
                     std::lock_guard<std::mutex> lock(host.mutex);
                     host.engine.set_param(knobs[static_cast<std::size_t>(dragging_knob)].param, val);
                 }

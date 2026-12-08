@@ -141,3 +141,14 @@ the saved result selected the expected Twin cabinet. Clicking its star removed
 it from the saved list. The Linux persistence test covers missing and malformed
 files, replacement, permissions and failed-save cleanup. Favorites are not
 synced between machines or exposed in the VST3 editor.
+
+### Standalone resizing
+
+The native Linux standalone now scales its panel and preset browser to the
+window, preserving proportions. Rendering and mouse input share the same
+transform. In an Xvfb run at 780×500 and 1248×760, a scaled Browse click and
+keyword search selected the intended preset at each size. At the smaller
+size, clicking and releasing a scaled piano key lit and cleared its highlight.
+At the larger size, a click in the space above the panel left the active rig
+unchanged. The geometry CTest covers both directions of letterboxing and
+round trips between logical and window coordinates.
