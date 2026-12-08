@@ -66,3 +66,26 @@ At MIDI velocity 120, the peak absolute PCM value in the first 50 ms
 was 7618, 6083 and 2151 for MIDI notes 36, 60 and 84 respectively. The
 upper-register drop is a concrete comparison target, not by itself evidence of
 an error. Check it against controlled reference renders before revoicing it.
+
+For each time-aligned render, write a source-hashed note-envelope report:
+
+```sh
+python3 tools/mark_i_analyze.py "$capture_dir/manifest.json" "$capture_dir/local-di.wav" > "$capture_dir/local-di.json"
+```
+
+The analyzer requires the exact manifest frame count and stereo 16-bit PCM at
+48 kHz. It does not trim, normalize or align recordings. A matched export must
+share the same timeline origin. Compare attack peak and its time over 0–50 ms,
+held RMS at 50–150 and 550–700 ms, and release RMS at 0–50 and 100–200 ms
+after note-off. The channels are pooled by power, without summing waveforms.
+The analyzer reports undefined dB ratios as null rather than applying a floor.
+These are fixed-window envelope observations, not latency estimates or
+spectral comparisons.
+
+For the initial Linux capture, MIDI velocity 120 yielded these observations:
+
+| MIDI note | Attack peak time (ms) | Held late/early (dB) | Late release/late hold (dB) |
+| --- | ---: | ---: | ---: |
+| 36 | 15.667 | -1.781 | -21.598 |
+| 60 | 31.125 | -2.847 | -34.248 |
+| 84 | 6.271 | -7.015 | -51.579 |
