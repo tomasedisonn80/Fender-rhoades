@@ -217,13 +217,27 @@ tresult PLUGIN_API MarkIProcessor::process(ProcessData& data) {
     };
     std::array<Cursor, max_queues> cursors{};
     std::size_t cursor_count = 0;
+    std::size_t preset_cursors = 0;
     if (data.inputParameterChanges != nullptr) {
         const auto count = std::min(max_queues, data.inputParameterChanges->getParameterCount());
         for (int32 i = 0; i < count; ++i) {
             auto* queue = data.inputParameterChanges->getParameterData(i);
             if (queue == nullptr) { continue; }
             const auto points = queue->getPointCount();
-            if (points > 0) { cursors[cursor_count++] = {queue, queue->getParameterId(), points}; }
+            if (points <= 0) { continue; }
+            const auto id = queue->getParameterId();
+            std::size_t position = cursor_count;
+            // At a shared offset a preset supplies the base and the other
+            // parameters override it, regardless of the host's queue order.
+            if (id == kParamPreset) {
+                while (position > preset_cursors) {
+                    cursors[position] = cursors[position - 1];
+                    --position;
+                }
+                ++preset_cursors;
+            }
+            cursors[position] = {queue, id, points};
+            ++cursor_count;
         }
     }
 

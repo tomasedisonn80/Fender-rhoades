@@ -20,6 +20,7 @@ constexpr int32 frames = 512;
 constexpr int32 mute_at = 140;
 constexpr int32 release_at = 192;
 constexpr int32 restore_at = 384;
+constexpr int32 preset_at = 320;
 constexpr int32 restrike_at = 400;
 constexpr int32 all_notes_off_at = 440;
 
@@ -34,18 +35,24 @@ struct Render {
 };
 
 template <class Sample>
-Render<Sample> render(bool split) {
+Render<Sample> render(bool split, bool preset_first) {
     MarkIProcessor processor;
     require(processor.initialize(nullptr) == kResultOk, "initialize processor");
     constexpr auto sample_size = std::is_same_v<Sample, double> ? kSample64 : kSample32;
     ProcessSetup setup{kRealtime, sample_size, frames, 48000.0};
     require(processor.setupProcessing(setup) == kResultOk, "configure processor");
     require(processor.setActive(true) == kResultOk, "activate processor");
-    ParameterChanges pending{1};
-    int32 flush_index = 0;
-    auto* initial_expression = pending.addParameterData(kParamExpression, flush_index);
-    require(initial_expression &&
-            initial_expression->addPoint(0, 0.7, flush_index) == kResultOk, "queue zero-frame flush");
+    ParameterChanges pending{3};
+    const auto queue_initial = [&](ParamID id, double value) {
+        int32 index = 0;
+        auto* queue = pending.addParameterData(id, index);
+        require(queue && queue->addPoint(0, value, index) == kResultOk, "queue zero-frame flush");
+    };
+    constexpr auto volume = static_cast<ParamID>(rhodes::MarkIParamId::Volume);
+    if (preset_first) { queue_initial(kParamPreset, 0.0); }
+    queue_initial(volume, 0.31);
+    queue_initial(kParamExpression, 0.7);
+    if (!preset_first) { queue_initial(kParamPreset, 0.0); }
     ProcessData flush{};
     flush.symbolicSampleSize = sample_size;
     flush.inputParameterChanges = &pending;
@@ -53,7 +60,7 @@ Render<Sample> render(bool split) {
     Render<Sample> result;
     auto block = [&](int32 begin, int32 end) {
         const auto includes = [&](int32 frame) { return begin <= frame && frame < end; };
-        ParameterChanges changes{3};
+        ParameterChanges changes{5};
         auto param = [&](ParamID id, int32 frame, double value) {
             if (!includes(frame)) { return; }
             int32 index = 0;
@@ -61,6 +68,9 @@ Render<Sample> render(bool split) {
             require(queue && queue->addPoint(frame - begin, value, index) == kResultOk,
                     "add automation point");
         };
+        if (preset_first) { param(kParamPreset, preset_at, 2.0 / 15.0); }
+        param(volume, preset_at, 0.43);
+        if (!preset_first) { param(kParamPreset, preset_at, 2.0 / 15.0); }
         param(kParamExpression, mute_at, 0.0);
         param(kParamExpression, restore_at, 1.0);
         param(kParamSustain, release_at, 0.25);
@@ -107,7 +117,8 @@ Render<Sample> render(bool split) {
     if (split) {
         block(0, mute_at);
         block(mute_at, release_at);
-        block(release_at, restore_at);
+        block(release_at, preset_at);
+        block(preset_at, restore_at);
         block(restore_at, all_notes_off_at);
         block(all_notes_off_at, frames);
     } else { block(0, frames); }
@@ -121,6 +132,7 @@ Render<Sample> render_engine() {
     rhodes::MarkIEngine engine;
     require(engine.prepare(48000.0), "prepare independent engine timeline");
     engine.set_params(rhodes::kMarkIPresets[0].params);
+    engine.set_param(rhodes::MarkIParamId::Volume, 0.31);
     engine.set_expression(0.7);
     Render<Sample> result;
     for (std::size_t frame = 0; frame < result.left.size(); ++frame) {
@@ -129,6 +141,10 @@ Render<Sample> render_engine() {
         if (frame == release_at) {
             engine.set_sustain(0.25);
             engine.note_off(60);
+        }
+        if (frame == preset_at) {
+            engine.set_params(rhodes::kMarkIPresets[2].params);
+            engine.set_param(rhodes::MarkIParamId::Volume, 0.43);
         }
         if (frame == restore_at) {
             engine.set_expression(1.0);
@@ -145,9 +161,11 @@ Render<Sample> render_engine() {
 
 template <class Sample>
 void check_timing() {
-    const auto joined = render<Sample>(false);
-    const auto split = render<Sample>(true);
+    const auto joined = render<Sample>(false, false);
+    const auto split = render<Sample>(true, true);
     require(joined == split, "Mark I automation depends on host block boundaries");
+    require(joined == render<Sample>(false, true) && split == render<Sample>(true, false),
+            "same-sample overrides depend on preset queue order");
     require(joined == render_engine<Sample>(), "VST3 points do not arrive at their stated frames");
 }
 

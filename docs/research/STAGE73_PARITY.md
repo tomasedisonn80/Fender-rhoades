@@ -771,3 +771,15 @@ test covers binary64 round-trip, invalid discrete values, truncation,
 nonfinite values, and oversized input. All five standalone checks and the
 VST3 browser/validator checks passed. This checkpoint adds the user slot
 to the standalone only, not to the VST3 browser.
+
+### VST3 preset and control ordering
+
+When a host supplies a preset change and an individual knob value at the
+same sample, Mark I now loads the factory base first and applies the
+knob override second. Previously, the host's parameter-queue order
+could let the preset erase an explicit value. The same rule applies to
+zero-frame parameter flushes. The regression supplies both queue orders
+and both split and joined buffers, then compares the binary32 and
+binary64 output to an independent timeline. All nine targeted Linux VST3
+checks passed. This prepares the processor for portable user sounds, but
+does not yet add user-slot controls to the VST3 editor.
