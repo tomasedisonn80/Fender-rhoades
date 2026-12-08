@@ -8,6 +8,7 @@
 #include <bit>
 #include <cstdint>
 #include <cstring>
+#include <cmath>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -85,6 +86,26 @@ void exercise(const char* path) {
     require(component && controller, "get Mark I audio and controller interfaces");
     require(component->initialize(&host) == sdk::kResultOk &&
             controller->initialize(&host) == sdk::kResultOk, "initialize Mark I");
+    const auto try_value = [&](vst::ParamID id, std::u16string_view input,
+                               bool okay, double expected = 0.0) {
+        vst::String128 text{};
+        require(input.size() < 128, "oversized test input");
+        for (std::size_t i = 0; i < input.size(); ++i) { text[i] = input[i]; }
+        double value = -0.25;
+        const auto status = controller->getParamValueByString(id, text, value);
+        require(okay ? status == sdk::kResultOk && std::abs(value - expected) < 1e-10
+                     : status != sdk::kResultOk && value == -0.25,
+                "typed Mark I value was misinterpreted");
+    };
+    try_value(7, u"-6.0 dB", true, 0.25);
+    try_value(13, u"  5.25 Hz ", true, 0.5);
+    try_value(18, u"2.12", true, 0.5);
+    try_value(21, u"2.40 s", true, 0.5);
+    try_value(0, u"43%", true, 0.43);
+    for (const auto text : {u"43% extra", u"43 Hz", u"0x2bp0", u"43\u0125", u"nan", u"43.1.2"}) {
+        try_value(0, text, false);
+    }
+    try_value(13, u"5.25 dB", false);
     const auto before_audio = component_state(*component);
     const auto before_display = display_state(*controller);
     auto valid = settings();

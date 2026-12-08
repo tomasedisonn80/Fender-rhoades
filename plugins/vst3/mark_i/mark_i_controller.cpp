@@ -142,7 +142,13 @@ tresult PLUGIN_API MarkIController::getParamValueByString(
     ParamID id, TChar* string, ParamValue& valueNormalized) {
     if (string == nullptr) { return kInvalidArgument; }
     char ascii[128]{};
-    UString(string, 128).toAscii(ascii, sizeof(ascii));
+    std::size_t length = 0;
+    while (length < sizeof(ascii) && string[length] != 0) {
+        if (static_cast<unsigned>(string[length]) > 0x7f) { return kResultFalse; }
+        ascii[length] = static_cast<char>(string[length]);
+        ++length;
+    }
+    if (length == sizeof(ascii)) { return kResultFalse; }
     std::string_view sv(ascii);
 
     if (id == kParamPreset) {
@@ -168,7 +174,18 @@ tresult PLUGIN_API MarkIController::getParamValueByString(
     if (id < static_cast<ParamID>(kMarkIParamCount)) {
         char* end = nullptr;
         const double num = std::strtod(ascii, &end);
-        if (end == ascii || !std::isfinite(num)) { return kResultFalse; }
+        if (end == ascii || !std::isfinite(num) ||
+            std::string_view(ascii, static_cast<std::size_t>(end - ascii)).find_first_of("xXpP") !=
+                std::string_view::npos) {
+            return kResultFalse;
+        }
+        auto suffix = std::string_view(end);
+        constexpr std::string_view whitespace = " \t\r\n";
+        const auto first = suffix.find_first_not_of(whitespace);
+        if (first != std::string_view::npos) {
+            suffix = suffix.substr(first, suffix.find_last_not_of(whitespace) - first + 1);
+            if (suffix != kMarkIParamTable[id].unit) { return kResultFalse; }
+        }
         switch (static_cast<MarkIParamId>(id)) {
             case MarkIParamId::Bass:
             case MarkIParamId::Treble:
