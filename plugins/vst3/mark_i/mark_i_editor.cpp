@@ -117,6 +117,8 @@ public:
         // 6. Walnut trim rail above keyboard
         ctx->setFillColor(CColor(76, 44, 24, 255));
         ctx->drawRect(CRect(0, 392, kEditorWidth, 406), kDrawFilled);
+        draw_text(ctx, CRect(340, 392, 700, 406), "CTRL-CLICK KNOB TO RESET", 9.0,
+                  CColor(224, 199, 158, 255), kCenterText, false);
         ctx->setFillColor(CColor(120, 24, 24, 255)); // Classic red keybed felt strip
         ctx->drawRect(CRect(0, 406, kEditorWidth, 412), kDrawFilled);
 
@@ -235,6 +237,10 @@ public:
         // Knobs
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
             if (knobs_[i].hit_rect.pointInside(where)) {
+                if (buttons.isControlSet() || buttons.isAppleSet()) {
+                    reset_knob(knobs_[i].param);
+                    return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+                }
                 dragging_knob_ = static_cast<int>(i);
                 drag_start_y_ = where.y;
                 drag_start_val_ = param_value(knobs_[i].param);
@@ -710,6 +716,23 @@ private:
         const double v = controller_->getParamNormalized(kParamPreset);
         return std::min(static_cast<std::size_t>(std::lround(v * static_cast<double>(kMarkIPresetCount - 1))),
                         kMarkIPresetCount - 1);
+    }
+
+    void reset_knob(MarkIParamId id) {
+        const SharedPointer<MarkIPanelView> keep_alive{this};
+        const Steinberg::IPtr<MarkIController> owner{controller_};
+        const auto& factory = kMarkIPresets[current_preset_index()].params;
+        const auto parameter = static_cast<Steinberg::Vst::ParamID>(id);
+        const double previous = owner->getParamNormalized(parameter);
+        const double target = factory.get_normalized(id);
+        if (previous == target || owner->beginEdit(parameter) != Steinberg::kResultOk) { return; }
+        if (owner->setParamNormalized(parameter, target) == Steinberg::kResultOk &&
+            owner->performEdit(parameter, target) != Steinberg::kResultOk &&
+            owner->getParamNormalized(parameter) == target) {
+            (void)owner->setParamNormalized(parameter, previous);
+        }
+        (void)owner->endEdit(parameter);
+        invalid();
     }
 
     void set_param_via_controller(MarkIParamId id, double v) {

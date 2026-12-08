@@ -675,6 +675,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
 
         draw_lamp(23, 398, pedal);
         draw_text(34, 401, "SUSTAIN", 9.0, 0.92, 0.84, 0.70, true);
+        draw_text(413, 402, "CTRL-CLICK KNOB TO RESET", 9.0, 0.88, 0.78, 0.62);
 
         // Keep the output meters on the rail, away from the Browse button.
         constexpr double meter_x = 883, meter_w = 137;
@@ -903,16 +904,24 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                         }
                     }
                     if (!hit_cab && !hit_effect) {
+                        bool hit_knob = false;
                         for (std::size_t i = 0; i < knobs.size(); ++i) {
                             if (knobs[i].hit.contains(px, py)) {
-                                dragging_knob = static_cast<int>(i);
-                                drag_start_y = py;
                                 std::lock_guard<std::mutex> lock(host.mutex);
-                                drag_start_val = host.engine.params().get_normalized(knobs[i].param);
+                                const auto id = knobs[i].param;
+                                if (ev.xbutton.state & ControlMask) {
+                                    const auto& factory = kMarkIPresets[host.preset_index].params;
+                                    host.engine.set_param(id, factory.get_normalized(id));
+                                } else {
+                                    dragging_knob = static_cast<int>(i);
+                                    drag_start_y = py;
+                                    drag_start_val = host.engine.params().get_normalized(id);
+                                }
+                                hit_knob = true;
                                 break;
                             }
                         }
-                        if (dragging_knob < 0 && kb_rect.contains(px, py)) {
+                        if (!hit_knob && kb_rect.contains(px, py)) {
                             const int n = hit_keyboard(px, py);
                             if (n >= kMarkIMinMidi && n <= kMarkIMaxMidi) {
                                 std::lock_guard<std::mutex> lock(host.mutex);

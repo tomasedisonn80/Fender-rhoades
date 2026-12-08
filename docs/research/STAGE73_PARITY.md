@@ -736,3 +736,12 @@ preset unchanged and that loading the filtered row selects factory
 slot 3. The standalone X11 test verified the same result using mouse
 selection for the filter. Five standalone and nine targeted VST3 checks
 passed.
+
+Ctrl-clicking a rotary knob now restores that control's value from the
+loaded factory preset in both editors, leaving other edits intact. The
+VST3 applies it as one balanced host gesture and rolls back the displayed
+value if the host rejects the change. The native Linux test verified
+both outcomes with an independently edited Bark control. The standalone
+X11 test verified that the Volume knob returned to its original paint
+after a drag while Bark stayed at its edited position. Five standalone
+and nine targeted VST3 checks passed.

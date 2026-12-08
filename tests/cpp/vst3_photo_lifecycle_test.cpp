@@ -373,8 +373,9 @@ public:
         check(xcb_destroy_window_checked(connection_, parent_), "destroy parent after removal");
         parent_ = XCB_WINDOW_NONE;
     }
+    vst::IEditController& mark_i_controller() { return *controller_; }
     void button(bool down, std::uint8_t detail, bool sibling = false,
-                std::int16_t x = -1, std::int16_t y = -1) {
+                std::int16_t x = -1, std::int16_t y = -1, bool control = false) {
         require(!sibling || sibling_, "sibling input without an editor");
         const auto window = sibling ? sibling_->child : child_;
         xcb_button_press_event_t event{};
@@ -387,7 +388,7 @@ public:
         event.event_x = x >= 0 ? x : (mark_i_ ? 62 : 213);
         event.event_y = y >= 0 ? y : (mark_i_ ? 156 : 305);
         event.root_x = event.event_x; event.root_y = event.event_y;
-        event.state = down ? 0 : XCB_BUTTON_MASK_1;
+        event.state = (down ? 0 : XCB_BUTTON_MASK_1) | (control ? XCB_MOD_MASK_CONTROL : 0);
         send(event, down ? XCB_EVENT_MASK_BUTTON_PRESS : XCB_EVENT_MASK_BUTTON_RELEASE, window);
     }
     void drag_to(std::int16_t x, std::int16_t y) {
@@ -840,6 +841,25 @@ void run(const char* bundle, std::string_view selector) {
         fixture.await_pixel(key_b, key_y, {246, 192, 92});
         fixture.button(false, 1, false, key_b, key_y);
         fixture.await_pixel(key_b, key_y, {244, 240, 228});
+        auto& mark_controller = fixture.mark_i_controller();
+        require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk &&
+                mark_controller.setParamNormalized(1, 0.83) == sdk::kResultOk, "set modified factory values");
+        const auto reset_volume = [&] {
+            fixture.button(true, 1, false, 62, 156, true);
+            fixture.button(false, 1, false, 62, 156, true);
+            host.until([&] { return host.ends == 1; }, "knob reset did not close its edit gesture");
+        };
+        host.reject_mark_i_perform = true;
+        reset_volume();
+        require(mark_controller.getParamNormalized(0) == 0.26, "refused knob reset was not rolled back");
+        host.reject_mark_i_perform = false;
+        host.reset_counts();
+        reset_volume();
+        require(host.begins == 1 && host.performs == 1 && host.ends == 1 &&
+                host.last_mark_i_parameter[0] == 0.80 && mark_controller.getParamNormalized(0) == 0.80 &&
+                mark_controller.getParamNormalized(1) == 0.83 && host.mark_i_preset_edits == 0,
+                "knob reset did not restore just the chosen factory value");
+        host.reset_counts();
         for (int i = 0; i < 2; ++i) {
             fixture.button(true, 1);
             host.until([&] { return host.begins == 1; }, "Mark I volume press not dispatched");
