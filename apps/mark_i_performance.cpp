@@ -2,6 +2,7 @@
 #include "rhodes/mark_i_presets.hpp"
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <charconv>
 #include <chrono>
@@ -27,6 +28,33 @@ unsigned read_unsigned(std::string_view text, unsigned max) {
     const auto result = std::from_chars(text.data(), text.data() + text.size(), value);
     return result.ec == std::errc{} && result.ptr == text.data() + text.size() && value <= max
         ? value : 0;
+}
+
+constexpr unsigned controls_cycle = 16;
+constexpr unsigned controls_release = 8;
+constexpr std::array phase_names{"retrigger", "held", "release", "pedal_tail"};
+
+constexpr std::size_t controls_phase(unsigned block) noexcept {
+    const unsigned step = block % controls_cycle;
+    if (step == 0) { return 0; }
+    if (step < controls_release) { return 1; }
+    return step == controls_release ? 2 : 3;
+}
+
+struct PhaseTimings {
+    std::vector<double> wall;
+#if defined(__linux__)
+    std::vector<double> cpu;
+#endif
+};
+
+void write_phase_stats(std::string_view clock, std::vector<double>& samples, double deadline) {
+    std::sort(samples.begin(), samples.end());
+    const auto missed = std::count_if(samples.begin(), samples.end(),
+        [deadline](double duration) { return duration > deadline; });
+    std::cout << ",\"" << clock << "_median_us\":" << samples[samples.size() / 2]
+              << ",\"" << clock << "_p99_us\":" << samples[(samples.size() - 1) * 99 / 100]
+              << ",\"" << clock << "_over_deadline\":" << missed;
 }
 
 #if defined(__linux__)
@@ -67,6 +95,15 @@ int main(int argc, char** argv) {
     };
     std::vector<double> left(frames), right(frames), times;
     times.reserve(blocks);
+    std::array<PhaseTimings, phase_names.size()> phases;
+    if (scenario == "controls") {
+        for (auto& phase : phases) {
+            phase.wall.reserve(blocks);
+#if defined(__linux__)
+            phase.cpu.reserve(blocks);
+#endif
+        }
+    }
 #if defined(__linux__)
     std::vector<double> cpu_times;
     cpu_times.reserve(blocks);
@@ -85,7 +122,7 @@ int main(int argc, char** argv) {
         }
 #endif
         const auto before = std::chrono::steady_clock::now();
-        if (block % (scenario == "controls" ? 16 : 128) == 0) { play(); }
+        if (block % (scenario == "controls" ? controls_cycle : 128) == 0) { play(); }
         if (scenario == "held") {
             engine->set_pitch_bend(0.73);
         } else if (scenario == "moving") {
@@ -98,7 +135,7 @@ int main(int argc, char** argv) {
             engine->set_param(rhodes::MarkIParamId::Bell, 1.0 - ramp);
             engine->set_param(rhodes::MarkIParamId::Bark, ramp);
             engine->set_sustain(0.25 + 0.5 * ramp);
-            if (block % 16 == 8) { engine->all_notes_off(); }
+            if (block % controls_cycle == controls_release) { engine->all_notes_off(); }
         }
         engine->process_double(left, right);
         const auto after = std::chrono::steady_clock::now();
@@ -112,9 +149,11 @@ int main(int argc, char** argv) {
         if (block < 8) { continue; }
         const double wall = std::chrono::duration<double, std::micro>(after - before).count();
         times.push_back(wall);
+        if (scenario == "controls") { phases[controls_phase(block)].wall.push_back(wall); }
 #if defined(__linux__)
         const double cpu = static_cast<double>(cpu_after - cpu_before) / 1000.0;
         cpu_times.push_back(cpu);
+        if (scenario == "controls") { phases[controls_phase(block)].cpu.push_back(cpu); }
         if (wall > deadline_us && cpu <= deadline_us) { ++wall_only_misses; }
 #endif
         for (const auto buffer : {std::span<const double>(left), std::span<const double>(right)}) {
@@ -151,5 +190,22 @@ int main(int argc, char** argv) {
               << ",\"thread_cpu_max_us\":" << cpu_times.back()
               << ",\"thread_cpu_over_deadline\":" << cpu_missed;
 #endif
+    if (scenario == "controls") {
+        std::cout << ",\"phases\":[";
+        bool first = true;
+        for (std::size_t i = 0; i < phases.size(); ++i) {
+            auto& phase = phases[i];
+            if (phase.wall.empty()) { continue; }
+            if (!first) { std::cout << ','; }
+            first = false;
+            std::cout << "{\"name\":\"" << phase_names[i] << "\",\"blocks\":" << phase.wall.size();
+            write_phase_stats("wall", phase.wall, deadline_us);
+#if defined(__linux__)
+            write_phase_stats("thread_cpu", phase.cpu, deadline_us);
+#endif
+            std::cout << '}';
+        }
+        std::cout << ']';
+    }
     std::cout << "}\n";
 }

@@ -603,3 +603,20 @@ The [raw runs](../validation/mark-i-thread-cpu-linux-20261208.json)
 include both sets of timings and the wall-only count. The three benchmark
 smoke tests passed, and all four instrumented scenarios retained their
 uninstrumented audio fingerprints in the fixed-input check.
+
+The live-controls probe now separates retrigger, held, release, and
+pedal-tail blocks. In the 73-voice, 96 kHz, 64-frame case, retriggers were
+most likely to exceed the CPU budget (23 of 640, or 3.6%). Held blocks
+contributed the largest count (75 of 4,480, or 1.7%). The median per-run
+thread CPU medians were 438 µs for retriggers, 275 µs for held blocks,
+244 µs for release, and 244 µs for the pedal tail. At 128 frames,
+retrigger p99 was still above budget (1,651 µs against 1,333 µs), while
+the other phase p99s were below budget in the median of the five repeats.
+
+Each phase includes the scheduled control changes and audio rendering.
+The data suggest looking first at the cost of repeatedly striking a full
+chord, but also retaining a separate check for held-block tail latency.
+The [raw phase timings](../validation/mark-i-control-phases-linux-20261208.json)
+include counts and wall/CPU p99 by phase. Phase counts and exceedances
+sum to their run totals, and the 64-frame fingerprints match the previous
+probe. All three benchmark smoke tests passed.
