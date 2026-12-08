@@ -3,6 +3,7 @@
 #include "audition_keys.hpp"
 #include "note_sources.hpp"
 #include "rhodes/audition_drag.hpp"
+#include "rhodes/mark_i_keybed.hpp"
 #include "sustain_sources.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 #include "wav_writer.hpp"
@@ -341,11 +342,6 @@ struct Rect {
     }
 };
 
-bool is_black_key(int midi) noexcept {
-    const int pc = midi % 12;
-    return pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
-}
-
 int keysym_to_semitone(KeySym ks) noexcept {
     switch (ks) {
         case XK_z: return 0;  case XK_s: return 1;  case XK_x: return 2;  case XK_d: return 3;
@@ -480,30 +476,11 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         host.notes.update(host.engine, standalone::NoteSources::mouse, note, velocity);
     };
     const auto mouse_velocity = [&](double y) {
-        return std::clamp((y - kb_rect.y) / kb_rect.h, 0.25, 1.0);
+        return mark_i_mouse_velocity((y - kb_rect.y) / kb_rect.h);
     };
 
-    auto hit_keyboard = [&](double px, double py) -> int {
-        constexpr int kWhites = 43;
-        const double kw = kb_rect.w / static_cast<double>(kWhites);
-        const double bw = kw * 0.64;
-        const double bh = kb_rect.h * 0.62;
-        if (py <= kb_rect.y + bh) {
-            int wi = 0;
-            for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
-                if (!is_black_key(m)) { ++wi; continue; }
-                const double cx = kb_rect.x + static_cast<double>(wi) * kw;
-                if (px >= cx - bw * 0.5 && px <= cx + bw * 0.5) { return m; }
-            }
-        }
-        int wi = 0;
-        for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
-            if (is_black_key(m)) { continue; }
-            const double x0 = kb_rect.x + static_cast<double>(wi) * kw;
-            if (px >= x0 && px < x0 + kw) { return m; }
-            ++wi;
-        }
-        return -1;
+    const auto hit_keyboard = [&](double px, double py) {
+        return mark_i_key_at((px - kb_rect.x) / kb_rect.w, (py - kb_rect.y) / kb_rect.h);
     };
 
     auto draw_text = [&](double x, double y, const char* txt, double sz,
@@ -637,13 +614,12 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         cairo_fill(cr);
 
         // 73-Key Keyboard
-        constexpr int kWhites = 43;
-        const double kw = kb_rect.w / static_cast<double>(kWhites);
-        const double bw = kw * 0.64;
-        const double bh = kb_rect.h * 0.62;
+        const double kw = kb_rect.w / static_cast<double>(kMarkIWhiteKeys);
+        const double bw = kw * kMarkIBlackKeyWidth;
+        const double bh = kb_rect.h * kMarkIBlackKeyHeight;
         int wi = 0;
         for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
-            if (is_black_key(m)) { continue; }
+            if (mark_i_black_key(m)) { continue; }
             const double x0 = kb_rect.x + static_cast<double>(wi) * kw;
             const bool active = held[static_cast<std::size_t>(m - kMarkIMinMidi)];
             cairo_set_source_rgb(cr, active ? 0.96 : 0.95, active ? 0.75 : 0.94, active ? 0.36 : 0.89);
@@ -653,7 +629,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         }
         wi = 0;
         for (int m = kMarkIMinMidi; m <= kMarkIMaxMidi; ++m) {
-            if (!is_black_key(m)) { ++wi; continue; }
+            if (!mark_i_black_key(m)) { ++wi; continue; }
             const double cx = kb_rect.x + static_cast<double>(wi) * kw;
             const bool active = held[static_cast<std::size_t>(m - kMarkIMinMidi)];
             cairo_set_source_rgb(cr, active ? 0.87 : 0.10, active ? 0.58 : 0.10, active ? 0.19 : 0.12);

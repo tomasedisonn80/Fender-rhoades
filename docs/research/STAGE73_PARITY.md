@@ -450,3 +450,9 @@ loaded Linux X11 host test now checks the highlight on press, across two
 keys, outside the keybed, on re-entry, and after button release. This
 checks the editor's interaction and paint, not a DAW audio capture.
 All nine targeted native VST3 checks and all seven native Mark I tests passed.
+
+The standalone and VST3 now share the 73-key hit map and mouse velocity
+curve. The regression visits every key and checks that the white key below
+each short black key can still be played. Positions outside the keybed are
+silent, and the same relative pointer depth produces the same velocity
+in both versions.

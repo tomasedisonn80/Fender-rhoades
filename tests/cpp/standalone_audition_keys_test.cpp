@@ -1,6 +1,7 @@
 #include "../../apps/standalone/audition_keys.hpp"
 #include "../../apps/standalone/note_sources.hpp"
 #include "rhodes/audition_drag.hpp"
+#include "rhodes/mark_i_keybed.hpp"
 #include "../../apps/standalone/sustain_sources.hpp"
 
 #include <iostream>
@@ -26,6 +27,24 @@ int main() {
     if (events != std::vector<int>{48, -48, 60, 64, -60, -64}) {
         std::cerr << "Audition key ownership did not survive octave shift, repeat or focus loss\n";
         return 1;
+    }
+    static_assert(rhodes::kMarkIWhiteKeys == 43);
+    static_assert(rhodes::mark_i_key_at(0.0, 0.0) == 28);
+    static_assert(rhodes::mark_i_key_at(0.999, 0.999) == 100);
+    static_assert(rhodes::mark_i_key_at(1.0, 0.5) == -1);
+    static_assert(rhodes::mark_i_key_at(0.5, -0.01) == -1);
+    static_assert(rhodes::mark_i_mouse_velocity(0.1) == 0.25);
+    int white = 0;
+    for (int midi = 28; midi <= 100; ++midi) {
+        const bool black = rhodes::mark_i_black_key(midi);
+        const double x = (white + (black ? 0.0 : 0.5)) / 43.0;
+        const double y = black ? 0.25 : 0.85;
+        if (rhodes::mark_i_key_at(x, y) != midi ||
+            (black && rhodes::mark_i_key_at(x + 0.01 / 43.0, 0.85) != midi + 1)) {
+            std::cerr << "Keybed hit mismatch for MIDI note " << midi << '\n';
+            return 1;
+        }
+        if (!black) { ++white; }
     }
     events.clear();
     rhodes::AuditionDrag drag;

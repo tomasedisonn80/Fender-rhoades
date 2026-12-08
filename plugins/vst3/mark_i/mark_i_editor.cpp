@@ -3,6 +3,7 @@
 #include "mark_i_ids.hpp"
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/audition_drag.hpp"
+#include "rhodes/mark_i_keybed.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 
@@ -32,11 +33,6 @@ using namespace VSTGUI;
 
 inline constexpr CCoord kEditorWidth = 1040.0;
 inline constexpr CCoord kEditorHeight = 560.0;
-
-[[nodiscard]] bool is_black_key(int midi) noexcept {
-    const int pc = midi % 12;
-    return pc == 1 || pc == 3 || pc == 6 || pc == 8 || pc == 10;
-}
 
 class MarkIPanelView final : public CView {
 public:
@@ -232,8 +228,8 @@ public:
         if (where.y >= keyboard_rect_.top && where.y <= keyboard_rect_.bottom) {
             const int note = hit_test_keyboard(where);
             if (note >= kMarkIMinMidi && note <= kMarkIMaxMidi) {
-                const double vel = std::clamp(
-                    (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
+                const double vel = mark_i_mouse_velocity(
+                    (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight());
                 audition_drag_.begin(note, vel, audition_note_callback());
                 return kMouseEventHandled;
             }
@@ -322,8 +318,8 @@ public:
         }
         if (audition_drag_.active()) {
             const int note = keyboard_rect_.pointInside(where) ? hit_test_keyboard(where) : -1;
-            const double vel = std::clamp(
-                (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
+            const double vel = mark_i_mouse_velocity(
+                (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight());
             audition_drag_.move(note, vel, audition_note_callback());
             return kMouseEventHandled;
         }
@@ -679,14 +675,13 @@ private:
 
     void draw_keyboard(CDrawContext* ctx) const {
         // 73 keys from E1 (28) to E7 (100) contain exactly 43 white keys
-        constexpr int kWhiteCount = 43;
-        const CCoord kw = keyboard_rect_.getWidth() / static_cast<CCoord>(kWhiteCount);
+        const CCoord kw = keyboard_rect_.getWidth() / static_cast<CCoord>(kMarkIWhiteKeys);
         const CCoord kh = keyboard_rect_.getHeight();
 
         // Draw white keys
         int w_idx = 0;
         for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
-            if (is_black_key(midi)) { continue; }
+            if (mark_i_black_key(midi)) { continue; }
             const CCoord x0 = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
             const CRect kr(x0, keyboard_rect_.top, x0 + kw - 1.0, keyboard_rect_.bottom);
             const bool active = (midi == audition_drag_.note());
@@ -700,10 +695,10 @@ private:
 
         // Draw black keys
         w_idx = 0;
-        const CCoord bw = kw * 0.64;
-        const CCoord bh = kh * 0.62;
+        const CCoord bw = kw * kMarkIBlackKeyWidth;
+        const CCoord bh = kh * kMarkIBlackKeyHeight;
         for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
-            if (!is_black_key(midi)) {
+            if (!mark_i_black_key(midi)) {
                 ++w_idx;
                 continue;
             }
@@ -718,36 +713,8 @@ private:
     }
 
     [[nodiscard]] int hit_test_keyboard(const CPoint& p) const {
-        constexpr int kWhiteCount = 43;
-        const CCoord kw = keyboard_rect_.getWidth() / static_cast<CCoord>(kWhiteCount);
-        const CCoord bw = kw * 0.64;
-        const CCoord bh = keyboard_rect_.getHeight() * 0.62;
-
-        // Check black keys first (on top)
-        if (p.y <= keyboard_rect_.top + bh) {
-            int w_idx = 0;
-            for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
-                if (!is_black_key(midi)) {
-                    ++w_idx;
-                    continue;
-                }
-                const CCoord cx = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
-                if (p.x >= cx - bw * 0.5 && p.x <= cx + bw * 0.5) {
-                    return midi;
-                }
-            }
-        }
-        // Check white keys
-        int w_idx = 0;
-        for (int midi = kMarkIMinMidi; midi <= kMarkIMaxMidi; ++midi) {
-            if (is_black_key(midi)) { continue; }
-            const CCoord x0 = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
-            if (p.x >= x0 && p.x < x0 + kw) {
-                return midi;
-            }
-            ++w_idx;
-        }
-        return -1;
+        return mark_i_key_at((p.x - keyboard_rect_.left) / keyboard_rect_.getWidth(),
+                             (p.y - keyboard_rect_.top) / keyboard_rect_.getHeight());
     }
 
     MarkIController* controller_ = nullptr;
