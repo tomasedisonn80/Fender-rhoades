@@ -1062,3 +1062,12 @@ with the latch held and the ordinary release when closing a latched
 editor. A processor-render comparison also confirmed that turning
 off the editor latch with the DAW pedal down did not change the
 audio. All nine focused VST3 checks passed.
+
+Ardour 8.12 also loaded the `850ffef` editor at 48 kHz using the
+Dummy backend. With Direct DI and chorus, phaser and reverb off,
+a mouse-key strike left more level on Ardour's master meter at the
+same post-release capture delay when Sustain was latched. Turning
+Sustain off dimmed the button and lowered the observed meter
+level. This is a named-host graphical smoke check of the editor
+message path, not a measured audio envelope. Exact release-tail
+comparisons remain covered by the native SDK host test.
