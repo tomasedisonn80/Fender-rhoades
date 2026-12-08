@@ -8,26 +8,26 @@
 namespace rhodes {
 
 inline void mark_i_continuous_text(char* text, std::size_t size, MarkIParamId id, double value) {
-    const double v = MarkIParams::clamp01(value);
+    const double plain = mark_i_control_scale(id).plain(MarkIParams::clamp01(value));
     switch (id) {
         case MarkIParamId::Bass:
         case MarkIParamId::Treble:
-            std::snprintf(text, size, "%+.1f dB", v * 24.0 - 12.0);
+            std::snprintf(text, size, "%+.1f dB", plain);
             break;
         case MarkIParamId::VibratoSpeed:
-            std::snprintf(text, size, "%.2f Hz", 0.5 + 9.5 * v);
+            std::snprintf(text, size, "%.2f Hz", plain);
             break;
         case MarkIParamId::ChorusRate:
-            std::snprintf(text, size, "%.2f Hz", 0.18 + 2.6 * v);
+            std::snprintf(text, size, "%.2f Hz", plain);
             break;
         case MarkIParamId::PhaserRate:
-            std::snprintf(text, size, "%.2f Hz", 0.12 + 4.0 * v);
+            std::snprintf(text, size, "%.2f Hz", plain);
             break;
         case MarkIParamId::ReverbDecay:
-            std::snprintf(text, size, "%.2f s", 0.5 + 3.8 * v);
+            std::snprintf(text, size, "%.2f s", plain);
             break;
         default:
-            std::snprintf(text, size, "%.0f%%", v * 100.0);
+            std::snprintf(text, size, "%.0f%%", plain);
             break;
     }
 }

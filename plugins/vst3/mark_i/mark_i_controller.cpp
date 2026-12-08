@@ -186,27 +186,8 @@ tresult PLUGIN_API MarkIController::getParamValueByString(
             suffix = suffix.substr(first, suffix.find_last_not_of(whitespace) - first + 1);
             if (suffix != kMarkIParamTable[id].unit) { return kResultFalse; }
         }
-        switch (static_cast<MarkIParamId>(id)) {
-            case MarkIParamId::Bass:
-            case MarkIParamId::Treble:
-                valueNormalized = std::clamp((num + 12.0) / 24.0, 0.0, 1.0);
-                return kResultOk;
-            case MarkIParamId::VibratoSpeed:
-                valueNormalized = std::clamp((num - 0.5) / 9.5, 0.0, 1.0);
-                return kResultOk;
-            case MarkIParamId::ChorusRate:
-                valueNormalized = std::clamp((num - 0.18) / 2.6, 0.0, 1.0);
-                return kResultOk;
-            case MarkIParamId::PhaserRate:
-                valueNormalized = std::clamp((num - 0.12) / 4.0, 0.0, 1.0);
-                return kResultOk;
-            case MarkIParamId::ReverbDecay:
-                valueNormalized = std::clamp((num - 0.5) / 3.8, 0.0, 1.0);
-                return kResultOk;
-            default:
-                valueNormalized = std::clamp(num / 100.0, 0.0, 1.0);
-                return kResultOk;
-        }
+        valueNormalized = mark_i_control_scale(static_cast<MarkIParamId>(id)).normalized(num);
+        return kResultOk;
     }
     return EditControllerEx1::getParamValueByString(id, string, valueNormalized);
 }

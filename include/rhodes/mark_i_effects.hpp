@@ -89,8 +89,8 @@ public:
         if (!std::isfinite(mono_in)) { mono_in = 0.0; }
 
         // Smooth key continuous parameters to prevent zipper noise
-        const double target_bass = std::pow(10.0, (p.bass * 24.0 - 12.0) / 20.0);
-        const double target_treble = std::pow(10.0, (p.treble * 24.0 - 12.0) / 20.0);
+        const double target_bass = std::pow(10.0, (mark_i_control_scale(MarkIParamId::Bass).plain(p.bass)) / 20.0);
+        const double target_treble = std::pow(10.0, (mark_i_control_scale(MarkIParamId::Treble).plain(p.treble)) / 20.0);
         const double target_drive = p.drive;
         const double target_vib_depth = p.vibrato_on
             ? std::clamp(p.vibrato_depth + 0.45 * mod_wheel_depth, 0.0, 1.0)
@@ -152,7 +152,7 @@ public:
         // 4. Suitcase Optical Stereo Vibrato (Auto-Pan Tremolo)
         double left = x;
         double right = x;
-        const double vib_hz = 0.5 + 9.5 * p.vibrato_speed;
+        const double vib_hz = mark_i_control_scale(MarkIParamId::VibratoSpeed).plain(p.vibrato_speed);
         // Softly rounded optical LDR wave (between sine and smooth trapezoid)
         const double raw_sin = std::sin(2.0 * std::numbers::pi * vib_phase_);
         const double optical_wave = std::tanh(1.35 * raw_sin) / std::tanh(1.35);
@@ -174,7 +174,7 @@ public:
         // 5. Analog BBD Stereo Chorus
         chorus_buf_l_[chorus_write_] = left;
         chorus_buf_r_[chorus_write_] = right;
-        const double ch_hz = 0.18 + 2.6 * p.chorus_rate;
+        const double ch_hz = mark_i_control_scale(MarkIParamId::ChorusRate).plain(p.chorus_rate);
         chorus_phase_ += ch_hz * inv_sr_;
         if (chorus_phase_ >= 1.0) { chorus_phase_ -= 1.0; }
 
@@ -194,7 +194,7 @@ public:
         chorus_write_ = (chorus_write_ + 1) & (kChorusBufferSize - 1);
 
         // 6. Vintage 4-Stage Optical Phaser
-        const double ph_hz = 0.12 + 4.0 * p.phaser_rate;
+        const double ph_hz = mark_i_control_scale(MarkIParamId::PhaserRate).plain(p.phaser_rate);
         phaser_phase_ += ph_hz * inv_sr_;
         if (phaser_phase_ >= 1.0) { phaser_phase_ -= 1.0; }
 
@@ -228,7 +228,7 @@ public:
         // 7. Studio 8-Line Householder FDN Stereo Reverb
         if (sm_reverb_mix_ > kMarkIEffectMixBypassThreshold) {
             if (!fdn_decay_cached_ || fdn_decay_ != p.reverb_decay) {
-                const double rt60 = 0.5 + 3.8 * p.reverb_decay;
+                const double rt60 = mark_i_control_scale(MarkIParamId::ReverbDecay).plain(p.reverb_decay);
                 fdn_damping_ = 0.22 + 0.35 * (1.0 - p.reverb_decay);
                 for (std::size_t i = 0; i < fdn_gains_.size(); ++i) {
                     const double g = std::pow(10.0, -3.0 * static_cast<double>(fdn_lengths_[i]) /

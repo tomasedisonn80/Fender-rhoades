@@ -78,6 +78,32 @@ inline constexpr std::array<MarkIParamInfo, kMarkIParamCount> kMarkIParamTable{{
     {MarkIParamId::ReverbDecay,    "Reverb Decay",    "RvTime", "s",   0.50, 0},
 }};
 
+// Continuous display units. Normalized automation and saved state stay
+// in 0..1. The DSP and both editors share these physical ranges.
+struct MarkIControlScale {
+    double offset;
+    double span;
+
+    [[nodiscard]] constexpr double plain(double normalized) const noexcept {
+        return offset + span * normalized;
+    }
+    [[nodiscard]] constexpr double normalized(double value) const noexcept {
+        return std::clamp((value - offset) / span, 0.0, 1.0);
+    }
+};
+
+[[nodiscard]] constexpr MarkIControlScale mark_i_control_scale(MarkIParamId id) noexcept {
+    switch (id) {
+        case MarkIParamId::Bass:
+        case MarkIParamId::Treble:       return {-12.0, 24.0};
+        case MarkIParamId::VibratoSpeed: return {0.5, 9.5};
+        case MarkIParamId::ChorusRate:   return {0.18, 2.6};
+        case MarkIParamId::PhaserRate:   return {0.12, 4.0};
+        case MarkIParamId::ReverbDecay:  return {0.5, 3.8};
+        default:                        return {0.0, 100.0};
+    }
+}
+
 // The graph and audio engine share the normalized strike response. The engine
 // handles note-off and clamps positive MIDI velocity before calling this.
 [[nodiscard]] inline double mark_i_velocity_response(double velocity, double curve) noexcept {
