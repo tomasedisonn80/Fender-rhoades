@@ -193,3 +193,11 @@ empty query changed nothing, keyboard search loaded Dirty Twin, and clicking
 a filtered row loaded Gospel Warmth. Each load produced one preset edit plus
 22 balanced parameter edits. No new host parameters or state fields were
 added. Plug-in favorites remain out of scope for this checkpoint.
+
+The Mark I VST3 panel accepts host resize requests in a bounded 13:7 aspect
+ratio and scales the VSTGUI view tree for both painting and input. The loaded
+X11 host verified actual child geometry, repainted color patches and preset
+selection at 780×420 and 1248×672, then returned the editor to 1040×560.
+It also checked incorrect aspect-ratio rejection, minimum/maximum constraints,
+and that host-driven resize did not request another host resize. These
+observations use standard display scaling, not a separate HiDPI qualification.

@@ -15,8 +15,10 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <limits>
 #include <numbers>
 #include <string>
 #include <utility>
@@ -635,6 +637,36 @@ public:
         return result;
     }
 
+    Steinberg::tresult PLUGIN_API checkSizeConstraint(Steinberg::ViewRect* size) override {
+        return constrain_size(size, getContentScaleFactor());
+    }
+
+    Steinberg::tresult PLUGIN_API onSize(Steinberg::ViewRect* size) override {
+        if (size == nullptr) { return Steinberg::kInvalidArgument; }
+        if (resizing_) { return Steinberg::kResultFalse; }
+        auto constrained = *size;
+        const auto result = checkSizeConstraint(&constrained);
+        if (result != Steinberg::kResultOk) { return result; }
+        if (constrained.right != size->right || constrained.bottom != size->bottom ||
+            (sizeRequest && (std::floor(sizeRequest->x) != size->getWidth() ||
+                             std::floor(sizeRequest->y) != size->getHeight()))) {
+            return Steinberg::kResultFalse;
+        }
+
+        const auto old_zoom = zoomFactor;
+        zoomFactor = size->getWidth() / (kEditorWidth * getContentScaleFactor());
+        if (getFrame() != nullptr && getFrame()->hasChildren()) {
+            resizing_ = true;
+            const bool changed = getFrame()->setZoom(getAbsScaleFactor());
+            resizing_ = false;
+            if (!changed) {
+                zoomFactor = old_zoom;
+                return Steinberg::kResultFalse;
+            }
+        }
+        return VST3Editor::onSize(size);
+    }
+
     CView* createCustomView(UTF8StringPtr name, const UIAttributes&, const IUIDescription*,
                             VST3Editor*) override {
         if (name == nullptr || std::strcmp(name, "RhodesMarkIView") != 0) { return nullptr; }
@@ -643,6 +675,12 @@ public:
     }
 
 protected:
+    bool beforeSizeChange(const CRect& next, const CRect& previous) override {
+        // onSize reflects the host's decision. Do not request the same resize
+        // back from the host while applying its native frame zoom.
+        return resizing_ || VST3Editor::beforeSizeChange(next, previous);
+    }
+
     bool PLUGIN_API open(void* parent, const PlatformType& platform) override {
         if (getFrame() != nullptr) { return false; }
         const bool opened = VST3Editor::open(parent, platform);
@@ -668,9 +706,33 @@ protected:
     }
 
 private:
+    static Steinberg::tresult constrain_size(Steinberg::ViewRect* size, double scale) {
+        if (size == nullptr || !std::isfinite(scale) || scale <= 0.0) {
+            return Steinberg::kInvalidArgument;
+        }
+        // 1040:560 reduces to 13:7. Quantize to integral native pixels.
+        constexpr std::int64_t unit_width = 13, unit_height = 7;
+        constexpr auto max_coordinate = std::numeric_limits<Steinberg::int32>::max();
+        const double least = std::ceil(60.0 * scale);
+        const double most = std::floor(120.0 * scale);
+        if (least < 1 || most < least || most > max_coordinate / unit_width) {
+            return Steinberg::kInvalidArgument;
+        }
+        const double requested = static_cast<double>(static_cast<std::int64_t>(size->right) - size->left);
+        const auto units = static_cast<std::int64_t>(
+            std::clamp(std::round(requested / unit_width), least, most));
+        const auto right = static_cast<std::int64_t>(size->left) + unit_width * units;
+        const auto bottom = static_cast<std::int64_t>(size->top) + unit_height * units;
+        if (right > max_coordinate || bottom > max_coordinate) { return Steinberg::kInvalidArgument; }
+        size->right = static_cast<Steinberg::int32>(right);
+        size->bottom = static_cast<Steinberg::int32>(bottom);
+        return Steinberg::kResultOk;
+    }
+
     MarkIController* mark_i_controller_ = nullptr;
     MarkIPanelView* panel_ = nullptr;
     bool closing_ = false;
+    bool resizing_ = false;
 };
 
 } // namespace

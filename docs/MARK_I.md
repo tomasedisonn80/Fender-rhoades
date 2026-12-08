@@ -69,7 +69,9 @@ The vertical position on a key controls strike velocity.
 Click **Browse** in the editor to search the factory bank by name, style, or
 description. Click a result, or use Up/Down and Enter to load it. Escape
 closes the search without changing the preset. The standalone favorites
-list is not exposed in the plug-in.
+list is not exposed in the plug-in. In a host that supports drag-resizing plug-in windows,
+the Mark I editor preserves its 13:7 proportions and scales its hit targets with the panel.
+The logical size range is 780×420 to 1560×840.
 
 With the pinned Steinberg VST3 SDK (`3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96`):
 ```sh

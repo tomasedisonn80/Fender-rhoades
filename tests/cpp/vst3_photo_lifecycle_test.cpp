@@ -65,7 +65,7 @@ public:
     std::function<void(Stage)> hook;
     bool refuse_close_timer = false;
     unsigned refused = 0, close_ticks = 0, redraw_ticks = 0;
-    unsigned begins = 0, performs = 0, ends = 0;
+    unsigned begins = 0, performs = 0, ends = 0, resize_requests = 0;
     bool accept_mark_i_preset = false;
     static constexpr vst::ParamID mark_i_preset_id = 100;
     double last_mark_i_preset = -1.0;
@@ -90,6 +90,7 @@ public:
     sdk::uint32 PLUGIN_API addRef() override { return ++references_; }
     sdk::uint32 PLUGIN_API release() override { return --references_; }
     sdk::tresult PLUGIN_API resizeView(sdk::IPlugView* view, sdk::ViewRect* size) override {
+        ++resize_requests;
         return view && size ? view->onSize(size) : sdk::kInvalidArgument;
     }
     sdk::tresult PLUGIN_API registerEventHandler(linux_api::IEventHandler* h, int fd) override {
@@ -270,6 +271,22 @@ public:
     void attach() {
         attach_editor(view.get(), parent_, child_);
     }
+    void resize_mark_i(std::uint16_t width, std::uint16_t height) {
+        require(mark_i_, "unexpected resize in photo fixture");
+        std::array<std::uint32_t, 2> dimensions{width, height};
+        check(xcb_configure_window_checked(connection_, parent_,
+            XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT, dimensions.data()), "resize editor parent");
+        const unsigned requests = host.resize_requests;
+        sdk::ViewRect next{0, 0, width, height};
+        require(view->onSize(&next) == sdk::kResultOk, "Mark I host resize failed");
+        require(host.resize_requests == requests, "Mark I onSize recursively requested host resize");
+        sdk::ViewRect actual{};
+        require(view->getSize(&actual) == sdk::kResultOk && actual.getWidth() == width &&
+                actual.getHeight() == height, "Mark I reported incorrect resized bounds");
+        mark_i_width_ = width;
+        mark_i_height_ = height;
+        await_photo(child_);
+    }
     void open_sibling() {
         require(!sibling_, "sibling editor already exists");
         sibling_ = std::make_unique<Sibling>();
@@ -402,8 +419,8 @@ private:
     }};
     using PatchSums = std::array<std::array<unsigned, 3>, photo_patches.size()>;
     const auto& patches() const { return mark_i_ ? mark_i_patches : photo_patches; }
-    std::uint16_t width() const { return mark_i_ ? 1040 : 1024; }
-    std::uint16_t height() const { return mark_i_ ? 560 : 768; }
+    std::uint16_t width() const { return mark_i_ ? mark_i_width_ : 1024; }
+    std::uint16_t height() const { return mark_i_ ? mark_i_height_ : 768; }
     xcb_window_t create_parent() {
         const auto parent = xcb_generate_id(connection_);
         check(xcb_create_window_checked(connection_, XCB_COPY_FROM_PARENT, parent, root_,
@@ -438,8 +455,10 @@ private:
     PatchSums read_patches(xcb_window_t window) {
         std::array<xcb_get_image_cookie_t, photo_patches.size()> cookies{};
         for (std::size_t i = 0; i < photo_patches.size(); ++i) {
-            cookies[i] = xcb_get_image(connection_, XCB_IMAGE_FORMAT_Z_PIXMAP,
-                window, patches()[i].x, patches()[i].y, 8, 8, 0xffffffffU);
+            const double scale = mark_i_ ? width() / 1040.0 : 1.0;
+            cookies[i] = xcb_get_image(connection_, XCB_IMAGE_FORMAT_Z_PIXMAP, window,
+                static_cast<std::int16_t>(patches()[i].x * scale),
+                static_cast<std::int16_t>(patches()[i].y * scale), 8, 8, 0xffffffffU);
         }
         PatchSums sums{};
         const bool lsb = xcb_get_setup(connection_)->image_byte_order == XCB_IMAGE_ORDER_LSB_FIRST;
@@ -478,10 +497,14 @@ private:
                 xcb_get_window_attributes(connection_, window), nullptr));
             return attributes && attributes->map_state == XCB_MAP_STATE_VIEWABLE;
         }, "native photograph child did not become viewable");
-        const auto geometry = xowned(xcb_get_geometry_reply(connection_,
-            xcb_get_geometry(connection_, window), nullptr));
-        require(geometry && geometry->width == width() && geometry->height == height() &&
-                geometry->depth == 24, "native editor child has unexpected geometry or depth");
+        // Host and plug-in have separate X connections. Native Configure
+        // requests may reach the server after the public onSize call returns.
+        host.until([&] {
+            const auto geometry = xowned(xcb_get_geometry_reply(connection_,
+                xcb_get_geometry(connection_, window), nullptr));
+            return geometry && geometry->width == width() && geometry->height == height() &&
+                   geometry->depth == 24;
+        }, "native editor child has unexpected geometry or depth");
         const auto attributes = xowned(xcb_get_window_attributes_reply(connection_,
             xcb_get_window_attributes(connection_, window), nullptr));
         require(attributes != nullptr, "read native photo visual");
@@ -551,17 +574,55 @@ private:
     xcb_timestamp_t timestamp_ = 1000;
     bool initialized_ = false;
     bool mark_i_ = false;
+    std::uint16_t mark_i_width_ = 1040, mark_i_height_ = 560;
 };
 
 void run(const char* bundle, std::string_view selector) {
     const std::vector<std::string_view> supported{"normal_close", "remove_begin", "remove_perform",
         "remove_end", "nested_pump", "timer_refused", "repeated_remove", "reopen",
         "parent_destroy_after_remove", "release_host_reference_after_remove", "focus_remove",
-        "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse"};
+        "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse", "mark_i_resize"};
     require(std::find(supported.begin(), supported.end(), selector) != supported.end(),
             "unknown lifecycle selector");
-    Fixture fixture{bundle, selector == "mark_i" || selector == "mark_i_browse"};
+    Fixture fixture{bundle, selector.starts_with("mark_i")};
     auto& host = fixture.host;
+    if (selector == "mark_i_resize") {
+        require(fixture.view->canResize() == sdk::kResultTrue, "Mark I does not advertise resize");
+        require(fixture.view->checkSizeConstraint(nullptr) == sdk::kInvalidArgument,
+                "Mark I accepted a null constraint request");
+        sdk::ViewRect small{5, 7, 200, 300}, large{0, 0, 3000, 3000}, wide{0, 0, 1246, 400};
+        require(fixture.view->checkSizeConstraint(&small) == sdk::kResultOk &&
+                small.getWidth() == 780 && small.getHeight() == 420, "Mark I minimum size");
+        require(fixture.view->checkSizeConstraint(&large) == sdk::kResultOk &&
+                large.getWidth() == 1560 && large.getHeight() == 840, "Mark I maximum size");
+        require(fixture.view->checkSizeConstraint(&wide) == sdk::kResultOk &&
+                wide.getWidth() == 1248 && wide.getHeight() == 672, "Mark I aspect ratio");
+        sdk::ViewRect off_ratio{0, 0, 1248, 400};
+        require(fixture.view->onSize(&off_ratio) != sdk::kResultOk, "Mark I accepted off-ratio resize");
+        host.accept_mark_i_preset = true;
+        auto click = [&](std::int16_t x, std::int16_t y, double zoom) {
+            const auto px = static_cast<std::int16_t>(x * zoom);
+            const auto py = static_cast<std::int16_t>(y * zoom);
+            fixture.button(true, 1, false, px, py);
+            fixture.button(false, 1, false, px, py);
+            host.pump();
+        };
+        auto choose = [&](std::string_view search, double zoom, unsigned edit, double expected) {
+            click(402, 28, zoom);
+            for (const char c : search) { fixture.key(static_cast<xcb_keysym_t>(c)); }
+            host.pump();
+            click(350, 163, zoom);
+            host.until([&] { return host.mark_i_preset_edits == edit; }, "resized search row did not load");
+            require(host.last_mark_i_preset == expected, "resized search loaded wrong preset");
+        };
+        fixture.resize_mark_i(780, 420);
+        choose("dirty twin", 0.75, 1, 7.0 / 15.0);
+        fixture.resize_mark_i(1248, 672);
+        choose("gospel warmth", 1.2, 2, 9.0 / 15.0);
+        fixture.resize_mark_i(1040, 560);
+        fixture.finish();
+        return;
+    }
     if (selector == "mark_i_browse") {
         host.accept_mark_i_preset = true;
         auto click = [&](std::int16_t x, std::int16_t y) {
