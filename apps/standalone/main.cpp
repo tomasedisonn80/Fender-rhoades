@@ -461,6 +461,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         set_touch(mark_i_velocity_curve_from_midpoint((touch_graph.y + touch_graph.h - y) /
                                                      touch_graph.h));
     };
+    const Rect sustain_button{16, 387, 84, 19};
     const Rect save_user_button{106, 387, 90, 19};
     const Rect load_user_button{201, 387, 90, 19};
     const auto user_sound_file = mark_i_ui::user_sound_path();
@@ -584,6 +585,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         bool demo_playing = false;
         bool user_sound_active = false;
         double pedal = 0.0;
+        bool pedal_latched = false;
         double vibrato_lamp = 0.0;
         std::array<bool, kMarkIKeyCount> held{};
         {
@@ -593,6 +595,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             demo_playing = host.demo_playing;
             user_sound_active = host.user_sound_active;
             pedal = host.sustain.amount();
+            pedal_latched = host.sustain.mouse_latch;
             if (params.vibrato_on) { vibrato_lamp = host.engine.vibrato_led_level(); }
             for (std::size_t i = 0; i < kMarkIKeyCount; ++i) {
                 held[i] = host.engine.is_key_held(kMarkIMinMidi + static_cast<int>(i));
@@ -718,8 +721,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         cairo_rectangle(cr, 0, 406, kW, 6);
         cairo_fill(cr);
 
-        draw_lamp(23, 398, pedal);
-        draw_text(34, 401, "SUSTAIN", 9.0, 0.92, 0.84, 0.70, true);
+        draw_btn(sustain_button, "SUSTAIN", pedal_latched);
+        draw_lamp(90, 397, pedal);
         draw_btn(save_user_button, "SAVE USER", false);
         draw_btn(load_user_button, "LOAD USER", user_sound_active);
         draw_text(301, 401, user_sound_status, 9.0, 0.92, 0.84, 0.70);
@@ -933,6 +936,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                             if (touch_choices[i].contains(px, py)) { set_touch(static_cast<double>(i) * 0.5); }
                         }
                     }
+                } else if (sustain_button.contains(px, py)) {
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    host.sustain.mouse_latch = !host.sustain.mouse_latch;
+                    host.update_sustain();
                 } else if (save_user_button.contains(px, py)) {
                     save_user();
                 } else if (load_user_button.contains(px, py)) {

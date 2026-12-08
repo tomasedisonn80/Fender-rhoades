@@ -10,6 +10,7 @@ namespace rhodes::standalone {
 struct SustainSources {
     double demo = 0.0;
     bool keyboard = false;
+    bool mouse_latch = false;
 
     void set_midi(unsigned channel, double amount) noexcept {
         if (channel < midi_.size() && std::isfinite(amount)) {
@@ -18,7 +19,7 @@ struct SustainSources {
     }
 
     [[nodiscard]] double amount() const noexcept {
-        return keyboard ? 1.0 : std::max(*std::max_element(midi_.begin(), midi_.end()), demo);
+        return (keyboard || mouse_latch) ? 1.0 : std::max(*std::max_element(midi_.begin(), midi_.end()), demo);
     }
 
 private:

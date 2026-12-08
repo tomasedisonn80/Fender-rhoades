@@ -105,6 +105,19 @@ int main() {
         std::cerr << "Releasing one sustain source cancelled another source\n";
         return 1;
     }
+    sustain.set_midi(2, 0.4);
+    sustain.mouse_latch = true;
+    sustain.keyboard = true;
+    sustain.keyboard = false;
+    const auto after_key_up = sustain.amount();
+    sustain.demo = 0.6;
+    sustain.mouse_latch = false;
+    const auto after_latch_off = sustain.amount();
+    sustain.demo = 0.0;
+    if (after_key_up != 1.0 || after_latch_off != 0.6 || sustain.amount() != 0.4) {
+        std::cerr << "Mouse sustain did not coexist with keys, demo and MIDI pedal\n";
+        return 1;
+    }
     rhodes::MarkIEngine engine;
     if (!engine.prepare(48000.0)) { return 1; }
     using rhodes::standalone::NoteSources;

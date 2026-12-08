@@ -1044,3 +1044,11 @@ thread-CPU misses fell from 1,784 to 827 on CPU 2 but rose from
 on each CPU. The repeat confirms the typical cost reduction but
 does not isolate or eliminate long outliers. Logical CPU affinity
 does not isolate the underlying cloud hardware from other load.
+
+The Linux standalone sustain lamp now sits inside a clickable latch.
+Click Sustain once to hold the pedal while playing the mouse keybed
+and again to release its contribution. Space remains momentary.
+MIDI, demo and keyboard sustain remain independent of the mouse
+latch. The native X11 check observed the latch and pedal lamp stay
+on after a Space press and release, then turn off on a second click.
+Six focused standalone/engine tests passed.
