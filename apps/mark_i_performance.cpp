@@ -14,6 +14,10 @@
 #include <string_view>
 #include <vector>
 
+#if defined(__linux__)
+#include <time.h>
+#endif
+
 namespace {
 
 constexpr unsigned default_rate = 48000;
@@ -24,6 +28,16 @@ unsigned read_unsigned(std::string_view text, unsigned max) {
     return result.ec == std::errc{} && result.ptr == text.data() + text.size() && value <= max
         ? value : 0;
 }
+
+#if defined(__linux__)
+bool read_thread_cpu_ns(std::uint64_t& value) noexcept {
+    timespec time{};
+    if (::clock_gettime(CLOCK_THREAD_CPUTIME_ID, &time) != 0) { return false; }
+    value = static_cast<std::uint64_t>(time.tv_sec) * 1000000000ULL +
+            static_cast<std::uint64_t>(time.tv_nsec);
+    return true;
+}
+#endif
 
 } // namespace
 
@@ -53,11 +67,23 @@ int main(int argc, char** argv) {
     };
     std::vector<double> left(frames), right(frames), times;
     times.reserve(blocks);
+#if defined(__linux__)
+    std::vector<double> cpu_times;
+    cpu_times.reserve(blocks);
+    unsigned wall_only_misses = 0;
+#endif
     std::uint64_t fingerprint = 0xcbf29ce484222325ULL;
     double peak = 0;
     const double deadline_us = static_cast<double>(frames) * 1e6 / rate;
 
     for (unsigned block = 0; block < blocks + 8; ++block) {
+#if defined(__linux__)
+        std::uint64_t cpu_before{}, cpu_after{};
+        if (!read_thread_cpu_ns(cpu_before)) {
+            std::cerr << "Could not read the Linux thread CPU clock\n";
+            return 1;
+        }
+#endif
         const auto before = std::chrono::steady_clock::now();
         if (block % (scenario == "controls" ? 16 : 128) == 0) { play(); }
         if (scenario == "held") {
@@ -77,8 +103,20 @@ int main(int argc, char** argv) {
         engine->process_double(left, right);
         const auto after = std::chrono::steady_clock::now();
 
+#if defined(__linux__)
+        if (!read_thread_cpu_ns(cpu_after) || cpu_after < cpu_before) {
+            std::cerr << "Invalid Linux thread CPU clock reading\n";
+            return 1;
+        }
+#endif
         if (block < 8) { continue; }
-        times.push_back(std::chrono::duration<double, std::micro>(after - before).count());
+        const double wall = std::chrono::duration<double, std::micro>(after - before).count();
+        times.push_back(wall);
+#if defined(__linux__)
+        const double cpu = static_cast<double>(cpu_after - cpu_before) / 1000.0;
+        cpu_times.push_back(cpu);
+        if (wall > deadline_us && cpu <= deadline_us) { ++wall_only_misses; }
+#endif
         for (const auto buffer : {std::span<const double>(left), std::span<const double>(right)}) {
             for (const double sample : buffer) {
                 if (!std::isfinite(sample)) { return 1; }
@@ -99,6 +137,19 @@ int main(int argc, char** argv) {
               << ",\"median_us\":" << times[times.size() / 2]
               << ",\"p99_us\":" << times[(times.size() - 1) * 99 / 100]
               << ",\"max_us\":" << times.back() << ",\"over_deadline\":" << missed
+#if defined(__linux__)
+              << ",\"wall_only_over_deadline\":" << wall_only_misses
+#endif
               << ",\"peak\":" << peak << ",\"fingerprint\":\"" << std::hex << fingerprint
-              << "\"}\n";
+              << "\"" << std::dec;
+#if defined(__linux__)
+    std::sort(cpu_times.begin(), cpu_times.end());
+    const auto cpu_missed = std::count_if(cpu_times.begin(), cpu_times.end(),
+        [&](double duration) { return duration > deadline_us; });
+    std::cout << ",\"thread_cpu_median_us\":" << cpu_times[cpu_times.size() / 2]
+              << ",\"thread_cpu_p99_us\":" << cpu_times[(cpu_times.size() - 1) * 99 / 100]
+              << ",\"thread_cpu_max_us\":" << cpu_times.back()
+              << ",\"thread_cpu_over_deadline\":" << cpu_missed;
+#endif
+    std::cout << "}\n";
 }

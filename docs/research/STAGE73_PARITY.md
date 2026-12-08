@@ -581,3 +581,25 @@ lower median but a worse p99. The candidate was not merged. The
 preserve the block-budget counts without attributing cloud scheduling
 outliers to the kernel. A retained regression confirms a quiet held key
 remains active and can sleep after release.
+
+### Linux thread CPU timing
+
+The probe now reports Linux thread CPU time alongside the existing wall
+clock. The CPU clock encloses the wall interval and includes its two clock
+reads, so the counters need not partition exactly near the deadline. It
+shows time charged to the render thread by Linux, not hardware-cycle
+attribution. The probe is outside the actual audio callback.
+
+Five pinned repeats per case measured 2,048 blocks each. At 96 kHz with
+73 voices, 64-frame blocks, and moving pitch bend, the medians of the
+per-run wall and CPU p99s were 597 and 594 µs. With live controls and
+retriggering, those rose to 1,219 and 1,204 µs against the 667 µs budget.
+Only two of that case's 527 wall-clock overruns had an under-budget CPU
+measurement. Ordinary time descheduled by Linux did not explain most
+observed overruns. This does not isolate virtualization or hardware stalls.
+The repeatable live-control workload is the useful next profiling target.
+
+The [raw runs](../validation/mark-i-thread-cpu-linux-20261208.json)
+include both sets of timings and the wall-only count. The three benchmark
+smoke tests passed, and all four instrumented scenarios retained their
+uninstrumented audio fingerprints in the fixed-input check.
