@@ -1170,3 +1170,14 @@ The local Suitcase dry/rig control matched within 0.001 dB on that
 level metric after 16-bit quantization, and both input file hashes
 were unchanged. Fourteen focused Python tests passed. No Arturia
 audio was included in the control.
+
+### Linux sanitizer checkpoint
+
+At `649ea0a`, the GCC 14.2 Mark I engine, capture, standalone
+headless and performance smoke tests all passed in the optimized
+RelWithDebInfo build with AddressSanitizer, leak detection and
+UndefinedBehaviorSanitizer enabled (12/12 CTest cases). The initial
+instrumented Debug run passed 11/12 and failed the engine's
+450 ms wall-time smoke threshold, with no sanitizer diagnostic in
+that run. The optimized sanitizer result does not qualify Debug
+timing, and this check did not load a VST3 or open the native GUI.
