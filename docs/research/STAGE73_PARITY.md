@@ -821,3 +821,12 @@ accept. The native browser regression checks a refused Next click
 after editing the current sound, including balanced host gestures and
 preserved factory base and volume. All nine targeted Linux VST3 checks
 passed, including the SDK validator and the loaded native editor.
+
+### Linux A/B baseline refresh
+
+The Linux capture rebuilt from `7e86aa9` produced two byte-identical
+43.5-second DI renders. The generated MIDI and manifest also matched
+the reference handoff kit byte for byte. The WAV retained the original
+baseline SHA-256 listed above. The comparison between the two renders
+reported zero for every comparable metric, with unmeasurable late
+releases and upper harmonics still excluded. No Arturia WAV was used.
