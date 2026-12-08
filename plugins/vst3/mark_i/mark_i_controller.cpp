@@ -266,6 +266,46 @@ void MarkIController::select_preset(std::size_t preset_index) {
     }
 }
 
+bool MarkIController::recall_user_sound(std::size_t factory_base, const MarkIParams& params) {
+    if (factory_base >= kMarkIPresetCount) { return false; }
+    const IPtr<MarkIController> keep_alive{this};
+    struct Edit { ParamID id; double previous; double target; };
+    std::array<Edit, kMarkIParamCount + 1> edits{};
+    edits[0] = {kParamPreset, getParamNormalized(kParamPreset),
+                static_cast<double>(factory_base) / static_cast<double>(kMarkIPresetCount - 1)};
+    for (std::size_t i = 0; i < kMarkIParamCount; ++i) {
+        const auto id = static_cast<ParamID>(i);
+        edits[i + 1] = {id, getParamNormalized(id), params.get_normalized(static_cast<MarkIParamId>(i))};
+    }
+
+    const bool grouped = startGroupEdit() == kResultOk;
+    std::size_t opened = 0;
+    while (opened < edits.size() && beginEdit(edits[opened].id) == kResultOk) { ++opened; }
+    std::size_t accepted = 0;
+    if (opened == edits.size()) {
+        for (const auto& edit : edits) {
+            if (setParamNormalized(edit.id, edit.target) != kResultOk ||
+                performEdit(edit.id, edit.target) != kResultOk) { break; }
+            ++accepted;
+        }
+        if (accepted != edits.size()) {
+            for (const auto& edit : edits) { (void)setParamNormalized(edit.id, edit.previous); }
+            if (accepted > 0) {
+                // Loading a factory base can reset every control. Restore all
+                // previous values if the host accepts compensation.
+                for (const auto& edit : edits) { (void)performEdit(edit.id, edit.previous); }
+            }
+        }
+    }
+    for (std::size_t i = 0; i < opened; ++i) { (void)endEdit(edits[i].id); }
+    if (grouped) { (void)finishGroupEdit(); }
+    if (accepted != edits.size()) { return false; }
+
+    remembered_effect_mix_.fill(0.0);
+    remembered_mix_preset_ = factory_base;
+    return true;
+}
+
 void MarkIController::toggle_effect_mix(MarkIParamId id) {
     const auto control = std::find(effect_mix_controls.begin(), effect_mix_controls.end(), id);
     if (control == effect_mix_controls.end()) { return; }

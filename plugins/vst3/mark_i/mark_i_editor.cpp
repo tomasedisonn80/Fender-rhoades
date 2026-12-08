@@ -8,6 +8,7 @@
 #include "rhodes/mark_i_presets.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 #include "rhodes/mark_i_favorites.hpp"
+#include "rhodes/mark_i_user_sound.hpp"
 
 #include "vstgui/lib/cdrawcontext.h"
 #include "vstgui/lib/cfont.h"
@@ -123,6 +124,13 @@ public:
         ctx->setFillColor(CColor(120, 24, 24, 255)); // Classic red keybed felt strip
         ctx->drawRect(CRect(0, 406, kEditorWidth, 412), kDrawFilled);
 
+#if defined(__linux__)
+        draw_button(ctx, kSaveUserButton, "SAVE USER", false);
+        draw_button(ctx, kLoadUserButton, "LOAD USER", false);
+        draw_text(ctx, CRect(219, 384, 338, 408), user_status_, 10.0,
+                  CColor(224, 199, 158, 255), kLeftText, false);
+#endif
+
         // 7. Interactive 73-Key Keyboard (E1..E7)
         draw_keyboard(ctx);
         if (browse_open_) { draw_browser(ctx, pidx); }
@@ -197,6 +205,19 @@ public:
             open_velocity();
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
         }
+
+#if defined(__linux__)
+        if (kSaveUserButton.pointInside(where) || kLoadUserButton.pointInside(where)) {
+            const SharedPointer<MarkIPanelView> keep_alive{this};
+            if (kSaveUserButton.pointInside(where)) {
+                save_user_sound();
+            } else {
+                load_user_sound();
+            }
+            invalid();
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
+#endif
 
         // Preset navigation
         if (prev_preset_rect_.pointInside(where)) {
@@ -505,6 +526,29 @@ private:
                   "Drag the curve midpoint  ·  Up/Down: adjust  ·  Home: natural  ·  Esc: close",
                   11.0, muted, kLeftText, false);
     }
+
+#if defined(__linux__)
+    static inline const CRect kSaveUserButton{12, 385, 110, 406};
+    static inline const CRect kLoadUserButton{116, 385, 214, 406};
+    const char* user_status_ = "";
+
+    void save_user_sound() {
+        mark_i_ui::UserSound sound;
+        sound.factory_base = current_preset_index();
+        for (const auto& control : kMarkIParamTable) {
+            sound.params.set_normalized(control.id, param_value(control.id));
+        }
+        user_status_ = mark_i_ui::save_user_sound(mark_i_ui::user_sound_path(), sound)
+            ? "User sound saved" : "Save failed";
+    }
+
+    void load_user_sound() {
+        const auto sound = mark_i_ui::load_user_sound(mark_i_ui::user_sound_path());
+        if (!sound) { user_status_ = "No valid user sound"; return; }
+        user_status_ = controller_->recall_user_sound(sound->factory_base, sound->params)
+            ? "User sound loaded" : "Host refused recall";
+    }
+#endif
 
     static inline const CRect kBrowseButton{358, 16, 453, 40};
     static inline const CRect kBrowserPanel{203, 78, 837, 533};

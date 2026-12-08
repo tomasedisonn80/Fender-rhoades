@@ -31,6 +31,7 @@ public:
 
     void send_audition_note(int midi_note, double velocity);
     void select_preset(std::size_t preset_index);
+    [[nodiscard]] bool recall_user_sound(std::size_t factory_base, const MarkIParams& params);
     void toggle_effect_mix(MarkIParamId id);
     static constexpr auto effect_mix_controls = kMarkIEffectMixControls;
 

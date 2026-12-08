@@ -23,6 +23,7 @@
 #include <iostream>
 #include <memory>
 #include <poll.h>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -50,7 +51,7 @@ enum class Stage { begin, perform, end };
 // registering handlers from inside an event/timer callback, including nested
 // pumping, without retaining a stale vector iterator or calling retired work.
 class Host final : public vst::HostApplication, public sdk::IPlugFrame,
-                   public linux_api::IRunLoop, public vst::IComponentHandler {
+                   public linux_api::IRunLoop, public vst::IComponentHandler, public vst::IComponentHandler2 {
 public:
     struct Event {
         std::uint64_t generation;
@@ -71,6 +72,8 @@ public:
     unsigned begins = 0, performs = 0, ends = 0, resize_requests = 0;
     bool accept_mark_i_preset = false;
     bool reject_mark_i_perform = false;
+    std::optional<vst::ParamID> reject_mark_i_once;
+    unsigned group_begins = 0, group_ends = 0;
     std::array<double, 22> last_mark_i_parameter{};
     static constexpr vst::ParamID mark_i_preset_id = 100;
     double last_mark_i_preset = -1.0;
@@ -88,6 +91,8 @@ public:
             *object = static_cast<linux_api::IRunLoop*>(this);
         } else if (sdk::FUnknownPrivate::iidEqual(iid, vst::IComponentHandler::iid)) {
             *object = static_cast<vst::IComponentHandler*>(this);
+        } else if (sdk::FUnknownPrivate::iidEqual(iid, vst::IComponentHandler2::iid)) {
+            *object = static_cast<vst::IComponentHandler2*>(this);
         } else {
             return HostApplication::queryInterface(iid, object);
         }
@@ -139,6 +144,10 @@ public:
             last_mark_i_velocity = value;
         }
         ++performs;
+        if (reject_mark_i_once == id) {
+            reject_mark_i_once.reset();
+            return sdk::kResultFalse;
+        }
         return reject_mark_i_perform ? sdk::kResultFalse : callback(Stage::perform);
     }
     sdk::tresult PLUGIN_API endEdit(vst::ParamID id) override {
@@ -146,6 +155,10 @@ public:
         ++ends; return callback(Stage::end);
     }
     sdk::tresult PLUGIN_API restartComponent(sdk::int32) override { return sdk::kResultOk; }
+    sdk::tresult PLUGIN_API setDirty(sdk::TBool) override { return sdk::kResultOk; }
+    sdk::tresult PLUGIN_API requestOpenEditor(sdk::FIDString) override { return sdk::kResultFalse; }
+    sdk::tresult PLUGIN_API startGroupEdit() override { ++group_begins; return sdk::kResultOk; }
+    sdk::tresult PLUGIN_API finishGroupEdit() override { ++group_ends; return sdk::kResultOk; }
 
     void pump(bool allow_timers = true) {
         const auto event_snapshot = events;
@@ -452,7 +465,7 @@ private:
     }};
     static constexpr std::array<PhotoPatch, 4> mark_i_patches{{
         {5, 6, {28, 30, 35}}, {5, 90, {18, 19, 22}},
-        {105, 395, {76, 44, 24}}, {43, 526, {244, 240, 228}}
+        {720, 395, {76, 44, 24}}, {43, 526, {244, 240, 228}}
     }};
     using PatchSums = std::array<std::array<unsigned, 3>, photo_patches.size()>;
     const auto& patches() const { return mark_i_ ? mark_i_patches : photo_patches; }
@@ -826,6 +839,54 @@ void run(const char* bundle, std::string_view selector) {
         fixture.key(XK_Return);
         host.until([&] { return host.mark_i_preset_edits == 5; }, "style-filtered row did not load");
         require(host.last_mark_i_preset == 3.0 / 15.0, "style filter did not select Ballad");
+        const auto user = cleanup.directory / "fender-rhoades" / "user-sound-v1";
+        {
+            std::ofstream out{user};
+            out << "RhodesMarkI-UserSound-1\n7\n";
+            for (int id = 0; id < 22; ++id) {
+                out << (id == 10 ? "0.5" : id == 11 ? "0" : "0.37") << '\n';
+            }
+        }
+        auto& controller = fixture.mark_i_controller();
+        const auto previous_preset = controller.getParamNormalized(Host::mark_i_preset_id);
+        const auto previous_volume = controller.getParamNormalized(0);
+        host.reset_counts();
+        host.reject_mark_i_perform = true;
+        click(160, 395);
+        host.until([&] { return host.group_ends == 1; }, "refused user recall did not close group");
+        require(host.begins == 23 && host.ends == 23 && host.performs == 1 &&
+                controller.getParamNormalized(Host::mark_i_preset_id) == previous_preset &&
+                controller.getParamNormalized(0) == previous_volume, "refused user recall changed the editor");
+        host.reject_mark_i_perform = false;
+        host.reset_counts();
+        click(160, 395);
+        host.until([&] { return host.group_ends == 2; }, "user recall did not close group");
+        require(host.group_begins == 2 && host.begins == 23 && host.performs == 23 && host.ends == 23 &&
+                host.last_mark_i_preset == 7.0 / 15.0, "user recall did not publish the full grouped sound");
+        for (vst::ParamID id = 0; id < 22; ++id) {
+            const auto expected = id == 10 ? 0.5 : id == 11 ? 0.0 : 0.37;
+            require(controller.getParamNormalized(id) == expected &&
+                    host.last_mark_i_parameter[id] == expected, "user sound parameter was not recalled");
+        }
+
+        require(controller.setParamNormalized(0, 0.41) == sdk::kResultOk, "edit recalled volume");
+        host.reset_counts();
+        host.reject_mark_i_once = 2;
+        click(160, 395);
+        host.until([&] { return host.group_ends == 3; }, "partial refusal did not close group");
+        require(host.begins == 23 && host.ends == 23 && host.performs == 27 &&
+                controller.getParamNormalized(0) == 0.41 && host.last_mark_i_parameter[0] == 0.41,
+                "partial refusal did not send the previous sound back to the host");
+        host.reset_counts();
+        click(60, 395);
+        std::ifstream saved_sound{user};
+        std::string line;
+        require(static_cast<bool>(std::getline(saved_sound, line)) && line == "RhodesMarkI-UserSound-1",
+                "saved plug-in sound has wrong format");
+        require(static_cast<bool>(std::getline(saved_sound, line)) && line == "7", "wrong saved factory base");
+        require(static_cast<bool>(std::getline(saved_sound, line)) && std::stod(line) == 0.41,
+                "saved plug-in sound did not capture edited volume");
+        require(host.begins == 0 && host.performs == 0 && host.ends == 0, "saving touched host parameters");
         fixture.finish();
         return;
     }

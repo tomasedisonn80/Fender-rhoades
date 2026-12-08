@@ -783,3 +783,21 @@ and both split and joined buffers, then compares the binary32 and
 binary64 output to an independent timeline. All nine targeted Linux VST3
 checks passed. This prepares the processor for portable user sounds, but
 does not yet add user-slot controls to the VST3 editor.
+
+### Shared Linux user sound
+
+The VST3 editor now has Save User and Load User buttons for the same
+single slot as the Linux standalone. Save reads the current editor
+controls and does not emit host edits. Load publishes the factory base
+and all 22 settings through the existing parameters. It requests a
+grouped host edit when supported, so the preset base and overrides can
+land at the same timestamp. The plug-in restores its prior display on
+a refused edit and attempts to send compensating old values if the host
+has already accepted some changes. This is not a guarantee that every
+host can atomically roll back rejected automation.
+
+The loaded Linux VST3 editor test verified a standalone-compatible
+file, all parameter values, group balancing, refusal before any
+accepted edit, compensation after partial refusal, and a saved file
+that includes an edited knob. All nine targeted VST3 checks passed.
+The test uses a controlled SDK host, not every named DAW.
