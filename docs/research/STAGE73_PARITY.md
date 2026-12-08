@@ -921,3 +921,17 @@ Linux editors use the same normalized steps. The native VST3 test
 checked coarse and fine wheel edits and balanced host gestures.
 In the standalone, the same two steps moved the default volume
 from 0.80 to 0.818, as read back from the saved user sound.
+
+### Refreshed Linux development archive
+
+Clean source `83a3e5b` passed 597/597 native Release CTest checks.
+Python discovery recorded 1,090 passes and three skips. The opt-in
+x86_64 four-bundle archive had 85 payload entries and SHA-256
+`a036716c928225db1f90a421fe09ef6b094aa6ba1205d9f8dd64620fa90c3cf7`.
+Ardour 8.12 scanned the extracted Mark I VST3 and passed the
+48 kHz Dummy-backend create and recall smoke checks in separate
+processes. Three controls persisted, stereo output was present,
+and lifting the pedal reduced the measured meter level in both
+runs. The dummy backend logged an unrelated MMC-to-click port type
+warning. This is a local host and archive check, not a physical
+audio-device test, published release, or Arturia comparison.
