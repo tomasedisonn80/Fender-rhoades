@@ -1,4 +1,5 @@
 #include "../../apps/standalone/audition_keys.hpp"
+#include "../../apps/standalone/note_sources.hpp"
 #include "../../apps/standalone/sustain_sources.hpp"
 
 #include <iostream>
@@ -43,4 +44,25 @@ int main() {
         std::cerr << "Releasing one sustain source cancelled another source\n";
         return 1;
     }
+    rhodes::MarkIEngine engine;
+    if (!engine.prepare(48000.0)) { return 1; }
+    using rhodes::standalone::NoteSources;
+    NoteSources notes;
+    notes.update(engine, 0, 60, 0.8);
+    notes.update(engine, 1, 60, 0.7);
+    notes.update(engine, 1, 64, 0.7);
+    notes.update(engine, NoteSources::keyboard, 60, 0.6);
+    notes.update(engine, NoteSources::mouse, 60, 0.5);
+    notes.update(engine, NoteSources::demo, 67, 0.5);
+    notes.release(engine, 1); // MIDI CC123, one channel only.
+    notes.release(engine, NoteSources::keyboard);
+    notes.release(engine, NoteSources::demo);
+    if (!engine.is_key_held(60) || engine.is_key_held(64) || engine.is_key_held(67)) {
+        std::cerr << "Source-wide release affected another note owner\n";
+        return 1;
+    }
+    notes.update(engine, NoteSources::mouse, 60, 0.0);
+    if (!engine.is_key_held(60)) { return 1; }
+    notes.update(engine, 0, 60, 0.0); // Zero-velocity MIDI note-on is a release.
+    if (engine.is_key_held(60)) { return 1; }
 }

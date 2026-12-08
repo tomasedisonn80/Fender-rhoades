@@ -423,3 +423,10 @@ pedal, and lifting that pedal no longer cancels keyboard sustain. Ending the
 demo clears only its own sustain. The input regression exercises overlapping
 sources and partial pedal travel. The native app build and all seven Mark I
 tests passed on Linux. A physical pedal was not used for this test.
+
+The standalone also tracks which MIDI channels, audition keys, mouse, and
+demo hold each tine. Releasing one source no longer damps a note still held
+by another. All Notes Off releases only the sending MIDI channel. The
+regression checks the engine's held-key state for a shared note, an unrelated
+note on the released channel, demo cleanup, and zero-velocity note-off.
+All seven native Mark I tests passed on Linux.
