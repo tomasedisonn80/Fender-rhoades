@@ -193,6 +193,11 @@ block()
         "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_processor.cpp"
         "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_controller.cpp"
         "${PROJECT_SOURCE_DIR}/plugins/vst3/mark_i/mark_i_factory.cpp")
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        # The bundle uses host system libraries, not the build machine's
+        # temporary dependency directories.
+        set_target_properties(rhodes_mark_i_vst3 PROPERTIES SKIP_BUILD_RPATH TRUE)
+    endif()
     target_compile_features(rhodes_mark_i_vst3 PRIVATE cxx_std_20)
     set_target_properties(rhodes_mark_i_vst3 PROPERTIES
         CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)

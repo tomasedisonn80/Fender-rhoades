@@ -903,3 +903,14 @@ metadata validation, host state recall, and the native preset browser
 test. All 45 packaging unit tests passed. These checks used the local
 Linux runtime libraries and do not qualify a different distribution
 or any macOS or Windows package.
+
+The local x86_64 ELF audit found directly required symbols through
+GLIBC_2.38, GLIBCXX_3.4.32 and CXXABI_1.3.15, plus dynamic XCB,
+xkbcommon, GLib, Cairo, Pango, Fontconfig and Expat dependencies.
+Those symbol versions describe this build, not a tested distribution
+support matrix. The Linux Mark I target now omits the absolute
+build-time library search path so the plug-in uses the host's runtime
+library search. A rebuilt module had neither RPATH nor RUNPATH and
+passed its metadata check and all nine focused Linux VST3 tests
+with the workspace's runtime libraries available. This change does
+not alter the three research targets.
