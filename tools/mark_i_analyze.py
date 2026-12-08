@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import wave
 
+from mark_i_performance_capture import measure_performance
 from mark_i_spectrum import measure_spectrum
 
 RATE = 48_000
@@ -81,13 +82,16 @@ def analyze(manifest, wav, spectrum=False):
     return rows
 
 
-def read_capture(path, manifest, spectrum=False):
+def read_capture(path, manifest, spectrum=False, performance=False):
     with path.open("rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
         source.seek(0)
         with wave.open(source) as audio:
             rows = analyze(manifest, audio, spectrum)
+            windows = measure_performance(manifest, audio, read_pcm) if performance else None
     report = {"version": 1, "wav_sha256": digest, "notes": rows}
+    if windows is not None:
+        report["performance_windows"] = windows
     if spectrum:
         report["spectrum_window_ms_after_note_on"] = SPECTRUM_WINDOW_MS
     return report
@@ -97,10 +101,11 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("wav", type=Path)
     parser.add_argument("--spectrum", action="store_true", help="measure held pitch and harmonics")
+    parser.add_argument("--performance", action="store_true", help="measure v1 retriggers and pedal chord")
     args = parser.parse_args()
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        report = read_capture(args.wav, manifest, args.spectrum)
+        report = read_capture(args.wav, manifest, args.spectrum, args.performance)
     except (OSError, ValueError, KeyError, TypeError, EOFError, wave.Error) as error:
         parser.exit(1, f"Capture analysis failed: {error}\n")
     print(json.dumps(report, indent=2, allow_nan=False))

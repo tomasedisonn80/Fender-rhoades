@@ -89,12 +89,13 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("reference", type=Path)
+    parser.add_argument("--performance", action="store_true", help="compare v1 retriggers and pedal chord")
     args = parser.parse_args()
     try:
         manifest_bytes = args.manifest.read_bytes()
         manifest = json.loads(manifest_bytes)
-        candidate = read_capture(args.candidate, manifest, spectrum=True)
-        reference = read_capture(args.reference, manifest, spectrum=True)
+        candidate = read_capture(args.candidate, manifest, spectrum=True, performance=args.performance)
+        reference = read_capture(args.reference, manifest, spectrum=True, performance=args.performance)
         report = {
             "version": 1,
             "scope": "Time-aligned single-note measurements. No alignment or parity verdict.",
@@ -104,6 +105,17 @@ def main():
             "spectrum_window_ms_after_note_on": candidate["spectrum_window_ms_after_note_on"],
             **compare_rows(candidate["notes"], reference["notes"]),
         }
+        if args.performance:
+            report["scope"] = "Time-aligned note and performance windows. No alignment or parity verdict."
+            report["performance_windows"] = {
+                name: {
+                    "start_frame": window["start_frame"], "end_frame": window["end_frame"],
+                    "candidate_rms": window["rms"],
+                    "reference_rms": reference["performance_windows"][name]["rms"],
+                    "delta_db": db_ratio(window["rms"], reference["performance_windows"][name]["rms"]),
+                }
+                for name, window in candidate["performance_windows"].items()
+            }
     except (OSError, ValueError, KeyError, TypeError, EOFError, wave.Error) as error:
         parser.exit(1, f"Capture comparison failed: {error}\n")
     print(json.dumps(report, indent=2, allow_nan=False))

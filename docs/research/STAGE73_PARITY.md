@@ -830,3 +830,19 @@ the reference handoff kit byte for byte. The WAV retained the original
 baseline SHA-256 listed above. The comparison between the two renders
 reported zero for every comparable metric, with unmeasurable late
 releases and upper harmonics still excluded. No Arturia WAV was used.
+
+### Retrigger and sustain comparison
+
+Add `--performance` to `tools/mark_i_compare.py` to compare the existing
+v1 stimulus tail. This adds raw stereo RMS and candidate-minus-reference
+dB for the first and second attacks at 25 ms and 250 ms retrigger gaps,
+and for the chord before key-up, after key-up under sustain, and after
+pedal-up. It does not modify the MIDI or interpret the raw comparison
+as a pass threshold. The second attack includes any residual sound
+from the first strike.
+
+The two Linux control renders returned seven zero deltas. In the local
+DI candidate, the chord RMS was 0.126981 while held, 0.098014 after
+key-up under sustain, and 0.001615 after pedal-up. These characterize
+the candidate only. Eleven focused Python tests passed, including
+window boundaries and out-of-phase stereo power.
