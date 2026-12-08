@@ -81,6 +81,7 @@ void MarkIEngine::configure_keys() noexcept {
         const double organic_cents = 0.55 * key_hash(k, 1U);
         const double freq = 440.0 * std::exp2((midi - 69.0 + (stretch_cents + organic_cents) / 100.0) / 12.0);
         v.fundamental_hz = freq;
+        v.rotation_bend_ratio = 1.0;
         v.zone_hardness = hammer_zone_hardness(k);
         v.pickup_offset_bias = 0.08 * key_hash(k, 2U);
 
@@ -293,6 +294,19 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
     double vel = 0.0;
     double energy_sq = 0.0;
 
+    // Reuse exact per-mode rotations while the bend ratio is unchanged.
+    // Update active keys lazily and keep the mechanical thump mode unbent.
+    if (bend_scale != v.rotation_bend_ratio) {
+        for (std::size_t m = 0; m < kMarkIModesPerKey - 1; ++m) {
+            auto& osc = v.modes[m];
+            if (!osc.enabled) { continue; }
+            const double w = (osc.omega * bend_scale) / internal_rate_hz_;
+            osc.cos_w = std::cos(w);
+            osc.sin_w = std::sin(w);
+        }
+        v.rotation_bend_ratio = bend_scale;
+    }
+
     // Scale free decay slightly with the Decay knob (0.55 = nominal)
     const double decay_stretch = 0.45 + 1.35 * decay_ctrl;
 
@@ -312,15 +326,8 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
             : osc.decay_free;
         const double r = osc.decay_damped + free_blend * (free_decay - osc.decay_damped);
 
-        // Exact complex rotation (with optional pitch bend)
-        double c = osc.cos_w;
-        double s = osc.sin_w;
-        if (bend_scale != 1.0 && m < 5) {
-            const double w = (osc.omega * bend_scale) / internal_rate_hz_;
-            c = std::cos(w);
-            s = std::sin(w);
-        }
-
+        const double c = osc.cos_w;
+        const double s = osc.sin_w;
         const double next_re = flush_denormal(r * (c * osc.re - s * osc.im));
         const double next_im = flush_denormal(r * (s * osc.re + c * osc.im));
         osc.re = next_re;

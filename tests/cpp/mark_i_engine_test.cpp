@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cmath>
 #include <iostream>
+#include <memory>
 #include <numbers>
 #include <stdexcept>
 #include <string>
@@ -131,6 +132,35 @@ void test_all_73_keys_and_presets() {
     }
 }
 
+void test_pitch_bend_after_reset_and_reprepare() {
+    auto engine = std::make_unique<rhodes::MarkIEngine>();
+    const auto render_note = [](rhodes::MarkIEngine& instrument, double bend) {
+        instrument.set_params(rhodes::kMarkIPresets[1].params);
+        instrument.set_pitch_bend(bend);
+        instrument.note_on(69, 0.3);
+        std::vector<double> samples(8192);
+        for (double& sample : samples) { sample = instrument.process_sample().left; }
+        return samples;
+    };
+
+    const auto unbent = render_note(*engine, 0.0);
+    engine->reset();
+    const auto bent = render_note(*engine, 0.75);
+    const double expected = 440.0 * std::exp2(1.5 / 12.0);
+    require(dft_magnitude(bent, expected, 48000.0) >
+            10.0 * dft_magnitude(bent, 440.0, 48000.0), "bent fundamental follows pitch wheel");
+    engine->reset();
+    require(render_note(*engine, 0.0) == unbent, "reset restores centered rotations");
+
+    engine->reset();
+    (void)render_note(*engine, -0.75);
+    require(engine->prepare(96000.0), "reprepare bent engine at new sample rate");
+    const auto reused = render_note(*engine, -0.75);
+    auto fresh = std::make_unique<rhodes::MarkIEngine>();
+    require(fresh->prepare(96000.0), "prepare fresh engine at new sample rate");
+    require(reused == render_note(*fresh, -0.75), "sample-rate change invalidates old rotations");
+}
+
 void test_half_pedal_decay_is_continuous() {
     const auto tail_energy = [](double pedal, double decay) {
         rhodes::MarkIEngine engine;
@@ -202,6 +232,7 @@ int main() {
         test_prepare_and_rates();
         test_velocity_bark_and_harmonics();
         test_all_73_keys_and_presets();
+        test_pitch_bend_after_reset_and_reprepare();
         test_half_pedal_decay_is_continuous();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";

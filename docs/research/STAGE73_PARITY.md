@@ -222,3 +222,31 @@ at velocity 120. At the louder strike it was −8.60 dB for note 60 and
 within 0.6 cents of equal temperament. These are local observations only.
 The strong register and velocity contrast is useful to compare with the
 same dry Arturia patch and exact MIDI before changing pickup voicing.
+
+### Pitch-bend callback cost
+
+In the Mark I renderer, a held pitch bend used to recompute sine and cosine
+for every enabled pitched mode on every substep. The engine now recomputes
+those same rotations only when the active key needs a new bend ratio.
+Oscillator state is retained, and the mechanical mode remains unbent.
+Linux tests verify that reset restores centered rotations and that changing
+sample rate invalidates rotations from the previous rate.
+
+The new probe times the engine using a direct stereo
+binary64 callback path, not a named DAW. For example, run
+`build/release/rhodes_mark_i_performance held 48 128 512`. The three paired
+runs used 48 voices, 128-frame blocks at 48 kHz, 512 measured blocks per run,
+and one pinned virtual CPU. Results below are medians of the per-run
+statistics, in microseconds.
+
+| Pitch-bend scenario | Prior median | Cached median | Prior p99 | Cached p99 |
+| --- | ---: | ---: | ---: | ---: |
+| Centered | 424.6 | 421.3 | 1017.0 | 979.9 |
+| Held | 1143.2 | 422.7 | 3103.3 | 1295.8 |
+| Moved once per block | 1143.1 | 428.8 | 2300.7 | 1116.1 |
+
+The stereo fingerprints matched before and after in every case, and the
+standard DI WAV remained byte-identical. The [raw paired results](../validation/mark-i-bend-cache-linux-20261208.json)
+include each run's maximum and exceeded block budget count. These are
+observed cloud timings, not a hard real-time guarantee or a claim about
+per-sample wheel automation.

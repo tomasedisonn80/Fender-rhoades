@@ -1,0 +1,94 @@
+#include "rhodes/mark_i_engine.hpp"
+#include "rhodes/mark_i_presets.hpp"
+
+#include <algorithm>
+#include <bit>
+#include <charconv>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <iomanip>
+#include <iostream>
+#include <memory>
+#include <span>
+#include <string_view>
+#include <vector>
+
+namespace {
+
+constexpr unsigned rate = 48000;
+
+unsigned read_unsigned(std::string_view text, unsigned max) {
+    unsigned value{};
+    const auto result = std::from_chars(text.data(), text.data() + text.size(), value);
+    return result.ec == std::errc{} && result.ptr == text.data() + text.size() && value <= max
+        ? value : 0;
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    const std::string_view scenario = argc == 5 ? argv[1] : "";
+    const unsigned voices = argc == 5 ? read_unsigned(argv[2], 73) : 0;
+    const unsigned frames = argc == 5 ? read_unsigned(argv[3], 4096) : 0;
+    const unsigned blocks = argc == 5 ? read_unsigned(argv[4], 100000) : 0;
+    if ((scenario != "center" && scenario != "held" && scenario != "moving") ||
+        voices == 0 || frames == 0 || blocks == 0) {
+        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving VOICES BLOCK_FRAMES BLOCK_COUNT\n";
+        return 1;
+    }
+
+    auto engine = std::make_unique<rhodes::MarkIEngine>();
+    if (!engine->prepare(rate)) { return 1; }
+    engine->set_params(rhodes::kMarkIPresets[0].params);
+    engine->set_sustain(0.66);
+
+    const auto play = [&] {
+        for (unsigned v = 0; v < voices; ++v) {
+            const unsigned offset = voices == 1 ? 32 : v * 72 / (voices - 1);
+            engine->note_on(rhodes::kMarkIMinMidi + static_cast<int>(offset), 0.65 + 0.06 * (v % 5));
+        }
+    };
+    std::vector<double> left(frames), right(frames), times;
+    times.reserve(blocks);
+    std::uint64_t fingerprint = 0xcbf29ce484222325ULL;
+    double peak = 0;
+    const double deadline_us = static_cast<double>(frames) * 1e6 / rate;
+
+    for (unsigned block = 0; block < blocks + 8; ++block) {
+        const auto before = std::chrono::steady_clock::now();
+        if (block % 128 == 0) { play(); }
+        if (scenario == "held") {
+            engine->set_pitch_bend(0.73);
+        } else if (scenario == "moving") {
+            // Bend in alternating directions, with regular returns to center.
+            engine->set_pitch_bend((static_cast<int>(block % 33) - 16) / 16.0);
+        }
+        engine->process_double(left, right);
+        const auto after = std::chrono::steady_clock::now();
+
+        if (block < 8) { continue; }
+        times.push_back(std::chrono::duration<double, std::micro>(after - before).count());
+        for (const auto buffer : {std::span<const double>(left), std::span<const double>(right)}) {
+            for (const double sample : buffer) {
+                if (!std::isfinite(sample)) { return 1; }
+                peak = std::max(peak, std::abs(sample));
+                fingerprint ^= std::bit_cast<std::uint64_t>(sample);
+                fingerprint *= 0x100000001b3ULL;
+            }
+        }
+    }
+    if (peak == 0.0 || engine->active_voice_count() != voices) { return 1; }
+    std::sort(times.begin(), times.end());
+    const auto missed = std::count_if(times.begin(), times.end(),
+        [&](double duration) { return duration > deadline_us; });
+    std::cout << std::fixed << std::setprecision(4)
+              << "{\"scenario\":\"" << scenario << "\",\"sample_rate\":" << rate
+              << ",\"voices\":" << voices << ",\"block_frames\":" << frames
+              << ",\"blocks\":" << blocks << ",\"deadline_us\":" << deadline_us
+              << ",\"median_us\":" << times[times.size() / 2]
+              << ",\"p99_us\":" << times[(times.size() - 1) * 99 / 100]
+              << ",\"max_us\":" << times.back() << ",\"over_deadline\":" << missed
+              << ",\"peak\":" << peak << ",\"fingerprint\":\"" << std::hex << fingerprint
+              << "\"}\n";
+}

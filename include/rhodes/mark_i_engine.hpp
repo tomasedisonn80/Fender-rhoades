@@ -76,6 +76,7 @@ private:
     struct KeyVoice {
         std::array<ModeOsc, kMarkIModesPerKey> modes{};
         double fundamental_hz = 440.0;
+        double rotation_bend_ratio = 1.0;
         double pickup_offset_bias = 0.0;
         double zone_hardness = 0.5;
         double strike_phase = 0.0;

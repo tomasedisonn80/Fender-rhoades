@@ -94,6 +94,10 @@ add_executable(rhodes_mark_i_capture apps/mark_i_capture.cpp)
 target_link_libraries(rhodes_mark_i_capture PRIVATE rhodes_mark_i)
 rhodes_target_options(rhodes_mark_i_capture)
 
+add_executable(rhodes_mark_i_performance apps/mark_i_performance.cpp)
+target_link_libraries(rhodes_mark_i_performance PRIVATE rhodes_mark_i)
+rhodes_target_options(rhodes_mark_i_performance)
+
 # Offline contact reference stays separate from the bounded audio core.
 add_library(rhodes_contact src/contact_reference.cpp)
 target_include_directories(rhodes_contact PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -145,6 +149,7 @@ if(BUILD_TESTING)
     target_compile_features(rhodes_standalone_panel_view_tests PRIVATE cxx_std_20)
     rhodes_target_options(rhodes_standalone_panel_view_tests)
     add_test(NAME mark_i.standalone_panel_view COMMAND rhodes_standalone_panel_view_tests)
+    add_test(NAME mark_i.performance_smoke COMMAND rhodes_mark_i_performance moving 12 64 32)
     add_test(NAME mark_i.standalone_headless COMMAND rhodes_mark_i_standalone --headless-test)
     find_package(Threads REQUIRED)
     add_executable(rhodes_plugin_state_tests tests/cpp/plugin_state_test.cpp)
