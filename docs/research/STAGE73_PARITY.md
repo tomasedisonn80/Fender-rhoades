@@ -492,3 +492,9 @@ starts the phrase from the beginning. A native Linux X11 smoke test
 verified the demo's first note on start and restart, its release on stop,
 and preservation of a simultaneously held computer-keyboard note. All
 seven native Mark I checks passed.
+
+The standalone now renders a sustain lamp driven by the combined pedal
+position and a vibrato lamp driven by the engine's modulation phase.
+A native X11 smoke test checked sustain lamp changes from the spacebar
+and demo, plus the vibrato pulse and its dark state after bypass. External
+pedal hardware was not used. All seven native Mark I checks passed.

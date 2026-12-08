@@ -173,7 +173,6 @@ struct StandaloneHost {
     std::atomic<bool> running{true};
     std::atomic<float> peak_l{0.0F};
     std::atomic<float> peak_r{0.0F};
-    std::atomic<float> vib_led{0.0F};
     std::size_t preset_index = 0;
     std::array<double, kMarkIEffectMixControls.size()> remembered_effect_mix{};
     int octave_shift = 0;
@@ -262,7 +261,6 @@ struct StandaloneHost {
                      std::memory_order_relaxed);
         peak_r.store(standalone::follow_peak(peak_r.load(std::memory_order_relaxed), pr, duration),
                      std::memory_order_relaxed);
-        vib_led.store(static_cast<float>(engine.vibrato_led_level()), std::memory_order_relaxed);
     }
 };
 
@@ -541,12 +539,16 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         MarkIParams params{};
         std::size_t pidx = 0;
         bool demo_playing = false;
+        double pedal = 0.0;
+        double vibrato_lamp = 0.0;
         std::array<bool, kMarkIKeyCount> held{};
         {
             std::lock_guard<std::mutex> lock(host.mutex);
             params = host.engine.params();
             pidx = host.preset_index;
             demo_playing = host.demo_playing;
+            pedal = host.sustain.amount();
+            if (params.vibrato_on) { vibrato_lamp = host.engine.vibrato_led_level(); }
             for (std::size_t i = 0; i < kMarkIKeyCount; ++i) {
                 held[i] = host.engine.is_key_held(kMarkIMinMidi + static_cast<int>(i));
             }
@@ -631,12 +633,20 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             draw_text(k.cx - 24, k.cy + 36, k.label, 9.5, 0.85, 0.83, 0.78, true);
         }
 
+        const auto draw_lamp = [&](double x, double y, double amount) {
+            const double level = std::clamp(amount, 0.0, 1.0);
+            cairo_set_source_rgb(cr, 0.19 + 0.78 * level, 0.13 + 0.42 * level, 0.10 + 0.08 * level);
+            cairo_arc(cr, x, y, 4.0, 0.0, 2.0 * std::numbers::pi);
+            cairo_fill(cr);
+        };
+
         // Buttons
         const int cab = static_cast<int>(params.cabinet);
         draw_btn(cab_btns[0], "DI", cab == 0);
         draw_btn(cab_btns[1], "SUITCASE", cab == 1);
         draw_btn(cab_btns[2], "TWIN", cab == 2);
         draw_btn(vib_btn, params.vibrato_on ? "VIB ON" : "VIB OFF", params.vibrato_on);
+        draw_lamp(67, 352, vibrato_lamp);
 
         constexpr std::array<const char*, 3> effect_on{"CHORUS ON", "PHASER ON", "REVERB ON"};
         constexpr std::array<const char*, 3> effect_off{"CHORUS OFF", "PHASER OFF", "REVERB OFF"};
@@ -652,6 +662,9 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         cairo_set_source_rgb(cr, 0.47, 0.09, 0.09);
         cairo_rectangle(cr, 0, 406, kW, 6);
         cairo_fill(cr);
+
+        draw_lamp(23, 398, pedal);
+        draw_text(34, 401, "SUSTAIN", 9.0, 0.92, 0.84, 0.70, true);
 
         // Keep the output meters on the rail, away from the Browse button.
         constexpr double meter_x = 883, meter_w = 137;
