@@ -208,14 +208,23 @@ struct StandaloneHost {
     // Called with the host mutex held, like other live engine changes.
     void update_sustain() { engine.set_sustain(sustain.amount()); }
 
-    void trigger_demo() {
-        std::lock_guard<std::mutex> lock(mutex);
+    // Also used when the sequence ends naturally. The host mutex is held.
+    void stop_demo_locked() {
+        demo_playing = false;
         notes.release(engine, standalone::NoteSources::demo);
         sustain.demo = 0.0;
         update_sustain();
-        demo_playing = true;
-        demo_time = 0.0;
-        demo_ev_idx = 0;
+    }
+
+    void toggle_demo() {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (demo_playing) {
+            stop_demo_locked();
+        } else {
+            demo_time = 0.0;
+            demo_ev_idx = 0;
+            demo_playing = true;
+        }
     }
 
     void render_block(float* out_l, float* out_r, std::size_t frames, double sr) {
@@ -239,10 +248,7 @@ struct StandaloneHost {
                 }
                 demo_time += dt;
                 if (demo_ev_idx >= demo_events.size() && demo_time > 11.2) {
-                    demo_playing = false;
-                    notes.release(engine, standalone::NoteSources::demo);
-                    sustain.demo = 0.0;
-                    update_sustain();
+                    stop_demo_locked();
                 }
             }
             const auto f = engine.process_sample();
@@ -583,7 +589,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         };
         draw_btn(prev_btn, "<", false);
         draw_btn(next_btn, ">", false);
-        draw_btn(demo_btn, "PLAY DEMO", demo_playing);
+        draw_btn(demo_btn, demo_playing ? "STOP DEMO" : "PLAY DEMO", demo_playing);
         draw_btn(browse_btn, "BROWSE", browsing);
         draw_btn(touch_btn, "TOUCH", touch_open);
         draw_text(496, 33, kMarkIPresets[pidx].name, 13.0, 0.97, 0.88, 0.66, true);
@@ -822,7 +828,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 } else if (next_btn.contains(px, py)) {
                     host.select_preset((host.preset_index + 1) % kMarkIPresetCount);
                 } else if (demo_btn.contains(px, py)) {
-                    host.trigger_demo();
+                    host.toggle_demo();
                 } else if (vib_btn.contains(px, py)) {
                     std::lock_guard<std::mutex> lock(host.mutex);
                     auto p = host.engine.params();

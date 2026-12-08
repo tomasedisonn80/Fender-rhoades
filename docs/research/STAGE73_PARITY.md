@@ -485,3 +485,10 @@ The regression checks the scale and falloff across block boundaries.
 A native X11 smoke test verified that both meters respond to a note,
 return to silence, and no longer cover the Browse control. All seven
 native Mark I checks passed.
+
+The standalone demo button now toggles between Play Demo and Stop Demo.
+Stopping releases only the demo's held notes and pedal, and the next play
+starts the phrase from the beginning. A native Linux X11 smoke test
+verified the demo's first note on start and restart, its release on stop,
+and preservation of a simultaneously held computer-keyboard note. All
+seven native Mark I checks passed.
