@@ -3,6 +3,8 @@
 #include "mark_i_ids.hpp"
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
+#include "rhodes/note_tracker.hpp"
+#include "pluginterfaces/vst/ivstevents.h"
 #include "public.sdk/source/vst/vstaudioeffect.h"
 
 #include <array>
@@ -40,8 +42,13 @@ private:
     void apply_param(Steinberg::Vst::ParamID id, double value) noexcept;
     void apply_preset(std::size_t index) noexcept;
     void drain_audition_queue() noexcept;
+    void dispatch_host_note(const Steinberg::Vst::Event& event) noexcept;
+    void reset_note_ownership() noexcept;
+    void discard_audition_queue() noexcept;
 
     MarkIEngine engine_{};
+    NoteTracker host_notes_{};
+    std::array<bool, kMarkIKeyCount> audition_held_{};
     MarkIParams params_{kMarkIPresets[0].params};
     std::uint32_t current_preset_ = 0;
     bool active_ = false;

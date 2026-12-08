@@ -955,6 +955,7 @@ if(BUILD_TESTING)
     rhodes_target_options(rhodes_mark_i_vst3_automation_tests)
     add_dependencies(rhodes_vst3_checks rhodes_mark_i_vst3_automation_tests)
     add_test(NAME vst3.mark_i_sample_automation COMMAND rhodes_mark_i_vst3_automation_tests)
+    add_test(NAME vst3.mark_i_note_ownership COMMAND rhodes_mark_i_vst3_automation_tests --ownership)
     if(TARGET rhodes_vst3_loader_support)
         add_executable(rhodes_mark_i_vst3_recall_tests
             "${PROJECT_SOURCE_DIR}/tests/cpp/mark_i_vst3_recall_test.cpp")

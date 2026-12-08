@@ -58,6 +58,8 @@ tresult PLUGIN_API MarkIProcessor::canProcessSampleSize(int32 symbolicSampleSize
 tresult PLUGIN_API MarkIProcessor::setupProcessing(ProcessSetup& setup) {
     const double sr = std::clamp(setup.sampleRate, 32000.0, 192000.0);
     if (!engine_.prepare(sr)) { return kResultFalse; }
+    reset_note_ownership();
+    discard_audition_queue();
     engine_.set_params(params_);
     return AudioEffect::setupProcessing(setup);
 }
@@ -65,6 +67,8 @@ tresult PLUGIN_API MarkIProcessor::setupProcessing(ProcessSetup& setup) {
 tresult PLUGIN_API MarkIProcessor::setActive(TBool state) {
     active_ = (state != 0);
     if (!active_) {
+        reset_note_ownership();
+        discard_audition_queue();
         engine_.reset();
         engine_.set_params(params_);
     }
@@ -114,10 +118,45 @@ void MarkIProcessor::apply_param(ParamID id, double value) noexcept {
             engine_.set_pitch_bend(v * 2.0 - 1.0);
             break;
         case kParamAllNotesOff:
-            if (v >= 0.5) { engine_.all_notes_off(); }
+            if (v >= 0.5) {
+                reset_note_ownership();
+                engine_.all_notes_off();
+            }
             break;
         default:
             break;
+    }
+}
+
+void MarkIProcessor::reset_note_ownership() noexcept {
+    host_notes_.reset();
+    audition_held_.fill(false);
+}
+
+void MarkIProcessor::discard_audition_queue() noexcept {
+    audition_read_.store(audition_write_.load(std::memory_order_acquire), std::memory_order_release);
+}
+
+void MarkIProcessor::dispatch_host_note(const Event& event) noexcept {
+    static_assert(NoteTracker::lowest_pitch == kMarkIMinMidi);
+    static_assert(NoteTracker::highest_pitch == kMarkIMaxMidi);
+    if (event.busIndex != 0) { return; }
+
+    MidiNote note{};
+    if (event.type == Event::kNoteOnEvent) {
+        note = {true, event.noteOn.channel, event.noteOn.pitch, event.noteOn.noteId,
+                static_cast<double>(event.noteOn.velocity)};
+    } else if (event.type == Event::kNoteOffEvent) {
+        note = {false, event.noteOff.channel, event.noteOff.pitch, event.noteOff.noteId, 0.0};
+    } else { return; }
+
+    const auto change = host_notes_.apply(note).change;
+    if (!change) { return; }
+    const int pitch = kMarkIMinMidi + static_cast<int>(change->key);
+    if (change->type == EventType::note_on) {
+        engine_.note_on(pitch, change->value);
+    } else if (!audition_held_[change->key]) {
+        engine_.note_off(pitch);
     }
 }
 
@@ -126,10 +165,13 @@ void MarkIProcessor::drain_audition_queue() noexcept {
     const std::size_t w = audition_write_.load(std::memory_order_acquire);
     while (r != w) {
         const auto cmd = audition_ring_[r];
+        const auto key = static_cast<std::size_t>(cmd.note - kMarkIMinMidi);
         if (cmd.velocity > 0.0F) {
+            audition_held_[key] = true;
             engine_.note_on(cmd.note, static_cast<double>(cmd.velocity));
-        } else {
-            engine_.note_off(cmd.note);
+        } else if (audition_held_[key]) {
+            audition_held_[key] = false;
+            if (host_notes_.held_count(key) == 0) { engine_.note_off(cmd.note); }
         }
         r = (r + 1) & (kAuditionQueueSize - 1);
     }
@@ -144,7 +186,9 @@ tresult PLUGIN_API MarkIProcessor::notify(IMessage* message) {
             int64 note = 60;
             double vel = 0.0;
             if (attrs->getInt("note", note) == kResultOk &&
-                attrs->getFloat("velocity", vel) == kResultOk) {
+                attrs->getFloat("velocity", vel) == kResultOk &&
+                note >= kMarkIMinMidi && note <= kMarkIMaxMidi &&
+                std::isfinite(vel) && vel >= 0.0 && vel <= 1.0) {
                 const std::size_t w = audition_write_.load(std::memory_order_relaxed);
                 const std::size_t next_w = (w + 1) & (kAuditionQueueSize - 1);
                 if (next_w != audition_read_.load(std::memory_order_acquire)) {
@@ -240,12 +284,7 @@ tresult PLUGIN_API MarkIProcessor::process(ProcessData& data) {
     for (int32 s = 0; s < data.numSamples; ++s) {
         apply_until(s);
         while (has_event && next_event.sampleOffset <= s) {
-            if (next_event.type == Event::kNoteOnEvent) {
-                engine_.note_on(next_event.noteOn.pitch,
-                                static_cast<double>(next_event.noteOn.velocity));
-            } else if (next_event.type == Event::kNoteOffEvent) {
-                engine_.note_off(next_event.noteOff.pitch);
-            }
+            dispatch_host_note(next_event);
             ++event_idx;
             has_event = (event_idx < event_count &&
                          events->getEvent(event_idx, next_event) == kResultOk);
@@ -273,12 +312,7 @@ tresult PLUGIN_API MarkIProcessor::process(ProcessData& data) {
 
     // Dispatch any trailing events at/beyond block end
     while (has_event) {
-        if (next_event.type == Event::kNoteOnEvent) {
-            engine_.note_on(next_event.noteOn.pitch,
-                            static_cast<double>(next_event.noteOn.velocity));
-        } else if (next_event.type == Event::kNoteOffEvent) {
-            engine_.note_off(next_event.noteOff.pitch);
-        }
+        dispatch_host_note(next_event);
         ++event_idx;
         has_event = (event_idx < event_count &&
                      events->getEvent(event_idx, next_event) == kResultOk);

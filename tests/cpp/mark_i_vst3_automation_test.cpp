@@ -1,11 +1,13 @@
 #include "plugins/vst3/mark_i/mark_i_processor.hpp"
 
 #include "public.sdk/source/vst/hosting/eventlist.h"
+#include "public.sdk/source/vst/hosting/hostclasses.h"
 #include "public.sdk/source/vst/hosting/parameterchanges.h"
 
 #include <array>
 #include <iostream>
 #include <stdexcept>
+#include <string_view>
 #include <type_traits>
 
 namespace {
@@ -135,10 +137,113 @@ void check_timing() {
     require(joined == render_engine<Sample>(), "VST3 points do not arrive at their stated frames");
 }
 
+struct TimedNote {
+    int32 frame;
+    int16 pitch;
+    int16 channel;
+    int32 id;
+    float velocity;
+};
+
+constexpr std::array<TimedNote, 11> overlap{{
+    {0, 60, 0, 41, .66F}, {32, 60, 0, 52, .8F}, {72, 60, 1, 52, .73F},
+    {104, 60, 0, 41, 0}, {132, 60, 0, 65, 0}, {168, 60, 0, 52, 0},
+    {208, 60, 1, 52, 0},
+    {248, 65, 0, -1, .68F}, {280, 65, 0, -1, .67F},
+    {312, 65, 0, -1, 0}, {360, 65, 0, -1, 0},
+}};
+
+void send_audition(MarkIProcessor& processor, int note, double velocity) {
+    HostMessage message;
+    message.setMessageID("AuditionNote");
+    auto* attributes = message.getAttributes();
+    require(attributes && attributes->setInt("note", note) == kResultOk &&
+            attributes->setFloat("velocity", velocity) == kResultOk &&
+            processor.notify(&message) == kResultOk, "queue editor audition note");
+}
+
+Render<double> render_overlap() {
+    MarkIProcessor processor;
+    ProcessSetup setup{kRealtime, kSample64, frames, 48000.0};
+    require(processor.initialize(nullptr) == kResultOk && processor.setupProcessing(setup) == kResultOk &&
+            processor.setActive(true) == kResultOk, "start owned-note processing");
+    Render<double> result;
+    auto block = [&](int32 begin, int32 end) {
+        EventList events{static_cast<int32>(overlap.size())};
+        for (const auto& note : overlap) {
+            if (note.frame < begin || note.frame >= end) { continue; }
+            Event event{};
+            event.sampleOffset = note.frame - begin;
+            event.type = note.velocity > 0.0F ? Event::kNoteOnEvent : Event::kNoteOffEvent;
+            if (event.type == Event::kNoteOnEvent) {
+                event.noteOn.pitch = note.pitch;
+                event.noteOn.channel = note.channel;
+                event.noteOn.noteId = note.id;
+                event.noteOn.velocity = note.velocity;
+            } else {
+                event.noteOff.pitch = note.pitch;
+                event.noteOff.channel = note.channel;
+                event.noteOff.noteId = note.id;
+            }
+            require(events.addEvent(event) == kResultOk, "add owned-note event");
+        }
+        std::array<double*, 2> channels{result.left.data() + begin, result.right.data() + begin};
+        AudioBusBuffers output{};
+        output.numChannels = 2;
+        output.channelBuffers64 = channels.data();
+        ProcessData data{};
+        data.processMode = kRealtime;
+        data.symbolicSampleSize = kSample64;
+        data.numSamples = end - begin;
+        data.numOutputs = 1;
+        data.outputs = &output;
+        data.inputEvents = &events;
+        require(processor.process(data) == kResultOk, "render owned-note block");
+    };
+    send_audition(processor, 60, .5);
+    block(0, 92);
+    send_audition(processor, 60, 0.0);
+    block(92, 300);
+    send_audition(processor, 65, .51F);
+    block(300, 390);
+    send_audition(processor, 65, 0.0);
+    block(390, frames);
+    require(processor.setActive(false) == kResultOk && processor.terminate() == kResultOk,
+            "stop owned-note processing");
+    return result;
+}
+
+void check_note_ownership() {
+    rhodes::MarkIEngine engine;
+    require(engine.prepare(48000.0), "prepare owned-note timeline");
+    engine.set_params(rhodes::kMarkIPresets[0].params);
+    Render<double> expected;
+    for (std::size_t frame = 0; frame < expected.left.size(); ++frame) {
+        if (frame == 0) { engine.note_on(60, .5); }
+        if (frame == 300) { engine.note_on(65, static_cast<double>(.51F)); }
+        for (const auto& note : overlap) {
+            if (frame != static_cast<std::size_t>(note.frame)) { continue; }
+            if (note.velocity > 0.0F) { engine.note_on(note.pitch, note.velocity); }
+        }
+        // MIDI channel 1 is the final holder of note 60. The on-screen
+        // keyboard is the final holder of note 65 after both MIDI releases.
+        if (frame == 208) { engine.note_off(60); }
+        if (frame == 390) { engine.note_off(65); }
+        const auto sample = engine.process_sample();
+        expected.left[frame] = sample.left;
+        expected.right[frame] = sample.right;
+    }
+    require(render_overlap() == expected, "an older release damped a key still held by a different owner");
+}
+
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
     try {
+        if (argc == 2 && std::string_view(argv[1]) == "--ownership") {
+            check_note_ownership();
+            return 0;
+        }
         check_timing<float>();
         check_timing<double>();
         return 0;

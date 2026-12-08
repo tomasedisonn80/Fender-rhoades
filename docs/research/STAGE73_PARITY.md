@@ -321,3 +321,21 @@ A same-file control gave zero for every comparable metric. A digitally
 half-scaled copy of the local DI baseline recovered the expected −6.02 dB
 level offset, with only PCM-quantization residue after subtracting it.
 These are controls for the comparison method and not Stage-73 V results.
+
+### VST3 overlapping note releases
+
+Mark I keeps one resonator per physical key. Every valid positive strike
+still excites that resonator, even when another input holds the key. The VST3
+adapter now tracks MIDI channel and note identity, including overlapping
+anonymous note messages, instead of damping the key on the first note-off.
+It keeps editor audition ownership separate from MIDI ownership. The damper
+does not close until the last owner releases the key, subject to the shared
+sustain state. Storage is fixed and it uses the same note tracker as the
+research plug-ins.
+
+Before this change the host test differed from the direct-engine oracle
+when an editor release or an older note-off damped a newer held strike.
+The updated VST3 rendering now matches the explicit physical timeline
+sample for sample across multiple host blocks. The fixture includes MIDI
+channels sharing a note ID, an unknown note-off, overlapping anonymous
+notes and releases shared with editor audition.
