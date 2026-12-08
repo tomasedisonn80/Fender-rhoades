@@ -76,10 +76,12 @@ def run(args: argparse.Namespace) -> int:
             environment = os.environ.copy()
             environment.update(DISPLAY=display_name, XAUTHORITY=str(authority))
             with log_path.open("wb") as output:
+                # This display is TCP-only. Do not advertise shared-memory
+                # rendering that a TCP client cannot use.
                 server = subprocess.Popen(
                     [args.xvfb, f":{display}", "-screen", "0", "1280x900x24",
                      "-nolisten", "local", "-nolisten", "unix", "-listen", "tcp",
-                     "-auth", str(authority), "-noreset"],
+                     "-auth", str(authority), "-noreset", "-extension", "MIT-SHM"],
                     stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
                 while True:
                     if server.poll() is not None:

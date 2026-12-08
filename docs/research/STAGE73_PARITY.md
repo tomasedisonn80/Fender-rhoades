@@ -1205,3 +1205,15 @@ open/close/reopen, preset browser, resize, velocity response,
 effects, and the four module checks. No other address or undefined
 behavior diagnostics surfaced. The unfiltered native leak check
 remains open. No suppression was installed in the repository.
+
+A transport control narrowed the XCB finding. All five native
+Mark I cases passed with leak detection and only the Fontconfig
+filter on a private Unix-socket Xvfb. The resize case also passed
+over TCP when the server stopped advertising MIT-SHM. With
+MIT-SHM disabled in the TCP-only runner, all nine instrumented
+Mark I VST3 cases passed with only the Fontconfig filter
+(`leak:libfontconfig.so.1` and slow allocation unwinding). The
+Linux Release build also passed 22 targeted VST3 cases with the
+updated runner, including the research editor lifecycle tests.
+The TCP fix is test-only. The native exit check without the
+Fontconfig filter is still open.
