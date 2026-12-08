@@ -935,3 +935,29 @@ and lifting the pedal reduced the measured meter level in both
 runs. The dummy backend logged an unrelated MMC-to-click port type
 warning. This is a local host and archive check, not a physical
 audio-device test, published release, or Arturia comparison.
+
+### High-polyphony timing checkpoint
+
+The Linux Release engine at `0d758dd` ran on a cloud Xeon Platinum
+8573C with GCC 14.2. Each row represents three sequential runs of
+2,048 blocks, skipping the first eight in each run. The engine was
+driven with 73 keys. These figures exclude audio hardware and plug-in
+host scheduling. Audio fingerprints repeated within each row.
+
+| Rate / frames | Scenario | Budget (µs) | Wall p99 range (µs) | Wall / thread-CPU deadline misses |
+| --- | --- | ---: | ---: | ---: |
+| 48 kHz / 64 | Moving | 1,333 | 505–781 | 12 / 12 |
+| 48 kHz / 64 | Live controls | 1,333 | 465–562 | 2 / 2 |
+| 48 kHz / 64 | Damper | 1,333 | 585–611 | 5 / 5 |
+| 96 kHz / 64 | Moving | 667 | 549–559 | 26 / 26 |
+| 96 kHz / 64 | Live controls | 667 | 555–573 | 32 / 32 |
+| 96 kHz / 64 | Damper | 667 | 582–594 | 36 / 35 |
+| 96 kHz / 128 | Damper | 1,333 | 958–1,151 | 31 / 31 |
+| 96 kHz / 256 | Damper | 2,667 | 1,956–3,097 | 53 / 53 |
+
+The 96 kHz / 64 damper case left only about 11% wall-clock headroom
+at the worst observed p99. Its 35 thread-CPU overruns show that
+wall-clock-only descheduling does not explain all misses. The larger
+blocks did not eliminate misses either. These observations make
+full-polyphony 96 kHz processing a profiling target, not a qualified
+real-time guarantee.
