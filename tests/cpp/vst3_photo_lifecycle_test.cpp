@@ -513,7 +513,7 @@ public:
         send(event, XCB_EVENT_MASK_POINTER_MOTION, child_);
     }
     void right_key() { key(XK_Right); }
-    void key(xcb_keysym_t symbol) {
+    void key(xcb_keysym_t symbol, bool shift = false) {
         const auto* setup = xcb_get_setup(connection_);
         const auto count = static_cast<std::uint8_t>(setup->max_keycode - setup->min_keycode + 1);
         const auto mapping = xowned(xcb_get_keyboard_mapping_reply(connection_,
@@ -532,6 +532,7 @@ public:
             event.response_type = down ? XCB_KEY_PRESS : XCB_KEY_RELEASE;
             event.detail = code; event.time = ++timestamp_;
             event.root = root_; event.event = child_; event.same_screen = 1;
+            event.state = shift ? XCB_MOD_MASK_SHIFT : 0;
             send(event, down ? XCB_EVENT_MASK_KEY_PRESS : XCB_EVENT_MASK_KEY_RELEASE);
         }
     }
@@ -1081,6 +1082,29 @@ void run(const char* bundle, std::string_view selector) {
         fixture.button(false, 1, false, 62, 128);
         host.until([&] { return host.ends == 1; }, "recovered drag did not end");
         require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk, "restore test volume");
+        host.reset_counts();
+        fixture.button(true, 1, false, 62, 156);
+        fixture.button(false, 1, false, 62, 156);
+        host.until([&] { return host.ends == 1; }, "knob focus click did not finish");
+        host.reset_counts();
+        fixture.key(XK_Up);
+        host.until([&] { return host.ends == 1; }, "focused knob ignored Up");
+        fixture.key(XK_Down, true);
+        host.until([&] { return host.ends == 2; }, "focused knob ignored fine Down");
+        require(std::abs(mark_controller.getParamNormalized(0) - 0.278) < 1e-12,
+                "keyboard knob steps are incorrect");
+        host.accept_mark_i_preset = true;
+        fixture.key(XK_Tab);
+        fixture.key(XK_Up);
+        host.until([&] { return host.ends == 3; }, "next knob did not accept Up");
+        require(std::abs(mark_controller.getParamNormalized(1) - 0.85) < 1e-12,
+                "Tab did not move keyboard focus to Bark");
+        fixture.key(XK_Escape);
+        fixture.key(XK_Up);
+        host.pump();
+        require(host.ends == 3, "Escape did not release keyboard knob focus");
+        require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk &&
+                mark_controller.setParamNormalized(1, 0.83) == sdk::kResultOk, "restore knob fixture");
         host.reset_counts();
         const auto reset_volume = [&] {
             fixture.button(true, 1, false, 62, 156, true);

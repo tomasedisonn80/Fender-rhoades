@@ -1071,3 +1071,12 @@ Sustain off dimmed the button and lowered the observed meter
 level. This is a named-host graphical smoke check of the editor
 message path, not a measured audio envelope. Exact release-tail
 comparisons remain covered by the native SDK host test.
+
+In the VST3 panel, click a knob to give it keyboard focus. Up and
+Down adjust it, Shift makes the step finer, Home restores its
+factory value, and Tab or Shift-Tab moves to the next or previous
+knob. Escape clears knob focus. The focused bezel is amber, and
+letter keys are not captured by knob focus. The native Linux
+editor regression covered normal and fine steps, Tab to the next
+knob, and Escape returning control. All nine focused VST3 checks
+passed.

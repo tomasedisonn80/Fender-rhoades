@@ -159,6 +159,7 @@ public:
         if (!buttons.isLeftButton() || controller_ == nullptr) {
             return kMouseEventNotHandled;
         }
+        clear_knob_focus();
         if (browse_open_) {
             if (kCloseBrowser.pointInside(where) || !kBrowserPanel.pointInside(where)) {
                 close_browser();
@@ -287,6 +288,7 @@ public:
         // Knobs
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
             if (knobs_[i].hit_rect.pointInside(where)) {
+                focus_knob(static_cast<int>(i));
                 if (buttons.isControlSet() || buttons.isAppleSet()) {
                     reset_knob(knobs_[i].param);
                     return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
@@ -335,7 +337,7 @@ public:
     }
 
     void onKeyboardEvent(KeyboardEvent& event) override {
-        if ((!browse_open_ && !velocity_open_) || event.type != EventType::KeyDown ||
+        if ((!browse_open_ && !velocity_open_ && focused_knob_ < 0) || event.type != EventType::KeyDown ||
             event.modifiers.has(ModifierKey::Control) || event.modifiers.has(ModifierKey::Alt) ||
             event.modifiers.has(ModifierKey::Super)) { return; }
 
@@ -357,6 +359,41 @@ public:
                 event.consumed = true;
                 set_param_via_controller(MarkIParamId::VelocityCurve, std::clamp(value, 0.0, 1.0));
                 invalid();
+            }
+            return;
+        }
+        if (!browse_open_) {
+            if (dragging_knob_ >= 0 || focused_knob_ < 0) { return; }
+            const SharedPointer<MarkIPanelView> keep_alive{this};
+            const bool fine = event.modifiers.has(ModifierKey::Shift);
+            const auto id = knobs_[static_cast<std::size_t>(focused_knob_)].param;
+            switch (event.virt) {
+                case VirtualKey::Up:
+                case VirtualKey::Down:
+                    event.consumed = true;
+                    set_param_via_controller(id, mark_i_ui::knob_scroll(
+                        param_value(id), event.virt == VirtualKey::Up ? 1.0 : -1.0, fine));
+                    break;
+                case VirtualKey::Home:
+                    event.consumed = true;
+                    reset_knob(id);
+                    break;
+                case VirtualKey::Tab: {
+                    const int next = focused_knob_ + (fine ? -1 : 1);
+                    if (next < 0 || static_cast<std::size_t>(next) >= knobs_.size()) {
+                        clear_knob_focus();
+                    } else {
+                        event.consumed = true;
+                        focus_knob(next);
+                    }
+                    break;
+                }
+                case VirtualKey::Escape:
+                    event.consumed = true;
+                    clear_knob_focus();
+                    break;
+                default:
+                    break;
             }
             return;
         }
@@ -497,6 +534,15 @@ public:
         return kMouseEventHandled;
     }
 
+    void looseFocus() override {
+        if (focused_knob_ >= 0) {
+            focused_knob_ = -1;
+            setWantsFocus(false);
+            invalid();
+        }
+        CView::looseFocus();
+    }
+
 private:
     static inline const std::array<CRect, 3> kEffectButtons{{
         {550, 243, 662, 266}, {670, 243, 782, 266}, {790, 243, 902, 266}
@@ -513,6 +559,22 @@ private:
         {647, 151, 806, 181}, {647, 193, 806, 223}, {647, 235, 806, 265}
     }};
     static constexpr auto kVelocityParam = static_cast<Steinberg::Vst::ParamID>(MarkIParamId::VelocityCurve);
+
+    void focus_knob(int index) {
+        focused_knob_ = index;
+        setWantsFocus(true);
+        if (auto* owner = getFrame()) { owner->setFocusView(this); }
+        invalid();
+    }
+
+    void clear_knob_focus() {
+        if (std::exchange(focused_knob_, -1) < 0) { return; }
+        setWantsFocus(false);
+        if (auto* owner = getFrame(); owner && owner->getFocusView() == this) {
+            owner->setFocusView(nullptr);
+        }
+        invalid();
+    }
 
     void open_velocity() {
         velocity_open_ = true;
@@ -893,7 +955,9 @@ private:
         // Outer skirted bezel
         ctx->setFillColor(CColor(16, 17, 20, 255));
         ctx->drawEllipse(circle, kDrawFilled);
-        ctx->setFrameColor(CColor(124, 118, 106, 255));
+        const bool focused = focused_knob_ >= 0 &&
+            &k == &knobs_[static_cast<std::size_t>(focused_knob_)];
+        ctx->setFrameColor(focused ? CColor(248, 186, 72, 255) : CColor(124, 118, 106, 255));
         ctx->setLineWidth(1.5);
         ctx->drawEllipse(circle, kDrawStroked);
 
@@ -975,6 +1039,7 @@ private:
     CRect vib_toggle_rect_{};
     CRect keyboard_rect_{};
     int dragging_knob_ = -1;
+    int focused_knob_ = -1;
     mark_i_ui::KnobDrag knob_drag_;
     rhodes::AuditionDrag audition_drag_;
     bool browse_open_ = false;
