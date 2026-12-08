@@ -1,4 +1,5 @@
 #include "rhodes/mark_i_engine.hpp"
+#include "rhodes/mark_i_presets.hpp"
 #include "standalone/wav_writer.hpp"
 
 #include <algorithm>
@@ -8,6 +9,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -45,9 +47,23 @@ bool read_events(std::istream& input, std::vector<Event>& events, unsigned frame
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 4) {
-        std::cerr << "Usage: rhodes_mark_i_capture EVENTS.tsv FRAME_COUNT OUTPUT.wav\n";
+    const bool preset_requested = argc == 6 || argc == 7;
+    const bool dry = !preset_requested || argc == 7;
+    if ((argc != 4 && !preset_requested) ||
+        (preset_requested && std::string_view(argv[4]) != "--preset") ||
+        (argc == 7 && std::string_view(argv[6]) != "--dry")) {
+        std::cerr << "Usage: rhodes_mark_i_capture EVENTS.tsv FRAME_COUNT OUTPUT.wav [--preset INDEX [--dry]]\n";
         return 1;
+    }
+    unsigned preset = 0;
+    if (preset_requested) {
+        const std::string_view option(argv[5]);
+        const auto index = std::from_chars(option.data(), option.data() + option.size(), preset);
+        if (index.ec != std::errc{} || index.ptr != option.data() + option.size() ||
+            preset >= rhodes::kMarkIPresetCount) {
+            std::cerr << "Invalid factory preset index\n";
+            return 1;
+        }
     }
     unsigned frames{};
     const std::string count(argv[2]);
@@ -62,11 +78,14 @@ int main(int argc, char** argv) {
     rhodes::MarkIEngine engine;
     if (!engine.prepare(sample_rate)) { return 1; }
     rhodes::MarkIParams params;
-    params.cabinet = rhodes::CabinetMode::DirectDI;
-    params.vibrato_on = false;
-    params.vibrato_depth = params.damper_noise = params.drive = 0.0;
-    params.chorus_mix = params.phaser_mix = params.reverb_mix = 0.0;
-    params.bass = params.treble = 0.5;
+    if (preset_requested) { params = rhodes::kMarkIPresets[preset].params; }
+    if (dry) {
+        params.cabinet = rhodes::CabinetMode::DirectDI;
+        params.vibrato_on = false;
+        params.vibrato_depth = params.damper_noise = params.drive = 0.0;
+        params.chorus_mix = params.phaser_mix = params.reverb_mix = 0.0;
+        params.bass = params.treble = 0.5;
+    }
     engine.set_params(params);
 
     std::vector<float> left(frames), right(frames);
@@ -96,6 +115,10 @@ int main(int argc, char** argv) {
     if (!rhodes::standalone::write_stereo_wav_16bit(argv[3], left, right, sample_rate)) {
         std::cerr << "Failed to write capture\n";
         return 1;
+    }
+    if (preset_requested) {
+        std::cout << "Factory preset " << preset << " (" << rhodes::kMarkIPresets[preset].name
+                  << "), " << (dry ? "dry DI" : "original rig") << '\n';
     }
     std::cout << "Captured " << frames << " frames; peak " << peak << '\n';
 }

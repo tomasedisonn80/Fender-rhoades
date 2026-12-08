@@ -150,6 +150,10 @@ if(BUILD_TESTING)
     target_compile_features(rhodes_standalone_panel_view_tests PRIVATE cxx_std_20)
     rhodes_target_options(rhodes_standalone_panel_view_tests)
     add_test(NAME mark_i.standalone_panel_view COMMAND rhodes_standalone_panel_view_tests)
+    add_test(NAME mark_i.capture_presets COMMAND ${CMAKE_COMMAND}
+        "-DCAPTURE=$<TARGET_FILE:rhodes_mark_i_capture>"
+        "-DOUT=${CMAKE_CURRENT_BINARY_DIR}/mark-i-capture-test"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/cpp/mark_i_capture.cmake")
     add_test(NAME mark_i.performance_smoke COMMAND rhodes_mark_i_performance moving 12 64 32)
     add_test(NAME mark_i.performance_96k_smoke COMMAND rhodes_mark_i_performance moving 73 64 32 96000)
     add_test(NAME mark_i.performance_live_controls COMMAND rhodes_mark_i_performance controls 48 128 32)

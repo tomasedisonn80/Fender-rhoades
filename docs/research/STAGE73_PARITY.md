@@ -1139,3 +1139,18 @@ Aggressive Tone and external instruments or effects in Rhoderies.
 Do not use either performance as a tuning target for the raw
 model. This review checked the published descriptions only and
 did not compare the clip audio.
+
+### Factory preset captures
+
+The Linux probe accepts `--preset INDEX` (0–15) after the output
+path to render the factory rig. Add `--dry` after the index to keep
+that preset's voicing, output level and velocity curve while
+selecting Direct DI, neutralizing EQ and disabling drive, mechanical
+noise, vibrato, chorus, phaser and reverb. Without an index, the
+original diagnostic DI run is unchanged and retained its WAV hash.
+
+On the full v1 timeline, the Suitcase preset and Dirty Twin Amp
+each produced distinct original-rig and dry WAVs. These are local
+candidate settings, not models or patch equivalences certified
+against Arturia. The new capture test passed and verified that
+an out-of-range preset writes no WAV.
