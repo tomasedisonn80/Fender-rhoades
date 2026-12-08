@@ -1188,3 +1188,20 @@ note/pedal ownership and loaded state recall (4/4). The executable
 hosts were linked to the sanitizer runtime so the instrumented module
 could be loaded. This check covers the headless SDK module and its
 processor path, not a sanitizer run of the native VSTGUI editor.
+
+With the native X11 editor enabled at `bb50465`, four of nine
+instrumented VST3 checks passed without suppressions. LeakSanitizer
+flagged all five native cases at process exit (5,833–6,121 bytes
+each). A full allocation stack on the resize case traced the XCB
+allocations to `xcb_request_check` inside `cairo_xcb_surface_create`
+during VSTGUI frame creation. The other allocations were in
+Fontconfig. These traces identify the allocation paths, not the
+underlying ownership or cleanup defect.
+
+A diagnostic rerun with leak detection left on, slow allocation
+unwinding, and LeakSanitizer filters for `libfontconfig.so.1` and
+`cairo_xcb_surface_create` passed 9/9. That includes native
+open/close/reopen, preset browser, resize, velocity response,
+effects, and the four module checks. No other address or undefined
+behavior diagnostics surfaced. The unfiltered native leak check
+remains open. No suppression was installed in the repository.
