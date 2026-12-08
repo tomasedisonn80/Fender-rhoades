@@ -67,6 +67,8 @@ public:
     unsigned refused = 0, close_ticks = 0, redraw_ticks = 0;
     unsigned begins = 0, performs = 0, ends = 0, resize_requests = 0;
     bool accept_mark_i_preset = false;
+    bool reject_mark_i_perform = false;
+    std::array<double, 22> last_mark_i_parameter{};
     static constexpr vst::ParamID mark_i_preset_id = 100;
     double last_mark_i_preset = -1.0;
     unsigned mark_i_preset_edits = 0;
@@ -125,6 +127,7 @@ public:
     }
     sdk::tresult PLUGIN_API performEdit(vst::ParamID id, vst::ParamValue value) override {
         require(accepts(id), "unexpected performed parameter");
+        if (id < last_mark_i_parameter.size()) { last_mark_i_parameter[id] = value; }
         if (id == mark_i_preset_id) {
             ++mark_i_preset_edits;
             last_mark_i_preset = value;
@@ -132,7 +135,8 @@ public:
             ++mark_i_velocity_edits;
             last_mark_i_velocity = value;
         }
-        ++performs; return callback(Stage::perform);
+        ++performs;
+        return reject_mark_i_perform ? sdk::kResultFalse : callback(Stage::perform);
     }
     sdk::tresult PLUGIN_API endEdit(vst::ParamID id) override {
         require(accepts(id), "unexpected ended parameter");
@@ -610,11 +614,56 @@ void run(const char* bundle, std::string_view selector) {
         "remove_end", "nested_pump", "timer_refused", "repeated_remove", "reopen",
         "parent_destroy_after_remove", "release_host_reference_after_remove", "focus_remove",
         "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse", "mark_i_resize",
-        "mark_i_velocity"};
+        "mark_i_velocity", "mark_i_effect_switches"};
     require(std::find(supported.begin(), supported.end(), selector) != supported.end(),
             "unknown lifecycle selector");
     Fixture fixture{bundle, selector.starts_with("mark_i")};
     auto& host = fixture.host;
+    if (selector == "mark_i_effect_switches") {
+        host.accept_mark_i_preset = true;
+        const std::array<unsigned, 3> enabled{204, 142, 48}, disabled{44, 46, 54};
+        auto click = [&](std::int16_t x, unsigned edits, std::int16_t y = 255) {
+            fixture.button(true, 1, false, x, y);
+            fixture.button(false, 1, false, x, y);
+            host.until([&] { return host.ends == edits; }, "effect switch did not end its host gesture");
+            require(host.begins == edits && host.performs == edits, "effect switch gesture is unbalanced");
+        };
+        fixture.await_pixel(555, 247, enabled);
+        host.reject_mark_i_perform = true;
+        click(605, 1);
+        fixture.await_pixel(555, 247, enabled);
+        host.reject_mark_i_perform = false;
+        click(605, 2);
+        require(host.last_mark_i_parameter[15] == 0.0, "chorus bypass did not write zero mix");
+        fixture.await_pixel(555, 247, disabled);
+        require(fixture.view->removed() == sdk::kResultOk, "close while chorus bypassed");
+        fixture.require_closed("bypassed editor child remained mapped");
+        fixture.attach();
+        fixture.await_pixel(555, 247, disabled);
+        click(605, 3);
+        require(host.last_mark_i_parameter[15] == 0.14, "chorus did not restore its previous mix");
+        fixture.await_pixel(555, 247, enabled);
+
+        fixture.await_pixel(675, 247, disabled);
+        click(720, 4);
+        require(host.last_mark_i_parameter[17] == 0.35, "phaser did not use its initial audition mix");
+        fixture.await_pixel(675, 247, enabled);
+        click(845, 5);
+        require(host.last_mark_i_parameter[20] == 0.0, "reverb bypass did not write zero mix");
+        fixture.await_pixel(795, 247, disabled);
+        click(845, 6);
+        require(host.last_mark_i_parameter[20] == 0.24, "reverb did not restore its factory mix");
+
+        // Factory recall clears prior wet levels. The next preset starts
+        // with chorus off and must not inherit Suitcase's remembered 0.14.
+        click(605, 7);
+        click(879, 30, 35);
+        require(host.last_mark_i_preset == 1.0 / 15.0, "next preset not loaded");
+        click(605, 31);
+        require(host.last_mark_i_parameter[15] == 0.18, "chorus inherited wet mix from prior preset");
+        fixture.finish();
+        return;
+    }
     if (selector == "mark_i_velocity") {
         host.accept_mark_i_preset = true;
         const auto click = [&](std::int16_t x, std::int16_t y) {

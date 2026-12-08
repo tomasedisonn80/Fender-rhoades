@@ -40,6 +40,8 @@ enum class MarkIParamId : std::uint32_t {
     Count = 22
 };
 
+inline constexpr double kMarkIEffectMixBypassThreshold = 1e-4;
+
 inline constexpr std::size_t kMarkIParamCount = static_cast<std::size_t>(MarkIParamId::Count);
 
 struct MarkIParamInfo {

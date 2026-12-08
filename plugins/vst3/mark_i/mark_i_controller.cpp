@@ -82,6 +82,7 @@ tresult PLUGIN_API MarkIController::setComponentState(IBStream* state) {
     if (state == nullptr) { return kInvalidArgument; }
     const auto loaded = read_mark_i_state(*state);
     if (!loaded) { return kResultFalse; }
+    remembered_effect_mix_.fill(0.0);
 
     setParamNormalized(kParamPreset,
         static_cast<double>(loaded->preset) / static_cast<double>(kMarkIPresetCount - 1));
@@ -246,6 +247,8 @@ void MarkIController::send_audition_note(int midi_note, double velocity) {
 
 void MarkIController::select_preset(std::size_t preset_index) {
     const std::size_t idx = std::min(preset_index, kMarkIPresetCount - 1);
+    remembered_effect_mix_.fill(0.0);
+    remembered_mix_preset_ = idx;
     const double norm_preset = static_cast<double>(idx) / static_cast<double>(kMarkIPresetCount - 1);
     beginEdit(kParamPreset);
     setParamNormalized(kParamPreset, norm_preset);
@@ -261,6 +264,38 @@ void MarkIController::select_preset(std::size_t preset_index) {
         performEdit(pid, val);
         endEdit(pid);
     }
+}
+
+void MarkIController::toggle_effect_mix(MarkIParamId id) {
+    const auto control = std::find(effect_mix_controls.begin(), effect_mix_controls.end(), id);
+    if (control == effect_mix_controls.end()) { return; }
+    const auto index = static_cast<std::size_t>(control - effect_mix_controls.begin());
+    const auto preset = static_cast<std::size_t>(std::lround(
+        MarkIParams::clamp01(getParamNormalized(kParamPreset)) * static_cast<double>(kMarkIPresetCount - 1)));
+    if (preset != remembered_mix_preset_) {
+        remembered_effect_mix_.fill(0.0);
+        remembered_mix_preset_ = preset;
+    }
+
+    constexpr std::array<double, effect_mix_controls.size()> audition_mix{0.18, 0.35, 0.24};
+    const auto parameter = static_cast<ParamID>(id);
+    const double current = getParamNormalized(parameter);
+    const bool active = current > kMarkIEffectMixBypassThreshold;
+    const auto preset_mix = kMarkIPresets[preset].params.get_normalized(id);
+    const double fallback = preset_mix > kMarkIEffectMixBypassThreshold ? preset_mix : audition_mix[index];
+    const double proposed = active ? 0.0 :
+        (remembered_effect_mix_[index] > kMarkIEffectMixBypassThreshold ? remembered_effect_mix_[index] : fallback);
+
+    const IPtr<MarkIController> keep_alive{this};
+    if (beginEdit(parameter) != kResultOk) { return; }
+    if (setParamNormalized(parameter, proposed) == kResultOk) {
+        if (performEdit(parameter, proposed) == kResultOk) {
+            if (active && remembered_mix_preset_ == preset) { remembered_effect_mix_[index] = current; }
+        } else if (getParamNormalized(parameter) == proposed) {
+            (void)setParamNormalized(parameter, current);
+        }
+    }
+    (void)endEdit(parameter);
 }
 
 } // namespace rhodes::mark_i_vst3

@@ -80,6 +80,14 @@ Up and Down adjust the setting and Home restores Natural. You can audition
 the on-screen piano while the graph is open. The graph edits the existing
 automatable Velocity Curve parameter and does not change the preset format.
 
+The **Chorus**, **Phaser**, and **Reverb** switches in the Studio Effects
+Rack set the corresponding mix to zero and restore its previous wet level
+on the next click. If that effect has not been used in the current preset,
+the switch uses the preset's wet level or an initial audition level.
+The mix is part of saved state. The remembered wet level while bypassed
+belongs to the current plug-in instance, survives closing the editor, and
+clears on preset recall.
+
 With the pinned Steinberg VST3 SDK (`3cdf9ca5d1f5b1b21e0a86832aa4abe55607bd96`):
 ```sh
 cmake -G Ninja -S . -B build-vst3 -DCMAKE_BUILD_TYPE=Release \

@@ -854,6 +854,14 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
                         $<TARGET_FILE:rhodes_vst3_photo_lifecycle_tests> "${rhodes_mark_i_bundle}" mark_i_velocity)
                 set_tests_properties(vst3.mark_i_velocity_response PROPERTIES
                     TIMEOUT 60 LABELS "editor;linux-xcb;interaction")
+                add_test(NAME vst3.mark_i_effect_switches
+                    COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/run_xvfb_test.py"
+                        --xvfb "${RHODES_XVFB_EXECUTABLE}" --xauth "${RHODES_XAUTH_EXECUTABLE}"
+                        --xdpyinfo "${RHODES_XDPYINFO_EXECUTABLE}"
+                        --startup-timeout 10 --test-timeout 30 --
+                        $<TARGET_FILE:rhodes_vst3_photo_lifecycle_tests> "${rhodes_mark_i_bundle}" mark_i_effect_switches)
+                set_tests_properties(vst3.mark_i_effect_switches PROPERTIES
+                    TIMEOUT 60 LABELS "editor;linux-xcb;interaction")
             endif()
             if(SMTG_MAC)
                 smtg_target_setup_universal_binary(rhodes_vst3_photo_editor_tests)

@@ -354,3 +354,11 @@ deviation from the still-wet signal over the first 128 samples after bypass,
 and exact dry output once the transition settles. The fixed-setting demo WAVs
 for 1973 Mark I Suitcase, 70s Funk Phaser and Dyno-My-Piano 80s were
 byte-identical before and after on Linux.
+
+The Mark I VST3 rack now also exposes immediate chorus, phaser and reverb
+bypass controls. They edit the existing automatable mix IDs, using the
+mix transitions above. Each switch remembers its previous wet level in
+the controller for re-enabling, and does not add a state field.
+The loaded Linux host tests actual on/off paint, restoration after
+reopening the editor, the initially dry phaser, preset-specific reset
+of the remembered level, and rejection of a host-refused edit.

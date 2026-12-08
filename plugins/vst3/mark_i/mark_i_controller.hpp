@@ -3,6 +3,9 @@
 #include "mark_i_ids.hpp"
 #include "public.sdk/source/vst/vsteditcontroller.h"
 
+#include <array>
+#include <cstddef>
+
 namespace rhodes::mark_i_vst3 {
 
 class MarkIController final : public Steinberg::Vst::EditControllerEx1,
@@ -27,12 +30,20 @@ public:
 
     void send_audition_note(int midi_note, double velocity);
     void select_preset(std::size_t preset_index);
+    void toggle_effect_mix(MarkIParamId id);
+    static constexpr std::array<MarkIParamId, 3> effect_mix_controls{
+        MarkIParamId::ChorusMix, MarkIParamId::PhaserMix, MarkIParamId::ReverbMix
+    };
 
     OBJ_METHODS(MarkIController, EditControllerEx1)
     DEFINE_INTERFACES
         DEF_INTERFACE(Steinberg::Vst::IMidiMapping)
     END_DEFINE_INTERFACES(EditControllerEx1)
     REFCOUNT_METHODS(EditControllerEx1)
+
+private:
+    std::array<double, effect_mix_controls.size()> remembered_effect_mix_{};
+    std::size_t remembered_mix_preset_ = 0;
 };
 
 } // namespace rhodes::mark_i_vst3

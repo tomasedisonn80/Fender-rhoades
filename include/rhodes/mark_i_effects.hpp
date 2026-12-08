@@ -177,7 +177,7 @@ public:
         chorus_phase_ += ch_hz * inv_sr_;
         if (chorus_phase_ >= 1.0) { chorus_phase_ -= 1.0; }
 
-        if (sm_chorus_mix_ > 1.0e-4) {
+        if (sm_chorus_mix_ > kMarkIEffectMixBypassThreshold) {
             const double lfo_l = std::sin(2.0 * std::numbers::pi * chorus_phase_);
             const double lfo_r = std::cos(2.0 * std::numbers::pi * chorus_phase_);
             const double delay_ms_l = 7.5 + 3.8 * lfo_l;
@@ -197,7 +197,7 @@ public:
         phaser_phase_ += ph_hz * inv_sr_;
         if (phaser_phase_ >= 1.0) { phaser_phase_ -= 1.0; }
 
-        if (sm_phaser_mix_ > 1.0e-4) {
+        if (sm_phaser_mix_ > kMarkIEffectMixBypassThreshold) {
             const double lfo_l = 0.5 + 0.5 * std::sin(2.0 * std::numbers::pi * phaser_phase_);
             const double lfo_r = 0.5 + 0.5 * std::sin(2.0 * std::numbers::pi * (phaser_phase_ + 0.25));
             const double fc_l = 240.0 * std::pow(14.0, lfo_l);
@@ -225,7 +225,7 @@ public:
         }
 
         // 7. Studio 8-Line Householder FDN Stereo Reverb
-        if (sm_reverb_mix_ > 1.0e-4) {
+        if (sm_reverb_mix_ > kMarkIEffectMixBypassThreshold) {
             const double rt60 = 0.5 + 3.8 * p.reverb_decay;
             const double damp = 0.22 + 0.35 * (1.0 - p.reverb_decay);
             std::array<double, 8> outs{};

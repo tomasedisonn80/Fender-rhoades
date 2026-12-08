@@ -98,6 +98,11 @@ public:
         draw_section(ctx, CRect(524, 80, 1024, 226), "PREAMP & CABINET");
         draw_section(ctx, CRect(16, 236, 364, 382), "SUITCASE VIBRATO");
         draw_section(ctx, CRect(376, 236, 1024, 382), "STUDIO EFFECTS RACK");
+        for (std::size_t i = 0; i < kEffectButtons.size(); ++i) {
+            const auto mix = MarkIController::effect_mix_controls[i];
+            const bool active = param_value(mix) > kMarkIEffectMixBypassThreshold;
+            draw_button(ctx, kEffectButtons[i], active ? kEffectOnText[i] : kEffectOffText[i], active);
+        }
 
         // 4. Draw all knobs
         for (const auto& k : knobs_) {
@@ -196,6 +201,14 @@ public:
             set_param_via_controller(MarkIParamId::VibratoOn, cur ? 0.0 : 1.0);
             invalid();
             return kMouseEventHandled;
+        }
+        for (std::size_t i = 0; i < kEffectButtons.size(); ++i) {
+            if (kEffectButtons[i].pointInside(where)) {
+                const SharedPointer<MarkIPanelView> keep_alive{this};
+                controller_->toggle_effect_mix(MarkIController::effect_mix_controls[i]);
+                invalid();
+                return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+            }
         }
         // Knobs
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
@@ -349,6 +362,11 @@ public:
     }
 
 private:
+    static inline const std::array<CRect, 3> kEffectButtons{{
+        {550, 243, 662, 266}, {670, 243, 782, 266}, {790, 243, 902, 266}
+    }};
+    static constexpr std::array<const char*, 3> kEffectOnText{"CHORUS ON", "PHASER ON", "REVERB ON"};
+    static constexpr std::array<const char*, 3> kEffectOffText{"CHORUS OFF", "PHASER OFF", "REVERB OFF"};
     static inline const CRect kVelocityButton{358, 42, 453, 62};
     static inline const CRect kVelocityPanel{203, 78, 837, 400};
     static inline const CRect kCloseVelocity{749, 86, 825, 112};
