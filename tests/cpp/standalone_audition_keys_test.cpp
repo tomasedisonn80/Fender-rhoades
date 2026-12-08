@@ -26,6 +26,21 @@ int main() {
         std::cerr << "Audition key ownership did not survive octave shift, repeat or focus loss\n";
         return 1;
     }
+    events.clear();
+    rhodes::standalone::AuditionDrag drag;
+    const auto play = [&](int note, double velocity) { events.push_back(velocity > 0.0 ? note : -note); };
+    drag.move(60, 0.8, play); // A drag beginning off the keyboard is silent.
+    drag.begin(60, 0.8, play);
+    drag.move(60, 0.5, play); // Motion over the same key does not retrigger.
+    drag.move(61, 0.5, play);
+    drag.move(-1, 0.5, play);
+    drag.move(64, 0.7, play);
+    drag.end(play); // Also used for focus loss.
+    drag.move(65, 0.7, play);
+    if (events != std::vector<int>{60, -60, 61, -61, 64, -64}) {
+        std::cerr << "Mouse drag did not release and restrike the right keys\n";
+        return 1;
+    }
     rhodes::standalone::SustainSources sustain;
     sustain.set_midi(0, 0.65);
     sustain.set_midi(15, 0.45);

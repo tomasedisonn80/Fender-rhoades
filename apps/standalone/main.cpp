@@ -474,7 +474,13 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     int dragging_knob = -1;
     double drag_start_y = 0.0;
     double drag_start_val = 0.0;
-    int mouse_note = -1;
+    standalone::AuditionDrag audition_drag;
+    const auto play_mouse = [&](int note, double velocity) {
+        host.notes.update(host.engine, standalone::NoteSources::mouse, note, velocity);
+    };
+    const auto mouse_velocity = [&](double y) {
+        return std::clamp((y - kb_rect.y) / kb_rect.h, 0.25, 1.0);
+    };
 
     auto hit_keyboard = [&](double px, double py) -> int {
         constexpr int kWhites = 43;
@@ -772,10 +778,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                         if (dragging_knob < 0 && kb_rect.contains(px, py)) {
                             const int n = hit_keyboard(px, py);
                             if (n >= kMarkIMinMidi && n <= kMarkIMaxMidi) {
-                                mouse_note = n;
-                                const double vel = std::clamp((py - kb_rect.y) / kb_rect.h, 0.25, 1.0);
                                 std::lock_guard<std::mutex> lock(host.mutex);
-                                host.notes.update(host.engine, standalone::NoteSources::mouse, n, vel);
+                                audition_drag.begin(n, mouse_velocity(py), play_mouse);
                             }
                         }
                     }
@@ -787,19 +791,22 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                                                   0.0, 1.0);
                     std::lock_guard<std::mutex> lock(host.mutex);
                     host.engine.set_param(knobs[static_cast<std::size_t>(dragging_knob)].param, val);
+                } else {
+                    const auto point = panel_view.to_panel(ev.xmotion.x, ev.xmotion.y);
+                    const int next = kb_rect.contains(point.x, point.y) ? hit_keyboard(point.x, point.y) : -1;
+                    std::lock_guard<std::mutex> lock(host.mutex);
+                    audition_drag.move(next, mouse_velocity(point.y), play_mouse);
                 }
             } else if (ev.type == ButtonRelease && ev.xbutton.button == 1) {
                 dragging_knob = -1;
-                if (mouse_note >= 0) {
-                    std::lock_guard<std::mutex> lock(host.mutex);
-                    host.notes.update(host.engine, standalone::NoteSources::mouse, mouse_note, 0.0);
-                    mouse_note = -1;
-                }
+                std::lock_guard<std::mutex> lock(host.mutex);
+                audition_drag.end(play_mouse);
             } else if (ev.type == FocusOut && ev.xfocus.mode == NotifyNormal) {
                 std::lock_guard<std::mutex> lock(host.mutex);
-                audition_keys.release_all([&](int note) { host.notes.update(host.engine, standalone::NoteSources::keyboard, note, 0.0); });
-                if (mouse_note >= 0) { host.notes.update(host.engine, standalone::NoteSources::mouse, mouse_note, 0.0); }
-                mouse_note = -1;
+                audition_keys.release_all([&](int note) {
+                    host.notes.update(host.engine, standalone::NoteSources::keyboard, note, 0.0);
+                });
+                audition_drag.end(play_mouse);
                 dragging_knob = -1;
                 host.sustain.keyboard = false;
                 host.update_sustain();

@@ -432,3 +432,14 @@ by another. All Notes Off releases only the sending MIDI channel. The
 regression checks the engine's held-key state for a shared note, an unrelated
 note on the released channel, demo cleanup, and zero-velocity note-off.
 All seven native Mark I tests passed on Linux.
+
+### Standalone mouse audition
+
+Dragging across the keybed now plays successive keys without having to click
+each one. The old key releases when the pointer leaves it, motion within a
+key does not retrigger it, and leaving the keybed releases the note without
+ending the drag. Re-entering can play again until mouse-up or focus loss.
+The automated input regression checks the event sequence. A native Linux
+Xvfb run verified by sampling the rendered pixels that the held highlight
+moved to the next key, cleared on exit, returned on re-entry, and cleared on
+mouse-up. All seven native Mark I tests passed.
