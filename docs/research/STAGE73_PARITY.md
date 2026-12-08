@@ -282,3 +282,19 @@ bundle. It checks every shorter length of the 188-byte record, invalid magic
 and version, and late NaN and infinity values. It also checks byte-exact
 round-trip of a valid record and matching normalized cabinet, vibrato, and
 preset values in both interfaces.
+
+### Pedal-lift damper contact
+
+The Mark I already damped released notes when the sustain pedal rose, but
+did not add the felt-contact sound if the key had been released under the
+pedal. The model now adds a small contact pulse on moving, released tines
+during damper closure. The pulse scales with motion, closing travel and the
+existing Mechanical control. It leaves held keys alone, does not trigger on
+pedal depression or a stationary pedal, and adds no sound when no active
+released key is moving. This is a synthetic mechanical cue, not a fit to a
+measured Fender or Arturia reference.
+
+The regression isolates the cue by changing the Mechanical control after
+key-up. It fails on the prior engine and verifies a smaller pulse for partial
+travel and lower Mechanical settings. The baseline DI capture with the
+Mechanical control off remained byte-identical.

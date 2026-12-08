@@ -82,6 +82,7 @@ void MarkIEngine::configure_keys() noexcept {
         const double freq = 440.0 * std::exp2((midi - 69.0 + (stretch_cents + organic_cents) / 100.0) / 12.0);
         v.fundamental_hz = freq;
         v.rotation_bend_ratio = 1.0;
+        v.release_thump_inc = kTwoPi * (92.0 + 48.0 * reg) / internal_rate_hz_;
         v.zone_hardness = hammer_zone_hardness(k);
         v.pickup_offset_bias = 0.08 * key_hash(k, 2U);
 
@@ -230,13 +231,25 @@ void MarkIEngine::note_off(int midi_note) noexcept {
         const double thump = (0.012 + 0.065 * std::min(1.0, live_amp * 2.5)) * params_.damper_noise;
         v.release_thump_env = std::max(v.release_thump_env, thump);
         v.release_thump_phase = 0.0;
-        const double reg = static_cast<double>(k) / static_cast<double>(kMarkIKeyCount - 1);
-        v.release_thump_inc = kTwoPi * (92.0 + 48.0 * reg) / internal_rate_hz_;
     }
 }
 
 void MarkIEngine::set_sustain(double amount_0_to_1) noexcept {
+    const double previous = sustain_amount_;
     sustain_amount_ = std::isfinite(amount_0_to_1) ? std::clamp(amount_0_to_1, 0.0, 1.0) : 0.0;
+    const double closing = previous - sustain_amount_;
+    if (closing <= 0.0 || params_.damper_noise <= 1.0e-3) { return; }
+
+    // Lifting the pedal brings felt back toward only the released tines.
+    // This is a synthetic contact cue, scaled by closing travel and motion.
+    for (auto& voice : keys_) {
+        if (!voice.active || voice.held) { continue; }
+        const double motion = std::hypot(voice.modes[0].re, voice.modes[0].im);
+        const double pulse = 0.055 * std::min(1.0, motion * 4.0) * closing * params_.damper_noise;
+        if (pulse <= 1.0e-5) { continue; }
+        if (voice.release_thump_env <= 1.0e-5) { voice.release_thump_phase = 0.0; }
+        voice.release_thump_env = std::max(voice.release_thump_env, pulse);
+    }
 }
 
 void MarkIEngine::set_pitch_bend(double bipolar_minus1_to_1) noexcept {

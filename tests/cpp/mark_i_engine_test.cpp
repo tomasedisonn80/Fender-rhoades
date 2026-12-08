@@ -215,6 +215,56 @@ void test_half_pedal_decay_is_continuous() {
             "free decay setting remains effective with the pedal down");
 }
 
+void test_pedal_lift_excites_released_dampers_only() {
+    auto engine = std::make_unique<rhodes::MarkIEngine>();
+    const auto render = [&](bool release_key, bool strike_key, double pedal, double noise,
+                            double initial_pedal = 1.0) {
+        engine->reset();
+        auto params = rhodes::kMarkIPresets[1].params;
+        params.damper_noise = 0.0;
+        params.drive = 0.0;
+        params.vibrato_on = false;
+        params.chorus_mix = params.phaser_mix = params.reverb_mix = 0.0;
+        engine->set_params(params);
+        engine->set_sustain(initial_pedal);
+        if (strike_key) { engine->note_on(57, 0.7); }
+        for (int i = 0; i < 8192; ++i) { (void)engine->process_sample(); }
+        if (release_key) { engine->note_off(57); }
+        for (int i = 0; i < 4096; ++i) { (void)engine->process_sample(); }
+
+        // Change the noise parameter after the attack and key release to
+        // isolate the effect of the pedal closure from the keybed thump.
+        engine->set_param(rhodes::MarkIParamId::DamperNoise, noise);
+        engine->set_sustain(pedal);
+        std::vector<double> waveform(2048);
+        for (double& sample : waveform) { sample = engine->process_sample().left; }
+        return waveform;
+    };
+    const auto movement = [&](double pedal, double noise) {
+        const auto muted = render(true, true, pedal, 0.0);
+        const auto noisy = render(true, true, pedal, noise);
+        double peak = 0.0;
+        for (std::size_t i = 0; i < muted.size(); ++i) {
+            peak = std::max(peak, std::abs(noisy[i] - muted[i]));
+        }
+        return peak;
+    };
+    const double full = movement(0.0, 1.0);
+    const double partial = movement(0.75, 1.0);
+    const double quiet = movement(0.0, 0.25);
+    require(full > 0.001 && full < 0.08, "pedal lift yields a subtle damper pulse");
+    require(partial > 0.0001 && partial < full * 0.5, "small pedal movement yields a smaller pulse");
+    require(quiet > 0.0001 && quiet < full * 0.5, "noise control scales pedal closure pulse");
+    require(render(false, true, 0.0, 1.0) == render(false, true, 0.0, 0.0),
+            "pedal lift does not hit the damper of a held key");
+    require(render(true, false, 0.0, 1.0) == render(true, false, 0.0, 0.0),
+            "pedal lift alone does not create a keyed pulse");
+    require(render(true, true, 1.0, 1.0) == render(true, true, 1.0, 0.0),
+            "stationary pedal does not trigger noise");
+    require(render(true, true, 1.0, 1.0, 0.5) == render(true, true, 1.0, 0.0, 0.5),
+            "depressing the pedal does not create damper contact");
+}
+
 void test_sustain_retrigger_and_realtime_speed() {
     rhodes::MarkIEngine eng;
     require(eng.prepare(48000.0), "prepare 48k");
@@ -251,6 +301,7 @@ int main() {
         test_velocity_graph_matches_strike_response();
         test_pitch_bend_after_reset_and_reprepare();
         test_half_pedal_decay_is_continuous();
+        test_pedal_lift_excites_released_dampers_only();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";
         return 0;
