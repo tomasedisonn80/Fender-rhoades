@@ -363,6 +363,51 @@ void test_effect_mix_automation_crossfades() {
     }
 }
 
+void test_hammer_pulse_matches_direct_sine() {
+    // Pre-rotation direct-sine reference, sampled before/after retrigger
+    // and damper release at the supported rate endpoints.
+    constexpr std::array sample_frames{13, 37, 79, 151, 257, 421, 701, 1023};
+    constexpr std::array<rhodes::MarkIStereoFrame, 16> reference{{
+        {0.00808782508036614, 0.00815840264856653},
+        {0.04911979354576095, 0.05034884847949435},
+        {0.03393784119968921, 0.03577201590978533},
+        {0.03319791486877421, 0.03668063874782007},
+        {-0.07439325738211827, -0.08872140746445759},
+        {-0.02478512577637005, -0.02966495957857617},
+        {-0.08214281186932776, -0.11836883277462147},
+        {-0.12967626806187382, -0.14196733591707045},
+        {5.05061475872237e-6, 5.05793442208882e-6},
+        {0.00145072329063724, 0.00145671517183700},
+        {0.01195936529587912, 0.01206507109292201},
+        {0.01357270789223822, 0.01380287786294684},
+        {0.09779297138701749, 0.10063054364541389},
+        {0.11172348572286472, 0.11707425623318628},
+        {-0.06098924465073811, -0.06590708239486695},
+        {-0.06790632446156085, -0.07597606712949435},
+    }};
+    std::size_t reference_index = 0;
+    rhodes::MarkIEngine engine;
+    for (const double rate : {32000.0, 192000.0}) {
+        require(engine.prepare(rate), "prepare hammer pulse reference rate");
+        engine.set_params(rhodes::kMarkIPresets[0].params);
+        engine.note_on(28, 0.19);
+        engine.note_on(100, 0.98);
+        std::size_t probe = 0;
+        for (int frame = 0; frame <= sample_frames.back(); ++frame) {
+            if (frame == 100) { engine.note_on(28, 0.73); }
+            if (frame == 400) { engine.all_notes_off(); }
+            const auto output = engine.process_sample();
+            if (frame == sample_frames[probe]) {
+                const auto expected = reference[reference_index++];
+                require(std::abs(output.left - expected.left) < 1e-9 &&
+                        std::abs(output.right - expected.right) < 1e-9,
+                        "hammer pulse agrees with direct sine through retrigger and release");
+                ++probe;
+            }
+        }
+    }
+}
+
 void test_held_key_remains_active_until_released() {
     rhodes::MarkIEngine eng;
     require(eng.prepare(48000.0), "prepare held voice test");
@@ -414,6 +459,7 @@ int main() {
         test_pedal_lift_excites_released_dampers_only();
         test_cabinet_transition_crossfades();
         test_effect_mix_automation_crossfades();
+        test_hammer_pulse_matches_direct_sine();
         test_held_key_remains_active_until_released();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";

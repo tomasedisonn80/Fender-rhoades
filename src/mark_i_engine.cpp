@@ -205,6 +205,10 @@ void MarkIEngine::note_on(int midi_note, double velocity) noexcept {
     const double contact_samples = std::max(8.0, contact_ms * 0.001 * internal_rate_hz_);
     v.strike_phase = 0.0;
     v.strike_inc = std::numbers::pi / contact_samples;
+    v.strike_sine = 0.0;
+    v.strike_cosine = 1.0;
+    v.strike_step_sine = std::sin(v.strike_inc);
+    v.strike_step_cosine = std::cos(v.strike_inc);
     v.strike_amp = (0.14 + 0.86 * vel) * (1.12 - 0.28 * reg);
 
     // Velocity- and hardness-dependent modal excitation weights:
@@ -334,8 +338,12 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bark_drive, doub
     // Finite-duration raised-cosine hammer force pulse.
     double hammer_force = 0.0;
     if (v.strike_phase < std::numbers::pi && v.strike_inc > 0.0) {
-        const double s = std::sin(v.strike_phase);
+        const double s = v.strike_sine;
         hammer_force = v.strike_amp * s * s * v.strike_inc * 0.42;
+        // Advance the pulse by one exact-sized angular step. Retain phase
+        // accumulation for the original pulse cutoff at pi.
+        v.strike_sine = s * v.strike_step_cosine + v.strike_cosine * v.strike_step_sine;
+        v.strike_cosine = v.strike_cosine * v.strike_step_cosine - s * v.strike_step_sine;
         v.strike_phase += v.strike_inc;
     }
 

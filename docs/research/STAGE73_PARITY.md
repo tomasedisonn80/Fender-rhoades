@@ -633,3 +633,30 @@ different velocity, covering a weaker case for phase reuse. There the
 The [paired observations](../validation/mark-i-hammer-cache-experiment-linux-20261208.json)
 preserve both workloads. The distinct-velocity probe and its smoke test
 remain available for future optimization checks.
+
+### Rotating the hammer pulse
+
+The hammer now initializes sine and cosine at note-on and advances them
+with a two-value rotation during the short contact pulse. It keeps the
+original accumulated phase for the cutoff at pi. This replaces repeated
+trigonometry without changing the hammer force equation, contact duration,
+or oscillator state on retrigger.
+
+In five paired pinned Linux runs per case, at 96 kHz and 73 voices,
+the distinct-velocity retrigger CPU median fell from 446.1 to 304.3 µs at
+64 frames, and from 895.5 to 610.8 µs at 128 frames. In the 128-frame case
+the median per-run retrigger p99 fell from 1,662.8 to 985.6 µs. Some
+retrigger blocks still exceeded budget. The repeating-velocity schedule
+also improved. These measurements are of the direct engine, not DAW
+dropout counts.
+
+The [raw timing and sample comparisons](../validation/mark-i-hammer-rotation-linux-20261208.json)
+include 15 binary64 before/after renders. They span 32, 44.1, 48, 96, and
+192 kHz across three presets with 73 varied velocities, repeated chord
+strikes, damper release, and moving bend and hardness. The worst absolute
+sample delta was `3.995e-12` full scale. The new regression compares
+selected attack, retrigger, and release samples at the two supported rate
+endpoints to the prior direct-sine engine within `1e-9`. All 217 standard
+Linux CTest checks passed.
+The 16-bit WAV demo exports for those three presets were byte-identical,
+and nine targeted Linux VST3 checks passed, including the SDK validator.

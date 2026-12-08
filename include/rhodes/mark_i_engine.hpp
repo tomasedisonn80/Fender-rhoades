@@ -88,6 +88,10 @@ private:
         double zone_hardness = 0.5;
         double strike_phase = 0.0;
         double strike_inc = 0.0;
+        double strike_sine = 0.0;
+        double strike_cosine = 1.0;
+        double strike_step_sine = 0.0;
+        double strike_step_cosine = 1.0;
         double strike_amp = 0.0;
         std::array<double, kMarkIModesPerKey> strike_weights{};
         double release_thump_env = 0.0;
