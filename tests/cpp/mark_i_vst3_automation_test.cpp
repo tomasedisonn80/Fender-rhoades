@@ -20,6 +20,8 @@ constexpr int32 frames = 512;
 constexpr int32 mute_at = 140;
 constexpr int32 release_at = 192;
 constexpr int32 restore_at = 384;
+constexpr int32 restrike_at = 400;
+constexpr int32 all_notes_off_at = 440;
 
 void require(bool condition, const char* message) {
     if (!condition) { throw std::runtime_error(message); }
@@ -51,7 +53,7 @@ Render<Sample> render(bool split) {
     Render<Sample> result;
     auto block = [&](int32 begin, int32 end) {
         const auto includes = [&](int32 frame) { return begin <= frame && frame < end; };
-        ParameterChanges changes{2};
+        ParameterChanges changes{3};
         auto param = [&](ParamID id, int32 frame, double value) {
             if (!includes(frame)) { return; }
             int32 index = 0;
@@ -63,7 +65,8 @@ Render<Sample> render(bool split) {
         param(kParamExpression, restore_at, 1.0);
         param(kParamSustain, release_at, 0.25);
         param(kParamSustain, restore_at, 0.0);
-        EventList events{2};
+        param(kParamAllNotesOff, all_notes_off_at, 0.0);
+        EventList events{3};
         if (includes(0)) {
             Event event{};
             event.type = Event::kNoteOnEvent;
@@ -77,6 +80,14 @@ Render<Sample> render(bool split) {
             event.sampleOffset = release_at - begin;
             event.noteOff.pitch = 60;
             require(events.addEvent(event) == kResultOk, "add note-off");
+        }
+        if (includes(restrike_at)) {
+            Event event{};
+            event.type = Event::kNoteOnEvent;
+            event.sampleOffset = restrike_at - begin;
+            event.noteOn.pitch = 48;
+            event.noteOn.velocity = 0.8F;
+            require(events.addEvent(event) == kResultOk, "add note-on before All Notes Off");
         }
         std::array<Sample*, 2> channels{result.left.data() + begin, result.right.data() + begin};
         AudioBusBuffers output{};
@@ -97,7 +108,8 @@ Render<Sample> render(bool split) {
         block(0, mute_at);
         block(mute_at, release_at);
         block(release_at, restore_at);
-        block(restore_at, frames);
+        block(restore_at, all_notes_off_at);
+        block(all_notes_off_at, frames);
     } else { block(0, frames); }
     require(processor.setActive(false) == kResultOk, "deactivate processor");
     require(processor.terminate() == kResultOk, "terminate processor");
@@ -122,6 +134,8 @@ Render<Sample> render_engine() {
             engine.set_expression(1.0);
             engine.set_sustain(0.0);
         }
+        if (frame == restrike_at) { engine.note_on(48, static_cast<double>(0.8F)); }
+        if (frame == all_notes_off_at) { engine.all_notes_off(); }
         const auto sample = engine.process_sample();
         result.left[frame] = static_cast<Sample>(sample.left);
         result.right[frame] = static_cast<Sample>(sample.right);
