@@ -543,3 +543,28 @@ playback is not accepted as reliably inside budget on this evidence.
 The [raw runs](../validation/mark-i-linux-render-budget-20261208.json)
 retain the tail results and fingerprints. Reproduce a point with
 `rhodes_mark_i_performance moving 73 64 512 96000`.
+
+### Live modal coefficient cache
+
+Mark I now reuses each key's damping and pickup coefficients until the
+corresponding controls change. The cache keeps the original arithmetic
+order and does not change the 2× oversampling, oscillator state, or pickup
+model. A new `controls` probe moves Bark, Bell, Decay, and sustain, and
+alternates releasing and retriggering the chord.
+
+The [paired Linux runs](../validation/mark-i-coefficient-cache-linux-20261208.json)
+used one pinned virtual CPU and five alternated pairs per case, with 1,024
+measured blocks per run. All 30 paired stereo fingerprints matched at
+binary64 precision. The median dense 64-frame run at 96 kHz improved from
+290.0 to 230.0 µs with moving pitch bend. The median per-run p99 moved from
+679.8 to 614.0 µs against a 666.7 µs budget, and exceedances dropped from
+65 to 29 of 5,120 blocks. The live-control scenario at the same rate and
+size improved from 330.0 to 267.2 µs at the median. Its p99 was still above
+budget, at 800.7 µs. Cloud scheduling is part of these wall-clock readings,
+and the worst block did not improve in every case.
+
+The three standalone demos (1973 Mark I Suitcase, 70s Funk Phaser,
+Dyno-My-Piano 80s) also matched byte for byte. All 216 standard CTest
+checks passed when run serially, and all nine targeted native VST3 checks
+passed. The standard engine's wall-clock assertion had exceeded its
+threshold during a parallel pass that overlapped a WAV comparison.

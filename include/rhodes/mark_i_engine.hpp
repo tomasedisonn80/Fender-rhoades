@@ -69,7 +69,8 @@ private:
         double decay_free = 0.9999;
         double decay_damped = 0.995;
         double pickup_weight = 1.0;
-        double active_gain = 1.0;
+        double decay_gain = 1.0;
+        double scaled_pickup_weight = 1.0;
         bool enabled = true;
     };
 
@@ -78,6 +79,12 @@ private:
         double fundamental_hz = 440.0;
         double rotation_bend_ratio = 1.0;
         double pickup_offset_bias = 0.0;
+        double cached_decay = -1.0;
+        double cached_free_blend = -1.0;
+        double cached_bell = -1.0;
+        double cached_bark = -1.0;
+        double pickup_center = 0.0;
+        double pickup_normalization = 0.0;
         double zone_hardness = 0.5;
         double strike_phase = 0.0;
         double strike_inc = 0.0;
@@ -100,9 +107,9 @@ private:
 
     void configure_keys() noexcept;
     void update_pitch_bend_ratios() noexcept;
-    [[nodiscard]] double evaluate_pickup_substep(KeyVoice& voice, double bend_scale,
-                                                 double sustain_blend, double decay_ctrl,
-                                                 double bark_ctrl, double bell_ctrl) noexcept;
+    void refresh_voice_coefficients(KeyVoice& voice, double free_blend) noexcept;
+    [[nodiscard]] double evaluate_pickup_substep(KeyVoice& voice, double bark_drive,
+                                                 double gap_squared) noexcept;
 
     std::array<KeyVoice, kMarkIKeyCount> keys_{};
     PickupRlc pickup_rlc_{};

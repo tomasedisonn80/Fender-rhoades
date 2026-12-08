@@ -82,6 +82,7 @@ void MarkIEngine::configure_keys() noexcept {
         const double freq = 440.0 * std::exp2((midi - 69.0 + (stretch_cents + organic_cents) / 100.0) / 12.0);
         v.fundamental_hz = freq;
         v.rotation_bend_ratio = 1.0;
+        v.cached_decay = v.cached_free_blend = v.cached_bell = v.cached_bark = -1.0;
         v.release_thump_inc = kTwoPi * (92.0 + 48.0 * reg) / internal_rate_hz_;
         v.zone_hardness = hammer_zone_hardness(k);
         v.pickup_offset_bias = 0.08 * key_hash(k, 2U);
@@ -152,7 +153,7 @@ void MarkIEngine::configure_keys() noexcept {
             osc.decay_free = std::exp(-1.0 / (std::max(0.008, free_taus[m]) * internal_rate_hz_));
             osc.decay_damped = std::exp(-1.0 / (std::max(0.004, damped_taus[m]) * internal_rate_hz_));
             osc.pickup_weight = pickup_weights[m];
-            osc.active_gain = 1.0;
+
         }
     }
 }
@@ -287,10 +288,50 @@ std::size_t MarkIEngine::active_voice_count() const noexcept {
     return count;
 }
 
-double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
-                                            double sustain_blend, double decay_ctrl,
-                                            double bark_ctrl, double bell_ctrl) noexcept {
-    // 1. Finite-duration raised-cosine hammer force pulse
+void MarkIEngine::refresh_voice_coefficients(KeyVoice& v, double free_blend) noexcept {
+    // Only live control changes require new coefficients. Keep the original
+    // evaluation order so arbitrary automation produces the same samples.
+    if (bend_ratio_ != v.rotation_bend_ratio) {
+        for (std::size_t m = 0; m < kMarkIModesPerKey - 1; ++m) {
+            auto& osc = v.modes[m];
+            if (!osc.enabled) { continue; }
+            const double w = (osc.omega * bend_ratio_) / internal_rate_hz_;
+            osc.cos_w = std::cos(w);
+            osc.sin_w = std::sin(w);
+        }
+        v.rotation_bend_ratio = bend_ratio_;
+    }
+    if (v.cached_decay != params_.decay || v.cached_free_blend != free_blend) {
+        const double decay_stretch = 0.45 + 1.35 * params_.decay;
+        for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+            auto& osc = v.modes[m];
+            const double free_decay = m <= 1
+                ? 1.0 - (1.0 - osc.decay_free) / decay_stretch
+                : osc.decay_free;
+            osc.decay_gain = osc.decay_damped + free_blend * (free_decay - osc.decay_damped);
+        }
+        v.cached_decay = params_.decay;
+        v.cached_free_blend = free_blend;
+    }
+    if (v.cached_bell != params_.bell) {
+        for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
+            auto& osc = v.modes[m];
+            osc.scaled_pickup_weight = osc.pickup_weight;
+            if (m == 2 || m == 4) { osc.scaled_pickup_weight *= (0.40 + 1.20 * params_.bell); }
+        }
+        v.cached_bell = params_.bell;
+    }
+    if (v.cached_bark != params_.bark) {
+        v.pickup_center = 0.58 + 0.18 * params_.bark + v.pickup_offset_bias;
+        const double gap_squared = 0.92 - 0.36 * params_.bark;
+        const double denom0 = gap_squared + v.pickup_center * v.pickup_center;
+        v.pickup_normalization = (denom0 * denom0) / (std::abs(v.pickup_center) + 0.15);
+        v.cached_bark = params_.bark;
+    }
+}
+
+double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bark_drive, double gap_squared) noexcept {
+    // Finite-duration raised-cosine hammer force pulse.
     double hammer_force = 0.0;
     if (v.strike_phase < std::numbers::pi && v.strike_inc > 0.0) {
         const double s = std::sin(v.strike_phase);
@@ -298,30 +339,9 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
         v.strike_phase += v.strike_inc;
     }
 
-    // Effective damping blend (0 = damped felt engaged, 1 = free vibrating tine)
-    const double free_blend = v.held ? 1.0 : sustain_blend;
-
-    // 2. Advance 6 coupled modal oscillators and sum local tine displacement & velocity
     double disp = 0.0;
     double vel = 0.0;
     double energy_sq = 0.0;
-
-    // Reuse exact per-mode rotations while the bend ratio is unchanged.
-    // Update active keys lazily and keep the mechanical thump mode unbent.
-    if (bend_scale != v.rotation_bend_ratio) {
-        for (std::size_t m = 0; m < kMarkIModesPerKey - 1; ++m) {
-            auto& osc = v.modes[m];
-            if (!osc.enabled) { continue; }
-            const double w = (osc.omega * bend_scale) / internal_rate_hz_;
-            osc.cos_w = std::cos(w);
-            osc.sin_w = std::sin(w);
-        }
-        v.rotation_bend_ratio = bend_scale;
-    }
-
-    // Scale free decay slightly with the Decay knob (0.55 = nominal)
-    const double decay_stretch = 0.45 + 1.35 * decay_ctrl;
-
     for (std::size_t m = 0; m < kMarkIModesPerKey; ++m) {
         auto& osc = v.modes[m];
         if (!osc.enabled) { continue; }
@@ -331,13 +351,7 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
             osc.im += hammer_force * v.strike_weights[m];
         }
 
-        // Decay trims the undamped endpoint, not the felt damping itself.
-        // Blend the endpoints continuously so half-pedal has no switch point.
-        const double free_decay = m <= 1
-            ? 1.0 - (1.0 - osc.decay_free) / decay_stretch
-            : osc.decay_free;
-        const double r = osc.decay_damped + free_blend * (free_decay - osc.decay_damped);
-
+        const double r = osc.decay_gain;
         const double c = osc.cos_w;
         const double s = osc.sin_w;
         const double next_re = flush_denormal(r * (c * osc.re - s * osc.im));
@@ -345,10 +359,7 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
         osc.re = next_re;
         osc.im = next_im;
 
-        double w_pick = osc.pickup_weight;
-        if (m == 2 || m == 4) {
-            w_pick *= (0.40 + 1.20 * bell_ctrl);
-        }
+        const double w_pick = osc.scaled_pickup_weight;
         disp += w_pick * next_re;
         // Velocity term normalized so high overtones don't overpower fundamental by raw omega
         const double norm_vel = next_im * (m == 0 ? 1.0 : (m == 1 ? 1.15 : 0.85));
@@ -360,17 +371,11 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
     // Flux linkage: Phi(x) = 1 / (d^2 + (x - x_off)^2)
     // Induced voltage: V ~ (x - x_off) * v / (d^2 + (x - x_off)^2)^2
     // Closer pickup gap d and stronger excursion -> rich odd + even harmonic bark!
-    const double bark_drive = 0.55 + 2.35 * bark_ctrl;
     const double x = disp * bark_drive;
-    const double x_off = 0.58 + 0.18 * bark_ctrl + v.pickup_offset_bias;
-    const double d_sq = 0.92 - 0.36 * bark_ctrl; // Closer gap at higher Bark
-    const double dx = x - x_off;
-    const double denom = d_sq + dx * dx;
+    const double dx = x - v.pickup_center;
+    const double denom = gap_squared + dx * dx;
     const double inv_denom = 1.0 / denom;
-    // Normalize small-signal sensitivity at x = 0 so Bark changes harmonic grit, not raw volume
-    const double denom0 = d_sq + x_off * x_off;
-    const double norm_gain = (denom0 * denom0) / (std::abs(x_off) + 0.15);
-    const double pickup_v = -(dx * vel * (inv_denom * inv_denom)) * norm_gain * 0.24;
+    const double pickup_v = -(dx * vel * (inv_denom * inv_denom)) * v.pickup_normalization * 0.24;
 
     // 4. Mechanical felt damper release thump
     double thump_v = 0.0;
@@ -394,20 +399,18 @@ double MarkIEngine::evaluate_pickup_substep(KeyVoice& v, double bend_scale,
 }
 
 MarkIStereoFrame MarkIEngine::process_sample() noexcept {
-    const double bark_ctrl = params_.bark;
-    const double bell_ctrl = params_.bell;
-    const double decay_ctrl = params_.decay;
-    const double sustain_blend = sustain_amount_;
-    const double bend_scale = bend_ratio_;
+    const double bark_drive = 0.55 + 2.35 * params_.bark;
+    const double gap_squared = 0.92 - 0.36 * params_.bark;
 
     // 2x oversampled harp summation with gentle half-band averaging
     double sub0 = 0.0;
     double sub1 = 0.0;
     for (auto& v : keys_) {
         if (!v.active) { continue; }
-        sub0 += evaluate_pickup_substep(v, bend_scale, sustain_blend, decay_ctrl, bark_ctrl, bell_ctrl);
+        refresh_voice_coefficients(v, v.held ? 1.0 : sustain_amount_);
+        sub0 += evaluate_pickup_substep(v, bark_drive, gap_squared);
         if (v.active) {
-            sub1 += evaluate_pickup_substep(v, bend_scale, sustain_blend, decay_ctrl, bark_ctrl, bell_ctrl);
+            sub1 += evaluate_pickup_substep(v, bark_drive, gap_squared);
         }
     }
 

@@ -34,9 +34,9 @@ int main(int argc, char** argv) {
     const unsigned voices = valid_count ? read_unsigned(argv[2], 73) : 0;
     const unsigned frames = valid_count ? read_unsigned(argv[3], 4096) : 0;
     const unsigned blocks = valid_count ? read_unsigned(argv[4], 100000) : 0;
-    if ((scenario != "center" && scenario != "held" && scenario != "moving") ||
+    if ((scenario != "center" && scenario != "held" && scenario != "moving" && scenario != "controls") ||
         voices == 0 || frames == 0 || blocks == 0 || rate < 32000) {
-        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
+        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving|controls VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
         return 1;
     }
 
@@ -59,12 +59,20 @@ int main(int argc, char** argv) {
 
     for (unsigned block = 0; block < blocks + 8; ++block) {
         const auto before = std::chrono::steady_clock::now();
-        if (block % 128 == 0) { play(); }
+        if (block % (scenario == "controls" ? 16 : 128) == 0) { play(); }
         if (scenario == "held") {
             engine->set_pitch_bend(0.73);
         } else if (scenario == "moving") {
             // Bend in alternating directions, with regular returns to center.
             engine->set_pitch_bend((static_cast<int>(block % 33) - 16) / 16.0);
+        }
+        if (scenario == "controls") {
+            const double ramp = static_cast<double>(block % 17) / 16.0;
+            engine->set_param(rhodes::MarkIParamId::Decay, ramp);
+            engine->set_param(rhodes::MarkIParamId::Bell, 1.0 - ramp);
+            engine->set_param(rhodes::MarkIParamId::Bark, ramp);
+            engine->set_sustain(0.25 + 0.5 * ramp);
+            if (block % 16 == 8) { engine->all_notes_off(); }
         }
         engine->process_double(left, right);
         const auto after = std::chrono::steady_clock::now();
@@ -80,7 +88,7 @@ int main(int argc, char** argv) {
             }
         }
     }
-    if (peak == 0.0 || engine->active_voice_count() != voices) { return 1; }
+    if (peak == 0.0 || (scenario != "controls" && engine->active_voice_count() != voices)) { return 1; }
     std::sort(times.begin(), times.end());
     const auto missed = std::count_if(times.begin(), times.end(),
         [&](double duration) { return duration > deadline_us; });
