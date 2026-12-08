@@ -177,7 +177,7 @@ private:
 
 class Fixture {
 public:
-    explicit Fixture(const char* bundle) {
+    explicit Fixture(const char* bundle, bool mark_i = false) : mark_i_(mark_i) {
         try {
             connection_ = xcb_connect(nullptr, nullptr);
             require(connection_ && !xcb_connection_has_error(connection_),
@@ -207,7 +207,7 @@ public:
             attach();
             require(!host.events.empty(), "native editor did not register event handler");
             // Warm-up a complete mouse gesture and settle focus before arming any
-            // removal hook. Hard-coded photo anchor is independent of source geometry.
+            // removal hook. Probe coordinates are fixed in the native fixture.
             button(true, 1); host.until([&] { return host.begins == 1; }, "mouse press not dispatched");
             button(false, 1); host.until([&] { return host.ends == 1; }, "mouse release not dispatched");
             require(host.begins == host.ends && host.performs == 0, "warm-up gesture balance");
@@ -332,7 +332,7 @@ public:
         timestamp_ += down ? 300 : 1;
         event.detail = detail; event.time = timestamp_;
         event.root = root_; event.event = window; event.same_screen = 1;
-        event.event_x = 213; event.event_y = 305;
+        event.event_x = mark_i_ ? 62 : 213; event.event_y = mark_i_ ? 156 : 305;
         event.root_x = event.event_x; event.root_y = event.event_y;
         event.state = down ? 0 : XCB_BUTTON_MASK_1;
         send(event, down ? XCB_EVENT_MASK_BUTTON_PRESS : XCB_EVENT_MASK_BUTTON_RELEASE, window);
@@ -382,11 +382,18 @@ private:
         {80, 80, {167, 163, 159}}, {350, 250, {16, 18, 22}},
         {960, 180, {182, 180, 176}}, {140, 670, {190, 188, 186}}
     }};
+    static constexpr std::array<PhotoPatch, 4> mark_i_patches{{
+        {5, 6, {28, 30, 35}}, {5, 90, {18, 19, 22}},
+        {105, 395, {76, 44, 24}}, {43, 526, {244, 240, 228}}
+    }};
     using PatchSums = std::array<std::array<unsigned, 3>, photo_patches.size()>;
+    const auto& patches() const { return mark_i_ ? mark_i_patches : photo_patches; }
+    std::uint16_t width() const { return mark_i_ ? 1040 : 1024; }
+    std::uint16_t height() const { return mark_i_ ? 560 : 768; }
     xcb_window_t create_parent() {
         const auto parent = xcb_generate_id(connection_);
         check(xcb_create_window_checked(connection_, XCB_COPY_FROM_PARENT, parent, root_,
-            0, 0, 1024, 768, 0, XCB_WINDOW_CLASS_INPUT_OUTPUT, XCB_COPY_FROM_PARENT,
+            0, 0, width(), height(), 0, XCB_WINDOW_CLASS_INPUT_OUTPUT, XCB_COPY_FROM_PARENT,
             0, nullptr), "create native parent");
         check(xcb_map_window_checked(connection_, parent), "map native parent");
         return parent;
@@ -418,7 +425,7 @@ private:
         std::array<xcb_get_image_cookie_t, photo_patches.size()> cookies{};
         for (std::size_t i = 0; i < photo_patches.size(); ++i) {
             cookies[i] = xcb_get_image(connection_, XCB_IMAGE_FORMAT_Z_PIXMAP,
-                window, photo_patches[i].x, photo_patches[i].y, 8, 8, 0xffffffffU);
+                window, patches()[i].x, patches()[i].y, 8, 8, 0xffffffffU);
         }
         PatchSums sums{};
         const bool lsb = xcb_get_setup(connection_)->image_byte_order == XCB_IMAGE_ORDER_LSB_FIRST;
@@ -439,11 +446,11 @@ private:
         }
         return sums;
     }
-    static bool matches_photo(const PatchSums& sums) {
+    bool matches_photo(const PatchSums& sums) const {
         for (std::size_t i = 0; i < photo_patches.size(); ++i) {
             for (std::size_t channel = 0; channel < 3; ++channel) {
                 const int delta = static_cast<int>(sums[i][channel]) -
-                    static_cast<int>(photo_patches[i].rgb[channel] * 64);
+                    static_cast<int>(patches()[i].rgb[channel] * 64);
                 if (std::abs(delta) > 8 * 64) { return false; }
             }
         }
@@ -459,8 +466,8 @@ private:
         }, "native photograph child did not become viewable");
         const auto geometry = xowned(xcb_get_geometry_reply(connection_,
             xcb_get_geometry(connection_, window), nullptr));
-        require(geometry && geometry->width == 1024 && geometry->height == 768 &&
-                geometry->depth == 24, "native photo child must be 1024x768 at 24-bit depth");
+        require(geometry && geometry->width == width() && geometry->height == height() &&
+                geometry->depth == 24, "native editor child has unexpected geometry or depth");
         const auto attributes = xowned(xcb_get_window_attributes_reply(connection_,
             xcb_get_window_attributes(connection_, window), nullptr));
         require(attributes != nullptr, "read native photo visual");
@@ -490,7 +497,7 @@ private:
         const std::uint32_t black = 0;
         check(xcb_create_gc_checked(connection_, gc, window, XCB_GC_FOREGROUND, &black),
               "create native paint-observation GC");
-        const xcb_rectangle_t rectangle{0, 0, 1024, 768};
+        const xcb_rectangle_t rectangle{0, 0, width(), height()};
         check(xcb_poly_fill_rectangle_checked(connection_, window, gc, 1, &rectangle),
               "clear native paint-observation surface");
         check(xcb_free_gc_checked(connection_, gc), "free native paint-observation GC");
@@ -500,7 +507,7 @@ private:
         }), "native paint-observation surface was not unpainted");
         xcb_expose_event_t expose{};
         expose.response_type = XCB_EXPOSE; expose.window = window;
-        expose.width = 1024; expose.height = 768;
+        expose.width = width(); expose.height = height();
         const auto before = host.redraw_ticks;
         send(expose, XCB_EVENT_MASK_EXPOSURE, window);
         host.until([&] {
@@ -529,17 +536,35 @@ private:
     xcb_window_t root_ = XCB_WINDOW_NONE, parent_ = XCB_WINDOW_NONE, child_ = XCB_WINDOW_NONE;
     xcb_timestamp_t timestamp_ = 1000;
     bool initialized_ = false;
+    bool mark_i_ = false;
 };
 
 void run(const char* bundle, std::string_view selector) {
     const std::vector<std::string_view> supported{"normal_close", "remove_begin", "remove_perform",
         "remove_end", "nested_pump", "timer_refused", "repeated_remove", "reopen",
         "parent_destroy_after_remove", "release_host_reference_after_remove", "focus_remove",
-        "reopen_cycles", "sibling_survives"};
+        "reopen_cycles", "sibling_survives", "mark_i"};
     require(std::find(supported.begin(), supported.end(), selector) != supported.end(),
             "unknown lifecycle selector");
-    Fixture fixture{bundle};
+    Fixture fixture{bundle, selector == "mark_i"};
     auto& host = fixture.host;
+    if (selector == "mark_i") {
+        for (int i = 0; i < 2; ++i) {
+            fixture.button(true, 1);
+            host.until([&] { return host.begins == 1; }, "Mark I volume press not dispatched");
+            if (i == 0) {
+                fixture.button(false, 1);
+                host.until([&] { return host.ends == 1; }, "Mark I volume release not dispatched");
+            }
+            require(fixture.view->removed() == sdk::kResultOk, "Mark I editor removal failed");
+            fixture.require_closed("Mark I editor child survived removal");
+            require(host.begins == 1 && host.ends == 1 && host.performs == 0,
+                    "Mark I gesture not balanced on release or close");
+            if (i == 0) { fixture.attach(); host.reset_counts(); }
+        }
+        fixture.finish();
+        return;
+    }
     if (selector == "reopen_cycles") {
         const auto* public_view = fixture.view.get();
         for (unsigned cycle = 0; cycle < 10; ++cycle) {

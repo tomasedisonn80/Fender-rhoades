@@ -9,14 +9,16 @@
 #include "vstgui/lib/cframe.h"
 #include "vstgui/lib/cgraphicspath.h"
 #include "vstgui/lib/cview.h"
-#include "public.sdk/source/vst/vstguieditor.h"
+#include "vstgui/plugin-bindings/vst3editor.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <numbers>
 #include <string>
+#include <utility>
 
 namespace rhodes::mark_i_vst3 {
 namespace {
@@ -201,8 +203,8 @@ public:
         if (dragging_knob_ >= 0 && controller_ != nullptr) {
             const auto pid = static_cast<Steinberg::Vst::ParamID>(
                 knobs_[static_cast<std::size_t>(dragging_knob_)].param);
-            controller_->endEdit(pid);
             dragging_knob_ = -1;
+            controller_->endEdit(pid);
             return kMouseEventHandled;
         }
         if (held_ui_note_ >= 0 && controller_ != nullptr) {
@@ -218,8 +220,8 @@ public:
         if (dragging_knob_ >= 0 && controller_ != nullptr) {
             const auto pid = static_cast<Steinberg::Vst::ParamID>(
                 knobs_[static_cast<std::size_t>(dragging_knob_)].param);
-            controller_->endEdit(pid);
             dragging_knob_ = -1;
+            controller_->endEdit(pid);
         }
         if (held_ui_note_ >= 0 && controller_ != nullptr) {
             controller_->send_audition_note(held_ui_note_, 0.0);
@@ -467,37 +469,67 @@ private:
     int held_ui_note_ = -1;
 };
 
-class MarkIEditor final : public Steinberg::Vst::VSTGUIEditor {
+class MarkIEditor final : public VST3Editor, public VST3EditorDelegate {
 public:
-    explicit MarkIEditor(MarkIController* ctrl)
-        : Steinberg::Vst::VSTGUIEditor(ctrl), mark_i_controller_(ctrl) {
-        setRect(Steinberg::ViewRect(0, 0,
-            static_cast<Steinberg::int32>(kEditorWidth),
-            static_cast<Steinberg::int32>(kEditorHeight)));
+    explicit MarkIEditor(MarkIController* owner)
+        : VST3Editor(owner, "RhodesMarkIPanel", "rhodes-mark-i.uidesc"),
+          mark_i_controller_(owner) {
+        setDelegate(this);
+        enableShowEditButton(false);
+        enableTooltips(false);
     }
 
-    bool PLUGIN_API open(void* parent, const PlatformType& platformType) override {
-        const CRect frame_size(0, 0, kEditorWidth, kEditorHeight);
-        auto* new_frame = new CFrame(frame_size, this);
-        if (!new_frame->open(parent, platformType)) {
-            new_frame->forget();
+    ~MarkIEditor() override {
+        close();
+        setDelegate(nullptr);
+    }
+
+    Steinberg::tresult PLUGIN_API attached(void* parent, Steinberg::FIDString type) override {
+        if (getFrame() != nullptr) { return Steinberg::kResultFalse; }
+        const auto result = VST3Editor::attached(parent, type);
+        if (result == Steinberg::kResultOk && getFrame() == nullptr) {
+            (void)Steinberg::Vst::EditorView::removed();
+            return Steinberg::kResultFalse;
+        }
+        return result;
+    }
+
+    CView* createCustomView(UTF8StringPtr name, const UIAttributes&, const IUIDescription*,
+                            VST3Editor*) override {
+        if (name == nullptr || std::strcmp(name, "RhodesMarkIView") != 0) { return nullptr; }
+        panel_ = new MarkIPanelView(CRect(0, 0, kEditorWidth, kEditorHeight), mark_i_controller_);
+        return panel_;
+    }
+
+protected:
+    bool PLUGIN_API open(void* parent, const PlatformType& platform) override {
+        if (getFrame() != nullptr) { return false; }
+        const bool opened = VST3Editor::open(parent, platform);
+        if (!opened || getFrame() == nullptr || getFrame()->getPlatformFrame() == nullptr ||
+            panel_ == nullptr) {
+            close();
             return false;
         }
-        auto* panel = new MarkIPanelView(frame_size, mark_i_controller_);
-        new_frame->addView(panel);
-        frame = new_frame;
         return true;
     }
 
     void PLUGIN_API close() override {
-        if (frame != nullptr) {
-            frame->close();
-            frame = nullptr;
-        }
+        if (getFrame() == nullptr || closing_) { return; }
+        closing_ = true;
+        if (auto* panel = std::exchange(panel_, nullptr)) { (void)panel->onMouseCancel(); }
+        VST3Editor::close();
+        closing_ = false;
+    }
+
+    void onViewRemoved(CFrame* owner, CView* view) override {
+        if (view == panel_) { panel_ = nullptr; }
+        VST3Editor::onViewRemoved(owner, view);
     }
 
 private:
     MarkIController* mark_i_controller_ = nullptr;
+    MarkIPanelView* panel_ = nullptr;
+    bool closing_ = false;
 };
 
 } // namespace

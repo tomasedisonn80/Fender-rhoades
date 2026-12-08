@@ -171,3 +171,17 @@ match the explicitly triggered engine timeline sample for sample, in
 zero-frame flush. Steinberg's validator passed on the built RhodesMarkI
 bundle in this Linux configuration. This checkpoint does not exercise the
 VSTGUI editor or a named DAW.
+
+### Native Mark I plug-in editor on Linux
+
+The new loaded-bundle editor test reproduced a crash in the original Mark I
+X11 attach path (process exit 139). Its SDK base did not configure VSTGUI with
+the host run loop. The Mark I panel now uses the SDK's VST3 editor binding
+with a bundled view template, and releases active gestures on close.
+
+The Xvfb fixture loads the actual bundle through the SDK host, verifies
+the child window geometry and painted regions, drives a volume gesture
+through X11, and observes teardown and reopen of the same public view.
+It also closes the reopened editor during a volume gesture and verifies
+balanced host edit callbacks and that no native registrations survive.
+This is a Linux editor-host regression, not a named-DAW or other-OS result.

@@ -205,6 +205,8 @@ block()
         target_compile_definitions(rhodes_mark_i_vst3 PRIVATE RHODES_HAS_PHOTO_EDITOR=1)
         target_include_directories(rhodes_mark_i_vst3 SYSTEM PRIVATE "${RHODES_VST3_SDK_ROOT}/vstgui4")
         target_link_libraries(rhodes_mark_i_vst3 PRIVATE vstgui_support)
+        smtg_target_add_plugin_resources(rhodes_mark_i_vst3 RESOURCES
+            "${PROJECT_SOURCE_DIR}/plugins/vst3/resources/rhodes-mark-i.uidesc")
     endif()
     rhodes_target_options(rhodes_mark_i_vst3)
     if(SMTG_MAC)
@@ -804,7 +806,7 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
                 target_link_libraries(rhodes_vst3_photo_lifecycle_tests PRIVATE
                     rhodes_vst3_loader_support PkgConfig::RHODES_EDITOR_XCB)
                 rhodes_target_options(rhodes_vst3_photo_lifecycle_tests)
-                add_dependencies(rhodes_vst3_photo_lifecycle_tests rhodes_vst3)
+                add_dependencies(rhodes_vst3_photo_lifecycle_tests rhodes_vst3 rhodes_mark_i_vst3)
                 add_dependencies(rhodes_vst3_checks rhodes_vst3_photo_lifecycle_tests)
                 foreach(test_name IN ITEMS normal_close remove_begin remove_perform remove_end
                         nested_pump timer_refused repeated_remove reopen parent_destroy_after_remove
@@ -819,6 +821,15 @@ int main() { return 0; }" RHODES_FAULT_LIBSTDCXX)
                     set_tests_properties(vst3.photo_lifecycle.${test_name} PROPERTIES
                         TIMEOUT 60 LABELS "editor;linux-xcb;lifecycle")
                 endforeach()
+                get_target_property(rhodes_mark_i_bundle rhodes_mark_i_vst3 SMTG_PLUGIN_PACKAGE_PATH)
+                add_test(NAME vst3.mark_i_native_editor
+                    COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/run_xvfb_test.py"
+                        --xvfb "${RHODES_XVFB_EXECUTABLE}" --xauth "${RHODES_XAUTH_EXECUTABLE}"
+                        --xdpyinfo "${RHODES_XDPYINFO_EXECUTABLE}"
+                        --startup-timeout 10 --test-timeout 30 --
+                        $<TARGET_FILE:rhodes_vst3_photo_lifecycle_tests> "${rhodes_mark_i_bundle}" mark_i)
+                set_tests_properties(vst3.mark_i_native_editor PROPERTIES
+                    TIMEOUT 60 LABELS "editor;linux-xcb;lifecycle")
             endif()
             if(SMTG_MAC)
                 smtg_target_setup_universal_binary(rhodes_vst3_photo_editor_tests)

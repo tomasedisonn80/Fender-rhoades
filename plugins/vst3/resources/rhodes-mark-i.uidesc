@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vstgui-ui-description version="1">
+    <template name="RhodesMarkIPanel" class="CViewContainer" origin="0, 0"
+              size="1040, 560" minSize="1040, 560" maxSize="1040, 560"
+              mouse-enabled="true" transparent="true">
+        <view class="CView" custom-view-name="RhodesMarkIView" origin="0, 0"
+              size="1040, 560" mouse-enabled="true" transparent="false"/>
+    </template>
+    <custom>
+        <attributes name="FocusDrawing" enabled="false"/>
+    </custom>
+</vstgui-ui-description>
