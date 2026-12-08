@@ -514,3 +514,32 @@ destroys Lua, all six create/recall invocations returned zero at 44.1, 48,
 and 96 kHz on Linux. This records the observed rerun, not proof the
 upstream runner cannot fail intermittently. Neither suite establishes
 Arturia sound parity or macOS/Windows readiness.
+
+### Linux engine block-budget sweep
+
+The direct-engine probe now accepts an explicit sample rate. The Linux
+Release sweep ran 87 pinned single-vCPU measurements on a Xeon Platinum
+8573C with GCC 14.2. Each case measured 512 blocks in each of three repeats.
+It covered 12, 48, and 73 active voices, 64/128/256 frames, and 44.1/48/96
+kHz, with moving pitch bend. Centered and held bend were also sampled at
+48 voices and 48 kHz. All repeat fingerprints matched within their case,
+and the explicit 48 kHz path matched the default.
+
+Selected moving-bend results show median-of-run p99, worst observed block,
+and total budget exceedances across the three repeats.
+
+| Rate | Voices | Frames | Budget µs | p99 µs | Worst µs | Over budget / 1,536 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 48 kHz | 12 | 64 | 1,333 | 184 | 2,437 | 1 |
+| 48 kHz | 48 | 128 | 2,667 | 1,256 | 4,179 | 3 |
+| 48 kHz | 73 | 64 | 1,333 | 1,079 | 4,823 | 15 |
+| 96 kHz | 73 | 64 | 667 | 709 | 3,428 | 44 |
+| 96 kHz | 73 | 128 | 1,333 | 1,774 | 6,992 | 30 |
+| 96 kHz | 73 | 256 | 2,667 | 3,040 | 67,722 | 29 |
+
+This is elapsed wall time around direct binary64 rendering, not a count of
+DAW dropouts or isolation of DSP time from cloud scheduling. Dense 96 kHz
+playback is not accepted as reliably inside budget on this evidence.
+The [raw runs](../validation/mark-i-linux-render-budget-20261208.json)
+retain the tail results and fingerprints. Reproduce a point with
+`rhodes_mark_i_performance moving 73 64 512 96000`.

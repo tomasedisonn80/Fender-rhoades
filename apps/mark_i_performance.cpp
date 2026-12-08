@@ -16,7 +16,7 @@
 
 namespace {
 
-constexpr unsigned rate = 48000;
+constexpr unsigned default_rate = 48000;
 
 unsigned read_unsigned(std::string_view text, unsigned max) {
     unsigned value{};
@@ -28,13 +28,15 @@ unsigned read_unsigned(std::string_view text, unsigned max) {
 } // namespace
 
 int main(int argc, char** argv) {
-    const std::string_view scenario = argc == 5 ? argv[1] : "";
-    const unsigned voices = argc == 5 ? read_unsigned(argv[2], 73) : 0;
-    const unsigned frames = argc == 5 ? read_unsigned(argv[3], 4096) : 0;
-    const unsigned blocks = argc == 5 ? read_unsigned(argv[4], 100000) : 0;
+    const bool valid_count = argc == 5 || argc == 6;
+    const unsigned rate = argc == 6 ? read_unsigned(argv[5], 192000) : default_rate;
+    const std::string_view scenario = valid_count ? argv[1] : "";
+    const unsigned voices = valid_count ? read_unsigned(argv[2], 73) : 0;
+    const unsigned frames = valid_count ? read_unsigned(argv[3], 4096) : 0;
+    const unsigned blocks = valid_count ? read_unsigned(argv[4], 100000) : 0;
     if ((scenario != "center" && scenario != "held" && scenario != "moving") ||
-        voices == 0 || frames == 0 || blocks == 0) {
-        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving VOICES BLOCK_FRAMES BLOCK_COUNT\n";
+        voices == 0 || frames == 0 || blocks == 0 || rate < 32000) {
+        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
         return 1;
     }
 
