@@ -103,5 +103,8 @@ assert(all_off < -45, string.format("CC123 left an undamped note at %.2f dBFS", 
 if mode == "create" then
     assert(session:save_state("", false, false, false, false, false) == 0)
 end
+-- Tear down the session and dummy backend before the runner destroys Lua.
+close_session()
+AudioEngine:stop()
 print(string.format("PASS %s at %d Hz, %d controls, stereo peaks %.2f %.2f dBFS, pedal down/up %.2f %.2f dBFS",
                     mode, rate, #controls, left, right, sustained, released))

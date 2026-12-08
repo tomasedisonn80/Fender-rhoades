@@ -498,3 +498,19 @@ position and a vibrato lamp driven by the engine's modulation phase.
 A native X11 smoke test checked sustain lamp changes from the spacebar
 and demo, plus the vibrato pulse and its dark state after bypass. External
 pedal hardware was not used. All seven native Mark I checks passed.
+
+### Linux regression checkpoint
+
+At source `34b233433f1e`, the standard Linux Release build passed all 214
+CTest checks and the headless Steinberg SDK build passed all 546 CTest
+checks. The Python unittest suite ran 1,089 checks with no failures and
+three skips. These counts are per configuration, not additive coverage.
+Project-state validation and its generated-state drift check also passed.
+
+The current native VST3 passed Ardour's audio and recall assertions, but
+one invocation aborted after printing its result during runner teardown.
+With an explicit session close and dummy-engine stop before the runner
+destroys Lua, all six create/recall invocations returned zero at 44.1, 48,
+and 96 kHz on Linux. This records the observed rerun, not proof the
+upstream runner cannot fail intermittently. Neither suite establishes
+Arturia sound parity or macOS/Windows readiness.
