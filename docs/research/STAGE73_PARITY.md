@@ -867,3 +867,19 @@ authorized macOS or Windows host to supply the WAV and patch details.
 A reference-only render does not change the Linux-first requirement
 for testing or packaging this repository. Demo export capability and
 its equivalence to a licensed export have not been tested.
+
+### Linux regression checkpoint
+
+At `ccc727b`, the native Linux Release configuration built all
+targets and passed all 597 configured CTest tests. That includes the
+Mark I engine, standalone headless smoke, loadable VST3, SDK validator,
+native editor interactions, and performance smoke tests. The Mark I
+bundle also passed a separate SDK module metadata check.
+Python discovery ran 1,092 cases with 1,089 passes and three skips.
+No legacy bundle root was configured for this run.
+
+This is a local regression checkpoint, not a distributable qualification.
+The existing pre-alpha packager enumerates the three research bundles
+and does not include `RhodesMarkI.vst3`. Its download links are not
+Mark I delivery evidence. No cross-platform workflows, published
+downloads, or reference parity claims were changed.
