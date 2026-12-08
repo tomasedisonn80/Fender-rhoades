@@ -716,3 +716,13 @@ filters and loads the correct preset, adds a new star without loading
 it, and verifies the saved row after closing and reopening the editor.
 The standalone GUI also preserved a favorite written externally after
 launch. Five standalone checks and nine targeted VST3 checks passed.
+
+Both preset browsers now show the selected factory preset's description
+and its configured cabinet, vibrato mode, and enabled effects before
+loading. Arrow keys change the preview in either browser, and pointer
+motion also highlights a row in the standalone. Previewing does not
+change the sound or write plug-in parameters. A Linux native VST3 test
+verified the preview card, keyboard navigation without a host edit, and
+the existing load/favorites workflow. The standalone X11 smoke verified
+pointer selection and explicit load. Five standalone and nine targeted
+VST3 checks passed.

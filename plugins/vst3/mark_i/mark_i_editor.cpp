@@ -465,7 +465,7 @@ private:
     }
 
     static inline const CRect kBrowseButton{358, 16, 453, 40};
-    static inline const CRect kBrowserPanel{203, 78, 837, 484};
+    static inline const CRect kBrowserPanel{203, 78, 837, 533};
     static inline const CRect kCloseBrowser{749, 86, 825, 112};
     static inline const CRect kFavoritesFilter{644, 86, 741, 112};
     static constexpr CCoord kFavoriteColumn = 792;
@@ -577,11 +577,20 @@ private:
                       favorites_only_ ? "No matching favorites" : "No matching presets",
                       13.0, muted, kLeftText, false);
         }
+        if (selected_row_ < matches_.size()) {
+            const auto& preset = kMarkIPresets[matches_[selected_row_]];
+            ctx->setFillColor(CColor(18, 20, 26, 255));
+            ctx->drawRect(CRect(217, 449, 823, 497), kDrawFilled);
+            draw_text(ctx, CRect(227, 451, 813, 476), preset.description, 11.0, title, kLeftText, false);
+            const auto rig = mark_i_ui::preset_rig_summary(preset.params);
+            draw_text(ctx, CRect(227, 473, 813, 495), rig.c_str(), 11.0,
+                      CColor(238, 184, 97, 255), kLeftText, false);
+        }
         const auto footer = favorites_saved_
             ? std::to_string(matches_.size()) + " of " + std::to_string(kMarkIPresetCount) +
                   "  |  Enter: load  ·  F3: favorite  ·  F4: filter  ·  Esc: close"
             : "Favorites could not be saved. Changes apply to this editor only.";
-        draw_text(ctx, CRect(217, 451, 823, 477), footer.c_str(), 11.0, muted, kLeftText, false);
+        draw_text(ctx, CRect(217, 503, 823, 530), footer.c_str(), 11.0, muted, kLeftText, false);
     }
 
     struct KnobSpec {

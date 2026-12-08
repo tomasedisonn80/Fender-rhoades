@@ -9,6 +9,24 @@
 
 namespace rhodes::mark_i_ui {
 
+// Describe the preset's actual signal-chain settings without applying it.
+inline std::string preset_rig_summary(const MarkIParams& params) {
+    std::string result;
+    switch (params.cabinet) {
+        case CabinetMode::DirectDI: result = "Direct DI"; break;
+        case CabinetMode::Suitcase4x12: result = "Suitcase cabinet"; break;
+        case CabinetMode::TwinTubeAmp: result = "Twin tube amp"; break;
+        default: result = "Unknown cabinet"; break;
+    }
+    if (params.vibrato_on && params.vibrato_depth > 1e-5) {
+        result += params.vibrato_stereo > 1e-5 ? "  ·  Stereo vibrato" : "  ·  Mono tremolo";
+    }
+    if (params.chorus_mix > kMarkIEffectMixBypassThreshold) { result += "  ·  Chorus"; }
+    if (params.phaser_mix > kMarkIEffectMixBypassThreshold) { result += "  ·  Phaser"; }
+    if (params.reverb_mix > kMarkIEffectMixBypassThreshold) { result += "  ·  Reverb"; }
+    return result;
+}
+
 inline std::string lowercase_ascii(std::string_view text) {
     std::string result(text);
     for (auto& c : result) {

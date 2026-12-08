@@ -14,4 +14,12 @@ int main() {
         std::cerr << "Factory preset search lost ordering, identity, or keyword behavior\n";
         return 1;
     }
+    const auto classic = rhodes::mark_i_ui::preset_rig_summary(rhodes::kMarkIPresets[0].params);
+    const auto dry = rhodes::mark_i_ui::preset_rig_summary(rhodes::kMarkIPresets[1].params);
+    const auto mono = rhodes::mark_i_ui::preset_rig_summary(rhodes::kMarkIPresets[13].params);
+    if (classic != "Suitcase cabinet  ·  Stereo vibrato  ·  Chorus  ·  Reverb" ||
+        dry != "Direct DI  ·  Reverb" || mono.find("Mono tremolo") == std::string::npos) {
+        std::cerr << "Preset preview does not reflect its cabinet and effect settings\n";
+        return 1;
+    }
 }

@@ -456,7 +456,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         set_touch(mark_i_velocity_curve_from_midpoint((touch_graph.y + touch_graph.h - y) /
                                                      touch_graph.h));
     };
-    const Rect browse_panel{203, 78, 634, 406};
+    const Rect browse_panel{203, 78, 634, 455};
     const Rect close_browser{749, 86, 76, 26};
     const Rect filter_favorites{644, 86, 97, 26};
     const auto favorites_file = mark_i_ui::favorites_path();
@@ -774,11 +774,20 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 draw_text(226, 180, favorites_only ? "No matching favorites" : "No matching presets",
                           13.0, 0.82, 0.78, 0.73);
             }
+            if (selected_row < matches.size()) {
+                const auto& preset = kMarkIPresets[matches[selected_row]];
+                cairo_set_source_rgb(cr, 0.07, 0.08, 0.10);
+                cairo_rectangle(cr, 217, 449, 606, 48);
+                cairo_fill(cr);
+                draw_text(227, 468, preset.description, 11.0, 0.92, 0.88, 0.81);
+                const auto rig = mark_i_ui::preset_rig_summary(preset.params);
+                draw_text(227, 487, rig.c_str(), 11.0, 0.93, 0.72, 0.38);
+            }
             const auto status = favorites_saved ?
                 std::to_string(matches.size()) + " of " + std::to_string(kMarkIPresetCount) +
                   "  |  Enter: load  ·  F3: favorite  ·  F4: filter  ·  Esc: close" :
                 "Favorites could not be saved. Changes apply to this session only.";
-            draw_text(217, 469, status.c_str(), 11.0, 0.75, 0.74, 0.71);
+            draw_text(217, 520, status.c_str(), 11.0, 0.75, 0.74, 0.71);
         }
         cairo_restore(cr);
         XFlush(dpy);
@@ -887,6 +896,12 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                             }
                         }
                     }
+                }
+            } else if (ev.type == MotionNotify && browsing && !(ev.xmotion.state & Button1Mask)) {
+                const auto [x, y] = panel_view.to_panel(ev.xmotion.x, ev.xmotion.y);
+                if (x >= 217 && x < 823 && y >= row_top &&
+                    y < row_top + row_height * static_cast<double>(matches.size())) {
+                    selected_row = static_cast<std::size_t>((y - row_top) / row_height);
                 }
             } else if (ev.type == MotionNotify && (ev.xmotion.state & Button1Mask)) {
                 if (touch_drag) {

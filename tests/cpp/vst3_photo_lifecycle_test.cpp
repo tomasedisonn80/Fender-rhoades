@@ -291,7 +291,8 @@ public:
             const bool lsb = xcb_get_setup(connection_)->image_byte_order == XCB_IMAGE_ORDER_LSB_FIRST;
             const std::array<unsigned, 3> observed{raw[lsb ? 2 : 1], raw[lsb ? 1 : 2], raw[lsb ? 0 : 3]};
             return (observed == rgb) == matches;
-        }, matches ? "expected native overlay pixel was not painted" : "native overlay pixel did not clear");
+        }, (matches ? "expected native pixel not painted at " : "native pixel did not clear at ") +
+               std::to_string(x) + "," + std::to_string(y));
     }
     void resize_mark_i(std::uint16_t width, std::uint16_t height) {
         require(mark_i_, "unexpected resize in photo fixture");
@@ -748,6 +749,10 @@ void run(const char* bundle, std::string_view selector) {
         };
         click(402, 28);
         fixture.await_pixel(210, 88, {36, 38, 46});
+        fixture.await_pixel(218, 450, {18, 20, 26});
+        fixture.key(XK_Down);
+        fixture.await_pixel(218, 178, {87, 66, 38});
+        require(host.mark_i_preset_edits == 0, "preview selected a host preset");
         for (const char c : std::string_view{"no preset zzz"}) { fixture.key(static_cast<xcb_keysym_t>(c)); }
         fixture.key(XK_Return);
         host.pump();
