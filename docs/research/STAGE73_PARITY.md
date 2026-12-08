@@ -1025,3 +1025,11 @@ P99 and deadline misses were mixed, so the result establishes lower
 typical work, not a worst-case deadline guarantee. On the native
 Linux Release build, all 16 standalone preset demo WAVs matched
 byte for byte and all 597 configured CTest tests passed.
+
+A GCC 14.2 cross-check at `9046333` matched the old modal loop and
+the new loop with and without `-fno-tree-vectorize` in all fifteen
+cases. The matrix used moving, live-control and damper workloads
+with 73 keys and 64-frame blocks at 32, 44.1, 48, 96 and 192 kHz,
+comparing fingerprints over each complete measured run after
+warmup. This verifies same-machine sample equivalence without
+auto-vectorization, not a separate compiler or architecture.
