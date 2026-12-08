@@ -620,3 +620,16 @@ The [raw phase timings](../validation/mark-i-control-phases-linux-20261208.json)
 include counts and wall/CPU p99 by phase. Phase counts and exceedances
 sum to their run totals, and the 64-frame fingerprints match the previous
 probe. All three benchmark smoke tests passed.
+
+### Hammer sine reuse experiment
+
+A bounded candidate reused exact `sin(phase)` values across simultaneous
+strikes. All 25 paired fingerprints matched. With five repeating strike
+velocities at 96 kHz, the 64-frame retrigger median improved from 449.4 to
+405.4 µs. The new `controls_spread` workload gives each of the 73 notes a
+different velocity, covering a weaker case for phase reuse. There the
+64-frame median was effectively unchanged (444.3 to 443.1 µs), and at
+128 frames it rose from 893.7 to 921.9 µs. The candidate was not merged.
+The [paired observations](../validation/mark-i-hammer-cache-experiment-linux-20261208.json)
+preserve both workloads. The distinct-velocity probe and its smoke test
+remain available for future optimization checks.

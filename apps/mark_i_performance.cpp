@@ -76,9 +76,10 @@ int main(int argc, char** argv) {
     const unsigned voices = valid_count ? read_unsigned(argv[2], 73) : 0;
     const unsigned frames = valid_count ? read_unsigned(argv[3], 4096) : 0;
     const unsigned blocks = valid_count ? read_unsigned(argv[4], 100000) : 0;
-    if ((scenario != "center" && scenario != "held" && scenario != "moving" && scenario != "controls") ||
+    const bool live_controls = scenario == "controls" || scenario == "controls_spread";
+    if ((scenario != "center" && scenario != "held" && scenario != "moving" && !live_controls) ||
         voices == 0 || frames == 0 || blocks == 0 || rate < 32000) {
-        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving|controls VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
+        std::cerr << "Usage: rhodes_mark_i_performance center|held|moving|controls|controls_spread VOICES BLOCK_FRAMES BLOCK_COUNT [SAMPLE_RATE]\n";
         return 1;
     }
 
@@ -90,13 +91,16 @@ int main(int argc, char** argv) {
     const auto play = [&] {
         for (unsigned v = 0; v < voices; ++v) {
             const unsigned offset = voices == 1 ? 32 : v * 72 / (voices - 1);
-            engine->note_on(rhodes::kMarkIMinMidi + static_cast<int>(offset), 0.65 + 0.06 * (v % 5));
+            const double velocity = scenario == "controls_spread"
+                ? 0.52 + 0.46 * v / std::max(1U, voices - 1)
+                : 0.65 + 0.06 * (v % 5);
+            engine->note_on(rhodes::kMarkIMinMidi + static_cast<int>(offset), velocity);
         }
     };
     std::vector<double> left(frames), right(frames), times;
     times.reserve(blocks);
     std::array<PhaseTimings, phase_names.size()> phases;
-    if (scenario == "controls") {
+    if (live_controls) {
         for (auto& phase : phases) {
             phase.wall.reserve(blocks);
 #if defined(__linux__)
@@ -122,14 +126,14 @@ int main(int argc, char** argv) {
         }
 #endif
         const auto before = std::chrono::steady_clock::now();
-        if (block % (scenario == "controls" ? controls_cycle : 128) == 0) { play(); }
+        if (block % (live_controls ? controls_cycle : 128) == 0) { play(); }
         if (scenario == "held") {
             engine->set_pitch_bend(0.73);
         } else if (scenario == "moving") {
             // Bend in alternating directions, with regular returns to center.
             engine->set_pitch_bend((static_cast<int>(block % 33) - 16) / 16.0);
         }
-        if (scenario == "controls") {
+        if (live_controls) {
             const double ramp = static_cast<double>(block % 17) / 16.0;
             engine->set_param(rhodes::MarkIParamId::Decay, ramp);
             engine->set_param(rhodes::MarkIParamId::Bell, 1.0 - ramp);
@@ -149,11 +153,11 @@ int main(int argc, char** argv) {
         if (block < 8) { continue; }
         const double wall = std::chrono::duration<double, std::micro>(after - before).count();
         times.push_back(wall);
-        if (scenario == "controls") { phases[controls_phase(block)].wall.push_back(wall); }
+        if (live_controls) { phases[controls_phase(block)].wall.push_back(wall); }
 #if defined(__linux__)
         const double cpu = static_cast<double>(cpu_after - cpu_before) / 1000.0;
         cpu_times.push_back(cpu);
-        if (scenario == "controls") { phases[controls_phase(block)].cpu.push_back(cpu); }
+        if (live_controls) { phases[controls_phase(block)].cpu.push_back(cpu); }
         if (wall > deadline_us && cpu <= deadline_us) { ++wall_only_misses; }
 #endif
         for (const auto buffer : {std::span<const double>(left), std::span<const double>(right)}) {
@@ -165,7 +169,7 @@ int main(int argc, char** argv) {
             }
         }
     }
-    if (peak == 0.0 || (scenario != "controls" && engine->active_voice_count() != voices)) { return 1; }
+    if (peak == 0.0 || (!live_controls && engine->active_voice_count() != voices)) { return 1; }
     std::sort(times.begin(), times.end());
     const auto missed = std::count_if(times.begin(), times.end(),
         [&](double duration) { return duration > deadline_us; });
@@ -190,7 +194,7 @@ int main(int argc, char** argv) {
               << ",\"thread_cpu_max_us\":" << cpu_times.back()
               << ",\"thread_cpu_over_deadline\":" << cpu_missed;
 #endif
-    if (scenario == "controls") {
+    if (live_controls) {
         std::cout << ",\"phases\":[";
         bool first = true;
         for (std::size_t i = 0; i < phases.size(); ++i) {
