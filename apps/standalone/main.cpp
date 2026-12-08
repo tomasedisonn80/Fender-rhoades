@@ -31,7 +31,7 @@
 
 #if defined(__linux__) && defined(RHODES_STANDALONE_X11)
 #include "panel_view.hpp"
-#include "preset_favorites.hpp"
+#include "rhodes/mark_i_favorites.hpp"
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -459,8 +459,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect browse_panel{203, 78, 634, 406};
     const Rect close_browser{749, 86, 76, 26};
     const Rect filter_favorites{644, 86, 97, 26};
-    const auto favorites_file = standalone::favorites_path();
-    auto favorites = standalone::load_favorites(favorites_file);
+    const auto favorites_file = mark_i_ui::favorites_path();
+    auto favorites = mark_i_ui::load_favorites(favorites_file);
     bool favorites_only = false;
     bool favorites_saved = true;
     constexpr double row_top = 154.0;
@@ -479,8 +479,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     };
     auto toggle_favorite = [&](std::size_t row) {
         if (row >= matches.size()) { return; }
-        favorites.flip(matches[row]);
-        favorites_saved = standalone::save_favorites(favorites_file, favorites);
+        const auto index = matches[row];
+        if (favorites_saved) { favorites = mark_i_ui::load_favorites(favorites_file); }
+        favorites.flip(index);
+        favorites_saved = mark_i_ui::save_favorites(favorites_file, favorites);
         if (favorites_only) {
             const auto previous_row = selected_row;
             update_matches();
@@ -491,6 +493,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         touch_open = false;
         touch_drag = false;
         browsing = true;
+        if (favorites_saved) { favorites = mark_i_ui::load_favorites(favorites_file); }
         favorites_only = false;
         query.clear();
         update_matches();

@@ -17,6 +17,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <memory>
 #include <poll.h>
@@ -769,6 +771,45 @@ void run(const char* bundle, std::string_view selector) {
         require(host.last_mark_i_preset == 9.0 / 15.0, "search row click loaded the wrong preset");
         require(host.begins == 23 && host.performs == 23 && host.ends == 23,
                 "mouse factory load did not balance edits");
+        // Seed the standalone-compatible file, then change it from the
+        // real editor. The test uses its own XDG directory.
+        char directory[] = "/tmp/rhodes-mark-i-favorites-XXXXXX";
+        require(::mkdtemp(directory) != nullptr, "create isolated favorites directory");
+        struct Cleanup {
+            std::filesystem::path directory;
+            ~Cleanup() {
+                std::error_code ec;
+                std::filesystem::remove_all(directory, ec);
+            }
+        } cleanup{directory};
+        require(::setenv("XDG_CONFIG_HOME", directory, 1) == 0, "select isolated favorites directory");
+        const auto file = cleanup.directory / "fender-rhoades" / "favorites-v1";
+        std::filesystem::create_directories(file.parent_path());
+        { std::ofstream out{file}; out << "0000000100000000\n"; }
+        click(402, 28);
+        click(690, 98);
+        fixture.key(XK_Return);
+        host.until([&] { return host.mark_i_preset_edits == 3; }, "shared favorite did not load");
+        require(host.last_mark_i_preset == 7.0 / 15.0, "favorites filter loaded the wrong row");
+
+        click(402, 28);
+        for (const char c : std::string_view{"gospel warmth"}) { fixture.key(static_cast<xcb_keysym_t>(c)); }
+        host.pump();
+        click(808, 163);
+        std::string saved;
+        { std::ifstream in{file}; std::getline(in, saved); }
+        require(saved == "0000000101000000", "starring a preset did not preserve shared favorites");
+        require(host.mark_i_preset_edits == 3, "starring a preset loaded it");
+        require(fixture.view->removed() == sdk::kResultOk, "favorite browser close failed");
+        fixture.require_closed("favorite browser left a native child");
+        fixture.attach();
+        click(402, 28);
+        fixture.key(XK_F4);
+        host.pump();
+        fixture.key(XK_Down);
+        fixture.key(XK_Return);
+        host.until([&] { return host.mark_i_preset_edits == 4; }, "saved favorite lost after reopening");
+        require(host.last_mark_i_preset == 9.0 / 15.0, "reopened favorites list is wrong");
         fixture.finish();
         return;
     }

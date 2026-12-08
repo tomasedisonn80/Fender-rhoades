@@ -701,3 +701,18 @@ matched. A separate 500,000-stereo-frame binary64 comparison with
 automated reverb decay and bypass was byte-identical across the five
 rates. See the [raw measurements](../validation/mark-i-fdn-gain-cache-linux-20261208.json).
 All 218 standard and nine targeted native VST3 checks passed on Linux.
+
+### Shared Linux preset favorites
+
+Both the standalone and VST3 preset browsers now offer a star column,
+F3 to toggle a favorite, and a Favorites filter (F4). On Linux they share
+the existing XDG factory-preset favorites file, without changing the
+instrument or DAW session state. Reopening a browser rereads it. An editor
+that cannot save keeps its choices locally and reports the failure.
+Persistence on other operating systems has not been implemented or tested.
+
+The loaded Linux VST3 editor test reads a seeded standalone-format file,
+filters and loads the correct preset, adds a new star without loading
+it, and verifies the saved row after closing and reopening the editor.
+The standalone GUI also preserved a favorite written externally after
+launch. Five standalone checks and nine targeted VST3 checks passed.

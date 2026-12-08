@@ -6,6 +6,7 @@
 #include "rhodes/mark_i_keybed.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
+#include "rhodes/mark_i_favorites.hpp"
 
 #include "vstgui/lib/cdrawcontext.h"
 #include "vstgui/lib/cfont.h"
@@ -141,10 +142,14 @@ public:
         if (browse_open_) {
             if (kCloseBrowser.pointInside(where) || !kBrowserPanel.pointInside(where)) {
                 close_browser();
+            } else if (kFavoritesFilter.pointInside(where)) {
+                toggle_favorites_filter();
             } else if (where.x >= kBrowserRowsLeft && where.x < kBrowserRowsRight &&
                        where.y >= kBrowserRowsTop &&
                        where.y < kBrowserRowsTop + kBrowserRowHeight * static_cast<CCoord>(matches_.size())) {
-                load_row(static_cast<std::size_t>((where.y - kBrowserRowsTop) / kBrowserRowHeight));
+                const auto row = static_cast<std::size_t>((where.y - kBrowserRowsTop) / kBrowserRowHeight);
+                if (where.x >= kFavoriteColumn) { toggle_favorite(row); }
+                else { load_row(row); }
             } else if (auto* owner = getFrame()) { owner->setFocusView(this); }
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
         }
@@ -272,6 +277,12 @@ public:
                 event.consumed = true;
                 load_row(selected_row_);
                 return;
+            case VirtualKey::F3:
+                if (!event.isRepeat) { toggle_favorite(selected_row_); }
+                break;
+            case VirtualKey::F4:
+                if (!event.isRepeat) { toggle_favorites_filter(); }
+                break;
             case VirtualKey::Up:
                 if (selected_row_ > 0) { --selected_row_; }
                 break;
@@ -456,6 +467,8 @@ private:
     static inline const CRect kBrowseButton{358, 16, 453, 40};
     static inline const CRect kBrowserPanel{203, 78, 837, 484};
     static inline const CRect kCloseBrowser{749, 86, 825, 112};
+    static inline const CRect kFavoritesFilter{644, 86, 741, 112};
+    static constexpr CCoord kFavoriteColumn = 792;
     static constexpr CCoord kBrowserRowsLeft = 217;
     static constexpr CCoord kBrowserRowsRight = 823;
     static constexpr CCoord kBrowserRowsTop = 154;
@@ -463,17 +476,48 @@ private:
 
     void update_matches() {
         matches_ = mark_i_ui::matching_presets(query_);
+        if (favorites_only_) {
+            std::erase_if(matches_, [&](std::size_t index) { return !favorites_[index]; });
+        }
         selected_row_ = 0;
     }
 
     void open_browser() {
         browse_open_ = true;
+        favorites_only_ = false;
+#if defined(__linux__)
+        if (favorites_saved_) { favorites_ = mark_i_ui::load_favorites(mark_i_ui::favorites_path()); }
+#endif
         query_.clear();
         update_matches();
         const auto active = std::find(matches_.begin(), matches_.end(), current_preset_index());
         if (active != matches_.end()) { selected_row_ = static_cast<std::size_t>(active - matches_.begin()); }
         setWantsFocus(true);
         if (auto* owner = getFrame()) { owner->setFocusView(this); }
+        invalid();
+    }
+
+    void toggle_favorites_filter() {
+        favorites_only_ = !favorites_only_;
+        update_matches();
+        invalid();
+    }
+
+    void toggle_favorite(std::size_t row) {
+        if (row >= matches_.size()) { return; }
+        const auto index = matches_[row];
+#if defined(__linux__)
+        const auto file = mark_i_ui::favorites_path();
+        if (favorites_saved_) { favorites_ = mark_i_ui::load_favorites(file); }
+#endif
+        favorites_.flip(index);
+#if defined(__linux__)
+        favorites_saved_ = mark_i_ui::save_favorites(file, favorites_);
+#endif
+        if (favorites_only_) {
+            update_matches();
+            if (!matches_.empty()) { selected_row_ = std::min(row, matches_.size() - 1); }
+        }
         invalid();
     }
 
@@ -502,6 +546,7 @@ private:
         ctx->drawRect(kBrowserPanel, kDrawFilled);
         draw_text(ctx, CRect(217, 86, 555, 112), "FACTORY PRESETS", 14.0, title, kLeftText, true);
         draw_button(ctx, kCloseBrowser, "CLOSE", false);
+        draw_button(ctx, kFavoritesFilter, "FAVORITES", favorites_only_);
         ctx->setFillColor(CColor(18, 20, 26, 255));
         ctx->drawRect(CRect(217, 117, 823, 145), kDrawFilled);
         const auto field = query_.empty() ? "Type a name, style, or sound keyword…" : query_;
@@ -521,13 +566,21 @@ private:
                           CColor(246, 192, 87, 255), kLeftText, true);
             }
             draw_text(ctx, CRect(246, y, 611, y + kBrowserRowHeight), preset.name, 12.0, title, kLeftText, true);
-            draw_text(ctx, CRect(621, y, 815, y + kBrowserRowHeight), preset.category, 11.0, muted, kLeftText, false);
+            draw_text(ctx, CRect(621, y, kFavoriteColumn, y + kBrowserRowHeight),
+                      preset.category, 11.0, muted, kLeftText, false);
+            draw_text(ctx, CRect(kFavoriteColumn, y, kBrowserRowsRight, y + kBrowserRowHeight),
+                      favorites_[index] ? "★" : "☆", 13.0,
+                      favorites_[index] ? CColor(246, 192, 87, 255) : muted, kCenterText, false);
         }
         if (matches_.empty()) {
-            draw_text(ctx, CRect(226, 155, 815, 185), "No matching presets", 13.0, muted, kLeftText, false);
+            draw_text(ctx, CRect(226, 155, 815, 185),
+                      favorites_only_ ? "No matching favorites" : "No matching presets",
+                      13.0, muted, kLeftText, false);
         }
-        const auto footer = std::to_string(matches_.size()) + " of " + std::to_string(kMarkIPresetCount) +
-            "  |  Up/Down: select  ·  Enter: load  ·  Esc: close";
+        const auto footer = favorites_saved_
+            ? std::to_string(matches_.size()) + " of " + std::to_string(kMarkIPresetCount) +
+                  "  |  Enter: load  ·  F3: favorite  ·  F4: filter  ·  Esc: close"
+            : "Favorites could not be saved. Changes apply to this editor only.";
         draw_text(ctx, CRect(217, 451, 823, 477), footer.c_str(), 11.0, muted, kLeftText, false);
     }
 
@@ -729,6 +782,9 @@ private:
     double drag_start_val_ = 0.0;
     rhodes::AuditionDrag audition_drag_;
     bool browse_open_ = false;
+    bool favorites_only_ = false;
+    bool favorites_saved_ = true;
+    mark_i_ui::Favorites favorites_{};
     bool velocity_open_ = false;
     bool dragging_velocity_ = false;
     std::string query_;

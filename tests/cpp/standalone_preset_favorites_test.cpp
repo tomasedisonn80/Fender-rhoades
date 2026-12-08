@@ -1,4 +1,4 @@
-#include "../../apps/standalone/preset_favorites.hpp"
+#include "rhodes/mark_i_favorites.hpp"
 
 #include <iostream>
 #include <iterator>
@@ -6,7 +6,7 @@
 namespace {
 
 bool check_favorites(const std::filesystem::path& root) {
-    using namespace rhodes::standalone;
+    using namespace rhodes::mark_i_ui;
     const auto file = root / "config" / "favorites-v1";
     Favorites selection;
     selection.set(7);

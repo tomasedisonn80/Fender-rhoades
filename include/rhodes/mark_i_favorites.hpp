@@ -10,12 +10,15 @@
 #include <fstream>
 #include <string>
 #include <system_error>
+#if defined(__linux__)
 #include <unistd.h>
+#endif
 
-namespace rhodes::standalone {
+namespace rhodes::mark_i_ui {
 
 using Favorites = std::bitset<kMarkIPresetCount>;
 
+#if defined(__linux__)
 inline std::filesystem::path favorites_path() {
     if (const auto* config = std::getenv("XDG_CONFIG_HOME"); config && config[0] == '/') {
         return std::filesystem::path(config) / "fender-rhoades" / "favorites-v1";
@@ -59,4 +62,6 @@ inline bool save_favorites(const std::filesystem::path& path, const Favorites& f
     return saved;
 }
 
-} // namespace rhodes::standalone
+#endif
+
+} // namespace rhodes::mark_i_ui
