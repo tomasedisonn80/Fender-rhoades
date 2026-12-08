@@ -753,3 +753,21 @@ motion. A loaded VST3 test verified coarse, fine, and coarse movement
 within one balanced host edit. The standalone X11 test compared the
 rendered knob after equivalent coarse and fine moves. Five standalone
 and nine targeted native VST3 tests passed.
+
+### Standalone user sound slot
+
+The Linux standalone now offers one persistent user sound. Save User
+(Ctrl+S) writes all 22 instrument controls and the factory base. Load User
+(Ctrl+O) applies the sound without restarting the engine or replacing the
+factory bank. Saving again replaces the slot. Loading is explicit, and
+missing or invalid files leave the current sound unchanged. The file is
+`user-sound-v1` beside the existing XDG favorites, with private temporary
+file permissions and atomic replacement. The factory base still defines
+the Ctrl-click knob reset target.
+
+The Linux X11 smoke test restored an edited knob after restarting the
+app and verified that a malformed file left it unchanged. The storage
+test covers binary64 round-trip, invalid discrete values, truncation,
+nonfinite values, and oversized input. All five standalone checks and the
+VST3 browser/validator checks passed. This checkpoint adds the user slot
+to the standalone only, not to the VST3 browser.

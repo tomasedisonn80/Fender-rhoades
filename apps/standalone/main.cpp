@@ -33,6 +33,7 @@
 #if defined(__linux__) && defined(RHODES_STANDALONE_X11)
 #include "panel_view.hpp"
 #include "rhodes/mark_i_favorites.hpp"
+#include "rhodes/mark_i_user_sound.hpp"
 #include <X11/XKBlib.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -175,6 +176,7 @@ struct StandaloneHost {
     std::atomic<float> peak_l{0.0F};
     std::atomic<float> peak_r{0.0F};
     std::size_t preset_index = 0;
+    bool user_sound_active = false;
     std::array<double, kMarkIEffectMixControls.size()> remembered_effect_mix{};
     int octave_shift = 0;
     bool demo_playing = false;
@@ -190,6 +192,7 @@ struct StandaloneHost {
     void select_preset(std::size_t idx) {
         std::lock_guard<std::mutex> lock(mutex);
         preset_index = idx % kMarkIPresetCount;
+        user_sound_active = false;
         remembered_effect_mix.fill(0.0);
         engine.set_params(kMarkIPresets[preset_index].params);
     }
@@ -457,6 +460,35 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         set_touch(mark_i_velocity_curve_from_midpoint((touch_graph.y + touch_graph.h - y) /
                                                      touch_graph.h));
     };
+    const Rect save_user_button{106, 387, 90, 19};
+    const Rect load_user_button{201, 387, 90, 19};
+    const auto user_sound_file = mark_i_ui::user_sound_path();
+    const char* user_sound_status = "";
+    const auto save_user = [&] {
+        mark_i_ui::UserSound snapshot;
+        {
+            std::lock_guard<std::mutex> lock(host.mutex);
+            snapshot = {host.preset_index, host.engine.params()};
+        }
+        if (mark_i_ui::save_user_sound(user_sound_file, snapshot)) {
+            user_sound_status = "User sound saved";
+        } else {
+            user_sound_status = "Could not save user sound";
+        }
+    };
+    const auto load_user = [&] {
+        const auto snapshot = mark_i_ui::load_user_sound(user_sound_file);
+        if (!snapshot) {
+            user_sound_status = "No valid user sound";
+            return;
+        }
+        std::lock_guard<std::mutex> lock(host.mutex);
+        host.preset_index = snapshot->factory_base;
+        host.engine.set_params(snapshot->params);
+        host.remembered_effect_mix.fill(0.0);
+        host.user_sound_active = true;
+        user_sound_status = "User sound loaded";
+    };
     const Rect browse_panel{203, 78, 634, 455};
     const Rect close_browser{749, 86, 76, 26};
     const Rect filter_favorites{644, 86, 97, 26};
@@ -549,6 +581,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         MarkIParams params{};
         std::size_t pidx = 0;
         bool demo_playing = false;
+        bool user_sound_active = false;
         double pedal = 0.0;
         double vibrato_lamp = 0.0;
         std::array<bool, kMarkIKeyCount> held{};
@@ -557,6 +590,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             params = host.engine.params();
             pidx = host.preset_index;
             demo_playing = host.demo_playing;
+            user_sound_active = host.user_sound_active;
             pedal = host.sustain.amount();
             if (params.vibrato_on) { vibrato_lamp = host.engine.vibrato_led_level(); }
             for (std::size_t i = 0; i < kMarkIKeyCount; ++i) {
@@ -604,8 +638,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_btn(demo_btn, demo_playing ? "STOP DEMO" : "PLAY DEMO", demo_playing);
         draw_btn(browse_btn, "BROWSE", browsing);
         draw_btn(touch_btn, "TOUCH", touch_open);
-        draw_text(496, 33, kMarkIPresets[pidx].name, 13.0, 0.97, 0.88, 0.66, true);
-        draw_text(496, 48, kMarkIPresets[pidx].category, 10.0, 0.60, 0.58, 0.54);
+        draw_text(496, 33, user_sound_active ? "User sound" : kMarkIPresets[pidx].name,
+                  13.0, 0.97, 0.88, 0.66, true);
+        draw_text(496, 48, user_sound_active ? kMarkIPresets[pidx].name : kMarkIPresets[pidx].category,
+                  10.0, 0.60, 0.58, 0.54);
 
         // Section panels
         auto draw_panel = [&](double x, double y, double w, double h, const char* title) {
@@ -675,7 +711,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
 
         draw_lamp(23, 398, pedal);
         draw_text(34, 401, "SUSTAIN", 9.0, 0.92, 0.84, 0.70, true);
-        draw_text(413, 402, "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0, 0.88, 0.78, 0.62);
+        draw_btn(save_user_button, "SAVE USER", false);
+        draw_btn(load_user_button, "LOAD USER", user_sound_active);
+        draw_text(301, 401, user_sound_status, 9.0, 0.92, 0.84, 0.70);
+        draw_text(475, 402, "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0, 0.88, 0.78, 0.62);
 
         // Keep the output meters on the rail, away from the Browse button.
         constexpr double meter_x = 883, meter_w = 137;
@@ -871,6 +910,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                             if (touch_choices[i].contains(px, py)) { set_touch(static_cast<double>(i) * 0.5); }
                         }
                     }
+                } else if (save_user_button.contains(px, py)) {
+                    save_user();
+                } else if (load_user_button.contains(px, py)) {
+                    load_user();
                 } else if (browse_btn.contains(px, py)) {
                     open_browser();
                 } else if (prev_btn.contains(px, py)) {
@@ -968,12 +1011,17 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 shortcut_down.fill(false);
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
-                if (ks == XK_F2 || (browsing && (ks == XK_F3 || ks == XK_F4 || ks == XK_F5))) {
+                const bool user_shortcut = !browsing && !touch_open &&
+                    (ev.xkey.state & ControlMask) && (ks == XK_s || ks == XK_o);
+                if (user_shortcut || ks == XK_F2 || (browsing && (ks == XK_F3 || ks == XK_F4 || ks == XK_F5))) {
                     const auto code = ev.xkey.keycode;
                     if (code >= shortcut_down.size() || shortcut_down[code]) { continue; }
                     shortcut_down[code] = true;
                 }
-                if (ks == XK_F2) {
+                if (user_shortcut) {
+                    if (ks == XK_s) { save_user(); }
+                    else { load_user(); }
+                } else if (ks == XK_F2) {
                     if (browsing) { browsing = false; }
                     else { open_browser(); }
                 } else if (browsing) {
