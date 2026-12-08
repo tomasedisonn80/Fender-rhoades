@@ -1217,3 +1217,12 @@ Linux Release build also passed 22 targeted VST3 cases with the
 updated runner, including the research editor lifecycle tests.
 The TCP fix is test-only. The native exit check without the
 Fontconfig filter is still open.
+
+The Mark I now has a dedicated X11 stress test that closes and
+reopens the same view ten times, checks that each retired native
+child is gone, and confirms the reopened controls paint. With
+the updated TCP runner and leak detection enabled, the reopen
+stress and the single-attach velocity response control both
+passed with only the Fontconfig filter. Each reported the same
+83 filtered allocations (5,761 bytes), so no per-reopen growth
+was observed in that exit-time finding.

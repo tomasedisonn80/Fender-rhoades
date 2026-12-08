@@ -728,11 +728,25 @@ void run(const char* bundle, std::string_view selector) {
         "remove_end", "nested_pump", "timer_refused", "repeated_remove", "reopen",
         "parent_destroy_after_remove", "release_host_reference_after_remove", "focus_remove",
         "reopen_cycles", "sibling_survives", "mark_i", "mark_i_browse", "mark_i_resize",
-        "mark_i_velocity", "mark_i_effect_switches"};
+        "mark_i_velocity", "mark_i_effect_switches", "mark_i_reopen_cycles"};
     require(std::find(supported.begin(), supported.end(), selector) != supported.end(),
             "unknown lifecycle selector");
     Fixture fixture{bundle, selector.starts_with("mark_i")};
     auto& host = fixture.host;
+    if (selector == "mark_i_reopen_cycles") {
+        const auto* public_view = fixture.view.get();
+        for (unsigned cycle = 0; cycle < 10; ++cycle) {
+            require(fixture.view->removed() == sdk::kResultOk, "Mark I cycle removal failed");
+            fixture.require_closed("Mark I cycle removal left a native child");
+            fixture.attach();
+            fixture.await_pixel(555, 247, {204, 142, 48});
+            require(fixture.view.get() == public_view, "Mark I cycle replaced the public view");
+        }
+        require(fixture.view->removed() == sdk::kResultOk, "final Mark I removal failed");
+        fixture.require_closed("final Mark I removal left a native child");
+        fixture.finish();
+        return;
+    }
     if (selector == "mark_i_effect_switches") {
         host.accept_mark_i_preset = true;
         const std::array<unsigned, 3> enabled{204, 142, 48}, disabled{44, 46, 54};
