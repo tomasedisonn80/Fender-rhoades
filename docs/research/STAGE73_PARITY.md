@@ -986,3 +986,15 @@ all ten pairs. Median CPU time across runs moved from 227.01 to
 The candidate had fewer aggregate overruns, but p99 varied widely
 between pairs and did not improve consistently at either rate.
 The loop hint was not retained.
+
+Separating four rarely used coefficients from each oscillator's
+per-sample state was also tested in a scratch build. That layout
+preserved fingerprints and looked better in an initial 96 kHz
+damper-only run, so it was rechecked with both builds pinned to
+the same logical CPU and alternating order. Across five pairs per
+scenario, median thread-CPU time moved from 221.96 to 223.29 µs
+for moving, 223.51 to 225.70 µs for live controls, and 231.35 to
+230.58 µs for damper. The damper p99 worsened in that repeat.
+The layout was not retained. The measurement spread calls for
+paired results across multiple workloads before claiming better
+deadline headroom.
