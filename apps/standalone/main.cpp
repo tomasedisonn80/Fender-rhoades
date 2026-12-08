@@ -418,6 +418,22 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect next_btn{790, 18, 30, 32};
     const Rect demo_btn{832, 18, 92, 32};
     const Rect browse_btn{930, 18, 94, 32};
+    const Rect touch_btn{358, 18, 82, 32};
+    const Rect touch_panel{203, 78, 634, 322};
+    const Rect close_touch{749, 86, 76, 26};
+    const Rect touch_graph{235, 143, 570, 180};
+    const std::array<Rect, 3> touch_choices{{{235, 344, 180, 36}, {430, 344, 180, 36},
+                                              {625, 344, 180, 36}}};
+    bool touch_open = false;
+    bool touch_drag = false;
+    const auto set_touch = [&](double curve) {
+        std::lock_guard<std::mutex> lock(host.mutex);
+        host.engine.set_param(MarkIParamId::VelocityCurve, curve);
+    };
+    const auto set_touch_from_y = [&](double y) {
+        set_touch(mark_i_velocity_curve_from_midpoint((touch_graph.y + touch_graph.h - y) /
+                                                     touch_graph.h));
+    };
     const Rect browse_panel{203, 78, 634, 406};
     const Rect close_browser{749, 86, 76, 26};
     const Rect filter_favorites{644, 86, 97, 26};
@@ -450,6 +466,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         }
     };
     auto open_browser = [&]() {
+        touch_open = false;
+        touch_drag = false;
         browsing = true;
         favorites_only = false;
         query.clear();
@@ -547,6 +565,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_btn(next_btn, ">", false);
         draw_btn(demo_btn, "PLAY DEMO", demo_playing);
         draw_btn(browse_btn, "BROWSE", browsing);
+        draw_btn(touch_btn, "TOUCH", touch_open);
         draw_text(496, 33, kMarkIPresets[pidx].name, 13.0, 0.97, 0.88, 0.66, true);
         draw_text(496, 48, kMarkIPresets[pidx].category, 10.0, 0.60, 0.58, 0.54);
 
@@ -636,6 +655,40 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             cairo_rectangle(cr, cx - bw * 0.5, kb_rect.y, bw, bh);
             cairo_fill(cr);
         }
+        if (touch_open) {
+            cairo_set_source_rgba(cr, 0.01, 0.01, 0.018, 0.74);
+            cairo_rectangle(cr, 0, 68, kW, 344);
+            cairo_fill(cr);
+            draw_panel(touch_panel.x, touch_panel.y, touch_panel.w, touch_panel.h, "TOUCH RESPONSE");
+            draw_btn(close_touch, "CLOSE", false);
+            draw_text(235, 126, "INPUT VELOCITY  /  STRIKE RESPONSE", 10.5, 0.73, 0.69, 0.61);
+            cairo_set_source_rgb(cr, 0.055, 0.06, 0.07);
+            cairo_rectangle(cr, touch_graph.x, touch_graph.y, touch_graph.w, touch_graph.h);
+            cairo_fill(cr);
+            const auto graph_x = [&](double x) { return touch_graph.x + x * touch_graph.w; };
+            const auto graph_y = [&](double y) { return touch_graph.y + (1.0 - y) * touch_graph.h; };
+            cairo_set_line_width(cr, 1.0);
+            cairo_set_source_rgb(cr, 0.26, 0.25, 0.23);
+            cairo_move_to(cr, graph_x(0.0), graph_y(0.0));
+            cairo_line_to(cr, graph_x(1.0), graph_y(1.0));
+            cairo_stroke(cr);
+            const auto curve = params.get_normalized(MarkIParamId::VelocityCurve);
+            cairo_set_source_rgb(cr, 0.97, 0.73, 0.32);
+            cairo_set_line_width(cr, 2.0);
+            cairo_move_to(cr, graph_x(0.0), graph_y(0.0));
+            for (int step = 1; step <= 64; ++step) {
+                const double x = static_cast<double>(step) / 64.0;
+                cairo_line_to(cr, graph_x(x), graph_y(mark_i_velocity_response(x, curve)));
+            }
+            cairo_stroke(cr);
+            cairo_arc(cr, graph_x(0.5), graph_y(mark_i_velocity_response(0.5, curve)),
+                      5.0, 0.0, 2.0 * std::numbers::pi);
+            cairo_fill(cr);
+            constexpr std::array<const char*, 3> labels{"SOFT", "NATURAL", "FIRM"};
+            for (std::size_t n = 0; n < labels.size(); ++n) {
+                draw_btn(touch_choices[n], labels[n], std::abs(curve - static_cast<double>(n) * 0.5) < 0.005);
+            }
+        }
         if (browsing) {
             cairo_set_source_rgba(cr, 0.01, 0.01, 0.018, 0.75);
             cairo_rectangle(cr, 0, 68, kW, kH - 68);
@@ -701,6 +754,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     cairo_xlib_surface_set_size(surface, width, height);
                     panel_view = standalone::PanelView::fit(width, height);
                     dragging_knob = -1; // The drag origin belongs to the old size.
+                    touch_drag = false;
                 }
             } else if (ev.type == ButtonPress && ev.xbutton.button == 1) {
                 const auto point = panel_view.to_panel(ev.xbutton.x, ev.xbutton.y);
@@ -717,6 +771,20 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                         const auto row = static_cast<std::size_t>((py - row_top) / row_height);
                         if (px >= 792) { toggle_favorite(row); }
                         else { load_row(row); }
+                    }
+                } else if (touch_btn.contains(px, py)) {
+                    touch_open = !touch_open;
+                    touch_drag = false;
+                } else if (touch_open && py < kb_rect.y) {
+                    if (close_touch.contains(px, py) || !touch_panel.contains(px, py)) {
+                        touch_open = false;
+                    } else if (touch_graph.contains(px, py)) {
+                        touch_drag = true;
+                        set_touch_from_y(py);
+                    } else {
+                        for (std::size_t i = 0; i < touch_choices.size(); ++i) {
+                            if (touch_choices[i].contains(px, py)) { set_touch(static_cast<double>(i) * 0.5); }
+                        }
                     }
                 } else if (browse_btn.contains(px, py)) {
                     open_browser();
@@ -762,7 +830,9 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     }
                 }
             } else if (ev.type == MotionNotify && (ev.xmotion.state & Button1Mask)) {
-                if (dragging_knob >= 0) {
+                if (touch_drag) {
+                    set_touch_from_y(panel_view.to_panel(ev.xmotion.x, ev.xmotion.y).y);
+                } else if (dragging_knob >= 0) {
                     const auto point = panel_view.to_panel(ev.xmotion.x, ev.xmotion.y);
                     const double val = std::clamp(drag_start_val + (drag_start_y - point.y) / 140.0,
                                                   0.0, 1.0);
@@ -775,6 +845,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     audition_drag.move(next, mouse_velocity(point.y), play_mouse);
                 }
             } else if (ev.type == ButtonRelease && ev.xbutton.button == 1) {
+                touch_drag = false;
                 dragging_knob = -1;
                 std::lock_guard<std::mutex> lock(host.mutex);
                 audition_drag.end(play_mouse);
@@ -787,6 +858,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 dragging_knob = -1;
                 host.sustain.keyboard = false;
                 host.update_sustain();
+                touch_drag = false;
                 shortcut_down.fill(false);
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
@@ -817,6 +889,16 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                             query.push_back(chars[0]);
                             update_matches();
                         }
+                    }
+                } else if (touch_open && ks == XK_Escape) {
+                    touch_open = false;
+                    touch_drag = false;
+                } else if (touch_open && (ks == XK_Up || ks == XK_Down || ks == XK_Home)) {
+                    if (!touch_drag) {
+                        std::lock_guard<std::mutex> lock(host.mutex);
+                        const auto value = host.engine.params().get_normalized(MarkIParamId::VelocityCurve);
+                        const auto next = ks == XK_Home ? 0.5 : value + (ks == XK_Up ? 0.02 : -0.02);
+                        host.engine.set_param(MarkIParamId::VelocityCurve, std::clamp(next, 0.0, 1.0));
                     }
                 } else if (ks == XK_Escape) { host.running.store(false); }
                 else if (ks == XK_space) {

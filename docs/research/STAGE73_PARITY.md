@@ -456,3 +456,13 @@ curve. The regression visits every key and checks that the white key below
 each short black key can still be played. Positions outside the keybed are
 silent, and the same relative pointer depth produces the same velocity
 in both versions.
+
+### Standalone touch response
+
+The standalone Touch panel exposes the same strike-response curve as the
+VST3. It offers Soft, Natural, and Firm anchors, continuous graph dragging,
+arrow-key adjustment, and Home to reset. The keyboard stays playable
+while the panel is open so the curve can be auditioned immediately.
+A native X11 run verified the painted graph after selecting Soft, dragging
+to two response levels, resetting with Home, playing a note, and closing
+the panel with Escape. All seven native Mark I tests passed on Linux.
