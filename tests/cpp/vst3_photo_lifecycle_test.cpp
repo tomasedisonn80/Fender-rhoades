@@ -773,6 +773,18 @@ void run(const char* bundle, std::string_view selector) {
         return;
     }
     if (selector == "mark_i") {
+        constexpr std::int16_t key_a = 24, key_b = 47, key_y = 510, outside_y = 408;
+        fixture.button(true, 1, false, key_a, key_y);
+        fixture.await_pixel(key_a, key_y, {246, 192, 92});
+        fixture.drag_to(key_b, key_y);
+        fixture.await_pixel(key_a, key_y, {244, 240, 228});
+        fixture.await_pixel(key_b, key_y, {246, 192, 92});
+        fixture.drag_to(key_b, outside_y);
+        fixture.await_pixel(key_b, key_y, {244, 240, 228});
+        fixture.drag_to(key_b, key_y);
+        fixture.await_pixel(key_b, key_y, {246, 192, 92});
+        fixture.button(false, 1, false, key_b, key_y);
+        fixture.await_pixel(key_b, key_y, {244, 240, 228});
         for (int i = 0; i < 2; ++i) {
             fixture.button(true, 1);
             host.until([&] { return host.begins == 1; }, "Mark I volume press not dispatched");

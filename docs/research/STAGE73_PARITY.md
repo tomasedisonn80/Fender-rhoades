@@ -443,3 +443,10 @@ The automated input regression checks the event sequence. A native Linux
 Xvfb run verified by sampling the rendered pixels that the held highlight
 moved to the next key, cleared on exit, returned on re-entry, and cleared on
 mouse-up. All seven native Mark I tests passed.
+
+The VST3 editor uses the same drag gesture as the standalone. The prior
+plug-in kept the last note held when the pointer left the keybed. The
+loaded Linux X11 host test now checks the highlight on press, across two
+keys, outside the keybed, on re-entry, and after button release. This
+checks the editor's interaction and paint, not a DAW audio capture.
+All nine targeted native VST3 checks and all seven native Mark I tests passed.

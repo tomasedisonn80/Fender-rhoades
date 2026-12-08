@@ -2,6 +2,7 @@
 #include "rhodes/mark_i_presets.hpp"
 #include "audition_keys.hpp"
 #include "note_sources.hpp"
+#include "rhodes/audition_drag.hpp"
 #include "sustain_sources.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 #include "wav_writer.hpp"
@@ -474,7 +475,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     int dragging_knob = -1;
     double drag_start_y = 0.0;
     double drag_start_val = 0.0;
-    standalone::AuditionDrag audition_drag;
+    rhodes::AuditionDrag audition_drag;
     const auto play_mouse = [&](int note, double velocity) {
         host.notes.update(host.engine, standalone::NoteSources::mouse, note, velocity);
     };

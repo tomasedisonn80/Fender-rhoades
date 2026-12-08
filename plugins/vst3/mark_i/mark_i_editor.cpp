@@ -2,6 +2,7 @@
 #include "mark_i_controller.hpp"
 #include "mark_i_ids.hpp"
 #include "rhodes/mark_i_engine.hpp"
+#include "rhodes/audition_drag.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 
@@ -130,6 +131,13 @@ public:
         setDirty(false);
     }
 
+    auto audition_note_callback() {
+        return [this](int note, double velocity) {
+            if (controller_) { controller_->send_audition_note(note, velocity); }
+            invalid();
+        };
+    }
+
     CMouseEventResult onMouseDown(CPoint& where, const CButtonState& buttons) override {
         if (!buttons.isLeftButton() || controller_ == nullptr) {
             return kMouseEventNotHandled;
@@ -226,7 +234,7 @@ public:
             if (note >= kMarkIMinMidi && note <= kMarkIMaxMidi) {
                 const double vel = std::clamp(
                     (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
-                trigger_ui_note(note, vel);
+                audition_drag_.begin(note, vel, audition_note_callback());
                 return kMouseEventHandled;
             }
         }
@@ -312,13 +320,11 @@ public:
             invalid();
             return kMouseEventHandled;
         }
-        if (held_ui_note_ >= 0 && where.y >= keyboard_rect_.top && where.y <= keyboard_rect_.bottom) {
-            const int note = hit_test_keyboard(where);
-            if (note >= kMarkIMinMidi && note <= kMarkIMaxMidi && note != held_ui_note_) {
-                const double vel = std::clamp(
-                    (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
-                trigger_ui_note(note, vel);
-            }
+        if (audition_drag_.active()) {
+            const int note = keyboard_rect_.pointInside(where) ? hit_test_keyboard(where) : -1;
+            const double vel = std::clamp(
+                (where.y - keyboard_rect_.top) / keyboard_rect_.getHeight(), 0.22, 1.0);
+            audition_drag_.move(note, vel, audition_note_callback());
             return kMouseEventHandled;
         }
         return kMouseEventNotHandled;
@@ -336,10 +342,8 @@ public:
             controller_->endEdit(pid);
             return kMouseEventHandled;
         }
-        if (held_ui_note_ >= 0 && controller_ != nullptr) {
-            controller_->send_audition_note(held_ui_note_, 0.0);
-            held_ui_note_ = -1;
-            invalid();
+        if (audition_drag_.active()) {
+            audition_drag_.end(audition_note_callback());
             return kMouseEventHandled;
         }
         return kMouseEventNotHandled;
@@ -353,11 +357,7 @@ public:
             dragging_knob_ = -1;
             controller_->endEdit(pid);
         }
-        if (held_ui_note_ >= 0 && controller_ != nullptr) {
-            controller_->send_audition_note(held_ui_note_, 0.0);
-            held_ui_note_ = -1;
-            invalid();
-        }
+        audition_drag_.end(audition_note_callback());
         return kMouseEventHandled;
     }
 
@@ -605,15 +605,6 @@ private:
         controller_->endEdit(pid);
     }
 
-    void trigger_ui_note(int note, double velocity) {
-        if (held_ui_note_ >= 0 && held_ui_note_ != note) {
-            controller_->send_audition_note(held_ui_note_, 0.0);
-        }
-        held_ui_note_ = note;
-        controller_->send_audition_note(note, velocity);
-        invalid();
-    }
-
     void draw_text(CDrawContext* ctx, const CRect& r, const char* text, CCoord size,
                    CColor color, CHoriTxtAlign align, bool bold) const {
         SharedPointer<CFontDesc> font = makeOwned<CFontDesc>("Sans", size, bold ? kBoldFace : kNormalFace);
@@ -698,7 +689,7 @@ private:
             if (is_black_key(midi)) { continue; }
             const CCoord x0 = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
             const CRect kr(x0, keyboard_rect_.top, x0 + kw - 1.0, keyboard_rect_.bottom);
-            const bool active = (midi == held_ui_note_);
+            const bool active = (midi == audition_drag_.note());
             ctx->setFillColor(active ? CColor(246, 192, 92, 255) : CColor(244, 240, 228, 255));
             ctx->drawRect(kr, kDrawFilled);
             ctx->setFrameColor(CColor(50, 48, 44, 255));
@@ -718,7 +709,7 @@ private:
             }
             const CCoord cx = keyboard_rect_.left + static_cast<CCoord>(w_idx) * kw;
             const CRect kr(cx - bw * 0.5, keyboard_rect_.top, cx + bw * 0.5, keyboard_rect_.top + bh);
-            const bool active = (midi == held_ui_note_);
+            const bool active = (midi == audition_drag_.note());
             ctx->setFillColor(active ? CColor(222, 148, 48, 255) : CColor(26, 26, 30, 255));
             ctx->drawRect(kr, kDrawFilled);
             ctx->setFrameColor(CColor(12, 12, 14, 255));
@@ -769,7 +760,7 @@ private:
     int dragging_knob_ = -1;
     CCoord drag_start_y_ = 0.0;
     double drag_start_val_ = 0.0;
-    int held_ui_note_ = -1;
+    rhodes::AuditionDrag audition_drag_;
     bool browse_open_ = false;
     bool velocity_open_ = false;
     bool dragging_velocity_ = false;

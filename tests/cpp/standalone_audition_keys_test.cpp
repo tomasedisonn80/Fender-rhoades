@@ -1,5 +1,6 @@
 #include "../../apps/standalone/audition_keys.hpp"
 #include "../../apps/standalone/note_sources.hpp"
+#include "rhodes/audition_drag.hpp"
 #include "../../apps/standalone/sustain_sources.hpp"
 
 #include <iostream>
@@ -27,7 +28,7 @@ int main() {
         return 1;
     }
     events.clear();
-    rhodes::standalone::AuditionDrag drag;
+    rhodes::AuditionDrag drag;
     const auto play = [&](int note, double velocity) { events.push_back(velocity > 0.0 ? note : -note); };
     drag.move(60, 0.8, play); // A drag beginning off the keyboard is silent.
     drag.begin(60, 0.8, play);
