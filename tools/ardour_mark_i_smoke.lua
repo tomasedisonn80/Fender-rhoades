@@ -92,6 +92,14 @@ local released = math.max(peak(0), peak(1))
 assert(sustained > -45 and released < sustained - 20,
        string.format("expected pedal hold and damper release (down %.2f, up %.2f dBFS)",
                      sustained, released))
+send_midi(0x90, 48, 96)
+ARDOUR.LuaAPI.usleep(150000)
+send_midi(0xB0, 123, 0)
+ARDOUR.LuaAPI.usleep(750000)
+meter:reset_max()
+ARDOUR.LuaAPI.usleep(100000)
+local all_off = math.max(peak(0), peak(1))
+assert(all_off < -45, string.format("CC123 left an undamped note at %.2f dBFS", all_off))
 if mode == "create" then
     assert(session:save_state("", false, false, false, false, false) == 0)
 end

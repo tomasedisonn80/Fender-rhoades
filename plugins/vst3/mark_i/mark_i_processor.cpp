@@ -118,10 +118,10 @@ void MarkIProcessor::apply_param(ParamID id, double value) noexcept {
             engine_.set_pitch_bend(v * 2.0 - 1.0);
             break;
         case kParamAllNotesOff:
-            if (v >= 0.5) {
-                reset_note_ownership();
-                engine_.all_notes_off();
-            }
+            // MIDI CC123 carries data byte zero. Each mapped point is a
+            // command, not a switch transition.
+            reset_note_ownership();
+            engine_.all_notes_off();
             break;
         default:
             break;

@@ -390,10 +390,16 @@ for silence before MIDI to avoid accepting unrelated audio on the track.
 It also holds a bass note with MIDI CC64 after note-off, then releases the
 pedal and checks that the post-fader output falls by more than 20 dB.
 This checks audible pedal behavior, not just whether Ardour accepted the
-MIDI message.
+MIDI message. The same test sends All Notes Off (CC123 with its standard
+zero data byte) instead of key-up. The prior Mark I VST3 left the note
+ringing at about −19 dBFS in Ardour because it treated this MIDI command
+as a switch that had to be turned on. The corrected plug-in damps the note
+with the pedal up and retains the normal sustain behavior with the pedal
+down.
 
-To reproduce, install the native VST3 in Ardour's search path and run both
-commands with the installation's configured `luasession` runner. Use a new,
+To reproduce, install the native VST3 in Ardour's search path. Scan it in
+Ardour, or run the installation's `ardour-vst3-scanner -f` on the bundle
+path. Then run both commands with the configured `luasession` runner. Use a new,
 nonexistent session directory for the create step.
 
 ```sh
