@@ -277,14 +277,11 @@ void MarkIController::toggle_effect_mix(MarkIParamId id) {
         remembered_mix_preset_ = preset;
     }
 
-    constexpr std::array<double, effect_mix_controls.size()> audition_mix{0.18, 0.35, 0.24};
     const auto parameter = static_cast<ParamID>(id);
     const double current = getParamNormalized(parameter);
-    const bool active = current > kMarkIEffectMixBypassThreshold;
+    const bool active = mark_i_effect_active(current);
     const auto preset_mix = kMarkIPresets[preset].params.get_normalized(id);
-    const double fallback = preset_mix > kMarkIEffectMixBypassThreshold ? preset_mix : audition_mix[index];
-    const double proposed = active ? 0.0 :
-        (remembered_effect_mix_[index] > kMarkIEffectMixBypassThreshold ? remembered_effect_mix_[index] : fallback);
+    const double proposed = mark_i_toggle_effect_mix(index, current, remembered_effect_mix_[index], preset_mix);
 
     const IPtr<MarkIController> keep_alive{this};
     if (beginEdit(parameter) != kResultOk) { return; }

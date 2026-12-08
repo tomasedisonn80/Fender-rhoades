@@ -4,6 +4,7 @@
 #include "note_sources.hpp"
 #include "rhodes/audition_drag.hpp"
 #include "rhodes/mark_i_keybed.hpp"
+#include "rhodes/mark_i_effect_switch.hpp"
 #include "sustain_sources.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 #include "wav_writer.hpp"
@@ -173,6 +174,7 @@ struct StandaloneHost {
     std::atomic<float> peak_r{0.0F};
     std::atomic<float> vib_led{0.0F};
     std::size_t preset_index = 0;
+    std::array<double, kMarkIEffectMixControls.size()> remembered_effect_mix{};
     int octave_shift = 0;
     bool demo_playing = false;
     double demo_time = 0.0;
@@ -187,7 +189,19 @@ struct StandaloneHost {
     void select_preset(std::size_t idx) {
         std::lock_guard<std::mutex> lock(mutex);
         preset_index = idx % kMarkIPresetCount;
+        remembered_effect_mix.fill(0.0);
         engine.set_params(kMarkIPresets[preset_index].params);
+    }
+
+    void toggle_effect(std::size_t index) {
+        std::lock_guard<std::mutex> lock(mutex);
+        const auto id = kMarkIEffectMixControls[index];
+        const auto current = engine.params().get_normalized(id);
+        auto& remembered = remembered_effect_mix[index];
+        const auto preset_mix = kMarkIPresets[preset_index].params.get_normalized(id);
+        const auto next = mark_i_toggle_effect_mix(index, current, remembered, preset_mix);
+        if (mark_i_effect_active(current)) { remembered = current; }
+        engine.set_param(id, next);
     }
 
     // Called with the host mutex held, like other live engine changes.
@@ -484,6 +498,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     };
     const std::array<Rect, 3> cab_btns{{{800, 128, 62, 38}, {868, 128, 78, 38}, {952, 128, 58, 38}}};
     const Rect vib_btn{30, 294, 74, 38};
+    const std::array<Rect, 3> effect_btns{{{550, 243, 112, 23}, {670, 243, 112, 23},
+                                            {790, 243, 112, 23}}};
     const Rect kb_rect{12, 412, kW - 24, kH - 422};
 
     int dragging_knob = -1;
@@ -623,6 +639,13 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_btn(cab_btns[1], "SUITCASE", cab == 1);
         draw_btn(cab_btns[2], "TWIN", cab == 2);
         draw_btn(vib_btn, params.vibrato_on ? "VIB ON" : "VIB OFF", params.vibrato_on);
+
+        constexpr std::array<const char*, 3> effect_on{"CHORUS ON", "PHASER ON", "REVERB ON"};
+        constexpr std::array<const char*, 3> effect_off{"CHORUS OFF", "PHASER OFF", "REVERB OFF"};
+        for (std::size_t i = 0; i < effect_btns.size(); ++i) {
+            const bool on = mark_i_effect_active(params.get_normalized(kMarkIEffectMixControls[i]));
+            draw_btn(effect_btns[i], on ? effect_on[i] : effect_off[i], on);
+        }
 
         // Walnut rail + red felt
         cairo_set_source_rgb(cr, 0.30, 0.17, 0.09);
@@ -810,7 +833,15 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                             hit_cab = true;
                         }
                     }
-                    if (!hit_cab) {
+                    bool hit_effect = false;
+                    for (std::size_t i = 0; i < effect_btns.size(); ++i) {
+                        if (effect_btns[i].contains(px, py)) {
+                            host.toggle_effect(i);
+                            hit_effect = true;
+                            break;
+                        }
+                    }
+                    if (!hit_cab && !hit_effect) {
                         for (std::size_t i = 0; i < knobs.size(); ++i) {
                             if (knobs[i].hit.contains(px, py)) {
                                 dragging_knob = static_cast<int>(i);

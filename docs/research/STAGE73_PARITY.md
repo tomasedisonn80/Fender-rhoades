@@ -466,3 +466,14 @@ while the panel is open so the curve can be auditioned immediately.
 A native X11 run verified the painted graph after selecting Soft, dragging
 to two response levels, resetting with Home, playing a note, and closing
 the panel with Escape. All seven native Mark I tests passed on Linux.
+
+### Standalone effect bypass
+
+The standalone rack now has chorus, phaser, and reverb switches beside the
+existing mix knobs. Bypass sets the smoothed mix to zero. Re-enabling restores
+the previous wet level, or uses the preset mix or an audition level when no
+previous wet level exists. Loading a preset clears the standalone's prior
+mix memory. The standalone and VST3 share the same toggle rule. A native
+X11 smoke test verified on/off paint for all three switches, including the
+initially dry phaser. The seven native Mark I tests and nine targeted VST3
+tests passed, including the VST3 wet level restore and rejected edit checks.

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mark_i_ids.hpp"
+#include "rhodes/mark_i_effect_switch.hpp"
 #include "public.sdk/source/vst/vsteditcontroller.h"
 
 #include <array>
@@ -31,9 +32,7 @@ public:
     void send_audition_note(int midi_note, double velocity);
     void select_preset(std::size_t preset_index);
     void toggle_effect_mix(MarkIParamId id);
-    static constexpr std::array<MarkIParamId, 3> effect_mix_controls{
-        MarkIParamId::ChorusMix, MarkIParamId::PhaserMix, MarkIParamId::ReverbMix
-    };
+    static constexpr auto effect_mix_controls = kMarkIEffectMixControls;
 
     OBJ_METHODS(MarkIController, EditControllerEx1)
     DEFINE_INTERFACES
