@@ -1087,3 +1087,11 @@ A native X11 check used Up, Shift-Down and Tab to change Volume
 and Bark, then saved and checked both values. It also observed a
 QWERTY key highlight while the knob had focus. All six focused
 standalone/engine tests passed.
+
+The local x86_64 archive was refreshed from clean source `521c3b6`
+after the batched engine, sustain latch and knob navigation changes.
+All 597 configured native Linux tests passed. The archive checksum
+was `173b56924b404bb098e05c5911bde40bd42c4f90f1467c5d48fc14ff14d2e7b9`.
+The extracted Mark I VST3 passed SDK metadata validation, state
+recall, and the native X11 editor test including audible latch
+behavior and keyboard knob controls. No published links were changed.
