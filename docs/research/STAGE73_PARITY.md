@@ -1124,3 +1124,18 @@ on the audio thread or during repaint. The marker indicates that a
 file exists, not that its contents are valid. The native VST3 test
 checks the empty, occupied-selected and occupied-unselected states.
 All 14 focused Linux checks passed.
+
+### Public demo guidance
+
+The [Arturia product overview](https://www.arturia.com/products/software-instruments/stage-73-v/overview)
+labels both Classic B (Stage) and Classic B (Suitcase), then lists
+separate Suitcase amp, tremolo, phaser and chorus examples. Those
+labels suggest collecting a dry Stage/Suitcase pair first and
+isolating powered cabinet and modulation in later passes if
+matching settings are available. They do not establish that the
+public clips share MIDI, velocity, output gain or a dry signal
+path. The same page describes parameter automation in Natural
+Aggressive Tone and external instruments or effects in Rhoderies.
+Do not use either performance as a tuning target for the raw
+model. This review checked the published descriptions only and
+did not compare the clip audio.
