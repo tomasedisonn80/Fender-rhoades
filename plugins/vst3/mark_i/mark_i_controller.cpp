@@ -229,6 +229,16 @@ void MarkIController::send_audition_note(int midi_note, double velocity) {
     }
 }
 
+bool MarkIController::send_audition_sustain(bool enabled) {
+    const IPtr<MarkIController> keep_alive{this};
+    const auto message = owned(allocateMessage());
+    if (!message) { return false; }
+    message->setMessageID("AuditionSustain");
+    auto* attrs = message->getAttributes();
+    return attrs && attrs->setInt("enabled", enabled ? 1 : 0) == kResultOk &&
+           sendMessage(message) == kResultOk;
+}
+
 void MarkIController::select_preset(std::size_t preset_index) {
     const std::size_t idx = std::min(preset_index, kMarkIPresetCount - 1);
     (void)recall_user_sound(idx, kMarkIPresets[idx].params);

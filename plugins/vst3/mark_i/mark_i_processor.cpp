@@ -60,6 +60,8 @@ tresult PLUGIN_API MarkIProcessor::setupProcessing(ProcessSetup& setup) {
     if (!engine_.prepare(sr)) { return kResultFalse; }
     reset_note_ownership();
     discard_audition_queue();
+    host_sustain_ = 0.0;
+    audition_sustain_ = false;
     engine_.set_params(params_);
     return AudioEffect::setupProcessing(setup);
 }
@@ -70,6 +72,8 @@ tresult PLUGIN_API MarkIProcessor::setActive(TBool state) {
         reset_note_ownership();
         discard_audition_queue();
         engine_.reset();
+        host_sustain_ = 0.0;
+        audition_sustain_ = false;
         engine_.set_params(params_);
     }
     return AudioEffect::setActive(state);
@@ -106,7 +110,8 @@ void MarkIProcessor::apply_param(ParamID id, double value) noexcept {
             break;
         }
         case kParamSustain:
-            engine_.set_sustain(v);
+            host_sustain_ = v;
+            engine_.set_sustain(audition_sustain_ ? 1.0 : v);
             break;
         case kParamModWheel:
             engine_.set_mod_wheel(v);
@@ -162,6 +167,11 @@ void MarkIProcessor::dispatch_host_note(const Event& event) noexcept {
 }
 
 void MarkIProcessor::drain_audition_queue() noexcept {
+    const bool requested = requested_audition_sustain_.load(std::memory_order_acquire);
+    if (requested != audition_sustain_) {
+        audition_sustain_ = requested;
+        engine_.set_sustain(requested ? 1.0 : host_sustain_);
+    }
     if (audition_overflow_.exchange(false, std::memory_order_acq_rel)) {
         // A dropped command could be a release. Discard the incomplete
         // gesture and unwind only editor ownership, never host MIDI.
@@ -195,6 +205,14 @@ void MarkIProcessor::drain_audition_queue() noexcept {
 tresult PLUGIN_API MarkIProcessor::notify(IMessage* message) {
     if (message == nullptr) { return kInvalidArgument; }
     const char* id = message->getMessageID();
+    if (id != nullptr && std::strcmp(id, "AuditionSustain") == 0) {
+        auto* attrs = message->getAttributes();
+        int64 enabled = 0;
+        if (!attrs || attrs->getInt("enabled", enabled) != kResultOk ||
+            (enabled != 0 && enabled != 1)) { return kInvalidArgument; }
+        requested_audition_sustain_.store(enabled != 0, std::memory_order_release);
+        return kResultOk;
+    }
     if (id != nullptr && std::strcmp(id, "AuditionNote") == 0) {
         if (auto* attrs = message->getAttributes()) {
             int64 note = 60;

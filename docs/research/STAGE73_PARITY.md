@@ -1052,3 +1052,13 @@ MIDI, demo and keyboard sustain remain independent of the mouse
 latch. The native X11 check observed the latch and pedal lamp stay
 on after a Space press and release, then turn off on a second click.
 Six focused standalone/engine tests passed.
+
+The Mark I VST3 now offers a transient Sustain latch for editor
+audition. The editor latch and DAW pedal contribute independently,
+with the higher sustain amount taking effect. The latch is not in
+preset or automation state and closing the editor clears its
+contribution. Native Linux tests obtained a different release tail
+with the latch held and the ordinary release when closing a latched
+editor. A processor-render comparison also confirmed that turning
+off the editor latch with the DAW pedal down did not change the
+audio. All nine focused VST3 checks passed.

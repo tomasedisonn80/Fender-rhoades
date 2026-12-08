@@ -52,6 +52,8 @@ private:
     MarkIParams params_{kMarkIPresets[0].params};
     std::uint32_t current_preset_ = 0;
     bool active_ = false;
+    double host_sustain_ = 0.0;
+    bool audition_sustain_ = false;
 
     // Lock-free SPSC ring buffer for UI keyboard audition messages
     static constexpr std::size_t kAuditionQueueSize = 128;
@@ -60,6 +62,7 @@ private:
     std::atomic<std::size_t> audition_read_{0};
     static_assert(std::atomic<bool>::is_always_lock_free);
     std::atomic<bool> audition_overflow_{false};
+    std::atomic<bool> requested_audition_sustain_{false};
 };
 
 } // namespace rhodes::mark_i_vst3

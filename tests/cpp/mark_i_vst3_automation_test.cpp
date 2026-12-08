@@ -194,7 +194,15 @@ void send_audition(MarkIProcessor& processor, int note, double velocity) {
             processor.notify(&message) == kResultOk, "queue editor audition note");
 }
 
-Render<double> render_overlap(bool overflow = false) {
+void send_editor_pedal(MarkIProcessor& processor, bool enabled) {
+    HostMessage message;
+    message.setMessageID("AuditionSustain");
+    auto* attributes = message.getAttributes();
+    require(attributes && attributes->setInt("enabled", enabled ? 1 : 0) == kResultOk &&
+            processor.notify(&message) == kResultOk, "set editor sustain");
+}
+
+Render<double> render_overlap(bool overflow = false, bool pedal = false, bool editor_pedal = false) {
     MarkIProcessor processor;
     ProcessSetup setup{kRealtime, kSample64, frames, 48000.0};
     require(processor.initialize(nullptr) == kResultOk && processor.setupProcessing(setup) == kResultOk &&
@@ -230,6 +238,14 @@ Render<double> render_overlap(bool overflow = false) {
         data.numOutputs = 1;
         data.outputs = &output;
         data.inputEvents = &events;
+        ParameterChanges pedal_points;
+        if (pedal && (begin == 0 || begin == 390)) {
+            int32 index = 0;
+            auto* queue = pedal_points.addParameterData(kParamSustain, index);
+            require(queue && queue->addPoint(0, begin == 0 ? 1.0 : 0.0, index) == kResultOk,
+                    "queue host sustain");
+            data.inputParameterChanges = &pedal_points;
+        }
         require(processor.process(data) == kResultOk, "render owned-note block");
     };
     const auto release_editor = [&](int pitch) {
@@ -238,10 +254,12 @@ Render<double> render_overlap(bool overflow = false) {
         }
         send_audition(processor, pitch, 0.0);
     };
+    if (editor_pedal) { send_editor_pedal(processor, true); }
     send_audition(processor, 60, .5);
     block(0, 92);
     release_editor(60);
     block(92, 300);
+    if (editor_pedal) { send_editor_pedal(processor, false); }
     send_audition(processor, 65, .51F);
     block(300, 390);
     release_editor(65);
@@ -274,6 +292,10 @@ void check_note_ownership() {
     require(render_overlap() == expected, "an older release damped a key still held by a different owner");
     require(render_overlap(true) == expected,
             "audition overflow changed host ownership, left a held key, or played discarded strikes");
+    const auto host_pedal = render_overlap(false, true);
+    require(host_pedal != expected, "host sustain did not affect the rendered audio");
+    require(render_overlap(false, true, true) == host_pedal,
+            "releasing the editor latch cancelled host sustain");
 }
 
 } // namespace

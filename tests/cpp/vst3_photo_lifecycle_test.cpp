@@ -257,7 +257,7 @@ public:
         }
     }
     ~Fixture() { cleanup(); }
-    enum class AuditionEnd { mouse_up, close, held };
+    enum class AuditionEnd { mouse_up, close, held, latched, latched_close };
     static constexpr sdk::int32 audition_block = 128;
     using AuditionTail = std::array<std::array<float, 2 * audition_block>, 32>;
 
@@ -316,6 +316,14 @@ public:
             };
             std::array<float, 2 * frames> scratch{};
             require(render_block(scratch) == 0.0F, "unexpected audio before native key press");
+            const auto click_sustain = [&] {
+                button(true, 1, false, 780, 395);
+                button(false, 1, false, 780, 395);
+            };
+            if (end == AuditionEnd::latched || end == AuditionEnd::latched_close) {
+                click_sustain();
+                await_pixel(749, 390, {204, 142, 48});
+            }
             button(true, 1, false, 24, 510);
             await_pixel(24, 510, {246, 192, 92});
             require(render_block(scratch) > 1e-4F, "native key press did not reach the audio processor");
@@ -323,13 +331,17 @@ public:
                 button(false, 1, false, 24, 510);
                 await_pixel(24, 510, {244, 240, 228});
             };
-            if (end == AuditionEnd::mouse_up) { release_mouse(); }
-            if (end == AuditionEnd::close) {
+            if (end == AuditionEnd::mouse_up || end == AuditionEnd::latched) { release_mouse(); }
+            if (end == AuditionEnd::close || end == AuditionEnd::latched_close) {
                 require(view->removed() == sdk::kResultOk, "close editor during audible audition");
                 require_closed("audible audition left a native child");
             }
             for (auto& block : tail) { (void)render_block(block); }
             if (end == AuditionEnd::held) { release_mouse(); }
+            if (end == AuditionEnd::latched) {
+                click_sustain();
+                await_pixel(749, 390, {44, 46, 54});
+            }
         } catch (...) {
             cleanup_audio();
             throw;
@@ -1006,6 +1018,11 @@ void run(const char* bundle, std::string_view selector) {
         const auto released = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::mouse_up);
         const auto held = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::held);
         require(released != held, "mouse-up did not change the rendered tail");
+        const auto latched = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::latched);
+        require(released != latched, "mouse sustain latch did not affect the release");
+        const auto latched_close = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::latched_close);
+        require(released == latched_close, "closing the editor did not release the latch");
+        fixture.attach();
         const auto closed = fixture.render_mark_i_keybed_audio(Fixture::AuditionEnd::close);
         require(released == closed, "closing during audition did not render the mouse-up release");
         fixture.attach();

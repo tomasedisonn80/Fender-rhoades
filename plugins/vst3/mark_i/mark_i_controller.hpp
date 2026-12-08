@@ -30,6 +30,7 @@ public:
         Steinberg::Vst::ParamID& id) override;
 
     void send_audition_note(int midi_note, double velocity);
+    bool send_audition_sustain(bool enabled);
     void select_preset(std::size_t preset_index);
     [[nodiscard]] bool recall_user_sound(std::size_t factory_base, const MarkIParams& params);
     void toggle_effect_mix(MarkIParamId id);

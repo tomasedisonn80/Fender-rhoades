@@ -132,12 +132,20 @@ public:
                   CColor(224, 199, 158, 255), kLeftText, false);
 #endif
 
+        draw_button(ctx, kSustainButton, "SUSTAIN", sustain_latched_);
+
         // 7. Interactive 73-Key Keyboard (E1..E7)
         draw_keyboard(ctx);
         if (browse_open_) { draw_browser(ctx, pidx); }
         if (velocity_open_) { draw_velocity_panel(ctx); }
 
         setDirty(false);
+    }
+
+    void release_audition_sustain() {
+        if (std::exchange(sustain_latched_, false) && controller_) {
+            (void)controller_->send_audition_sustain(false);
+        }
     }
 
     auto audition_note_callback() {
@@ -213,6 +221,14 @@ public:
         }
         if (kVelocityButton.pointInside(where)) {
             open_velocity();
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
+
+        if (kSustainButton.pointInside(where)) {
+            const bool previous = sustain_latched_;
+            sustain_latched_ = !previous;
+            if (!controller_->send_audition_sustain(!previous)) { sustain_latched_ = previous; }
+            invalid();
             return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
         }
 
@@ -487,6 +503,8 @@ private:
     }};
     static constexpr std::array<const char*, 3> kEffectOnText{"CHORUS ON", "PHASER ON", "REVERB ON"};
     static constexpr std::array<const char*, 3> kEffectOffText{"CHORUS OFF", "PHASER OFF", "REVERB OFF"};
+    static inline const CRect kSustainButton{744, 385, 836, 406};
+    bool sustain_latched_ = false;
     static inline const CRect kVelocityButton{358, 42, 453, 62};
     static inline const CRect kVelocityPanel{203, 78, 837, 400};
     static inline const CRect kCloseVelocity{749, 86, 825, 112};
@@ -1055,7 +1073,11 @@ protected:
     void PLUGIN_API close() override {
         if (getFrame() == nullptr || closing_) { return; }
         closing_ = true;
-        if (auto* panel = std::exchange(panel_, nullptr)) { (void)panel->onMouseCancel(); }
+        if (auto* panel = std::exchange(panel_, nullptr)) {
+            const SharedPointer<MarkIPanelView> keep_alive{panel};
+            (void)panel->onMouseCancel();
+            panel->release_audition_sustain();
+        }
         VST3Editor::close();
         closing_ = false;
     }
