@@ -745,3 +745,11 @@ both outcomes with an independently edited Bark control. The standalone
 X11 test verified that the Volume knob returned to its original paint
 after a drag while Bark stayed at its edited position. Five standalone
 and nine targeted VST3 checks passed.
+
+Shift-drag now gives the rotary knobs one fifth of their normal
+sensitivity in both editors. Pressing or releasing Shift mid-gesture
+anchors the next segment to the last value instead of rescaling previous
+motion. A loaded VST3 test verified coarse, fine, and coarse movement
+within one balanced host edit. The standalone X11 test compared the
+rendered knob after equivalent coarse and fine moves. Five standalone
+and nine targeted native VST3 tests passed.

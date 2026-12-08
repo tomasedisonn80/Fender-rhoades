@@ -12,6 +12,7 @@
 #include <array>
 #include <cerrno>
 #include <chrono>
+#include <cmath>
 #include <csignal>
 #include <cstdint>
 #include <cstdlib>
@@ -391,7 +392,7 @@ public:
         event.state = (down ? 0 : XCB_BUTTON_MASK_1) | (control ? XCB_MOD_MASK_CONTROL : 0);
         send(event, down ? XCB_EVENT_MASK_BUTTON_PRESS : XCB_EVENT_MASK_BUTTON_RELEASE, window);
     }
-    void drag_to(std::int16_t x, std::int16_t y) {
+    void drag_to(std::int16_t x, std::int16_t y, bool fine = false) {
         xcb_motion_notify_event_t event{};
         event.response_type = XCB_MOTION_NOTIFY;
         event.time = ++timestamp_;
@@ -400,7 +401,7 @@ public:
         event.event_x = event.root_x = x;
         event.event_y = event.root_y = y;
         event.same_screen = 1;
-        event.state = XCB_BUTTON_MASK_1;
+        event.state = XCB_BUTTON_MASK_1 | (fine ? XCB_MOD_MASK_SHIFT : 0);
         send(event, XCB_EVENT_MASK_POINTER_MOTION, child_);
     }
     void right_key() { key(XK_Right); }
@@ -859,6 +860,21 @@ void run(const char* bundle, std::string_view selector) {
                 host.last_mark_i_parameter[0] == 0.80 && mark_controller.getParamNormalized(0) == 0.80 &&
                 mark_controller.getParamNormalized(1) == 0.83 && host.mark_i_preset_edits == 0,
                 "knob reset did not restore just the chosen factory value");
+        host.reset_counts();
+        require(mark_controller.setParamNormalized(0, 0.5) == sdk::kResultOk, "set volume before fine drag");
+        fixture.button(true, 1, false, 62, 156);
+        host.until([&] { return host.begins == 1; }, "fine drag did not start");
+        fixture.drag_to(62, 142);
+        host.until([&] { return host.performs == 1; }, "coarse motion did not dispatch");
+        require(std::abs(host.last_mark_i_parameter[0] - 0.6) < 1e-12, "coarse drag scale changed");
+        fixture.drag_to(62, 128, true);
+        host.until([&] { return host.performs == 2; }, "fine motion did not dispatch");
+        require(std::abs(host.last_mark_i_parameter[0] - 0.62) < 1e-12, "fine-motion toggle jumped");
+        fixture.drag_to(62, 114);
+        host.until([&] { return host.performs == 3; }, "coarse motion did not resume");
+        require(std::abs(host.last_mark_i_parameter[0] - 0.72) < 1e-12, "coarse-motion toggle jumped");
+        fixture.button(false, 1, false, 62, 114);
+        host.until([&] { return host.ends == 1; }, "fine drag did not end as one gesture");
         host.reset_counts();
         for (int i = 0; i < 2; ++i) {
             fixture.button(true, 1);

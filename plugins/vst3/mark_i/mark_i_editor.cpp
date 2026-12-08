@@ -4,6 +4,7 @@
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/audition_drag.hpp"
 #include "rhodes/mark_i_keybed.hpp"
+#include "rhodes/mark_i_knob_drag.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 #include "rhodes/mark_i_favorites.hpp"
@@ -117,7 +118,7 @@ public:
         // 6. Walnut trim rail above keyboard
         ctx->setFillColor(CColor(76, 44, 24, 255));
         ctx->drawRect(CRect(0, 392, kEditorWidth, 406), kDrawFilled);
-        draw_text(ctx, CRect(340, 392, 700, 406), "CTRL-CLICK KNOB TO RESET", 9.0,
+        draw_text(ctx, CRect(340, 392, 700, 406), "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0,
                   CColor(224, 199, 158, 255), kCenterText, false);
         ctx->setFillColor(CColor(120, 24, 24, 255)); // Classic red keybed felt strip
         ctx->drawRect(CRect(0, 406, kEditorWidth, 412), kDrawFilled);
@@ -242,8 +243,7 @@ public:
                     return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
                 }
                 dragging_knob_ = static_cast<int>(i);
-                drag_start_y_ = where.y;
-                drag_start_val_ = param_value(knobs_[i].param);
+                knob_drag_.begin(where.y, param_value(knobs_[i].param), buttons.isShiftSet());
                 controller_->beginEdit(static_cast<Steinberg::Vst::ParamID>(knobs_[i].param));
                 return kMouseEventHandled;
             }
@@ -362,8 +362,7 @@ public:
         }
         if (dragging_knob_ >= 0) {
             const auto& k = knobs_[static_cast<std::size_t>(dragging_knob_)];
-            const double delta = (drag_start_y_ - where.y) / 140.0;
-            const double val = std::clamp(drag_start_val_ + delta, 0.0, 1.0);
+            const double val = knob_drag_.move(where.y, buttons.isShiftSet());
             const auto pid = static_cast<Steinberg::Vst::ParamID>(k.param);
             controller_->setParamNormalized(pid, val);
             controller_->performEdit(pid, val);
@@ -868,8 +867,7 @@ private:
     CRect vib_toggle_rect_{};
     CRect keyboard_rect_{};
     int dragging_knob_ = -1;
-    CCoord drag_start_y_ = 0.0;
-    double drag_start_val_ = 0.0;
+    mark_i_ui::KnobDrag knob_drag_;
     rhodes::AuditionDrag audition_drag_;
     bool browse_open_ = false;
     bool style_open_ = false;

@@ -5,6 +5,7 @@
 #include "output_meter.hpp"
 #include "rhodes/audition_drag.hpp"
 #include "rhodes/mark_i_keybed.hpp"
+#include "rhodes/mark_i_knob_drag.hpp"
 #include "rhodes/mark_i_effect_switch.hpp"
 #include "sustain_sources.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
@@ -521,8 +522,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect kb_rect{12, 412, kW - 24, kH - 422};
 
     int dragging_knob = -1;
-    double drag_start_y = 0.0;
-    double drag_start_val = 0.0;
+    mark_i_ui::KnobDrag knob_drag;
     rhodes::AuditionDrag audition_drag;
     const auto play_mouse = [&](int note, double velocity) {
         host.notes.update(host.engine, standalone::NoteSources::mouse, note, velocity);
@@ -675,7 +675,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
 
         draw_lamp(23, 398, pedal);
         draw_text(34, 401, "SUSTAIN", 9.0, 0.92, 0.84, 0.70, true);
-        draw_text(413, 402, "CTRL-CLICK KNOB TO RESET", 9.0, 0.88, 0.78, 0.62);
+        draw_text(413, 402, "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0, 0.88, 0.78, 0.62);
 
         // Keep the output meters on the rail, away from the Browse button.
         constexpr double meter_x = 883, meter_w = 137;
@@ -914,8 +914,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                                     host.engine.set_param(id, factory.get_normalized(id));
                                 } else {
                                     dragging_knob = static_cast<int>(i);
-                                    drag_start_y = py;
-                                    drag_start_val = host.engine.params().get_normalized(id);
+                                    knob_drag.begin(py, host.engine.params().get_normalized(id),
+                                                    (ev.xbutton.state & ShiftMask) != 0);
                                 }
                                 hit_knob = true;
                                 break;
@@ -941,8 +941,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     set_touch_from_y(panel_view.to_panel(ev.xmotion.x, ev.xmotion.y).y);
                 } else if (dragging_knob >= 0) {
                     const auto point = panel_view.to_panel(ev.xmotion.x, ev.xmotion.y);
-                    const double val = std::clamp(drag_start_val + (drag_start_y - point.y) / 140.0,
-                                                  0.0, 1.0);
+                    const double val = knob_drag.move(point.y, (ev.xmotion.state & ShiftMask) != 0);
                     std::lock_guard<std::mutex> lock(host.mutex);
                     host.engine.set_param(knobs[static_cast<std::size_t>(dragging_knob)].param, val);
                 } else {

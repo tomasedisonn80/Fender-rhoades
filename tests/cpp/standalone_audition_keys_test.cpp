@@ -2,9 +2,11 @@
 #include "../../apps/standalone/note_sources.hpp"
 #include "../../apps/standalone/output_meter.hpp"
 #include "rhodes/audition_drag.hpp"
+#include "rhodes/mark_i_knob_drag.hpp"
 #include "rhodes/mark_i_keybed.hpp"
 #include "../../apps/standalone/sustain_sources.hpp"
 
+#include <cmath>
 #include <iostream>
 #include <vector>
 
@@ -113,6 +115,20 @@ int main() {
         std::abs(meter_fraction(one_block) - 0.8F) > 1e-6F ||
         meter_fraction(0.0F) != 0.0F || meter_fraction(1.0F) != 1.0F) {
         std::cerr << "Output meter attack, falloff, or scale is incorrect\n";
+        return 1;
+    }
+    rhodes::mark_i_ui::KnobDrag knob_drag;
+    knob_drag.begin(100.0, 0.5, false);
+    const auto coarse = knob_drag.move(86.0, false);
+    const auto shift_on = knob_drag.move(86.0, true);
+    const auto fine = knob_drag.move(72.0, true);
+    const auto shift_off = knob_drag.move(72.0, false);
+    const auto final = knob_drag.move(58.0, false);
+    if (std::abs(coarse - 0.6) > 1e-12 || shift_on != coarse ||
+        std::abs(fine - 0.62) > 1e-12 || shift_off != fine ||
+        std::abs(final - 0.72) > 1e-12 || knob_drag.move(-1000.0, false) != 1.0 ||
+        knob_drag.move(1000.0, false) != 0.0) {
+        std::cerr << "Knob drag changed scale discontinuously or exceeded its bounds\n";
         return 1;
     }
 }
