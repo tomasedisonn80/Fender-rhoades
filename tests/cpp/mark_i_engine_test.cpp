@@ -265,6 +265,65 @@ void test_pedal_lift_excites_released_dampers_only() {
             "depressing the pedal does not create damper contact");
 }
 
+void test_cabinet_transition_crossfades() {
+    using rhodes::CabinetMode;
+    constexpr CabinetMode cabinets[] = {CabinetMode::DirectDI, CabinetMode::Suitcase4x12, CabinetMode::TwinTubeAmp};
+    for (const auto before : cabinets) {
+        for (const auto after : cabinets) {
+            if (before == after) { continue; }
+            auto changing = std::make_unique<rhodes::MarkIEffects>();
+            auto previous = std::make_unique<rhodes::MarkIEffects>();
+            auto destination = std::make_unique<rhodes::MarkIEffects>();
+            auto from = rhodes::kMarkIPresets[1].params;
+            from.cabinet = before;
+            from.drive = 0;
+            from.vibrato_on = false;
+            from.chorus_mix = from.phaser_mix = from.reverb_mix = 0;
+            auto to = from;
+            to.cabinet = after;
+
+            double step_error = 0.0;
+            double static_difference = 0.0;
+            for (int frame = 0; frame < 24000; ++frame) {
+                const double phase = 2.0 * std::numbers::pi * static_cast<double>(frame) / 48000.0;
+                const double input = 0.21 * std::sin(90.0 * phase) + 0.12 * std::sin(4300.0 * phase);
+                const auto from_sample = previous->process(input, from, 0, 1).left;
+                const auto to_sample = destination->process(input, to, 0, 1).left;
+                const auto output = changing->process(input, frame < 11000 ? from : to, 0, 1).left;
+                if (frame < 11000) {
+                    require(output == from_sample, "unchanged cabinet remains exact");
+                } else if (frame < 11048) {
+                    step_error += std::abs(output - from_sample);
+                    static_difference += std::abs(to_sample - from_sample);
+                } else if (frame > 23000) {
+                    require(std::abs(output - to_sample) < 1e-10, "destination cabinet settles correctly");
+                }
+            }
+            require(static_difference > 0.1, "cabinet test input distinguishes the voicings");
+            require(step_error < 0.25 * static_difference, "cabinet switch does not hard-cut the source");
+        }
+    }
+
+    auto continuing = std::make_unique<rhodes::MarkIEffects>();
+    auto retargeted = std::make_unique<rhodes::MarkIEffects>();
+    auto params = rhodes::kMarkIPresets[1].params;
+    params.chorus_mix = params.phaser_mix = params.reverb_mix = 0;
+    for (int frame = 0; frame <= 11082; ++frame) {
+        const double phase = 2.0 * std::numbers::pi * static_cast<double>(frame) / 48000.0;
+        const double input = 0.21 * std::sin(90.0 * phase) + 0.12 * std::sin(4300.0 * phase);
+        params.cabinet = frame < 11000 ? CabinetMode::DirectDI : CabinetMode::Suitcase4x12;
+        const auto reference = continuing->process(input, params, 0, 1).left;
+        if (frame == 11082) { params.cabinet = CabinetMode::TwinTubeAmp; }
+        const auto actual = retargeted->process(input, params, 0, 1).left;
+        if (frame == 11082) {
+            require(std::abs(actual - reference) < 0.002,
+                    "rapid switch retargets from the audible cabinet blend");
+        } else {
+            require(actual == reference, "identical cabinet transitions are deterministic");
+        }
+    }
+}
+
 void test_effect_mix_automation_crossfades() {
     using Params = rhodes::MarkIParams;
     for (const auto member : {&Params::chorus_mix, &Params::phaser_mix, &Params::reverb_mix}) {
@@ -341,6 +400,7 @@ int main() {
         test_pitch_bend_after_reset_and_reprepare();
         test_half_pedal_decay_is_continuous();
         test_pedal_lift_excites_released_dampers_only();
+        test_cabinet_transition_crossfades();
         test_effect_mix_automation_crossfades();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";

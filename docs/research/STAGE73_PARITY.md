@@ -362,3 +362,17 @@ the controller for re-enabling, and does not add a state field.
 The loaded Linux host tests actual on/off paint, restoration after
 reopening the editor, the initially dry phaser, preset-specific reset
 of the remembered level, and rejection of a host-refused edit.
+
+### Cabinet transitions while playing
+
+The existing Direct DI, Suitcase and Twin choices retain their fixed
+voicings. Changing the cabinet while audio is running now crossfades over
+12 ms rather than replacing the active filter output mid-note. A second
+selection during that fade starts from the currently audible blend.
+The stationary path still processes only the selected cabinet, and the
+change does not add parameters or change saved state.
+
+The Linux fixture checks the six directed cabinet changes against stable
+source and destination renders, and checks retargeting during a transition.
+The abrupt-cut check fails with the previous engine. The three fixed-preset
+demos and the baseline DI capture remained byte-identical after the change.

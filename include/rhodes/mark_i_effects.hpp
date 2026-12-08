@@ -29,6 +29,7 @@ public:
         sample_rate_ = std::clamp(sample_rate_hz, 32000.0, 192000.0);
         inv_sr_ = 1.0 / sample_rate_;
         smooth_alpha_ = 1.0 - std::exp(-1.0 / (0.012 * sample_rate_));
+        cabinet_fade_frames_ = static_cast<unsigned>(std::lround(0.012 * sample_rate_));
 
         // Tone stack split frequencies
         bass_g_ = tpt_g(185.0);
@@ -76,6 +77,8 @@ public:
         fdn_pos_.fill(0);
         fdn_lp_.fill(0.0);
         sm_initialized_ = false;
+        cabinet_initialized_ = false;
+        cabinet_fade_remaining_ = 0;
     }
 
     [[nodiscard]] MarkIStereoFrame process(double mono_in, const MarkIParams& p,
@@ -142,11 +145,7 @@ public:
         }
 
         // 3. Cabinet / Speaker Voicing
-        if (p.cabinet == CabinetMode::Suitcase4x12) {
-            for (auto& b : cab_suitcase_) { x = b.process(x); }
-        } else if (p.cabinet == CabinetMode::TwinTubeAmp) {
-            for (auto& b : cab_twin_) { x = b.process(x); }
-        }
+        x = process_cabinet(x, p.cabinet);
 
         // 4. Suitcase Optical Stereo Vibrato (Auto-Pan Tremolo)
         double left = x;
@@ -353,6 +352,57 @@ private:
         return buf[idx0] + frac * (buf[idx1] - buf[idx0]);
     }
 
+    [[nodiscard]] static unsigned cabinet_index(CabinetMode mode) noexcept {
+        if (mode == CabinetMode::Suitcase4x12) { return 1; }
+        if (mode == CabinetMode::TwinTubeAmp) { return 2; }
+        return 0;
+    }
+
+    [[nodiscard]] double process_cabinet(double dry, CabinetMode mode) noexcept {
+        const unsigned requested = cabinet_index(mode);
+        const auto filter = [&](auto& bank) {
+            double sample = dry;
+            for (auto& stage : bank) { sample = stage.process(sample); }
+            return sample;
+        };
+        if (!cabinet_initialized_) {
+            cabinet_initialized_ = true;
+            cabinet_target_ = requested;
+            cabinet_weights_.fill(0.0);
+            cabinet_weights_[requested] = 1.0;
+        } else if (requested != cabinet_target_) {
+            // Retarget from the currently audible blend, not the old endpoint.
+            cabinet_fade_from_ = cabinet_weights_;
+            cabinet_target_ = requested;
+            cabinet_fade_remaining_ = cabinet_fade_frames_;
+        }
+
+        if (cabinet_fade_remaining_ != 0) {
+            const double t = 1.0 - static_cast<double>(--cabinet_fade_remaining_) / cabinet_fade_frames_;
+            for (std::size_t i = 0; i < cabinet_weights_.size(); ++i) {
+                cabinet_weights_[i] = (1.0 - t) * cabinet_fade_from_[i] +
+                                      (i == cabinet_target_ ? t : 0.0);
+            }
+            if (cabinet_fade_remaining_ == 0) {
+                if (cabinet_target_ != 1) { for (auto& stage : cab_suitcase_) { stage.reset(); } }
+                if (cabinet_target_ != 2) { for (auto& stage : cab_twin_) { stage.reset(); } }
+            }
+        }
+
+        // The settled path processes just the selected chain and is bit-for-bit
+        // the same as a fixed cabinet selected before the first sample.
+        if (cabinet_fade_remaining_ == 0) {
+            if (cabinet_target_ == 1) { return filter(cab_suitcase_); }
+            if (cabinet_target_ == 2) { return filter(cab_twin_); }
+            return dry;
+        }
+
+        double mixed = cabinet_weights_[0] * dry;
+        if (cabinet_weights_[1] > 0.0) { mixed += cabinet_weights_[1] * filter(cab_suitcase_); }
+        if (cabinet_weights_[2] > 0.0) { mixed += cabinet_weights_[2] * filter(cab_twin_); }
+        return mixed;
+    }
+
     void configure_cabinets() noexcept {
         // Suitcase 4x12 Cabinet: warm low-mid resonance, gentle speaker scoop & top rolloff
         cab_suitcase_[0].set_highpass(48.0, 0.72, sample_rate_);
@@ -380,6 +430,12 @@ private:
 
     std::array<Biquad, 4> cab_suitcase_{};
     std::array<Biquad, 4> cab_twin_{};
+    std::array<double, 3> cabinet_weights_{};
+    std::array<double, 3> cabinet_fade_from_{};
+    unsigned cabinet_target_ = 0;
+    unsigned cabinet_fade_frames_ = 576;
+    unsigned cabinet_fade_remaining_ = 0;
+    bool cabinet_initialized_ = false;
 
     double vib_phase_ = 0.0;
     double chorus_phase_ = 0.0;
