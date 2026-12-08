@@ -47,7 +47,7 @@ for _, control in ipairs(controls) do
 end
 
 local parser = ARDOUR.RawMidiParser()
-local function send_note(status, key, velocity)
+local function send_midi(status, key, velocity)
     assert(not parser:process_byte(status))
     assert(not parser:process_byte(key))
     assert(parser:process_byte(velocity))
@@ -64,18 +64,36 @@ local function peak(channel)
     return meter:meter_level(first_audio + channel, ARDOUR.MeterType.MeterMaxPeak)
 end
 assert(peak(0) < -80 and peak(1) < -80, "expected silent track before MIDI")
-send_note(0x90, 60, 96)
+send_midi(0x90, 60, 96)
 local left, right
 for _ = 1, 25 do
     ARDOUR.LuaAPI.usleep(20000)
     left, right = peak(0), peak(1)
     if left > -50 and right > -50 then break end
 end
-send_note(0x80, 60, 0)
+send_midi(0x80, 60, 0)
 assert(left > -50 and right > -50,
        string.format("expected MIDI-triggered stereo audio (L %.2f dB, R %.2f dB)", left, right))
+-- Compare the same held note with the damper open and after closing it.
+ARDOUR.LuaAPI.usleep(1000000)
+send_midi(0xB0, 64, 127)
+send_midi(0x90, 48, 96)
+ARDOUR.LuaAPI.usleep(150000)
+send_midi(0x80, 48, 0)
+ARDOUR.LuaAPI.usleep(750000)
+meter:reset_max()
+ARDOUR.LuaAPI.usleep(100000)
+local sustained = math.max(peak(0), peak(1))
+send_midi(0xB0, 64, 0)
+ARDOUR.LuaAPI.usleep(750000)
+meter:reset_max()
+ARDOUR.LuaAPI.usleep(100000)
+local released = math.max(peak(0), peak(1))
+assert(sustained > -45 and released < sustained - 20,
+       string.format("expected pedal hold and damper release (down %.2f, up %.2f dBFS)",
+                     sustained, released))
 if mode == "create" then
     assert(session:save_state("", false, false, false, false, false) == 0)
 end
-print(string.format("PASS %s at %d Hz, %d controls, stereo peaks %.2f %.2f dBFS",
-                    mode, rate, #controls, left, right))
+print(string.format("PASS %s at %d Hz, %d controls, stereo peaks %.2f %.2f dBFS, pedal down/up %.2f %.2f dBFS",
+                    mode, rate, #controls, left, right, sustained, released))

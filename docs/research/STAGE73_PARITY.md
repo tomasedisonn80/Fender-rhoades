@@ -387,6 +387,10 @@ and reopening the session in a separate process, Ardour restored the changed
 volume (0.430), Twin cabinet selection, and phaser mix (0.360). Both
 channels sounded again at each sample rate. The test checks
 for silence before MIDI to avoid accepting unrelated audio on the track.
+It also holds a bass note with MIDI CC64 after note-off, then releases the
+pedal and checks that the post-fader output falls by more than 20 dB.
+This checks audible pedal behavior, not just whether Ardour accepted the
+MIDI message.
 
 To reproduce, install the native VST3 in Ardour's search path and run both
 commands with the installation's configured `luasession` runner. Use a new,
