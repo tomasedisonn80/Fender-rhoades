@@ -1,6 +1,7 @@
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "audition_keys.hpp"
+#include "sustain_sources.hpp"
 #include "rhodes/mark_i_preset_search.hpp"
 #include "wav_writer.hpp"
 
@@ -161,6 +162,7 @@ int run_headless_self_test() {
 // Thread-safe shared runtime state between GUI / MIDI / Audio threads
 struct StandaloneHost {
     MarkIEngine engine{};
+    rhodes::standalone::SustainSources sustain{};
     std::mutex mutex{};
     std::atomic<bool> running{true};
     std::atomic<float> peak_l{0.0F};
@@ -184,10 +186,14 @@ struct StandaloneHost {
         engine.set_params(kMarkIPresets[preset_index].params);
     }
 
+    // Called with the host mutex held, like other live engine changes.
+    void update_sustain() { engine.set_sustain(sustain.amount()); }
+
     void trigger_demo() {
         std::lock_guard<std::mutex> lock(mutex);
         engine.all_notes_off();
-        engine.set_sustain(0.0);
+        sustain.demo = 0.0;
+        update_sustain();
         demo_playing = true;
         demo_time = 0.0;
         demo_ev_idx = 0;
@@ -205,11 +211,16 @@ struct StandaloneHost {
                     const auto& e = demo_events[demo_ev_idx++];
                     if (e.type == 0) { engine.note_on(e.note, e.value); }
                     else if (e.type == 1) { engine.note_off(e.note); }
-                    else if (e.type == 2) { engine.set_sustain(e.value); }
+                    else if (e.type == 2) {
+                        sustain.demo = e.value;
+                        update_sustain();
+                    }
                 }
                 demo_time += dt;
                 if (demo_ev_idx >= demo_events.size() && demo_time > 11.2) {
                     demo_playing = false;
+                    sustain.demo = 0.0;
+                    update_sustain();
                 }
             }
             const auto f = engine.process_sample();
@@ -293,7 +304,10 @@ void linux_midi_thread(StandaloneHost* host) {
                 host->engine.note_off(ev->data.note.note);
             } else if (ev->type == SND_SEQ_EVENT_CONTROLLER) {
                 const double val = static_cast<double>(ev->data.control.value) / 127.0;
-                if (ev->data.control.param == 64) { host->engine.set_sustain(val); }
+                if (ev->data.control.param == 64) {
+                    host->sustain.midi = std::clamp(val, 0.0, 1.0);
+                    host->update_sustain();
+                }
                 else if (ev->data.control.param == 1) { host->engine.set_mod_wheel(val); }
                 else if (ev->data.control.param == 11) { host->engine.set_expression(val); }
                 else if (ev->data.control.param == 123) { host->engine.all_notes_off(); }
@@ -675,7 +689,6 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     Bool detectable_repeat = False;
     (void)XkbSetDetectableAutoRepeat(dpy, True, &detectable_repeat);
     standalone::AuditionKeys audition_keys;
-    bool space_sustain = false;
     std::array<bool, 256> shortcut_down{};
     int frame_count = 0;
     while (host.running.load(std::memory_order_relaxed)) {
@@ -777,8 +790,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 if (mouse_note >= 0) { host.engine.note_off(mouse_note); }
                 mouse_note = -1;
                 dragging_knob = -1;
-                if (space_sustain) { host.engine.set_sustain(0.0); }
-                space_sustain = false;
+                host.sustain.keyboard = false;
+                host.update_sustain();
                 shortcut_down.fill(false);
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
@@ -813,8 +826,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 } else if (ks == XK_Escape) { host.running.store(false); }
                 else if (ks == XK_space) {
                     std::lock_guard<std::mutex> lock(host.mutex);
-                    if (!space_sustain) { host.engine.set_sustain(1.0); }
-                    space_sustain = true;
+                    host.sustain.keyboard = true;
+                    host.update_sustain();
                 } else if (ks == XK_Left) {
                     host.select_preset(host.preset_index == 0 ? kMarkIPresetCount - 1 : host.preset_index - 1);
                 } else if (ks == XK_Right) {
@@ -848,9 +861,9 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 std::lock_guard<std::mutex> lock(host.mutex);
                 if (ev.xkey.keycode < shortcut_down.size()) { shortcut_down[ev.xkey.keycode] = false; }
                 audition_keys.release(ev.xkey.keycode, [&](int note) { host.engine.note_off(note); });
-                if (ks == XK_space && space_sustain) {
-                    host.engine.set_sustain(0.0);
-                    space_sustain = false;
+                if (ks == XK_space && host.sustain.keyboard) {
+                    host.sustain.keyboard = false;
+                    host.update_sustain();
                 }
             }
         }

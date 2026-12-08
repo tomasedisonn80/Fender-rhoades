@@ -1,4 +1,5 @@
 #include "../../apps/standalone/audition_keys.hpp"
+#include "../../apps/standalone/sustain_sources.hpp"
 
 #include <iostream>
 #include <vector>
@@ -22,6 +23,24 @@ int main() {
     keys.release_all(off);
     if (events != std::vector<int>{48, -48, 60, 64, -60, -64}) {
         std::cerr << "Audition key ownership did not survive octave shift, repeat or focus loss\n";
+        return 1;
+    }
+    rhodes::standalone::SustainSources sustain;
+    sustain.midi = 0.65;
+    sustain.keyboard = true;
+    sustain.demo = 0.8;
+    const auto all_sources = sustain.amount();
+    sustain.keyboard = false; // FocusOut or spacebar release.
+    const auto still_demo = sustain.amount();
+    sustain.demo = 0.0;
+    const auto still_midi = sustain.amount();
+    sustain.keyboard = true;
+    sustain.midi = 0.0; // Pedal release must not cancel the spacebar.
+    const auto still_keyboard = sustain.amount();
+    sustain.keyboard = false;
+    if (all_sources != 1.0 || still_demo != 0.8 || still_midi != 0.65 ||
+        still_keyboard != 1.0 || sustain.amount() != 0.0) {
+        std::cerr << "Releasing one sustain source cancelled another source\n";
         return 1;
     }
 }

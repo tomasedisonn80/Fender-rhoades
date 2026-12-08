@@ -413,3 +413,13 @@ done
 This exercises Ardour's real plug-in loading and state path via its dummy
 audio backend. It does not verify physical audio devices, Ardour's graphical
 editor embedding, or the Arturia reference.
+
+### Standalone sustain controls
+
+The Linux standalone now keeps MIDI CC64, the spacebar, and demo sustain
+separate. The strongest active control determines the damper position.
+Releasing the spacebar or losing window focus no longer cancels an external
+pedal, and lifting that pedal no longer cancels keyboard sustain. Ending the
+demo clears only its own sustain. The input regression exercises overlapping
+sources and partial pedal travel. The native app build and all seven Mark I
+tests passed on Linux. A physical pedal was not used for this test.
