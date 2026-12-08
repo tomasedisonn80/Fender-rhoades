@@ -1,4 +1,5 @@
 #include "mark_i_processor.hpp"
+#include "mark_i_state.hpp"
 
 #include "base/source/fstreamer.h"
 #include "pluginterfaces/vst/ivstevents.h"
@@ -289,24 +290,10 @@ tresult PLUGIN_API MarkIProcessor::process(ProcessData& data) {
 
 tresult PLUGIN_API MarkIProcessor::setState(IBStream* state) {
     if (state == nullptr) { return kInvalidArgument; }
-    IBStreamer streamer(state, kLittleEndian);
-    uint32 magic = 0;
-    uint32 version = 0;
-    uint32 preset = 0;
-    if (!streamer.readInt32u(magic) || !streamer.readInt32u(version) ||
-        magic != kStateMagic || version != kStateVersion) {
-        return kResultFalse;
-    }
-    if (!streamer.readInt32u(preset)) { return kResultFalse; }
-
-    MarkIParams loaded{};
-    for (std::size_t i = 0; i < kMarkIParamCount; ++i) {
-        double v = 0.0;
-        if (!streamer.readDouble(v) || !std::isfinite(v)) { return kResultFalse; }
-        loaded.set_normalized(static_cast<MarkIParamId>(i), v);
-    }
-    current_preset_ = std::min(preset, static_cast<uint32>(kMarkIPresetCount - 1));
-    params_ = loaded;
+    const auto loaded = read_mark_i_state(*state);
+    if (!loaded) { return kResultFalse; }
+    current_preset_ = loaded->preset;
+    params_ = loaded->params;
     engine_.set_params(params_);
     return kResultOk;
 }

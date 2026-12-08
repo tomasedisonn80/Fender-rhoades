@@ -101,3 +101,11 @@ The instrument's own smoothing still applies to controls such as volume and
 expression, so a target change is timed to the host point without forcing an
 instantaneous audio amplitude change. This contract is for Rhodes Mark I, not
 the separate Rhodes Research plug-ins' interpolation behavior.
+
+## Saved state
+
+Rhodes Mark I keeps its v1 component record with the factory preset slot
+and 22 normalized sound controls, including Velocity Curve. Both the
+processor and editor validate the complete record before replacing their
+settings. A truncated record, unknown version, or nonfinite control value
+leaves the current sound and displayed controls unchanged.

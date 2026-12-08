@@ -266,3 +266,19 @@ The standard DI WAV stayed byte-identical when no curve edit was made.
 This work also connected the preset overlay to the editor's draw path.
 The loaded preset-browser regression now proves that the panel is painted
 and cleared, in addition to testing its preset edits through the host.
+
+### Preset and session recall
+
+The loaded Mark I controller previously applied the preset and each control
+as it was read. A truncated record therefore returned failure after silently
+moving controls, while the processor retained the previous sound. Both
+interfaces now validate and normalize a complete v1 record before applying
+the settings. Finite legacy values are clipped and discrete values are
+canonicalized consistently. The record size, field order, IDs and format
+version are unchanged.
+
+The native SDK host fixture reproduces partial updates on the previous
+bundle. It checks every shorter length of the 188-byte record, invalid magic
+and version, and late NaN and infinity values. It also checks byte-exact
+round-trip of a valid record and matching normalized cabinet, vibrato, and
+preset values in both interfaces.

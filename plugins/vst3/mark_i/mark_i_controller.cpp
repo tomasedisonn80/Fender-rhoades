@@ -1,8 +1,8 @@
 #include "mark_i_controller.hpp"
 #include "mark_i_editor.hpp"
+#include "mark_i_state.hpp"
 #include "rhodes/mark_i_presets.hpp"
 
-#include "base/source/fstreamer.h"
 #include "pluginterfaces/base/ustring.h"
 #include "pluginterfaces/vst/ivstmidicontrollers.h"
 
@@ -80,24 +80,14 @@ tresult PLUGIN_API MarkIController::terminate() {
 
 tresult PLUGIN_API MarkIController::setComponentState(IBStream* state) {
     if (state == nullptr) { return kInvalidArgument; }
-    IBStreamer streamer(state, kLittleEndian);
-    uint32 magic = 0;
-    uint32 version = 0;
-    uint32 preset = 0;
-    if (!streamer.readInt32u(magic) || !streamer.readInt32u(version) ||
-        magic != kStateMagic || version != kStateVersion) {
-        return kResultFalse;
-    }
-    if (!streamer.readInt32u(preset)) { return kResultFalse; }
+    const auto loaded = read_mark_i_state(*state);
+    if (!loaded) { return kResultFalse; }
 
-    const uint32 clamped_preset = std::min(preset, static_cast<uint32>(kMarkIPresetCount - 1));
     setParamNormalized(kParamPreset,
-        static_cast<double>(clamped_preset) / static_cast<double>(kMarkIPresetCount - 1));
-
+        static_cast<double>(loaded->preset) / static_cast<double>(kMarkIPresetCount - 1));
     for (std::size_t i = 0; i < kMarkIParamCount; ++i) {
-        double v = 0.0;
-        if (!streamer.readDouble(v) || !std::isfinite(v)) { return kResultFalse; }
-        setParamNormalized(static_cast<ParamID>(i), std::clamp(v, 0.0, 1.0));
+        setParamNormalized(static_cast<ParamID>(i),
+                            loaded->params.get_normalized(static_cast<MarkIParamId>(i)));
     }
     return kResultOk;
 }
