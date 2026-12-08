@@ -975,3 +975,14 @@ moved from 234.10 to 231.79 µs, but p99 results overlapped widely
 and improved in only two of five pairs. The candidate was not
 retained. The evidence points to the per-key modal/pickup kernel
 for further profiling, not to simplifying the effects rack.
+
+A second scratch-only experiment asked GCC to unroll all six modes
+in the pickup loop. The baseline and candidate used the same GCC
+14.2 flags, with alternating order across five pairs per sample
+rate for the 73-key damper workload. Fingerprints matched at each
+rate. Unrolling increased the median thread-CPU block time in
+all ten pairs. Median CPU time across runs moved from 227.01 to
+230.95 µs at 48 kHz and from 230.47 to 232.49 µs at 96 kHz.
+The candidate had fewer aggregate overruns, but p99 varied widely
+between pairs and did not improve consistently at either rate.
+The loop hint was not retained.
