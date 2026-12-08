@@ -556,6 +556,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect kb_rect{12, 412, kW - 24, kH - 422};
 
     int dragging_knob = -1;
+    int focused_knob = -1;
     mark_i_ui::KnobDrag knob_drag;
     rhodes::AuditionDrag audition_drag;
     const auto play_mouse = [&](int note, double velocity) {
@@ -664,11 +665,18 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_panel(376, 236, 648, 146, "STUDIO EFFECTS RACK");
 
         // Knobs
-        for (const auto& k : knobs) {
+        for (std::size_t i = 0; i < knobs.size(); ++i) {
+            const auto& k = knobs[i];
             const double v = params.get_normalized(k.param);
             cairo_set_source_rgb(cr, 0.06, 0.065, 0.08);
             cairo_arc(cr, k.cx, k.cy, 23.0, 0, 2.0 * std::numbers::pi);
             cairo_fill(cr);
+            if (focused_knob == static_cast<int>(i)) {
+                cairo_set_source_rgb(cr, 0.97, 0.73, 0.28);
+                cairo_set_line_width(cr, 1.5);
+                cairo_arc(cr, k.cx, k.cy, 23.0, 0, 2.0 * std::numbers::pi);
+                cairo_stroke(cr);
+            }
             cairo_set_source_rgb(cr, 0.22, 0.23, 0.25);
             cairo_arc(cr, k.cx, k.cy, 16.0, 0, 2.0 * std::numbers::pi);
             cairo_fill(cr);
@@ -900,6 +908,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 const auto point = panel_view.to_panel(ev.xbutton.x, ev.xbutton.y);
                 if (!panel_view.contains(point)) { continue; }
                 const auto [px, py] = point;
+                focused_knob = -1;
                 if (browsing) {
                     if (close_browser.contains(px, py) || !browse_panel.contains(px, py)) {
                         browsing = false;
@@ -980,6 +989,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                         bool hit_knob = false;
                         for (std::size_t i = 0; i < knobs.size(); ++i) {
                             if (knobs[i].hit.contains(px, py)) {
+                                focused_knob = static_cast<int>(i);
                                 std::lock_guard<std::mutex> lock(host.mutex);
                                 const auto id = knobs[i].param;
                                 if (ev.xbutton.state & ControlMask) {
@@ -1035,6 +1045,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                 });
                 audition_drag.end(play_mouse);
                 dragging_knob = -1;
+                focused_knob = -1;
                 host.sustain.keyboard = false;
                 host.update_sustain();
                 touch_drag = false;
@@ -1052,6 +1063,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     if (ks == XK_s) { save_user(); }
                     else { load_user(); }
                 } else if (ks == XK_F2) {
+                    focused_knob = -1;
                     if (browsing) { browsing = false; }
                     else { open_browser(); }
                 } else if (browsing) {
@@ -1095,6 +1107,26 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                         const auto value = host.engine.params().get_normalized(MarkIParamId::VelocityCurve);
                         const auto next = ks == XK_Home ? 0.5 : value + (ks == XK_Up ? 0.02 : -0.02);
                         host.engine.set_param(MarkIParamId::VelocityCurve, std::clamp(next, 0.0, 1.0));
+                    }
+                } else if (focused_knob >= 0 && !touch_open &&
+                           !(ev.xkey.state & (ControlMask | Mod1Mask | Mod4Mask)) &&
+                           (ks == XK_Up || ks == XK_Down || ks == XK_Home ||
+                            ks == XK_Tab || ks == XK_Escape)) {
+                    if (dragging_knob >= 0) { continue; }
+                    const bool fine = (ev.xkey.state & ShiftMask) != 0;
+                    if (ks == XK_Escape) {
+                        focused_knob = -1;
+                    } else if (ks == XK_Tab) {
+                        const auto next = focused_knob + (fine ? -1 : 1);
+                        focused_knob = next >= 0 && static_cast<std::size_t>(next) < knobs.size() ? next : -1;
+                    } else {
+                        const auto id = knobs[static_cast<std::size_t>(focused_knob)].param;
+                        std::lock_guard<std::mutex> lock(host.mutex);
+                        const auto target = ks == XK_Home
+                            ? kMarkIPresets[host.preset_index].params.get_normalized(id)
+                            : rhodes::mark_i_ui::knob_scroll(host.engine.params().get_normalized(id),
+                                                           ks == XK_Up ? 1.0 : -1.0, fine);
+                        host.engine.set_param(id, target);
                     }
                 } else if (ks == XK_Escape) { host.running.store(false); }
                 else if (ks == XK_space) {

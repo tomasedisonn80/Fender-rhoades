@@ -1080,3 +1080,10 @@ letter keys are not captured by knob focus. The native Linux
 editor regression covered normal and fine steps, Tab to the next
 knob, and Escape returning control. All nine focused VST3 checks
 passed.
+
+The Linux standalone now uses the same click-to-focus knob shortcuts.
+Esc clears knob focus before it acts as the ordinary quit shortcut.
+A native X11 check used Up, Shift-Down and Tab to change Volume
+and Bark, then saved and checked both values. It also observed a
+QWERTY key highlight while the knob had focus. All six focused
+standalone/engine tests passed.
