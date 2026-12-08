@@ -568,3 +568,16 @@ Dyno-My-Piano 80s) also matched byte for byte. All 216 standard CTest
 checks passed when run serially, and all nine targeted native VST3 checks
 passed. The standard engine's wall-clock assertion had exceeded its
 threshold during a parallel pass that overlapped a WAV comparison.
+
+### Held-key specialization experiment
+
+A candidate kernel omitted the energy estimate used only to sleep released
+voices. All 20 paired fingerprints remained exact, but the specialization
+did not improve the dense case consistently. At 96 kHz with 73 held keys
+and 64 frames, the median moved from 230.1 to 239.5 µs and the median
+per-run p99 from 550.3 to 589.1 µs. The live-controls case showed a slightly
+lower median but a worse p99. The candidate was not merged. The
+[paired observations](../validation/mark-i-held-kernel-experiment-linux-20261208.json)
+preserve the block-budget counts without attributing cloud scheduling
+outliers to the kernel. A retained regression confirms a quiet held key
+remains active and can sleep after release.

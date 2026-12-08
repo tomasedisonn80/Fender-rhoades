@@ -363,6 +363,18 @@ void test_effect_mix_automation_crossfades() {
     }
 }
 
+void test_held_key_remains_active_until_released() {
+    rhodes::MarkIEngine eng;
+    require(eng.prepare(48000.0), "prepare held voice test");
+    eng.note_on(rhodes::kMarkIMaxMidi, 0.05);
+    for (int i = 0; i < 240000; ++i) { (void)eng.process_sample(); }
+    require(eng.is_key_held(rhodes::kMarkIMaxMidi) && eng.active_voice_count() == 1,
+            "a decayed held key remains active");
+    eng.note_off(rhodes::kMarkIMaxMidi);
+    for (int i = 0; i < 48000; ++i) { (void)eng.process_sample(); }
+    require(eng.active_voice_count() == 0, "released key may sleep after its damper tail");
+}
+
 void test_sustain_retrigger_and_realtime_speed() {
     rhodes::MarkIEngine eng;
     require(eng.prepare(48000.0), "prepare 48k");
@@ -402,6 +414,7 @@ int main() {
         test_pedal_lift_excites_released_dampers_only();
         test_cabinet_transition_crossfades();
         test_effect_mix_automation_crossfades();
+        test_held_key_remains_active_until_released();
         test_sustain_retrigger_and_realtime_speed();
         std::cout << "All MarkIEngine tests passed.\n";
         return 0;
