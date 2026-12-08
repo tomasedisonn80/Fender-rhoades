@@ -1109,3 +1109,11 @@ The native VST3 browser regression saved a second sound, then
 recalled both slots with their original distinct volumes. The
 standalone X11 check independently saved distinct settings in
 both files. All 14 focused standalone and VST3 checks passed.
+
+A Linux round trip at `3d81514` loaded slot 2, written by the
+standalone, in Ardour 8.12's native Mark I VST3 editor. The saved
+Ardour session contained the same factory base and all 22 values
+within 0.000001 of the slot file. An edit in Ardour changed volume
+from 82% to 84% and saved back to slot 2. The standalone then
+loaded that edited sound and saved it byte for byte into slot 3
+using the same isolated configuration directory.
