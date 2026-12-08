@@ -1,3 +1,4 @@
+#include "rhodes/mark_i_control_text.hpp"
 #include "mark_i_editor.hpp"
 #include "mark_i_controller.hpp"
 #include "mark_i_ids.hpp"
@@ -857,11 +858,7 @@ private:
                   k.label, 9.5, CColor(218, 212, 198, 255), kCenterText, true);
 
         char val_buf[24]{};
-        if (k.param == MarkIParamId::Bass || k.param == MarkIParamId::Treble) {
-            std::snprintf(val_buf, sizeof(val_buf), "%+.0fdB", v * 24.0 - 12.0);
-        } else {
-            std::snprintf(val_buf, sizeof(val_buf), "%.0f%%", v * 100.0);
-        }
+        mark_i_continuous_text(val_buf, sizeof(val_buf), k.param, v);
         draw_text(ctx, CRect(k.center.x - 34, k.center.y - 40, k.center.x + 34, k.center.y - 25),
                   val_buf, 9.0, CColor(170, 162, 146, 255), kCenterText, false);
     }

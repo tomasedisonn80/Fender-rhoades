@@ -1,3 +1,4 @@
+#include "rhodes/mark_i_control_text.hpp"
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
 
@@ -8,6 +9,7 @@
 #include <numbers>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -534,6 +536,19 @@ void test_sustain_retrigger_and_realtime_speed() {
 
 int main() {
     try {
+        using Id = rhodes::MarkIParamId;
+        const auto verify_text = [](Id id, double value, std::string_view expected) {
+            char text[24]{};
+            rhodes::mark_i_continuous_text(text, sizeof(text), id, value);
+            require(text == expected, "unexpected Mark I control readout");
+        };
+        verify_text(Id::Bass, 0.25, "-6.0 dB");
+        verify_text(Id::Treble, 0.75, "+6.0 dB");
+        verify_text(Id::VibratoSpeed, 1.0, "10.00 Hz");
+        verify_text(Id::ChorusRate, 0.5, "1.48 Hz");
+        verify_text(Id::PhaserRate, 0.5, "2.12 Hz");
+        verify_text(Id::ReverbDecay, 0.5, "2.40 s");
+        verify_text(Id::Volume, 0.43, "43%");
         test_prepare_and_rates();
         test_velocity_bark_and_harmonics();
         test_all_73_keys_and_presets();

@@ -1,3 +1,4 @@
+#include "rhodes/mark_i_control_text.hpp"
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
 #include "audition_keys.hpp"
@@ -676,6 +677,14 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             cairo_line_to(cr, k.cx + std::cos(ang) * 20.0, k.cy + std::sin(ang) * 20.0);
             cairo_stroke(cr);
 
+            char readout[24]{};
+            rhodes::mark_i_continuous_text(readout, sizeof(readout), k.param, v);
+            cairo_select_font_face(cr, "Sans", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
+            cairo_set_font_size(cr, 9.0);
+            cairo_text_extents_t extents{};
+            cairo_text_extents(cr, readout, &extents);
+            draw_text(k.cx - extents.width * 0.5 - extents.x_bearing, k.cy - 28,
+                      readout, 9.0, 0.67, 0.64, 0.57, false);
             draw_text(k.cx - 24, k.cy + 36, k.label, 9.5, 0.85, 0.83, 0.78, true);
         }
 

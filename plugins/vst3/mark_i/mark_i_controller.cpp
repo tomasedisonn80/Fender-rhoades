@@ -1,3 +1,4 @@
+#include "rhodes/mark_i_control_text.hpp"
 #include "mark_i_controller.hpp"
 #include "mark_i_editor.hpp"
 #include "mark_i_state.hpp"
@@ -117,10 +118,6 @@ tresult PLUGIN_API MarkIController::getParamStringByValue(
     }
     if (id < static_cast<ParamID>(kMarkIParamCount)) {
         switch (static_cast<MarkIParamId>(id)) {
-            case MarkIParamId::Bass:
-            case MarkIParamId::Treble:
-                std::snprintf(buf, sizeof(buf), "%+.1f dB", v * 24.0 - 12.0);
-                break;
             case MarkIParamId::Cabinet: {
                 const int idx = std::clamp(static_cast<int>(std::lround(v * 2.0)), 0, 2);
                 const char* names[3] = {"Direct DI", "Suitcase 4x12", "Twin Tube Amp"};
@@ -130,20 +127,8 @@ tresult PLUGIN_API MarkIController::getParamStringByValue(
             case MarkIParamId::VibratoOn:
                 std::snprintf(buf, sizeof(buf), "%s", v >= 0.5 ? "On" : "Off");
                 break;
-            case MarkIParamId::VibratoSpeed:
-                std::snprintf(buf, sizeof(buf), "%.2f Hz", 0.5 + 9.5 * v);
-                break;
-            case MarkIParamId::ChorusRate:
-                std::snprintf(buf, sizeof(buf), "%.2f Hz", 0.18 + 2.6 * v);
-                break;
-            case MarkIParamId::PhaserRate:
-                std::snprintf(buf, sizeof(buf), "%.2f Hz", 0.12 + 4.0 * v);
-                break;
-            case MarkIParamId::ReverbDecay:
-                std::snprintf(buf, sizeof(buf), "%.2f s", 0.5 + 3.8 * v);
-                break;
             default:
-                std::snprintf(buf, sizeof(buf), "%.0f%%", v * 100.0);
+                mark_i_continuous_text(buf, sizeof(buf), static_cast<MarkIParamId>(id), v);
                 break;
         }
         ascii_to_string128(buf, string);
