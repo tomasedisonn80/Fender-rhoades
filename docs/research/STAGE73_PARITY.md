@@ -1154,3 +1154,19 @@ each produced distinct original-rig and dry WAVs. These are local
 candidate settings, not models or patch equivalences certified
 against Arturia. The new capture test passed and verified that
 an out-of-range preset writes no WAV.
+
+### Blinded listening copies
+
+Run `python3 tools/mark_i_listening_pair.py MANIFEST CANDIDATE.wav REFERENCE.wav NEW_DIRECTORY`
+to prepare anonymous A/B files. Share only the `listener` folder
+until impressions are recorded. The separate answer key records
+the roles, raw input hashes and gains. A single global attenuation
+matches pooled 50–150 ms held-note RMS. There is no per-note gain,
+alignment, trimming or processing of the original files. This
+prepares an informal blinded comparison, not an ABX result or a
+perceptual equivalence test.
+
+The local Suitcase dry/rig control matched within 0.001 dB on that
+level metric after 16-bit quantization, and both input file hashes
+were unchanged. Fourteen focused Python tests passed. No Arturia
+audio was included in the control.
