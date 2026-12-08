@@ -915,6 +915,19 @@ void run(const char* bundle, std::string_view selector) {
         fixture.await_pixel(key_b, key_y, {246, 192, 92});
         fixture.button(false, 1, false, key_b, key_y);
         fixture.await_pixel(key_b, key_y, {244, 240, 228});
+        // Closing without a mouse-up must clear the gesture. A reopened
+        // view must neither inherit the highlight nor ignore a fresh press.
+        fixture.button(true, 1, false, key_a, key_y);
+        fixture.await_pixel(key_a, key_y, {246, 192, 92});
+        require(fixture.view->removed() == sdk::kResultOk,
+                "Mark I editor removal during keybed drag failed");
+        fixture.require_closed("Mark I keybed drag left a native child");
+        fixture.attach();
+        fixture.await_pixel(key_a, key_y, {244, 240, 228});
+        fixture.button(true, 1, false, key_b, key_y);
+        fixture.await_pixel(key_b, key_y, {246, 192, 92});
+        fixture.button(false, 1, false, key_b, key_y);
+        fixture.await_pixel(key_b, key_y, {244, 240, 228});
         auto& mark_controller = fixture.mark_i_controller();
         require(mark_controller.setParamNormalized(0, 0.26) == sdk::kResultOk &&
                 mark_controller.setParamNormalized(1, 0.83) == sdk::kResultOk, "set modified factory values");
