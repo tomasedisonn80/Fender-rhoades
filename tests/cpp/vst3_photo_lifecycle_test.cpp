@@ -1012,6 +1012,26 @@ void run(const char* bundle, std::string_view selector) {
                 controller.getParamNormalized(0) == 0.41,
                 "refused factory preset changed the editor");
         host.reject_mark_i_perform = false;
+        const auto groups_before_slots = host.group_ends;
+        click(259, 395);
+        require(host.group_ends == groups_before_slots &&
+                controller.getParamNormalized(0) == 0.41, "choosing a slot recalled a sound");
+        require(controller.setParamNormalized(0, 0.29) == sdk::kResultOk, "edit second slot volume");
+        click(60, 395);
+        std::ifstream second{user.parent_path() / "user-sound-v1-slot-2"};
+        std::string second_line;
+        require(static_cast<bool>(std::getline(second, second_line)) &&
+                second_line == "RhodesMarkI-UserSound-1", "second slot was not saved separately");
+        click(233, 395);
+        click(160, 395);
+        host.until([&] { return host.group_ends == groups_before_slots + 1; },
+                   "original user slot did not recall");
+        require(controller.getParamNormalized(0) == 0.41, "second slot overwrote original user sound");
+        click(259, 395);
+        click(160, 395);
+        host.until([&] { return host.group_ends == groups_before_slots + 2; },
+                   "second user slot did not recall");
+        require(controller.getParamNormalized(0) == 0.29, "second slot restored the wrong sound");
         fixture.finish();
         return;
     }

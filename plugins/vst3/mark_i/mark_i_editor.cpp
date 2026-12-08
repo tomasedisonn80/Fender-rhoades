@@ -120,7 +120,7 @@ public:
         // 6. Walnut trim rail above keyboard
         ctx->setFillColor(CColor(76, 44, 24, 255));
         ctx->drawRect(CRect(0, 392, kEditorWidth, 406), kDrawFilled);
-        draw_text(ctx, CRect(340, 392, 700, 406), "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0,
+        draw_text(ctx, CRect(467, 392, 712, 406), "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0,
                   CColor(224, 199, 158, 255), kCenterText, false);
         ctx->setFillColor(CColor(120, 24, 24, 255)); // Classic red keybed felt strip
         ctx->drawRect(CRect(0, 406, kEditorWidth, 412), kDrawFilled);
@@ -128,7 +128,10 @@ public:
 #if defined(__linux__)
         draw_button(ctx, kSaveUserButton, "SAVE USER", false);
         draw_button(ctx, kLoadUserButton, "LOAD USER", false);
-        draw_text(ctx, CRect(219, 384, 338, 408), user_status_, 10.0,
+        for (std::size_t i = 0; i < kUserSlots.size(); ++i) {
+            draw_button(ctx, kUserSlots[i], mark_i_ui::kUserSoundSlotNames[i], user_slot_ == i);
+        }
+        draw_text(ctx, CRect(329, 384, 456, 408), user_status_, 10.0,
                   CColor(224, 199, 158, 255), kLeftText, false);
 #endif
 
@@ -234,6 +237,13 @@ public:
         }
 
 #if defined(__linux__)
+        for (std::size_t i = 0; i < kUserSlots.size(); ++i) {
+            if (!kUserSlots[i].pointInside(where)) { continue; }
+            user_slot_ = i;
+            user_status_ = "";
+            invalid();
+            return kMouseDownEventHandledButDontNeedMovedOrUpEvents;
+        }
         if (kSaveUserButton.pointInside(where) || kLoadUserButton.pointInside(where)) {
             const SharedPointer<MarkIPanelView> keep_alive{this};
             if (kSaveUserButton.pointInside(where)) {
@@ -666,6 +676,10 @@ private:
 #if defined(__linux__)
     static inline const CRect kSaveUserButton{12, 385, 110, 406};
     static inline const CRect kLoadUserButton{116, 385, 214, 406};
+    static inline const std::array<CRect, 4> kUserSlots{{
+        {221, 385, 244, 406}, {248, 385, 271, 406}, {275, 385, 298, 406}, {302, 385, 325, 406}
+    }};
+    std::size_t user_slot_ = 0;
     const char* user_status_ = "";
 
     void save_user_sound() {
@@ -674,12 +688,12 @@ private:
         for (const auto& control : kMarkIParamTable) {
             sound.params.set_normalized(control.id, param_value(control.id));
         }
-        user_status_ = mark_i_ui::save_user_sound(mark_i_ui::user_sound_path(), sound)
+        user_status_ = mark_i_ui::save_user_sound(mark_i_ui::user_sound_path(user_slot_), sound)
             ? "User sound saved" : "Save failed";
     }
 
     void load_user_sound() {
-        const auto sound = mark_i_ui::load_user_sound(mark_i_ui::user_sound_path());
+        const auto sound = mark_i_ui::load_user_sound(mark_i_ui::user_sound_path(user_slot_));
         if (!sound) { user_status_ = "No valid user sound"; return; }
         user_status_ = controller_->recall_user_sound(sound->factory_base, sound->params)
             ? "User sound loaded" : "Host refused recall";

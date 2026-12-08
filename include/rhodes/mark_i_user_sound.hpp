@@ -65,9 +65,13 @@ inline std::string encode_user_sound(const UserSound& sound) {
 }
 
 #if defined(__linux__)
-inline std::filesystem::path user_sound_path() {
+inline constexpr std::array<const char*, 4> kUserSoundSlotNames{"1", "2", "3", "4"};
+
+inline std::filesystem::path user_sound_path(std::size_t slot = 0) {
     const auto directory = user_config_directory();
-    return directory.empty() ? directory : directory / "user-sound-v1";
+    if (directory.empty() || slot >= kUserSoundSlotNames.size()) { return {}; }
+    if (slot == 0) { return directory / "user-sound-v1"; }
+    return directory / (std::string("user-sound-v1-slot-") + kUserSoundSlotNames[slot]);
 }
 
 inline bool save_user_sound(const std::filesystem::path& file, const UserSound& sound) {

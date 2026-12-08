@@ -464,7 +464,15 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     const Rect sustain_button{16, 387, 84, 19};
     const Rect save_user_button{106, 387, 90, 19};
     const Rect load_user_button{201, 387, 90, 19};
-    const auto user_sound_file = mark_i_ui::user_sound_path();
+    const std::array<Rect, 4> user_slots{{{300, 387, 23, 19}, {327, 387, 23, 19},
+                                          {354, 387, 23, 19}, {381, 387, 23, 19}}};
+    std::size_t user_slot = 0;
+    const auto select_user_slot = [&](double x, double y) {
+        for (std::size_t i = 0; i < user_slots.size(); ++i) {
+            if (user_slots[i].contains(x, y)) { user_slot = i; return true; }
+        }
+        return false;
+    };
     const char* user_sound_status = "";
     const auto save_user = [&] {
         mark_i_ui::UserSound snapshot;
@@ -472,16 +480,16 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
             std::lock_guard<std::mutex> lock(host.mutex);
             snapshot = {host.preset_index, host.engine.params()};
         }
-        if (mark_i_ui::save_user_sound(user_sound_file, snapshot)) {
-            user_sound_status = "User sound saved";
+        if (mark_i_ui::save_user_sound(mark_i_ui::user_sound_path(user_slot), snapshot)) {
+            user_sound_status = "Saved";
         } else {
-            user_sound_status = "Could not save user sound";
+            user_sound_status = "Save failed";
         }
     };
     const auto load_user = [&] {
-        const auto snapshot = mark_i_ui::load_user_sound(user_sound_file);
+        const auto snapshot = mark_i_ui::load_user_sound(mark_i_ui::user_sound_path(user_slot));
         if (!snapshot) {
-            user_sound_status = "No valid user sound";
+            user_sound_status = "Empty or invalid";
             return;
         }
         std::lock_guard<std::mutex> lock(host.mutex);
@@ -489,7 +497,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         host.engine.set_params(snapshot->params);
         host.remembered_effect_mix.fill(0.0);
         host.user_sound_active = true;
-        user_sound_status = "User sound loaded";
+        user_sound_status = "Loaded";
     };
     const Rect browse_panel{203, 78, 634, 455};
     const Rect close_browser{749, 86, 76, 26};
@@ -733,7 +741,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         draw_lamp(90, 397, pedal);
         draw_btn(save_user_button, "SAVE USER", false);
         draw_btn(load_user_button, "LOAD USER", user_sound_active);
-        draw_text(301, 401, user_sound_status, 9.0, 0.92, 0.84, 0.70);
+        for (std::size_t i = 0; i < user_slots.size(); ++i) {
+            draw_btn(user_slots[i], mark_i_ui::kUserSoundSlotNames[i], user_slot == i);
+        }
+        draw_text(409, 401, user_sound_status, 9.0, 0.92, 0.84, 0.70);
         draw_text(475, 402, "CTRL-CLICK: RESET  ·  SHIFT-DRAG: FINE", 9.0, 0.88, 0.78, 0.62);
 
         // Keep the output meters on the rail, away from the Browse button.
@@ -949,6 +960,8 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     std::lock_guard<std::mutex> lock(host.mutex);
                     host.sustain.mouse_latch = !host.sustain.mouse_latch;
                     host.update_sustain();
+                } else if (select_user_slot(px, py)) {
+                    user_sound_status = "";
                 } else if (save_user_button.contains(px, py)) {
                     save_user();
                 } else if (load_user_button.contains(px, py)) {

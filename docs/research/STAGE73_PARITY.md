@@ -1095,3 +1095,17 @@ was `173b56924b404bb098e05c5911bde40bd42c4f90f1467c5d48fc14ff14d2e7b9`.
 The extracted Mark I VST3 passed SDK metadata validation, state
 recall, and the native X11 editor test including audible latch
 behavior and keyboard knob controls. No published links were changed.
+
+### Four shared user sound slots
+
+The Linux standalone and VST3 now share four numbered user slots.
+Select a number, then Save User or Load User. Selecting a slot by
+itself does not alter the sound. Slot 1 keeps the original
+`user-sound-v1` filename, so older saves need no migration.
+Standalone Ctrl-S and Ctrl-O use the selected slot. Saving replaces
+only that slot. Empty or invalid files do not change the sound.
+
+The native VST3 browser regression saved a second sound, then
+recalled both slots with their original distinct volumes. The
+standalone X11 check independently saved distinct settings in
+both files. All 14 focused standalone and VST3 checks passed.
