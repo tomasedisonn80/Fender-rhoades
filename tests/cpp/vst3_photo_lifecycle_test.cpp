@@ -2,6 +2,8 @@
 // linked; the editor and VSTGUI execute exclusively in the loaded real bundle.
 #include "pluginterfaces/gui/iplugview.h"
 #include "pluginterfaces/vst/ivsteditcontroller.h"
+#include "pluginterfaces/vst/ivstaudioprocessor.h"
+#include "pluginterfaces/vst/ivstmessage.h"
 #include "public.sdk/source/vst/hosting/hostclasses.h"
 #include "public.sdk/source/vst/hosting/module.h"
 
@@ -255,6 +257,71 @@ public:
         }
     }
     ~Fixture() { cleanup(); }
+    void check_mark_i_keybed_audio() {
+        sdk::IPtr<vst::IComponent> component;
+        for (const auto& info : module_->getFactory().classInfos()) {
+            if (info.category() == kVstAudioEffectClass) {
+                component = module_->getFactory().createInstance<vst::IComponent>(info.ID());
+            }
+        }
+        sdk::FUnknownPtr<vst::IAudioProcessor> audio(component.get());
+        sdk::FUnknownPtr<vst::IConnectionPoint> destination(component.get());
+        sdk::FUnknownPtr<vst::IConnectionPoint> source(controller_.get());
+        require(component && audio && destination && source, "get Mark I audio and message interfaces");
+        require(component->initialize(static_cast<vst::IHostApplication*>(&host)) == sdk::kResultOk,
+                "initialize loaded Mark I component");
+        bool active = false, processing = false, connected = false;
+        const auto cleanup_audio = [&] {
+            if (connected) { (void)source->disconnect(destination); }
+            if (processing) { (void)audio->setProcessing(false); }
+            if (active) { (void)component->setActive(false); }
+            (void)component->terminate();
+        };
+        try {
+            constexpr sdk::int32 frames = 128;
+            vst::ProcessSetup setup{vst::kRealtime, vst::kSample32, frames, 48000.0};
+            require(audio->setupProcessing(setup) == sdk::kResultOk, "prepare Mark I audition processor");
+            active = component->setActive(true) == sdk::kResultOk;
+            require(active, "activate audition processor");
+            const auto start = audio->setProcessing(true);
+            processing = start == sdk::kResultOk;
+            require(processing || start == sdk::kNotImplemented, "start audition audio");
+            connected = source->connect(destination) == sdk::kResultOk;
+            require(connected, "connect editor messages to loaded processor");
+            const auto peak = [&] {
+                std::array<float, frames> left{}, right{};
+                std::array<float*, 2> channels{left.data(), right.data()};
+                vst::AudioBusBuffers output{};
+                output.numChannels = 2;
+                output.channelBuffers32 = channels.data();
+                vst::ProcessData data{};
+                data.processMode = vst::kRealtime;
+                data.symbolicSampleSize = vst::kSample32;
+                data.numSamples = frames;
+                data.numOutputs = 1;
+                data.outputs = &output;
+                require(audio->process(data) == sdk::kResultOk, "render Mark I audition audio");
+                float result = 0.0F;
+                for (auto* channel : channels) {
+                    for (sdk::int32 i = 0; i < frames; ++i) {
+                        require(std::isfinite(channel[i]), "non-finite audition output");
+                        result = std::max(result, std::abs(channel[i]));
+                    }
+                }
+                return result;
+            };
+            require(peak() == 0.0F, "unexpected audio before native key press");
+            button(true, 1, false, 24, 510);
+            await_pixel(24, 510, {246, 192, 92});
+            require(peak() > 1e-4F, "native key press did not reach the audio processor");
+            button(false, 1, false, 24, 510);
+            await_pixel(24, 510, {244, 240, 228});
+        } catch (...) {
+            cleanup_audio();
+            throw;
+        }
+        cleanup_audio();
+    }
     void finish() {
         cleanup();
         require(host.events.empty() && host.timers.empty(), "native registrations survived unload");
@@ -903,6 +970,7 @@ void run(const char* bundle, std::string_view selector) {
         return;
     }
     if (selector == "mark_i") {
+        fixture.check_mark_i_keybed_audio();
         constexpr std::int16_t key_a = 24, key_b = 47, key_y = 510, outside_y = 408;
         fixture.button(true, 1, false, key_a, key_y);
         fixture.await_pixel(key_a, key_y, {246, 192, 92});
