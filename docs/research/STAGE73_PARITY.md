@@ -961,3 +961,17 @@ wall-clock-only descheduling does not explain all misses. The larger
 blocks did not eliminate misses either. These observations make
 full-polyphony 96 kHz processing a profiling target, not a qualified
 real-time guarantee.
+
+An instrumented GCC 14.2 Release-equivalent profiling build attributed
+about 86% of sampled self time to `evaluate_pickup_substep` in the
+73-key, 96 kHz damper workload. Effects processing accounted for
+about 2%. These are gprof hotspot observations, not deadline timings.
+
+A scratch-only experiment moved hammer injection out of the steady
+modal loop, while retaining the same per-mode arithmetic. Five
+alternating, uninstrumented 4,096-block runs per build produced one
+identical audio fingerprint. The median of the thread-CPU medians
+moved from 234.10 to 231.79 µs, but p99 results overlapped widely
+and improved in only two of five pairs. The candidate was not
+retained. The evidence points to the per-key modal/pickup kernel
+for further profiling, not to simplifying the effects rack.
