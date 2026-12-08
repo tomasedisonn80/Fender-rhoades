@@ -1,5 +1,6 @@
 #include "rhodes/mark_i_engine.hpp"
 #include "rhodes/mark_i_presets.hpp"
+#include "audition_keys.hpp"
 #include "wav_writer.hpp"
 
 #include <algorithm>
@@ -22,6 +23,7 @@
 #endif
 
 #if defined(__linux__) && defined(RHODES_STANDALONE_X11)
+#include <X11/XKBlib.h>
 #include <X11/Xlib.h>
 #include <X11/keysym.h>
 #include <cairo/cairo.h>
@@ -162,7 +164,6 @@ struct StandaloneHost {
     std::atomic<float> vib_led{0.0F};
     std::size_t preset_index = 0;
     int octave_shift = 0;
-    bool sustain_down = false;
     bool demo_playing = false;
     double demo_time = 0.0;
     std::size_t demo_ev_idx = 0;
@@ -344,7 +345,7 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
     XStoreName(dpy, win, "Fender Rhodes Mark I — Standalone 73");
     XSelectInput(dpy, win,
         ExposureMask | ButtonPressMask | ButtonReleaseMask | PointerMotionMask |
-        KeyPressMask | KeyReleaseMask | StructureNotifyMask);
+        KeyPressMask | KeyReleaseMask | StructureNotifyMask | FocusChangeMask);
 
     Atom wm_delete = XInternAtom(dpy, "WM_DELETE_WINDOW", False);
     XSetWMProtocols(dpy, win, &wm_delete, 1);
@@ -560,6 +561,10 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
         XFlush(dpy);
     };
 
+    Bool detectable_repeat = False;
+    (void)XkbSetDetectableAutoRepeat(dpy, True, &detectable_repeat);
+    standalone::AuditionKeys audition_keys;
+    bool space_sustain = false;
     int frame_count = 0;
     while (host.running.load(std::memory_order_relaxed)) {
         while (XPending(dpy) > 0) {
@@ -627,12 +632,21 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     host.engine.note_off(mouse_note);
                     mouse_note = -1;
                 }
+            } else if (ev.type == FocusOut && ev.xfocus.mode == NotifyNormal) {
+                std::lock_guard<std::mutex> lock(host.mutex);
+                audition_keys.release_all([&](int note) { host.engine.note_off(note); });
+                if (mouse_note >= 0) { host.engine.note_off(mouse_note); }
+                mouse_note = -1;
+                dragging_knob = -1;
+                if (space_sustain) { host.engine.set_sustain(0.0); }
+                space_sustain = false;
             } else if (ev.type == KeyPress) {
                 const KeySym ks = XLookupKeysym(&ev.xkey, 0);
                 if (ks == XK_Escape) { host.running.store(false); }
                 else if (ks == XK_space) {
                     std::lock_guard<std::mutex> lock(host.mutex);
-                    host.engine.set_sustain(1.0);
+                    if (!space_sustain) { host.engine.set_sustain(1.0); }
+                    space_sustain = true;
                 } else if (ks == XK_Left) {
                     host.select_preset(host.preset_index == 0 ? kMarkIPresetCount - 1 : host.preset_index - 1);
                 } else if (ks == XK_Right) {
@@ -646,21 +660,28 @@ int run_linux_x11_gui(StandaloneHost& host, bool smoke_test_exit) {
                     if (semi >= 0) {
                         const int midi = 48 + host.octave_shift * 12 + semi;
                         std::lock_guard<std::mutex> lock(host.mutex);
-                        host.engine.note_on(midi, 0.78);
+                        if (midi >= kMarkIMinMidi && midi <= kMarkIMaxMidi) {
+                            audition_keys.press(ev.xkey.keycode, midi,
+                                [&](int note) { host.engine.note_on(note, 0.78); });
+                        }
                     }
                 }
             } else if (ev.type == KeyRelease) {
-                const KeySym ks = XLookupKeysym(&ev.xkey, 0);
-                if (ks == XK_space) {
-                    std::lock_guard<std::mutex> lock(host.mutex);
-                    host.engine.set_sustain(0.0);
-                } else {
-                    const int semi = keysym_to_semitone(ks);
-                    if (semi >= 0) {
-                        const int midi = 48 + host.octave_shift * 12 + semi;
-                        std::lock_guard<std::mutex> lock(host.mutex);
-                        host.engine.note_off(midi);
+                if (!detectable_repeat && XPending(dpy) > 0) {
+                    XEvent next{};
+                    XPeekEvent(dpy, &next);
+                    if (next.type == KeyPress && next.xkey.keycode == ev.xkey.keycode &&
+                        next.xkey.time == ev.xkey.time) {
+                        XNextEvent(dpy, &next);
+                        continue; // Synthetic release/press pair from legacy X11 autorepeat.
                     }
+                }
+                const KeySym ks = XLookupKeysym(&ev.xkey, 0);
+                std::lock_guard<std::mutex> lock(host.mutex);
+                audition_keys.release(ev.xkey.keycode, [&](int note) { host.engine.note_off(note); });
+                if (ks == XK_space && space_sustain) {
+                    host.engine.set_sustain(0.0);
+                    space_sustain = false;
                 }
             }
         }

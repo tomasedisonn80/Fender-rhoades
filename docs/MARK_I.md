@@ -47,6 +47,9 @@ QWERTY controls in the Standalone GUI:
 - `Z–M` / `Q–I`: 2-octave playable keyboard
 - `-` / `=`: octave down / up
 - `Space`: sustain pedal
+
+Changing octaves affects new presses only. Held computer keys release their
+original notes, and losing window focus releases the on-screen audition inputs.
 - `Left` / `Right`: previous / next preset
 - Mouse: drag knobs vertically, click cabinet/vibrato switches, click or drag the 73-key keyboard (vertical position controls strike velocity)
 

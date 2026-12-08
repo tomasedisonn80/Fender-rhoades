@@ -103,3 +103,17 @@ against the new engine. At both extreme Decay settings it checks less than 2%
 change across that small pedal move and increasing tail energy at 0%, 50%,
 and 100% pedal. The original baseline MIDI uses binary sustain only and its
 render remained byte-identical after the change.
+
+### Standalone keyboard audition
+
+The ALSA MIDI path already forwards intermediate CC64 positions. The Linux
+standalone computer keyboard, however, originally applied the current octave
+at release, leaving the old note held when the octave changed mid-press.
+The X11 standalone now retains each physical key's pressed-note identity,
+ignores note autorepeat, and clears its audition inputs on focus loss.
+
+With the native X11/Cairo/ALSA build on Linux, the GUI smoke run passed under
+Xvfb. With an injected X11 press, octave change, and release, the original key
+highlight stayed active during the octave change and cleared on release. The
+CTest also covers overlapping keyboard mappings and release-all behavior.
+No physical ALSA device was connected during the test.
