@@ -27,7 +27,8 @@ int main() {
         return 1;
     }
     rhodes::standalone::SustainSources sustain;
-    sustain.midi = 0.65;
+    sustain.set_midi(0, 0.65);
+    sustain.set_midi(15, 0.45);
     sustain.keyboard = true;
     sustain.demo = 0.8;
     const auto all_sources = sustain.amount();
@@ -35,12 +36,15 @@ int main() {
     const auto still_demo = sustain.amount();
     sustain.demo = 0.0;
     const auto still_midi = sustain.amount();
+    sustain.set_midi(0, 0.0);
+    sustain.set_midi(16, 1.0); // Invalid channel is inert.
+    const auto still_other_channel = sustain.amount();
     sustain.keyboard = true;
-    sustain.midi = 0.0; // Pedal release must not cancel the spacebar.
+    sustain.set_midi(15, 0.0); // Pedal release must not cancel the spacebar.
     const auto still_keyboard = sustain.amount();
     sustain.keyboard = false;
     if (all_sources != 1.0 || still_demo != 0.8 || still_midi != 0.65 ||
-        still_keyboard != 1.0 || sustain.amount() != 0.0) {
+        still_other_channel != 0.45 || still_keyboard != 1.0 || sustain.amount() != 0.0) {
         std::cerr << "Releasing one sustain source cancelled another source\n";
         return 1;
     }

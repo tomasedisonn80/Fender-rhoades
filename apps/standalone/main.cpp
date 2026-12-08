@@ -314,7 +314,7 @@ void linux_midi_thread(StandaloneHost* host) {
             } else if (ev->type == SND_SEQ_EVENT_CONTROLLER) {
                 const double val = static_cast<double>(ev->data.control.value) / 127.0;
                 if (ev->data.control.param == 64) {
-                    host->sustain.midi = std::clamp(val, 0.0, 1.0);
+                    host->sustain.set_midi(ev->data.control.channel, val);
                     host->update_sustain();
                 }
                 else if (ev->data.control.param == 1) { host->engine.set_mod_wheel(val); }

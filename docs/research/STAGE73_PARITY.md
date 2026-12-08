@@ -417,7 +417,9 @@ editor embedding, or the Arturia reference.
 ### Standalone sustain controls
 
 The Linux standalone now keeps MIDI CC64, the spacebar, and demo sustain
-separate. The strongest active control determines the damper position.
+separate. MIDI channels retain their own CC64 positions. The strongest
+active control determines the shared damper position, so releasing one
+MIDI channel does not cancel a pedal position still held on another.
 Releasing the spacebar or losing window focus no longer cancels an external
 pedal, and lifting that pedal no longer cancels keyboard sustain. Ending the
 demo clears only its own sustain. The input regression exercises overlapping
